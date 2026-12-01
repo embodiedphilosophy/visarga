@@ -21,7 +21,10 @@ export async function signInAction(_prev: AuthState, form: FormData): Promise<Au
   const v = check(form);
   if (v.error !== undefined) return { ok: false, message: v.error };
   const { error } = await auth.signIn.email({ email: v.email, password: v.password });
-  if (error) return { ok: false, message: "That email and password do not match." };
+  if (error) {
+    console.error("sign-in failed", { status: error.status, code: (error as { code?: string }).code, message: error.message });
+    return { ok: false, message: "That email and password do not match, or the account is not confirmed yet." };
+  }
   redirect("/account");
 }
 
@@ -32,7 +35,18 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
   if (v.error !== undefined) return { ok: false, message: v.error };
   const name = String(form.get("name") ?? "").trim().slice(0, 100) || v.email.split("@")[0];
   const { error } = await auth.signUp.email({ email: v.email, password: v.password, name });
-  if (error) return { ok: false, message: "We could not create that account. It may already exist; try signing in." };
+  if (error) {
+    // Say what the sign-in service said, so a setting problem is not mistaken for a duplicate account.
+    console.error("sign-up failed", { status: error.status, code: (error as { code?: string }).code, message: error.message });
+    const code = String((error as { code?: string }).code ?? "");
+    if (/USER_ALREADY_EXISTS|ALREADY/i.test(code) || /already exist/i.test(error.message ?? "")) {
+      return { ok: false, message: "An account with that email already exists. Try signing in." };
+    }
+    if (/PASSWORD/i.test(code) || /password/i.test(error.message ?? "")) {
+      return { ok: false, message: `That password was not accepted: ${error.message}` };
+    }
+    return { ok: false, message: `We could not create the account (${error.status ?? "error"}${code ? `, ${code}` : ""}): ${error.message ?? "unknown reason"}` };
+  }
   redirect("/account");
 }
 
