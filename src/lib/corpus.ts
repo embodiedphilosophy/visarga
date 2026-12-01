@@ -16,12 +16,13 @@ const SHORT: Record<number, string> = {
  * Texts that have a published version on the site. Placeholder until the database holds releases;
  * the Pratyabhijñāhṛdaya is v0.1, the editors' draft.
  */
-export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1" };
+export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit" };
 
 /** Where each live text's reader begins, and its front matter, if any. */
 export const READER: Record<string, { first: string; label: string; front?: { slug: string; label: string } }> = {
   pratyabhijnahrdaya: { first: "1", label: "Start reading · sūtra 1", front: { slug: "opening", label: "Opening verses" } },
   abhinavabharati: { first: "1", label: "Start reading · §1", front: { slug: "introduction", label: "Note and introduction" } },
+  maharthamanjari: { first: "1", label: "Start reading · gāthā 1", front: { slug: "opening", label: "Opening verses" } },
 };
 
 /** Covers on the home page, in order (board 25). Replaces the sheet's `featured` flag for now. */
@@ -50,7 +51,7 @@ export const countAll = () => data().texts.length;
 /** Plain-words status for a text. Never invents one: no tier and no release means no tag. */
 export function statusOf(t: TextRow): { label: string; tone: "open" | "wanted" | "plain" } | null {
   const v = PUBLISHED[t.slug];
-  if (v) return { label: `Live · ${v}`, tone: "open" };
+  if (v) return { label: v === "Sanskrit" ? "Live · Sanskrit only" : `Live · ${v}`, tone: "open" };
   if (t.tier === "launch") return { label: "Planned · next", tone: "plain" };
   if (t.tier === "in_progress") return { label: "In translation", tone: "plain" };
   if (t.tier === "P1") return { label: t.wave ? `Planned · wave ${t.wave}` : "Planned", tone: "plain" };

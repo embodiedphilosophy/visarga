@@ -4,10 +4,18 @@ import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the Heart and the Rasa-sūtra as having content", () => {
+  it("lists every text, and marks only the three live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(177);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug)).toEqual(["pratyabhijnahrdaya", "abhinavabharati"]);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya"]);
+  });
+  it("serves Mahārthamañjarī as Sanskrit only", () => {
+    const d = segmentDocFor("maharthamanjari", "1") as { verse: string[]; commentarySanskrit: string; translation: null };
+    expect(d.verse.length).toBeGreaterThan(1);
+    expect(d.commentarySanskrit.length).toBeGreaterThan(50);
+    expect(d.translation).toBeNull();
+    expect(segmentDocFor("maharthamanjari", "72")).toBeNull();
+    expect(segmentDocFor("maharthamanjari", "closing")).not.toBeNull();
   });
   it("serves the Rasa-sūtra sections, with citation and no names", () => {
     const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };

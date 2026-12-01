@@ -6,6 +6,7 @@
 import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
 import { HEART, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
+import { MM, MM_LICENCE, mmCitation, mmClosing, mmGatha, mmGathas, mmOverview, mmOpening, text as mmText, verseLines } from "./mahartha";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -110,6 +111,33 @@ export function rasaMarkdown(segment: string): string | null {
   ].join("\n");
 }
 
+export function mmSegmentList() {
+  const row = (key: string, title: string) => ({ key, title, url: absolute(`/t/${MM}/${key}`), api: absolute(`/api/v1/texts/${MM}/segments/${key}`) });
+  return [row("opening", "Opening verses and overview"), ...mmGathas().map((g) => row(String(g.n), `Gāthā ${g.n}`)), row("closing", "Closing verses and colophon")];
+}
+
+export function mmDoc(segment: string) {
+  const base = { text: MM, segment, version: "Sanskrit only, working draft", url: absolute(`/t/${MM}/${segment}`), licences: { sanskrit: MM_LICENCE() } };
+  if (segment === "opening") return { ...base, verses: mmOpening().filter((s) => s.kind === "mangala").map((s) => ({ key: s.key, lines: verseLines(s.verse) })), overview: mmText(mmOverview()?.verse) };
+  if (segment === "closing") return { ...base, paragraphs: mmClosing().map((s) => mmText(s.verse)) };
+  const n = Number(segment);
+  const g = Number.isInteger(n) ? mmGatha(n) : undefined;
+  if (!g) return null;
+  return {
+    ...base, number: g.n, citation: mmCitation(String(g.n)),
+    introduction: mmText(g.introduction), verse: verseLines(g.verse), commentarySanskrit: mmText(g.commentary),
+    translation: null, note: "No English translation yet. Verses are as in the Sanskrit e-text (Prakrit given with Sanskrit chāyā).",
+  };
+}
+
+export function mmMarkdown(segment: string): string | null {
+  const d = mmDoc(segment) as Record<string, unknown> | null;
+  if (!d) return null;
+  if (segment === "opening") return `# Mahārthamañjarī · Opening verses\n\n${(d.verses as { lines: string[] }[]).map((v) => v.lines.join("\n")).join("\n\n")}\n\n## Overview\n\n${d.overview}\n`;
+  if (segment === "closing") return `# Mahārthamañjarī · Closing verses\n\n${(d.paragraphs as string[]).join("\n\n")}\n`;
+  return `# Mahārthamañjarī · Gāthā ${d.number}\n\n${d.introduction}\n\n${(d.verse as string[]).join("\n")}\n\n## Parimala commentary\n\n${d.commentarySanskrit}\n\n## Cite\n\n${d.citation}\n\nSanskrit: ${MM_LICENCE().source}. ${MM_LICENCE().name}; not cleared for commercial use.\n`;
+}
+
 export function segmentList() {
   return [
     { key: "opening", title: "Opening verses", url: absolute(`/t/${HEART}/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/opening`) },
@@ -128,6 +156,7 @@ export function textDoc(slug: string) {
   const t = textBySlug(slug);
   if (!t) return null;
   const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
+  if (slug === MM) return { ...base, licences: { sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
   return {
@@ -192,7 +221,7 @@ export function openingDoc() {
 }
 
 export function segmentDocFor(slug: string, segment: string) {
-  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : null;
+  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : slug === MM ? mmDoc(segment) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -266,6 +295,15 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const g of mmGathas()) {
+    for (const [field, t] of [["verse", mmText(g.verse)], ["commentarySanskrit", mmText(g.commentary)]] as const) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${MM}/${g.n}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${MM}/${g.n}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   return hits;
 }
 
@@ -277,7 +315,7 @@ export function llmsTxt(): string {
 
 ## What is here
 
-- Two texts are live, both ${SITE.version} working drafts: The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
+- Three texts are live, working drafts: (Sanskrit only) Maheśvarānanda's Mahārthamañjarī with his Parimala commentary, 71 gāthās; and, both with English, The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
 - ${allTexts().length} texts are catalogued in ${collections().length} collections.
 
 ## For agents
@@ -290,6 +328,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1/markdown : the same sūtra as Markdown
 - ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
+- ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "opening", "closing")
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

@@ -5,6 +5,8 @@
 import { listTexts, search, segmentDocFor, textDoc, rasaMarkdown, sutraMarkdown } from "./api";
 import { HEART } from "./heart";
 import { RASA } from "./rasa";
+import { MM } from "./mahartha";
+import { mmMarkdown } from "./api";
 
 const PROTOCOL = "2025-03-26";
 
@@ -55,7 +57,7 @@ export function callTool(name: string, args: Record<string, unknown>) {
       const slug = String(args.slug ?? "");
       const seg = String(args.segment ?? "");
       if (args.format === "markdown") {
-        const md = slug === HEART ? sutraMarkdown(Number(seg)) : slug === RASA ? rasaMarkdown(seg) : null;
+        const md = slug === HEART ? sutraMarkdown(Number(seg)) : slug === RASA ? rasaMarkdown(seg) : slug === MM ? mmMarkdown(seg) : null;
         return md ? text(md) : text("No such segment.", true);
       }
       const d = segmentDocFor(slug, seg);

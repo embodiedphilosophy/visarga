@@ -61,6 +61,8 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
             <p className="meta">
               {t.slug === "pratyabhijnahrdaya"
                 ? "Sanskrit: Muktabodha e-text M00350 after KSTS vol. 3 (1911), CC BY-NC 4.0 · Translation and commentary: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "maharthamanjari"
+                ? "Sanskrit: Muktabodha e-text M00035 after TSS 66 (1919), CC BY-NC 4.0 · No English translation yet"
                 : "Sanskrit as printed in the Madhusūdanī–Bālakrīḍā edition · Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0"}
               {" · "}<Link href="/method">Our method</Link>
             </p>
