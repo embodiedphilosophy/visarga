@@ -10,7 +10,7 @@ export default function Shelf() {
   return (
     <>
       <section className="page-head wrap">
-        <p className="eye">The shelf</p>
+        <p className="eye">Texts</p>
         <h1 className="h1">Five collections, one cloth colour each</h1>
         <p className="lead">{countAll()} texts, from the Pratyabhijñā at the centre outward. Every text has a page, even before its translation begins.</p>
       </section>

@@ -1,0 +1,13 @@
+{
+  "note": "Seed word-by-word for sūtra 1, from BRIEF.md §9. Marked 'Jake to verify' there; not yet checked by the general editor.",
+  "verified": false,
+  "segment": "ph.1",
+  "rows": [
+    { "word": "citiḥ", "form": "f. nom. sg.", "root": "citi ← √cit", "sense": "consciousness as power; Citi" },
+    { "word": "svatantrā", "form": "adj. f. nom. sg.", "root": "sva-tantra", "sense": "free; self-determining" },
+    { "word": "viśva-", "form": "stem in compound", "root": "viśva", "sense": "the universe" },
+    { "word": "-siddhi-", "form": "stem in compound", "root": "siddhi ← √sidh", "sense": "accomplishment, establishment" },
+    { "word": "-hetuḥ", "form": "m. nom. sg.", "root": "hetu", "sense": "cause" }
+  ],
+  "compound": "viśvasiddhihetu = viśvasya siddheḥ hetuḥ (genitive tatpuruṣa)"
+}

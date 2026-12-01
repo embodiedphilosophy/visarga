@@ -44,13 +44,11 @@ export const countAll = () => data().texts.length;
 /** Plain-words status for a text. Never invents one: no tier and no release means no tag. */
 export function statusOf(t: TextRow): { label: string; tone: "open" | "wanted" | "plain" } | null {
   const v = PUBLISHED[t.slug];
-  if (v) return { label: `Open for readings · ${v}`, tone: "open" };
-  if (t.tier === "launch") {
-    return t.generalEditor ? { label: "Coming first", tone: "plain" } : { label: "General editor wanted", tone: "wanted" };
-  }
+  if (v) return { label: `Live · ${v}`, tone: "open" };
+  if (t.tier === "launch") return { label: "Planned · next", tone: "plain" };
   if (t.tier === "in_progress") return { label: "In translation", tone: "plain" };
-  if (t.tier === "P1") return { label: t.wave ? `Wave ${t.wave}` : "Next waves", tone: "plain" };
-  if (t.tier === "P2" || t.tier === "P3") return { label: "Editor wanted", tone: "wanted" };
+  if (t.tier === "P1") return { label: t.wave ? `Planned · wave ${t.wave}` : "Planned", tone: "plain" };
+  if (t.tier === "P2" || t.tier === "P3") return { label: "Planned", tone: "plain" };
   return null;
 }
 

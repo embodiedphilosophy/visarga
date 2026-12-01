@@ -15,6 +15,13 @@
       "when": 1796088834305,
       "tag": "0001_immutable_releases",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796094136653,
+      "tag": "0002_waitlist_unique",
+      "breakpoints": true
     }
   ]
 }

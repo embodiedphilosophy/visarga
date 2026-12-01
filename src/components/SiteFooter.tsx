@@ -1,10 +1,16 @@
-export function SiteFooter({ licence }: { licence: string }) {
+import Link from "next/link";
+import { SITE } from "../lib/site";
+
+export function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer site-footer--dark on-indigo">
       <div className="wrap site-footer__row">
-        <span>Visarga · edited with Tarka · texts free to read, always</span>
         <span>
-          Set in Newsreader, IBM Plex Sans &amp; Noto Serif Devanagari · {licence}
+          Visarga · made by the Visarga editors
+          {SITE.contactEmail ? <> · <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></> : null}
+        </span>
+        <span>
+          Translations CC BY-SA 4.0 · Sanskrit credited text by text · <Link href="/method">Our method</Link>
         </span>
       </div>
     </footer>

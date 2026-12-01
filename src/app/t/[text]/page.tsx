@@ -43,22 +43,25 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
             <StatusTag t={t} />
             <DoorTag t={t} />
           </p>
-          <p className="meta">
-            {t.generalEditor ? `General editor: ${t.generalEditor}` : "General editor wanted"}
-            {t.approxUnits ? ` · ${t.approxUnits}` : ""}
-          </p>
+          {t.approxUnits && <p className="meta">{t.approxUnits}</p>}
           {root && (
             <p className="meta">
               A commentary on <Link href={`/t/${root.slug}`}>{root.englishTitle ?? root.titleIast}</Link>
             </p>
           )}
-          {!version && (
-            <p className="notice">
-              This text has a page, but its translation has not begun. {t.generalEditor ? "" : "It is waiting for a general editor."}{" "}
-              <Link href="/table">Join the editors’ table →</Link>
+          {version ? (
+            <p className="hero__actions">
+              <Link href="/t/pratyabhijnahrdaya/1" className="btn btn-indigo">Start reading · sūtra 1</Link>
+              <Link href="/t/pratyabhijnahrdaya/opening" className="btn btn-outline">Opening verses</Link>
             </p>
+          ) : (
+            <p className="notice">This text is planned. It has a page so you can see where it sits, but its translation has not begun.</p>
           )}
-          {t.sourceEdition ? <p className="meta">Source edition: {t.sourceEdition}</p> : <p className="meta">Source edition: to be confirmed.</p>}
+          {version ? (
+            <p className="meta">Sanskrit: Muktabodha e-text M00350 after KSTS vol. 3 (1911), CC BY-NC 4.0 · Translation and commentary: the Visarga editors, CC BY-SA 4.0 · <Link href="/method">Our method</Link></p>
+          ) : (
+            <p className="meta">{t.sourceEdition ? `Source edition: ${t.sourceEdition}` : "Source edition: to be confirmed."}</p>
+          )}
         </div>
       </section>
     </>

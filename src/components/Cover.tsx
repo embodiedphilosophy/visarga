@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { seriesNumber, type Collection, type TextRow } from "../lib/corpus";
+import { PUBLISHED, seriesNumber, type Collection, type TextRow } from "../lib/corpus";
 import { StatusTag, DoorTag } from "./Tags";
 
 /** A book cover: the collection's cloth, or a dashed outline when the text has no general editor yet. */
 export function Cover({ t, c }: { t: TextRow; c: Collection }) {
-  const empty = !t.generalEditor;
+  const empty = !PUBLISHED[t.slug] && t.tier !== "launch" && t.tier !== "in_progress";
   const num = seriesNumber(t.slug);
   return (
     <article className="cover-card">
@@ -17,7 +17,7 @@ export function Cover({ t, c }: { t: TextRow; c: Collection }) {
           <span className="cover-title">{t.englishTitle ?? t.titleIast}</span>
           {!empty && <span className="cover-author">{t.author}</span>}
           {!empty && <span className="cover-disc" aria-hidden="true" />}
-          {empty && <span className="cover-wait">This cover is waiting for its general editor</span>}
+          {empty && <span className="cover-wait">Planned</span>}
         </div>
       </Link>
       <p className="cover-status">

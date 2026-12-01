@@ -3,7 +3,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--paper-light);
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: var(--size-body);
@@ -72,4 +72,7 @@ img, svg { max-width: 100%; }
 }
 
 .site-footer { border-top: 1px solid var(--rule); padding: 20px 0; font-family: var(--font-sans); font-size: 13px; color: var(--ink-soft); }
+.site-footer--dark { background: var(--indigo-deep); color: var(--indigo-tint); border-top: 0; padding: 28px 0; }
+.site-footer--dark a { color: var(--indigo-tint); }
+.site-header__open { font-family: var(--font-sans); font-size: 13px; margin-left: auto; }
 .site-footer__row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
