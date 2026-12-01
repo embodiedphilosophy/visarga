@@ -9,6 +9,7 @@ import "@fontsource/noto-serif-devanagari/500.css";
 import "@fontsource/noto-serif-devanagari/700.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
+import "../styles/site.css";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 

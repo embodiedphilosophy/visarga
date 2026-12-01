@@ -60,7 +60,7 @@ img, svg { max-width: 100%; }
   font-family: var(--font-sans); font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px;
 }
 .site-header__cta { display: flex; align-items: center; gap: 20px; font-family: var(--font-sans); font-size: 14px; }
-.site-header__cta .btn-gold { color: var(--ink); }
+.site-header__cta .btn-gold { color: var(--ink); white-space: nowrap; }
 @media (max-width: 900px) {
   .site-header__toggle { display: flex; }
   .site-header__nav { flex-direction: column; gap: 0; align-items: flex-start; padding-bottom: 12px; }
@@ -68,6 +68,7 @@ img, svg { max-width: 100%; }
   .site-header__menu { order: 3; flex: 0; }
   .site-header__brand { flex: 1; }
   .site-header__signin { display: none; }
+  .site-header__bar { gap: 12px; }
 }
 
 .site-footer { border-top: 1px solid var(--rule); padding: 20px 0; font-family: var(--font-sans); font-size: 13px; color: var(--ink-soft); }
