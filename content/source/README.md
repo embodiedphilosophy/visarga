@@ -34,3 +34,25 @@ page number) are recorded in `content/generated/sanskrit.json` and are offered u
 "Pratyabhijna Hridayam by Kshemaraj – KSTS 3.pdf", 86 pages, eGangotri / Pulwama Collection scan of the
 1911 volume. In that scan, printed page *n* is PDF page *n* + 12. It is the authority for checking
 the gaps in the e-text.
+
+## M00035-etext.txt — Mahārthamañjarī with the Parimala commentary
+
+Muktabodha Digital Library e-text, catalog no. M00035, "mahārthamañjarī with the parimala commentary".
+Author: Maheśvarānanda (the commentary, Parimala, is his own). Editor: Śāstrī Gaṇapati. Transcribed from
+Trivandrum Sanskrit Series no. 66 (Trivandrum, 1919) by the staff of Muktabodha under the supervision of
+Mark S. G. Dyczkowski. Revision 0, 2 August 2006. The header notes that "the photographic facsimile is
+from the Kashmir Series of Texts and Studies volume 11".
+
+This copy is the text of `VISARGA - Maharthamanjari.pdf`, supplied by the general editor, converted with
+`pdftotext -layout`. The Muktabodha header is kept verbatim by the importer.
+
+Licence: Creative Commons Attribution-NonCommercial 4.0 International. **Not cleared for commercial use.**
+Same condition as M00350: permission from the Muktabodha Indological Research Institute is needed before the
+Sanskrit goes into anything sold.
+
+The importer's output is `content/generated/mahartha.json`.
+
+## Reference scan (not stored in the repo)
+
+"2015.485265.Mahartha-Manjari.pdf", 148 pages, 600 dpi bitonal scan of KSTS vol. 11. It has no text layer.
+It contains the Prakrit originals of the gāthās, which the e-text does not.

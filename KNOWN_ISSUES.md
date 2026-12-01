@@ -25,6 +25,24 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 6. **Sūtra 11**: the e-text line is restored as you specified. The KSTS apparatus for it records a
    different reading (*bījāvasthānatadvilāpana*, MSS k, g, ṅ); it is kept in the apparatus.
 
+## Mahārthamañjarī (M00035)
+
+1. **The gāthās are in Sanskrit, not Prakrit.** The e-text gives each of the seventy gāthās (and the
+   71st, the author's closing verse) as Sanskrit. The Prakrit originals are in the KSTS 11 scan and are
+   not in the e-text. Say if you want them transcribed.
+2. **Which edition.** The e-text follows the Trivandrum Sanskrit Series no. 66 (1919), while your corpus
+   sheet says KSTS vol. 11. The header says the facsimile is KSTS 11. Both are recorded; please confirm
+   which should be the "source edition" shown on the text page.
+3. **Four verses carry no number of their own** (gāthās 10, 12, 38, 64). The importer finds each from
+   its introduction. **Gāthā 38's verse is a single line** ("prakaṭitapañcaskandhe catuṣṣaṣṭirbhavanti
+   vṛndacakre |"), which may be a half verse in the e-text.
+4. **The end of gāthā 2's commentary is inferred**, because its closing number is missing. The e-text
+   also prints gāthā 32's closing number as "| 32 ||" with one bar; this is read as intended.
+5. **A transcriber's query mark** "(?)" stands in the commentary on gāthā 32 ("…avakhaṇḍana(?)pāṇḍitya…").
+6. **No apparatus, no gaps, no page numbers.** This e-text has none of them, so the text cannot be cited
+   by page of the 1919 edition.
+7. **Licence:** CC BY-NC 4.0, not cleared for commercial use, the same condition as M00350.
+
 ## Edition and licensing
 
 7. The manuscript's "About this edition" says "This is Edition 1.0 of the text"; Visarga imports it
