@@ -1,0 +1,4728 @@
+{
+ "title": {
+  "title": "The Heart of Recognition",
+  "subtitle": "Kṣemarāja’s *Pratyabhijñāhṛdaya* / Twenty Sūtras with the Author’s Commentary",
+  "byline": "Rendered, with readings, by / Jacob Kyle",
+  "source line": "Sanskrit text after the Kashmir Series of Texts and Studies, vol. III, edited by J. C. Chatterji (Srinagar, 1911)",
+  "edition": "Edition 1.0 · Study printing"
+ },
+ "copyright": [
+  [
+   {
+    "t": "The Heart of Recognition",
+    "strong": true
+   },
+   {
+    "t": " / Kṣemarāja’s "
+   },
+   {
+    "t": "Pratyabhijñāhṛdaya",
+    "em": true
+   },
+   {
+    "t": ", rendered with readings by Jacob Kyle"
+   }
+  ],
+  [
+   {
+    "t": "Tarka Editions · Pratyabhijñā series, PR 01 / Edition 1.0 · study printing, October 2026"
+   }
+  ],
+  [
+   {
+    "t": "English translation, readings, and editorial matter © 2026 Jacob Kyle. All rights reserved."
+   }
+  ],
+  [
+   {
+    "t": "The Sanskrit text.",
+    "strong": true
+   },
+   {
+    "t": " Part Two and the sūtras throughout are taken from the Muktabodha Digital Library e-text of the "
+   },
+   {
+    "t": "Pratyabhijñāhṛdaya",
+    "em": true
+   },
+   {
+    "t": " (catalog no. M00350), transcribed from the Kashmir Series of Texts and Studies, vol. 3, ed. J. C. Chatterji (Srinagar, 1911), under the supervision of Mark S. G. Dyczkowski; revision 0, 26 June 2016. That e-text is licensed under Creative Commons Attribution-NonCommercial 4.0 International (creativecommons.org/licenses/by-nc/4.0). It has been changed here: line-break hyphens removed, the 1911 page numbers set in the text, the bracketed readings and notes moved into an apparatus, gaps in the transcription marked […], two emendations made and one sūtra restored (see Notes on this printing). Devanāgarī is transliterated from the e-text. These changes are offered under the same licence."
+   }
+  ],
+  [
+   {
+    "t": "Study use only.",
+    "strong": true
+   },
+   {
+    "t": " This printing is made for seminar study and is not for sale. Any sale or commercial printing of the Sanskrit text needs the permission of the Muktabodha Indological Research Institute."
+   }
+  ],
+  [
+   {
+    "t": "Set in Newsreader, with IBM Plex Sans and Noto Serif Devanagari."
+   }
+  ]
+ ],
+ "invocation": {
+  "transliteration": "namaḥ śivāya satataṃ pañca-kṛtya-vidhāyine | / cid-ānanda-ghana-svātma-paramārtha-avabhāsine ||",
+  "translation": [
+   {
+    "t": "Salutation, ever, to Śiva — the performer of the five great acts — who makes manifest, as the highest reality, one’s own Self, a dense mass of consciousness and bliss."
+   }
+  ],
+  "attribution": [
+   {
+    "t": "Kṣemarāja, "
+   },
+   {
+    "t": "Pratyabhijñāhṛdaya",
+    "em": true
+   },
+   {
+    "t": ", opening verse"
+   }
+  ]
+ },
+ "introduction": [
+  {
+   "heading": "About this edition",
+   "level": 2,
+   "blocks": [
+    [
+     {
+      "t": "This edition renders the "
+     },
+     {
+      "t": "Pratyabhijñāhṛdaya",
+      "em": true
+     },
+     {
+      "t": " of Kṣemarāja (c. 1000–1050 CE), the twenty-sūtra distillation of the Recognition philosophy that Utpaladeva systematized and Abhinavagupta brought to its most articulated form. It is drawn from the received text with Kṣemarāja’s own "
+     },
+     {
+      "t": "vṛtti",
+      "em": true
+     },
+     {
+      "t": " (auto-commentary), read alongside the "
+     },
+     {
+      "t": "Īśvarapratyabhijñākārikā",
+      "em": true
+     },
+     {
+      "t": " with its Vṛtti (ed. Raffaele Torella, 1994), the two Vimarśinīs of Abhinavagupta, the "
+     },
+     {
+      "t": "Tantrāloka",
+      "em": true
+     },
+     {
+      "t": " with the Viveka of Jayaratha, and allied secondary scholarship."
+     }
+    ],
+    [
+     {
+      "t": "A companion to",
+      "em": true
+     },
+     {
+      "t": " A Pratyabhijñā Catechism. "
+     },
+     {
+      "t": "Where the Catechism proceeds by question, the present volume proceeds by sūtra: it takes the school’s most beloved pedagogical text and walks its twenty steps one at a time, as an ascent from the autonomy of consciousness to the lordship of the wheel of one’s own awareness.",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "This is Edition 1.0 of the text, printed for study before external review. Readings proposed in seminar and on Visarga will be weighed by the general editor for the next edition, and every adopted reading will be credited by name."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "Preface",
+   "level": 2,
+   "blocks": [
+    [
+     {
+      "t": "The sūtra is the oldest of Indian philosophical forms and the most demanding: a thread ("
+     },
+     {
+      "t": "sūtra",
+      "em": true
+     },
+     {
+      "t": ") spun so fine that the whole of a doctrine can be drawn through the eye of a single phrase, and so terse that it cannot be read without a commentary to unfold it. Kṣemarāja, the immediate disciple of Abhinavagupta, chose this form deliberately. Where his teacher had written thousands of verses, Kṣemarāja wrote twenty sūtras and a compact prose gloss, and produced thereby the text through which most practitioners of the tradition have entered it. The "
+     },
+     {
+      "t": "Pratyabhijñāhṛdaya",
+      "em": true
+     },
+     {
+      "t": " — the Heart of Recognition — is the school addressing itself not to the disputant but to the aspirant."
+     }
+    ],
+    [
+     {
+      "t": "The Catechism that this volume accompanies rendered the tradition in answerable form, as a sequence of questions. The present rendering keeps to Kṣemarāja’s own architecture: sūtra, then commentary. This is not merely a change of layout. The catechetical form is dialectical — it presupposes an interlocutor with a doubt, and it moves by resolving doubts. The sūtra form is expository and cultivational — it presupposes a practitioner with a capacity, and it moves by unfolding a truth already latent in that capacity. The twenty sūtras are best read not as twenty propositions to be assented to but as twenty "
+     },
+     {
+      "t": "bhūmikās",
+      "em": true
+     },
+     {
+      "t": ", footholds, on a single continuous movement inward."
+     }
+    ],
+    [
+     {
+      "t": "Sanskrit terms are given in IAST and glossed on first appearance; a fuller glossary follows the text. The five movements into which the sūtras are here gathered are editorial, an aid to the reader, and follow the natural joints of Kṣemarāja’s own exposition: the self-display of consciousness (1–4); its descent into mind and "
+     },
+     {
+      "t": "māyā",
+      "em": true
+     },
+     {
+      "t": " (5–8); bondage and the persistence of the five acts (9–12); recognition and the fire of consciousness (13–16); and the center, the means, and the lordship of the wheel (17–20)."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "On the text and the translations",
+   "level": 3,
+   "blocks": [
+    [
+     {
+      "t": "The sūtra text printed here follows the received recension of the Kashmir Series of Texts and Studies (KSTS III, ed. J. C. Chatterji, 1911); sandhi has been left resolved for legibility, and compounds are hyphenated as a reading aid rather than as an editorial claim. The English renderings are the editor’s, offered as working translations to be collated against Torella (1994) for the Kārikā parallels and against the standard edition-with-translation of the Hṛdaya (J. Singh, 1963). Readers holding the tradition’s philology to its proper standard should treat every IAST string below as pending final collation."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "How this edition is arranged",
+   "level": 2,
+   "blocks": [
+    [
+     {
+      "t": "Part One",
+      "strong": true
+     },
+     {
+      "t": " gives the twenty sūtras, gathered into five movements. Each sūtra is printed in Devanāgarī and in transliteration with its compounds divided, then in an English rendering. A reading by the editor follows, then a line of parallel passages ("
+     },
+     {
+      "t": "loci",
+      "em": true
+     },
+     {
+      "t": "), then Kṣemarāja’s own commentary in English."
+     }
+    ],
+    [
+     {
+      "t": "Part Two",
+      "strong": true
+     },
+     {
+      "t": " gives Kṣemarāja’s Sanskrit in full: the short sentence that introduces each sūtra, the sūtra itself, and its commentary, following the 1911 edition of the Kashmir Series. The small numbers set in the text are that edition’s page numbers. Superscript numbers lead to the apparatus at the end of each section, which records the readings of the four manuscripts the 1911 edition collated, under its sigla "
+     },
+     {
+      "t": "k, kh, g, ṅ",
+      "em": true
+     },
+     {
+      "t": ", and that edition’s own footnotes (marked KSTS n.). Daggers mark the present editor’s notes. […] marks a gap in the digital transcription; there are 20, listed in the Notes on this printing, and they should be checked against the printed edition before a passage is quoted."
+     }
+    ],
+    [
+     {
+      "t": "A glossary and a map of the twenty close the book."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "Abbreviations",
+   "level": 3,
+   "blocks": [
+    [
+     {
+      "t": "Catechism — "
+     },
+     {
+      "t": "A Pratyabhijñā Catechism",
+      "em": true
+     },
+     {
+      "t": " (Tarka Editions), cited by section"
+     }
+    ],
+    [
+     {
+      "t": "ĪPK — "
+     },
+     {
+      "t": "Īśvarapratyabhijñākārikā",
+      "em": true
+     },
+     {
+      "t": " of Utpaladeva"
+     }
+    ],
+    [
+     {
+      "t": "ĪPV — "
+     },
+     {
+      "t": "Īśvarapratyabhijñāvimarśinī",
+      "em": true
+     },
+     {
+      "t": " of Abhinavagupta"
+     }
+    ],
+    [
+     {
+      "t": "ĪPVV — "
+     },
+     {
+      "t": "Īśvarapratyabhijñāvivṛtivimarśinī",
+      "em": true
+     },
+     {
+      "t": " of Abhinavagupta"
+     }
+    ],
+    [
+     {
+      "t": "PH — "
+     },
+     {
+      "t": "Pratyabhijñāhṛdaya",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "SK — "
+     },
+     {
+      "t": "Spandakārikā",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "ŚSū — "
+     },
+     {
+      "t": "Śivasūtra",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "TĀ — "
+     },
+     {
+      "t": "Tantrāloka",
+      "em": true
+     },
+     {
+      "t": " of Abhinavagupta"
+     }
+    ],
+    [
+     {
+      "t": "VBh — "
+     },
+     {
+      "t": "Vijñānabhairava",
+      "em": true
+     }
+    ]
+   ]
+  }
+ ],
+ "abbreviations": [
+  {
+   "abbr": "Catechism",
+   "meaning": [
+    {
+     "t": "A Pratyabhijñā Catechism",
+     "em": true
+    },
+    {
+     "t": " (Tarka Editions), cited by section"
+    }
+   ]
+  },
+  {
+   "abbr": "ĪPK",
+   "meaning": [
+    {
+     "t": "Īśvarapratyabhijñākārikā",
+     "em": true
+    },
+    {
+     "t": " of Utpaladeva"
+    }
+   ]
+  },
+  {
+   "abbr": "ĪPV",
+   "meaning": [
+    {
+     "t": "Īśvarapratyabhijñāvimarśinī",
+     "em": true
+    },
+    {
+     "t": " of Abhinavagupta"
+    }
+   ]
+  },
+  {
+   "abbr": "ĪPVV",
+   "meaning": [
+    {
+     "t": "Īśvarapratyabhijñāvivṛtivimarśinī",
+     "em": true
+    },
+    {
+     "t": " of Abhinavagupta"
+    }
+   ]
+  },
+  {
+   "abbr": "PH",
+   "meaning": [
+    {
+     "t": "Pratyabhijñāhṛdaya",
+     "em": true
+    }
+   ]
+  },
+  {
+   "abbr": "SK",
+   "meaning": [
+    {
+     "t": "Spandakārikā",
+     "em": true
+    }
+   ]
+  },
+  {
+   "abbr": "ŚSū",
+   "meaning": [
+    {
+     "t": "Śivasūtra",
+     "em": true
+    }
+   ]
+  },
+  {
+   "abbr": "TĀ",
+   "meaning": [
+    {
+     "t": "Tantrāloka",
+     "em": true
+    },
+    {
+     "t": " of Abhinavagupta"
+    }
+   ]
+  },
+  {
+   "abbr": "VBh",
+   "meaning": [
+    {
+     "t": "Vijñānabhairava",
+     "em": true
+    }
+   ]
+  }
+ ],
+ "opening": {
+  "invocationLine": [
+   {
+    "t": "oṃ namo maṅgalamūrtaye",
+    "em": true
+   }
+  ],
+  "lead": [
+   {
+    "t": "After the invocation to Śiva that stands at the front of this book, Kṣemarāja states what he is doing and for whom."
+   }
+  ],
+  "verse2": {
+   "sanskrit": [
+    "śāṃkaropaniṣatsārapratyabhijñāmahodadheḥ |",
+    "kṣemeṇoddhriyate sāraḥ saṃsāraviṣaśāntaye || 2 ||"
+   ],
+   "english": [
+    [
+     {
+      "t": "From the great ocean of Recognition — the essence of the Śaiva teaching —"
+     }
+    ],
+    [
+     {
+      "t": "Kṣema draws out the essence, for the quenching of "
+     },
+     {
+      "t": "saṃsāra’s",
+      "em": true
+     },
+     {
+      "t": " poison."
+     }
+    ]
+   ]
+  },
+  "intro": [
+   {
+    "t": "There are some — tender-minded, not hardened by the labor of rigorous logic and scripture, yet recipients of grace, devotees in whom the yearning for "
+   },
+   {
+    "t": "samāveśa",
+    "em": true
+   },
+   {
+    "t": " has opened through the descent of divine power — for their sake the essential teaching of the "
+   },
+   {
+    "t": "Īśvarapratyabhijñā",
+    "em": true
+   },
+   {
+    "t": " is here briefly disclosed."
+   }
+  ]
+ },
+ "movements": [
+  {
+   "n": 1,
+   "title": "The Self-Display of Consciousness",
+   "sutras": [
+    1,
+    4
+   ],
+   "description": [
+    {
+     "t": "The Hṛdaya opens where the whole tradition opens: with consciousness not as a witness set over against a world, but as the free ground within which world and witness alike arise. The first four sūtras establish the thesis and immediately trace its consequence — that the very subject who reads them is this same consciousness, now in contracted form."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Descent into Mind and Māyā",
+   "sutras": [
+    5,
+    8
+   ],
+   "description": [
+    {
+     "t": "If the finite subject is consciousness contracted, how does the contraction come about, and what are its levels? The second movement descends the ladder — from "
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": " to "
+    },
+    {
+     "t": "citta",
+     "em": true
+    },
+    {
+     "t": ", from pure experient to "
+    },
+    {
+     "t": "māyā",
+     "em": true
+    },
+    {
+     "t": "-experient — and then, in a single audacious sūtra, shows that this one contracted-and-uncontracted Self is the hidden subject of every philosophy ever propounded."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Bondage and the Persistence of the Five Acts",
+   "sutras": [
+    9,
+    12
+   ],
+   "description": [
+    {
+     "t": "The descent has reached its lowest point: the transmigrating, mala-covered subject. But the third movement makes the tradition’s decisive move. Even here, at the bottom, the Self has not stopped being the Lord. It performs, in every act of ordinary cognition, the same five cosmic functions it performs as Śiva — and bondage turns out to be nothing but the "
+    },
+    {
+     "t": "non-recognition",
+     "em": true
+    },
+    {
+     "t": " of this fact."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Recognition and the Fire of Consciousness",
+   "sutras": [
+    13,
+    16
+   ],
+   "description": [
+    {
+     "t": "If bondage is non-recognition, release is recognition — and the turn is immediate. The fourth movement is the heart of the Heart: the mind turns inward and is revealed to have been consciousness all along; the fire of that consciousness, even veiled, keeps burning; and the one who gains its power takes the whole universe back into himself, and is liberated while still embodied."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The Center, the Means, and the Lordship of the Wheel",
+   "sutras": [
+    17,
+    20
+   ],
+   "description": [
+    {
+     "t": "The final movement is the most explicitly practical. Having established recognition and named its stabilized form as liberation-in-life, Kṣemarāja turns to the “how”: the unfolding of the "
+    },
+    {
+     "t": "center",
+     "em": true
+    },
+    {
+     "t": ", the concrete means by which it is unfolded, the ripening of momentary absorption into a standing condition, and, at the summit, the entry into the plenary I-ness that is lordship over the whole wheel of one’s own awareness."
+    }
+   ]
+  }
+ ],
+ "sutras": [
+  {
+   "n": 1,
+   "movement": 1,
+   "transliteration": "citiḥ svatantrā viśva-siddhi-hetuḥ",
+   "rendering": [
+    {
+     "t": "Consciousness ("
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": "), autonomous, is the cause of the accomplishment of the universe."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The first word is not "
+     },
+     {
+      "t": "brahman",
+      "em": true
+     },
+     {
+      "t": " or "
+     },
+     {
+      "t": "ātman",
+      "em": true
+     },
+     {
+      "t": ", not "
+     },
+     {
+      "t": "śiva",
+      "em": true
+     },
+     {
+      "t": ", but "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " — consciousness in its active, feminine, self-displaying aspect, the very "
+     },
+     {
+      "t": "vimarśa",
+      "em": true
+     },
+     {
+      "t": " that is the tradition’s signature. Two claims are compressed into four words. First, that consciousness is "
+     },
+     {
+      "t": "svatantrā",
+      "em": true
+     },
+     {
+      "t": ", autonomous: it depends on nothing outside itself, is constrained by nothing, and manifests from no external cause. Second, that it is the "
+     },
+     {
+      "t": "hetu",
+      "em": true
+     },
+     {
+      "t": ", the cause, not merely of the universe’s appearance but of its "
+     },
+     {
+      "t": "siddhi",
+      "em": true
+     },
+     {
+      "t": " — its being-accomplished, its standing-as-established. Note the word: "
+     },
+     {
+      "t": "siddhi",
+      "em": true
+     },
+     {
+      "t": " is cognate with "
+     },
+     {
+      "t": "prasiddhi",
+      "em": true
+     },
+     {
+      "t": ", the always-already-established acknowledgement that grounds all cognition. The universe is not built; it is accomplished, brought to established standing, by the free self-touching of the light."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 1.1.2–3; 1.5.11 (citiḥ pratyavamarśātmā); ĪPV ad loc.; Torella 1994 on svātantrya. Catechism §§6–10, 20.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "For the accomplishment of the universe — meaning: for its production, its illumination, and for its dissolution into the resting-place of the supreme subject — the divine "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": ", endowed with absolute freedom, identical with the Lord Śiva, whose nature is the reflexive awareness of the Unexceeded ("
+     },
+     {
+      "t": "anuttara",
+      "em": true
+     },
+     {
+      "t": "), is the cause. When she pours forth, the world flashes into being and stands; when her outpouring subsides, it withdraws — one’s own experience is the witness here. For anything else — Māyā, Prakṛti, and the rest — insofar as it is other than the light of consciousness ("
+     },
+     {
+      "t": "citprakāśa",
+      "em": true
+     },
+     {
+      "t": "), has no reality and therefore cannot serve as a cause anywhere. And insofar as anything does appear as real, it does so only by being one with the light — which means "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " alone is the cause, not anything else."
+     }
+    ],
+    [
+     {
+      "t": "Hence this "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " is neither bounded by space, time, nor form — created by those very things, sustained by them, it cannot be cleft by them. She is pervasive, eternally arisen, fully complete. This follows already from what has been said."
+     }
+    ],
+    [
+     {
+      "t": "Objection: if the universe is not different from "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": ", how can there be the relation of cause and caused?"
+     }
+    ],
+    [
+     {
+      "t": "Reply: the divine "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": ", transparent and self-determining, flashes forth "
+     },
+     {
+      "t": "as",
+      "em": true
+     },
+     {
+      "t": " the infinite universe in its various forms — this is what the ultimate relation of cause and effect comes down to. And because she is the cause of the universe in its fullness — knower, instrument of knowing, and known — the instruments of knowledge ("
+     },
+     {
+      "t": "pramāṇa",
+      "em": true
+     },
+     {
+      "t": "), with their fumbling apparatus, are simply not relevant to her own self-disclosure. As the "
+     },
+     {
+      "t": "Trikasāra",
+      "em": true
+     },
+     {
+      "t": " says:"
+     }
+    ],
+    {
+     "verse": [
+      [
+       {
+        "t": "“As one who tries to step over the shadow of one’s own head — the head will not be at the place of the foot — so is this baindavī kalā.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    [
+     {
+      "t": "The word "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " in the singular declares her non-boundedness by space, time, and the rest, and exposes the unreality of all doctrines of difference. The word "
+     },
+     {
+      "t": "svatantra",
+      "em": true
+     },
+     {
+      "t": " — self-determining — distinguishes her from the Vedāntic Brahman and declares the essential Māheśvara quality of "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": ". The phrase "
+     },
+     {
+      "t": "viśva-siddhi-hetu",
+      "em": true
+     },
+     {
+      "t": " — cause of the accomplishment of the universe — speaks at once to her omnipotence, her accessibility by easy means, and her status as the great result."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "movement": 1,
+   "transliteration": "svecchayā svabhittau viśvam unmīlayati",
+   "rendering": [
+    {
+     "t": "By her own will, upon her own screen, she unfolds the universe."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Three words carry the whole doctrine of manifestation. "
+     },
+     {
+      "t": "Svecchayā",
+      "em": true
+     },
+     {
+      "t": ", “by her own will”: creation is volitional, not mechanical — an exercise of "
+     },
+     {
+      "t": "icchā-śakti",
+      "em": true
+     },
+     {
+      "t": ", not the grinding of a cause. "
+     },
+     {
+      "t": "Svabhittau",
+      "em": true
+     },
+     {
+      "t": ", “upon her own screen”: the surface on which the world is painted is consciousness itself, so that nothing appears anywhere but within the light, and the canvas is not other than the painter. "
+     },
+     {
+      "t": "Unmīlayati",
+      "em": true
+     },
+     {
+      "t": ", “unfolds” — literally “opens the eyes,” "
+     },
+     {
+      "t": "unmeṣa",
+      "em": true
+     },
+     {
+      "t": " — names manifestation as an opening rather than a making. The world is Śiva’s glance, not Śiva’s artifact. Against Advaita this insists that the display is real as display; against the Buddhist that the screen is a unitary self-aware light and not a beginningless flow."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 2.3.1 (svābhāsaḥ abhinavodayaḥ); ĪPV ad loc.; PH 2 vṛtti. Catechism §§11–12.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "By her own will — not by the will of some other, as in Brahman systems. On "
+     },
+     {
+      "t": "her own",
+      "em": true
+     },
+     {
+      "t": " wall — not on some external substrate. Not from dependence on material cause, efficient cause, or any such thing — for if she did require these, her self-determination would be violated and her nature as "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": " would be impossible to sustain. Her own wall — as already established. The universe — previously determined — she makes manifest, like a city in a mirror: though not actually different, it appears as if different. And "
+     },
+     {
+      "t": "unmīlana",
+      "em": true
+     },
+     {
+      "t": " — opening out, disclosure — is nothing other than the making-manifest of what is already present. By this, the text has declared that the world abides in identity with the light."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "movement": 1,
+   "transliteration": "tan nānā anurūpa-grāhya-grāhaka-bhedāt",
+   "rendering": [
+    {
+     "t": "That [universe] is manifold, by reason of the differentiation into mutually adapted objects and subjects."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Having asserted unity, Kṣemarāja immediately accounts for multiplicity — and does so without surrendering the unity. The world is manifold ("
+     },
+     {
+      "t": "nānā",
+      "em": true
+     },
+     {
+      "t": ") not because there are many substances but because the one light articulates itself into the reciprocal poles of "
+     },
+     {
+      "t": "grāhya",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "grāhaka",
+      "em": true
+     },
+     {
+      "t": ", grasped and grasper, object and subject. The differentiation is real, but it is a differentiation "
+     },
+     {
+      "t": "within",
+      "em": true
+     },
+     {
+      "t": " a single self-touching, the way a single visual field organizes itself into seer and seen without ceasing to be one seeing. The compound "
+     },
+     {
+      "t": "anurūpa",
+      "em": true
+     },
+     {
+      "t": ", “mutually adapted,” is precise: each object is fitted to its subject and each subject to its object, because both are cut from the same fabric of appearance ("
+     },
+     {
+      "t": "ābhāsa",
+      "em": true
+     },
+     {
+      "t": "). There is no object that outruns all possible experience, and no subject that is not, in the same stroke, a determinate appearance."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 1.4–1.5 on grāhya–grāhaka; ĪPV ad loc.; PH 3 vṛtti. Catechism §11.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "That universe is manifold — of many kinds. How? On account of the differentiation of grāhyas and grāhakas that are mutually appropriate. The knowing subjects are the seven "
+     },
+     {
+      "t": "pramātṛs",
+      "em": true
+     },
+     {
+      "t": " established in the āgamas: Śiva, the Mantra-Maheśvaras, the Mantreśvaras, the Mantras, the Vijñānākalas, the Pralayākalas, and the Sakalas."
+     }
+    ],
+    [
+     {
+      "t": "At the level of Sadāśiva-tattva, the known world — whose I-dimension ("
+     },
+     {
+      "t": "ahantā",
+      "em": true
+     },
+     {
+      "t": ") overshadows the not-I dimension ("
+     },
+     {
+      "t": "idantā",
+      "em": true
+     },
+     {
+      "t": "), leaving the latter faintly visible — is of such-and-such a character; and the class of knowing subjects presided over by Sadāśiva and called Mantra-Maheśvaras, established in their condition by the Lord’s will, is of exactly that character. At the Īśvara level, where the I and the not-I stand in coordinate relation — both equally clear — the class of Mantreśvaras presided over by Īśvara is accordingly characterized. At the Vidyā level, the infinite Mantras — differentiated into many branches under Ananta — have as their object a world whose sole essence is differentiation. Above Māyā, the Vijñānākalas — pure knowing subjects without agency, devoid of doership — have as their object a world of corresponding character. For Pralayākalas dwelling in Māyā, the object is dissolved and dream-like. For the Sakalas dwelling in the range from there down to earth — completely divided, bounded in every direction — the known world is correspondingly characterized. For Śiva the Lord, who has transcended all this, the objects are pure forms of the one light. And for the supreme Lord Paramaśiva — who is both beyond the universe and the universe itself — all the knowing subjects, from the highest to the earthen, together with their respective objects, are his own form; and the supreme Lord Paramaśiva himself is simultaneously knower, known, and the act of knowing — he is the one who in this way flashes forth in the thousand varieties of manifold multiplicity."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "movement": 1,
+   "transliteration": "citi-saṃkocātmā cetano ’pi saṃkucita-viśva-mayaḥ",
+   "rendering": [
+    {
+     "t": "The experient too, whose very nature is consciousness contracted, consists of the whole universe in contracted form."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Here the doctrine turns and touches the reader. The individual experient ("
+     },
+     {
+      "t": "cetana",
+      "em": true
+     },
+     {
+      "t": ") is "
+     },
+     {
+      "t": "citi-saṃkoca",
+      "em": true
+     },
+     {
+      "t": ", consciousness in contraction: not a fragment broken off from the whole, but the whole light limiting its own display. And the consequence is startling: because he is the contracted form of that which contains everything, the finite subject "
+     },
+     {
+      "t": "is",
+      "em": true
+     },
+     {
+      "t": " the whole universe, in contracted form — "
+     },
+     {
+      "t": "saṃkucita-viśva-maya",
+      "em": true
+     },
+     {
+      "t": ". What appears, in expansion, as the cosmos is present, in contraction, as this very embodied awareness. The paśu is not a spectator excluded from the totality but the totality folded small. This is the sūtra on which the entire soteriology turns: if the finite self already "
+     },
+     {
+      "t": "is",
+      "em": true
+     },
+     {
+      "t": " the whole in contracted mode, then liberation can be nothing other than the recognition of what one already is — an expansion ("
+     },
+     {
+      "t": "vikāsa",
+      "em": true
+     },
+     {
+      "t": "), never an acquisition."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 3.1–2 (the paśu doctrine); ĪPV; PH 4 vṛtti; saṃkoca/vikāsa as the axis of bondage and release. Catechism §§41, 43.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "The supreme Lord Paramaśiva, wishing to illumine the universe — which abides in identity with himself — in its appropriate forms beginning with Sadāśiva, first flashes forth in the condition of Ānaśrita-Śiva, characterized by absolute identity with consciousness, what might be called a super-vacuity beyond the void, at one with the light. From there he also presents himself in the form of the various tattvas, worlds, objects, and classes of subjects — condensed into the curds of cit-rasa. And just as the Lord in this way is the universe as his body, so too the knowing subject — whose nature is the contraction of "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " — is himself the contracted form of the whole universe, like the banyan seed. The Siddhānta text says: "
+     },
+     {
+      "t": "“body and embodied, and the one who embodies all bodies”",
+      "em": true
+     },
+     {
+      "t": "; and the Triśiromata, through the passage beginning "
+     },
+     {
+      "t": "“the body consists of all the gods”",
+      "em": true
+     },
+     {
+      "t": " down to "
+     },
+     {
+      "t": "“Triśirabhairava stands pervading the whole universe,”",
+      "em": true
+     },
+     {
+      "t": " declares the knowing subject to be a contracted universe. The significance is this: the knower too, by the logic of the āgama just given, is nothing other than Śiva the Lord, the universe as his body — it is only because his nature is not made manifest by Māyā-śakti that he appears contracted. And the contraction itself, when examined, is made of consciousness alone, being nothing but a mode of the light. As I myself have said:"
+     }
+    ],
+    {
+     "verse": [
+      [
+       {
+        "t": "“If non-manifestation does not manifest, only manifestation remains. If it does manifest, since it is of the nature of manifestation, only manifestation remains.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    [
+     {
+      "t": "And in the same spirit the "
+     },
+     {
+      "t": "Spandaśāstra",
+      "em": true
+     },
+     {
+      "t": " says, beginning "
+     },
+     {
+      "t": "“since the jīva consists of everything,”",
+      "em": true
+     },
+     {
+      "t": " and ending with "
+     },
+     {
+      "t": "“there is no state that is not Śiva”",
+      "em": true
+     },
+     {
+      "t": " — by which the identity of "
+     },
+     {
+      "t": "jīva",
+      "em": true
+     },
+     {
+      "t": " and Śiva is declared. This recognition of the truth is itself liberation; non-recognition of it is bondage — that much is established here."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "movement": 2,
+   "transliteration": "citir eva cetana-padād avarūḍhā cetya-saṃkocinī cittam",
+   "rendering": [
+    {
+     "t": "Consciousness herself, descended from the plane of the pure experient and contracting in accordance with the object-to-be-cognized, becomes the mind ("
+    },
+    {
+     "t": "citta",
+     "em": true
+    },
+    {
+     "t": ")."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The most economical account of mind in the tradition. "
+     },
+     {
+      "t": "Citta",
+      "em": true
+     },
+     {
+      "t": " — the empirical, thinking, remembering mind — is not a substance other than consciousness, nor a product of matter, but "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " herself ("
+     },
+     {
+      "t": "eva",
+      "em": true
+     },
+     {
+      "t": ", “the very same”) having descended ("
+     },
+     {
+      "t": "avarūḍhā",
+      "em": true
+     },
+     {
+      "t": ") from her own plane and taken on the shape of her objects. Mind is consciousness contracted to the measure of what it cognizes ("
+     },
+     {
+      "t": "cetya-saṃkocinī",
+      "em": true
+     },
+     {
+      "t": "). The practical implication is immense: since "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": " is only "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " in descent, the mind is not an obstacle to be destroyed but a contraction to be reversed. The whole of the fourth movement’s soteriology — "
+     },
+     {
+      "t": "cittam eva … citiḥ",
+      "em": true
+     },
+     {
+      "t": " (Sūtra 13) — is already promised here."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 1.3–1.4 on the descent of the knower; ŚSū 1.1 (caitanyam ātmā); PH 5 vṛtti. Catechism §§16–18.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "Mind ("
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": ") is nothing distinct — it is "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " herself. For when she conceals her own nature and grasps contraction, there are two possibilities: sometimes she flashes forth with the contraction subordinated, consciousness remaining primary; sometimes with contraction itself dominant. When consciousness is primary, in the mode of pure natural luminosity alone, the condition of Vijñānākala arises; when both light and reflexive awareness ("
+     },
+     {
+      "t": "parāmarśa",
+      "em": true
+     },
+     {
+      "t": ") are primary, the Vidyā-pramātṛ condition obtains; and within that, as the contraction progressively diminishes, the states of Īśa and Sadāśiva supervene. When consciousness becomes primary through the deliberate cultivation of samādhi, the condition of the pramātṛ of the pure path arises progressively. When contraction is dominant, the condition of the void-pramātṛ and those below it. In this situation, "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " herself, having descended from the level of "
+     },
+     {
+      "t": "cetana",
+      "em": true
+     },
+     {
+      "t": " — the knowing subject in his unbounded form — and directed toward the grasping of objects, and contracting through the knowable objects (blue, pleasure, and so forth), is "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": " — contracted in both dimensions. As the ĪPK says in the passage beginning "
+     },
+     {
+      "t": "“for the Lord the powers of knowing and action in relation to things that are his own members — in the third stage of Māyā these become for the bound soul sattva, rajas, and tamas”",
+      "em": true
+     },
+     {
+      "t": " — by which the power of "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " herself, in its self-determining nature, becomes in the bound condition, through excess of contraction, knowledge-power, action-power, and Māyā-power. Hence even in the state of vikalpa, the essential nature is truly present; accordingly the "
+     },
+     {
+      "t": "Tattvagarbhastotra",
+      "em": true
+     },
+     {
+      "t": " says: "
+     },
+     {
+      "t": "“Hence for those who follow the highest truth, the self-luminosity of their own nature is not lost.”",
+      "em": true
+     }
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "movement": 2,
+   "transliteration": "tan-mayo māyā-pramātā",
+   "rendering": [
+    {
+     "t": "The "
+    },
+    {
+     "t": "māyā",
+     "em": true
+    },
+    {
+     "t": "-experient consists of that [mind]."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The bound cognizer of ordinary life — the "
+     },
+     {
+      "t": "māyā-pramātṛ",
+      "em": true
+     },
+     {
+      "t": ", the subject operating under the power of differentiation — is made of "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": ". That is: what we ordinarily take ourselves to be, the one who says “I” and means a bundle of mental states, is a construction of contracted consciousness identifying itself with its own contraction. "
+     },
+     {
+      "t": "Māyā",
+      "em": true
+     },
+     {
+      "t": " here is not cosmic illusion in the Advaitic sense but "
+     },
+     {
+      "t": "māyā-śakti",
+      "em": true
+     },
+     {
+      "t": ", the Lord’s own power of self-differentiation, by which the one appears as many mutually-excluding subjects. The bound self is thus doubly the Lord’s: it is his power that contracts, and his consciousness that is contracted."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 3.1 on māyā-pramātṛ; TĀ on the malas as self-limitation; PH 6–7 vṛtti. Catechism §§41–42.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "The level of body and prāṇa is in fact primarily "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": "-based; even the void-level has "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": "-impressions — otherwise, on rising from it, one would not resume one’s activities. So the Māyā-bound knowing subject is indeed made of "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": ". In the same spirit, in the Śivasūtras, following the actual state of things, "
+     },
+     {
+      "t": "“caitanya is the ātman”",
+      "em": true
+     },
+     {
+      "t": " (sūtra 1.1) is first stated — here the full, unbounded self-determination that encompasses all knowing and all action is affirmed as belonging to the Lord alone. Then in the third "
+     },
+     {
+      "t": "unmeṣa",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "“citta is the ātman”",
+      "em": true
+     },
+     {
+      "t": " (sūtra 3.1) is stated — here the same awareness, understood now in its contracted character as belonging to the bound subject, is identified as "
+     },
+     {
+      "t": "ātman",
+      "em": true
+     },
+     {
+      "t": " in the sense of that which "
+     },
+     {
+      "t": "wanders",
+      "em": true
+     },
+     {
+      "t": " — from "
+     },
+     {
+      "t": "ata",
+      "em": true
+     },
+     {
+      "t": ", to wander — through the births of saṃsāra by means of the impressions of objects. There is no contradiction between the two readings."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "movement": 2,
+   "transliteration": "sa caiko dvi-rūpas tri-mayaś catur-ātmā sapta-pañcaka-svabhāvaḥ",
+   "rendering": [
+    {
+     "t": "And he is one, of two forms, threefold, fourfold, and of the nature of the seven pentads."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "A single Self ("
+     },
+     {
+      "t": "eka",
+      "em": true
+     },
+     {
+      "t": ") is enumerated through the tradition’s cosmological scheme: two forms ("
+     },
+     {
+      "t": "prakāśa",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "vimarśa",
+      "em": true
+     },
+     {
+      "t": "; or Śiva and Śakti); three (the triad of subjects, or of powers — "
+     },
+     {
+      "t": "icchā",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "jñāna",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "kriyā",
+      "em": true
+     },
+     {
+      "t": "); four (the four experients, from Śiva down to the "
+     },
+     {
+      "t": "sakala",
+      "em": true
+     },
+     {
+      "t": "); and the “seven pentads,” the thirty-five "
+     },
+     {
+      "t": "tattvas",
+      "em": true
+     },
+     {
+      "t": " resolved into seven groups of five, or the seven experients read across the five conditions. The point of the enumeration is not the numerology but the grammar of the sentence: one subject, many predicates. The Self does not become many; it is spoken of in many registers while remaining, in each, the one who is spoken of."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 7 vṛtti on the seven pramātṛs; TĀ on the tattva-scheme; the enumerative style of Kṣemarāja. Catechism §§7–9.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "As established through discriminating inquiry, the "
+     },
+     {
+      "t": "ātman",
+      "em": true
+     },
+     {
+      "t": " whose nature is consciousness — Śiva the Lord — is "
+     },
+     {
+      "t": "one",
+      "em": true
+     },
+     {
+      "t": ": not some other. For the light cannot be divided by space, time, or form; nor can the inert serve as a knowing subject. Since it is the light itself that, through self-determination, takes on the contraction of "
+     },
+     {
+      "t": "prāṇa",
+      "em": true
+     },
+     {
+      "t": " and the rest and thereby attains the capacity to grasp contracted objects, it is of "
+     },
+     {
+      "t": "two forms",
+      "em": true
+     },
+     {
+      "t": " — having the nature of pure light, and having the appearance of contraction. Covered by the "
+     },
+     {
+      "t": "āṇava mala",
+      "em": true
+     },
+     {
+      "t": " alone, it is the Vijñānākala; covered by both "
+     },
+     {
+      "t": "āṇava",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "māyīya malas",
+      "em": true
+     },
+     {
+      "t": ", it is "
+     },
+     {
+      "t": "trimaya",
+      "em": true
+     },
+     {
+      "t": " — threefold, covered by three; having the nature of void, body, prāṇa, and the group of eight inner organs, it is "
+     },
+     {
+      "t": "four-natured",
+      "em": true
+     },
+     {
+      "t": ". The thirty-five tattvas from Śiva down to earth — these constitute the "
+     },
+     {
+      "t": "seven groups of five",
+      "em": true
+     },
+     {
+      "t": ". And thus, though it is of the nature of five śaktis — "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "ānanda",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "icchā",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "jñāna",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "kriyā",
+      "em": true
+     },
+     {
+      "t": " — and of the five tattvas from Śiva onward down to the tattvas of the Sakalas, and of the seven classes of knowing subjects, and of the fivefold group of śaktis beginning with "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": " — this same one, when recognized, is the cause of liberation; when not recognized, the cause of bondage."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "movement": 2,
+   "transliteration": "tad-bhūmikāḥ sarva-darśana-sthitayaḥ",
+   "rendering": [
+    {
+     "t": "The standpoints of all the philosophical systems are the roles ("
+    },
+    {
+     "t": "bhūmikās",
+     "em": true
+    },
+    {
+     "t": ") that he assumes."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "This is the Hṛdaya’s single most characteristic sūtra, and its most generous. Every "
+     },
+     {
+      "t": "darśana",
+      "em": true
+     },
+     {
+      "t": " — Cārvāka, Buddhist, Naiyāyika, Sāṃkhya, Vedāntin, Grammarian — is not an error to be refuted but a "
+     },
+     {
+      "t": "bhūmikā",
+      "em": true
+     },
+     {
+      "t": ", a stage-role, a level occupied by the one Self as it recognizes itself partially. Each system correctly describes the Self "
+     },
+     {
+      "t": "as it appears from a given altitude of contraction",
+      "em": true
+     },
+     {
+      "t": "; each errs only in taking its altitude for the summit. This is the doctrinal charter for the tradition’s preferred mode of argument, which the Catechism named "
+     },
+     {
+      "t": "paryavasāna",
+      "em": true
+     },
+     {
+      "t": ", immanent completion: one does not defeat the opponent but climbs through his position to the standpoint in which it is fulfilled. The materialist who sees only the body, the logician who sees only the inferable soul, the Vedāntin who sees only the inert absolute — each has seen the Self, and stopped short."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 1.3, and the long inter-school stretches of the ĪPV; PH 8 vṛtti (the ladder of darśanas). Catechism §§24–27 and Objections & Replies A–F.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "The established conclusions of all the systems — from the Cārvākas onward — are, like the roles of an actor, artificial stations voluntarily assumed by that one "
+     },
+     {
+      "t": "ātman",
+      "em": true
+     },
+     {
+      "t": " through his own will. Thus the Cārvākas say: "
+     },
+     {
+      "t": "“The ātman is the body endowed with consciousness.”",
+      "em": true
+     },
+     {
+      "t": " The Naiyāyikas and others, in saṃsāra, take the ātman to be something approximating "
+     },
+     {
+      "t": "buddhi",
+      "em": true
+     },
+     {
+      "t": "-tattva, a substrate for qualities such as knowledge; in liberation they take it to be nearly void, with those qualities eliminated. The Mīmāṃsakas — who take the ātman to be what is cognized in the cognition “I,” qualified by the adjuncts of pleasure, pain, and the rest — are also lodged in "
+     },
+     {
+      "t": "buddhi",
+      "em": true
+     },
+     {
+      "t": ". The Sautrāntikas — for whom reality is a stream of cognitions — have come to rest in the "
+     },
+     {
+      "t": "buddhivṛttis",
+      "em": true
+     },
+     {
+      "t": ". Some Vedāntins say "
+     },
+     {
+      "t": "prāṇa",
+      "em": true
+     },
+     {
+      "t": " is the ātman; others of that school, the nihilists who say "
+     },
+     {
+      "t": "asad eva idamāsīt",
+      "em": true
+     },
+     {
+      "t": " — “this was originally non-being” — have entered the space of the void; the Mādhyamikas likewise. The Pāñcarātrikas — for whom the supreme Vāsudeva-Prakṛti is the source and the "
+     },
+     {
+      "t": "jīvas",
+      "em": true
+     },
+     {
+      "t": " are sparks of that — relying on the transformation of the supreme Prakṛti, are lodged in the "
+     },
+     {
+      "t": "avyakta",
+      "em": true
+     },
+     {
+      "t": ". The Sāṃkhyas and related schools abide in the level of the Vijñānākala. Some Vedāntins who say "
+     },
+     {
+      "t": "sad eva idamāsīt",
+      "em": true
+     },
+     {
+      "t": " — “this was originally pure being” — have taken refuge in the Īśvara-tattva level. The Vaiyākaraṇas, who take the ātman to be the "
+     },
+     {
+      "t": "paśyantī",
+      "em": true
+     },
+     {
+      "t": " form of śabdabrahman, are lodged at the Sadāśiva level. Other positions may similarly be inferred. The "
+     },
+     {
+      "t": "āgamas",
+      "em": true
+     },
+     {
+      "t": " have established all this through the passage beginning "
+     },
+     {
+      "t": "“the Buddhists abide in the buddhi-tattva, the Jainas in the guṇas, the Vedāntins in the puruṣa, the Pāñcarātrikas in the avyakta.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "The Tāntrikas take the ātman to be what transcends the universe. The Kaula and related schools take it to be the universe itself. Those who know the Trika and related systems take it to be both — transcending the universe and consisting of the universe."
+     }
+    ],
+    [
+     {
+      "t": "So all these stations have been illumined by the one Lord’s self-determination — divided into higher and lower degrees of the concealing and unconcealing of that self-determination. Hence this one ātman pervades them all. Those of limited vision have been led to identify themselves with partial aspects by his very will — so that even when the first pramātṛ levels are pervaded in each succeeding station, they do not attain the great "
+     },
+     {
+      "t": "mahāvyāpti",
+      "em": true
+     },
+     {
+      "t": " — the recognition of the all-pervading — without the higher descent of grace. As it is said: "
+     },
+     {
+      "t": "“The Vaiṣṇavas and others who are colored by the attachment to their own learning do not know the supreme Lord, the omniscient, the abode of wisdom.”",
+      "em": true
+     },
+     {
+      "t": " And: "
+     },
+     {
+      "t": "“Māyā causes them to wander, never reaching liberation, though they seek it.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "Furthermore: the "
+     },
+     {
+      "t": "sthitis",
+      "em": true
+     },
+     {
+      "t": " of all philosophical systems — and also of all cognitions of blue, pleasure, and the rest — are, in their inward-turned form, resting-places of that one; they are stations of it — means of disclosing the "
+     },
+     {
+      "t": "ātman",
+      "em": true
+     },
+     {
+      "t": " whose essential nature is the compact mass of consciousness-bliss. For whenever an outward-directed form comes to rest in its own nature, there occurs a withdrawal of outer objects, an abiding in the peaceful inner state, a threading together of the stream of the consciousness that is about to arise. This one ["
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": "] — pouring forth and withdrawing, always full and seemingly diminished, both in form and beyond form — flashes forth without sequence. The ĪPK-ṭīkā says: "
+     },
+     {
+      "t": "“she arises full through tasting objects.”",
+      "em": true
+     },
+     {
+      "t": " And this Goddess, cultivated more and more with devotion, absorbs her devotees into herself."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "movement": 3,
+   "transliteration": "cid-vat tac-chakti-saṃkocān malāvṛtaḥ saṃsārī",
+   "rendering": [
+    {
+     "t": "Though of the nature of consciousness, [the Self], through the contraction of its own powers, becomes the transmigrant, veiled by the "
+    },
+    {
+     "t": "malas",
+     "em": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The word "
+     },
+     {
+      "t": "cid-vat",
+      "em": true
+     },
+     {
+      "t": " — “although of the very nature of consciousness” — is the hinge. Bondage is not the loss of the Self’s nature but the veiling of its powers by the three "
+     },
+     {
+      "t": "malas",
+      "em": true
+     },
+     {
+      "t": ": "
+     },
+     {
+      "t": "āṇava",
+      "em": true
+     },
+     {
+      "t": " (the primal contraction into finitude), "
+     },
+     {
+      "t": "māyīya",
+      "em": true
+     },
+     {
+      "t": " (the appearance of difference from objects and others), and "
+     },
+     {
+      "t": "kārma",
+      "em": true
+     },
+     {
+      "t": " (the ownership of action and its binding fruit). Crucially, these are not impurities added from outside to a pure substrate; they are the modes of the Self’s own "
+     },
+     {
+      "t": "svātantrya",
+      "em": true
+     },
+     {
+      "t": " in the mood of self-limitation. The Self binds itself, with its own freedom, by contracting its own "
+     },
+     {
+      "t": "śakti",
+      "em": true
+     },
+     {
+      "t": ". This is why release requires no external agent: what freedom folded, freedom can unfold."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 3.2; TĀ 9 on the malas; PH 9 vṛtti. Catechism §42.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "When "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": ", the supreme Lord, through his own self-determination, relinquishes the penetration of non-difference and takes on the penetration of difference — at that very moment his śaktis of will and the rest, though in themselves uncontracted, appear as contracted. And at that very moment he becomes "
+     },
+     {
+      "t": "malāvṛta",
+      "em": true
+     },
+     {
+      "t": " — veiled by the malas — and a "
+     },
+     {
+      "t": "saṃsārī",
+      "em": true
+     },
+     {
+      "t": ". Thus: the śakti of will, unobstructed in its self-determination, when contracted produces the "
+     },
+     {
+      "t": "āṇava mala",
+      "em": true
+     },
+     {
+      "t": " — the mala of smallness — characterized by the sense of insufficiency ("
+     },
+     {
+      "t": "apūrṇaṃmanyatā",
+      "em": true
+     },
+     {
+      "t": "). The śakti of knowing, through contraction from omniscience into limited knowing, and through the antaḥkaraṇa with its divided field, produces the "
+     },
+     {
+      "t": "māyīya mala",
+      "em": true
+     },
+     {
+      "t": " — the mala of Māyā — characterized by the appearing of divided objects. The śakti of action, through contraction from omnipotence into limited agency, and through the taking on of the contraction of the organs of action, produces the "
+     },
+     {
+      "t": "kārma mala",
+      "em": true
+     },
+     {
+      "t": " — the mala of karma — characterized by meritorious and demeritorious undertaking. Thus, deprived of omnipotence, omniscience, completeness, eternality, and pervasiveness — he is called a "
+     },
+     {
+      "t": "saṃsārī",
+      "em": true
+     },
+     {
+      "t": ". But when his śaktis unfold — he is Śiva himself."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "movement": 3,
+   "transliteration": "tathāpi tad-vat pañca-kṛtyāni karoti",
+   "rendering": [
+    {
+     "t": "Even so, he performs the five great acts, just as [the Lord does]."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Tathāpi",
+      "em": true
+     },
+     {
+      "t": " — “even so,” even in bondage, even mala-covered. The bound subject does not merely resemble the Lord; he "
+     },
+     {
+      "t": "performs the very same five acts",
+      "em": true
+     },
+     {
+      "t": ": emission ("
+     },
+     {
+      "t": "sṛṣṭi",
+      "em": true
+     },
+     {
+      "t": "), maintenance ("
+     },
+     {
+      "t": "sthiti",
+      "em": true
+     },
+     {
+      "t": "), reabsorption ("
+     },
+     {
+      "t": "saṃhāra",
+      "em": true
+     },
+     {
+      "t": "), concealment ("
+     },
+     {
+      "t": "vilaya",
+      "em": true
+     },
+     {
+      "t": "), and grace ("
+     },
+     {
+      "t": "anugraha",
+      "em": true
+     },
+     {
+      "t": "). Every perception is an emission (a thing is made to appear), a maintenance (it is held in awareness), a reabsorption (it is withdrawn as attention moves), a concealment (its deeper nature as consciousness is hidden), and, potentially, a grace (its nature is disclosed). The cosmic and the cognitive are the same act at different magnitudes. The Lord’s creation of a universe and my noticing of a cup are one structure, read large and small."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 10–11 vṛtti; the pañcakṛtya doctrine; TĀ 1 on the five acts as simultaneous. Catechism §15.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "What distinguishes Īśvara non-dualism from Vedāntic positions is precisely this: that the fivefold creative act belongs always to the "
+     },
+     {
+      "t": "cidātman",
+      "em": true
+     },
+     {
+      "t": " the Lord — creation, dissolution, the cause of concealment and of abiding, and gracious revealing. Just as the Lord, through the order of expanding on the pure and impure paths, enacts creation and the rest in the form of the unfolding of his own nature, so too the [bound knowing subject], even in the level of saṃsāra, with his "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": "-śakti contracted, enacts the fivefold act. Thus in ordinary life too, the great Lord, entering the body and the rest, illumines the mass of inner objects outward by his will. From the angle of the ĪPK’s verse on this matter: when the "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": "-form Maheśvara, entering the level of body and prāṇa, illumines an external object such as blue in its specific space-time conditions, then in the aspect of the specific space-time illumination he is creator; in the aspect of illuminating what is other than that space-time, he is destroyer; in the aspect of illuminating the blue itself, he is sustainer; in the aspect of the illumination of difference, he is the cause of concealment; in the aspect of the unity of the light in its revealing, he is the gracious one. As I have extensively established in the "
+     },
+     {
+      "t": "Spandasaṃdoha",
+      "em": true
+     },
+     {
+      "t": ", the Lord at all times enacts the fivefold act."
+     }
+    ],
+    [
+     {
+      "t": "This recognition of one’s own fivefold agency, firmly and continuously cultivated, unfolds Māheśvarya — the quality of being the great Lord — in devoted practitioners. Hence those who cultivate this constantly, knowing the universe as the unfolding of their own nature, are "
+     },
+     {
+      "t": "jīvanmuktas",
+      "em": true
+     },
+     {
+      "t": " even while appearing to ordinary eyes as bound."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "movement": 3,
+   "transliteration": "ābhāsana-rakti-vimarśana-bīja-avasthāpana-vilāpanatas tāni",
+   "rendering": [
+    {
+     "t": "[He performs] those [five acts] by way of: manifesting, relishing, reflecting, depositing the seed, and dissolving."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Kṣemarāja now gives the five acts their epistemic names, mapping the cosmic functions onto the anatomy of a single cognition. "
+     },
+     {
+      "t": "Ābhāsana",
+      "em": true
+     },
+     {
+      "t": ", manifesting, is emission — the appearing of the object. "
+     },
+     {
+      "t": "Rakti",
+      "em": true
+     },
+     {
+      "t": ", relishing or coloring, is maintenance — the dwelling-with, the affective savoring that holds the object; note its kinship with "
+     },
+     {
+      "t": "rasa",
+      "em": true
+     },
+     {
+      "t": ". "
+     },
+     {
+      "t": "Vimarśana",
+      "em": true
+     },
+     {
+      "t": ", reflecting, is reabsorption — the taking-back of the object into the self-touching that judges “this is that.” "
+     },
+     {
+      "t": "Bīja-avasthāpana",
+      "em": true
+     },
+     {
+      "t": ", depositing the seed, is concealment — the laying-down of the latent impression ("
+     },
+     {
+      "t": "saṃskāra",
+      "em": true
+     },
+     {
+      "t": ") that will veil and later ripen. "
+     },
+     {
+      "t": "Vilāpana",
+      "em": true
+     },
+     {
+      "t": ", dissolving, is grace — the melting-down by which the impression is released. To watch a single perception with this anatomy in view is already to begin the practice: one sees that one has been Śiva all along, five-fold, in the humblest act of noticing."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 11 vṛtti; the correlation of pañcakṛtya with the phases of cognition; ĪPVV on vimarśa. Catechism §§11, 15; on rakti/rasa cf. §§37–39.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "[This sūtra connects back to the preceding:] “he enacts the five acts” — the fivefold creative act — as now described, from the perspective of the "
+     },
+     {
+      "t": "Mahārtha",
+      "em": true
+     },
+     {
+      "t": " ("
+     },
+     {
+      "t": "Mahārthamañjarī",
+      "em": true
+     },
+     {
+      "t": "), through the mode of the expansion of the goddesses of vision and the rest."
+     }
+    ],
+    [
+     {
+      "t": "Whatever appears — is created. In the created position, when [the knowing subject] savors it quietly without blinking for some time — the goddess of stability sustains it. At the moment of reflexive cognition ("
+     },
+     {
+      "t": "vimarśana",
+      "em": true
+     },
+     {
+      "t": ") — the synonym of "
+     },
+     {
+      "t": "camatkāra",
+      "em": true
+     },
+     {
+      "t": " — it is dissolved. As Śrī Rāma [Kaṇṭha] says: "
+     },
+     {
+      "t": "“Even what is unbreakable by the vajra of samādhi, even what is made whole by others, is indeed shattered by those empowered by devotion to you.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "When what is being dissolved deposits inwardly a residue of varied impressions ("
+     },
+     {
+      "t": "saṃskāras",
+      "em": true
+     },
+     {
+      "t": ") — a complex of doubt and the like — it enters the state of vilaya in seed-form, a seed of the saṃsāra yet to arise. But when that — or another experience currently being had — is through the intense ripening process completely consumed by the fire of "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": ", it is graced by being brought to fullness."
+     }
+    ],
+    [
+     {
+      "t": "This fivefold creative agency is always already present in everyone — and yet without the instruction of the true Guru it does not become manifest. Therefore devoted service to the true Guru is the path to be followed for the purpose of this recognition."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "movement": 3,
+   "transliteration": "tad-aparijñāne sva-śaktibhir vyāmohitatā saṃsāritvam",
+   "rendering": [
+    {
+     "t": "Non-recognition of that [five-fold agency as one’s own] is the state of being deluded by one’s own powers — and this is transmigratory existence."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The whole diagnosis of bondage in a single sūtra. "
+     },
+     {
+      "t": "Saṃsāra",
+      "em": true
+     },
+     {
+      "t": " is not a place, not a substance, not a cosmic prison; it is "
+     },
+     {
+      "t": "aparijñāna",
+      "em": true
+     },
+     {
+      "t": ", non-recognition — specifically, the failure to recognize the five-fold divine agency as one’s own. And the bondage is exquisitely self-inflicted: one is deluded "
+     },
+     {
+      "t": "by one’s own powers",
+      "em": true
+     },
+     {
+      "t": " ("
+     },
+     {
+      "t": "sva-śaktibhiḥ",
+      "em": true
+     },
+     {
+      "t": "). The very energies by which the Self emits and savors and reflects a world become, when their ownership is forgotten, the bars of the cage. This is why the path is recognitive and not productive. Nothing has gone wrong that a new thing could fix; something has been forgotten that only remembering can restore. The Catechism’s "
+     },
+     {
+      "t": "confession of misrecognition",
+      "em": true
+     },
+     {
+      "t": " is the liturgical form of exactly this sūtra."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 4 on bondage as self-veiling; PH 12 vṛtti; the aparijñāna/parijñāna pair as the pivot of the text. Catechism §§43, and the Confession.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "For the one in whom recognition of this always-occurring fivefold agency is absent — because the unfolding of one’s own power through the descent of śaktipāta has not occurred — the condition is: bewilderment through one’s own śaktis ("
+     },
+     {
+      "t": "svaśaktibhiḥ vyāmohitatā",
+      "em": true
+     },
+     {
+      "t": ") — being driven through like a nail by the manifold doubts of worldly and scriptural life. That itself is saṃsāritvam. As the "
+     },
+     {
+      "t": "Sarvavīra",
+      "em": true
+     },
+     {
+      "t": " says: "
+     },
+     {
+      "t": "“Through ignorance the world doubts; hence creation and dissolution.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "For the supreme speech-śakti — inseparable from the light of consciousness, of the nature of the eternal great "
+     },
+     {
+      "t": "mantra",
+      "em": true
+     },
+     {
+      "t": ", filled with the reflexive awareness of the complete I — containing within herself the entire wheel of śaktis from "
+     },
+     {
+      "t": "a",
+      "em": true
+     },
+     {
+      "t": " to "
+     },
+     {
+      "t": "kṣa",
+      "em": true
+     },
+     {
+      "t": " — illumines in sequence, through "
+     },
+     {
+      "t": "paśyantī",
+      "em": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "madhyamā",
+      "em": true
+     },
+     {
+      "t": " and the rest, the various levels of the knowing subject. There, not manifesting her own nature in its supreme form, she excites for the Māyā-bound pramātṛ at every moment the ever-fresh vikalpa-activity whose content is indistinct and unshareable objects — and even the pure avikalpa level she presents to him as if veiled. There, bewildered by the varied śaktis of the letters — the goddesses Brāhmī and the rest, residing in the "
+     },
+     {
+      "t": "ka",
+      "em": true
+     },
+     {
+      "t": "-vargas and so forth — the confused person takes himself to be nothing but the bounded, helpless body-prāṇa complex. These goddesses, in the bound state, present creation and stability in the domain of difference, and dissolution in the domain of non-difference — thereby producing limited vikalpa-subjecthood. But in the state of the Lord, presenting dissolution in the domain of difference and creation-stability in the domain of non-difference — through progressive diminishment of vikalpa — they unfold the great avikalpa level of the Bhairava-mudrā."
+     }
+    ],
+    [
+     {
+      "t": "And the full recognition of "
+     },
+     {
+      "t": "“all this is my own vibration”",
+      "em": true
+     },
+     {
+      "t": " — even in the arising of vikalpas — produces the śuddha-vikalpa of the sovereign of the universe."
+     }
+    ],
+    [
+     {
+      "t": "Furthermore, this very "
+     },
+     {
+      "t": "citi-śakti",
+      "em": true
+     },
+     {
+      "t": " — called Vāmeśvarī, since she vomits up the universe and flows counter to liberation — flashing in her four forms: as Khecarī (in the level of the knowing subject), Gocarī (in the level of the inner sense), Dikcarī (in the level of the outer senses), and Bhūcarī (in the level of the objects) — in the bound state, with the genuine sky-wandering nature of "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": " ("
+     },
+     {
+      "t": "cidgaganacarītva",
+      "em": true
+     },
+     {
+      "t": ") concealed by the Khecarī-circle in the form of limited agency such as "
+     },
+     {
+      "t": "kalā",
+      "em": true
+     },
+     {
+      "t": ", shines with her true non-dual certitude hidden behind the concealment of dual certitude; with her ultimate nature of non-dual seeing concealed behind the Dikcarī-circle whose orientation is primarily toward external difference; and with her ultimate all-self nature concealed in the Bhūcarī-circle of objects defined by complete mutual separateness — bewildering the heart of the bound soul. In the Lord’s state, however, she flashes as Khecarīhood in the form of omnipotent sky-consciousness, as Gocarīhood whose nature is non-dual certitude, as Dikcarīhood whose nature is non-dual seeing, and as Bhūcarīhood whose objects are the adornment of the not-I as an aspect of one’s own self — illuminating the heart of the Lord. Thus: bewilderment through one’s own śaktis itself is saṃsāritvam."
+     }
+    ],
+    [
+     {
+      "t": "Furthermore: the Lord’s own inseparable power — whose essence is shining luminosity, whose nature is absolute agency — when, concealing her own true nature, she bewilders [the bound subject] in the bound level through the conditions of prāṇa, apāna, and samāna, and through the states of waking, dream, and deep sleep, and through the sheaths of body, prāṇa, and the eight-limbed subtle body ("
+     },
+     {
+      "t": "puryaṣṭaka",
+      "em": true
+     },
+     {
+      "t": ") — that bewilderment is saṃsāritvam. But when she illumines the "
+     },
+     {
+      "t": "udāna",
+      "em": true
+     },
+     {
+      "t": "-śakti whose joy is the blossoming of the middle, and the "
+     },
+     {
+      "t": "vyāna",
+      "em": true
+     },
+     {
+      "t": "-śakti whose essence is all-pervasiveness — in the form of the fourth state and the beyond-the-fourth — then even in the waking condition the "
+     },
+     {
+      "t": "pati",
+      "em": true
+     },
+     {
+      "t": "-state arises and "
+     },
+     {
+      "t": "jīvanmukti",
+      "em": true
+     },
+     {
+      "t": " obtains."
+     }
+    ],
+    [
+     {
+      "t": "Thus saṃsāritvam has been explained in three modes. Where the earlier sūtra said "
+     },
+     {
+      "t": "“the knowing subject contracted as cit-light is a saṃsārī”",
+      "em": true
+     },
+     {
+      "t": ", this sūtra now says the same thing from a different angle: it is through bewilderment by one’s own śaktis that this saṃsāritvam occurs."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "movement": 4,
+   "transliteration": "tat-parijñāne cittam eva antar-mukhī-bhāvena cetana-pada-adhyārohāt citiḥ",
+   "rendering": [
+    {
+     "t": "On the recognition of that, the very mind ("
+    },
+    {
+     "t": "citta",
+     "em": true
+    },
+    {
+     "t": "), by an inward-turning, ascends to the plane of the pure experient and becomes Consciousness ("
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": ")."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The exact inverse of Sūtra 5, and its redemption. There, "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " descended and became "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": "; here, "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": " — by the single operation of "
+     },
+     {
+      "t": "antar-mukhī-bhāva",
+      "em": true
+     },
+     {
+      "t": ", the turning of the face inward — ascends and becomes "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " again. The word "
+     },
+     {
+      "t": "eva",
+      "em": true
+     },
+     {
+      "t": " is doing enormous work: it is the "
+     },
+     {
+      "t": "very same",
+      "em": true
+     },
+     {
+      "t": " mind, not a purified replacement, that rises. Nothing is added and nothing is destroyed; the contraction is simply reversed by the recognition ("
+     },
+     {
+      "t": "parijñāna",
+      "em": true
+     },
+     {
+      "t": ") of what was contracted. This is "
+     },
+     {
+      "t": "pratyabhijñā",
+      "em": true
+     },
+     {
+      "t": " in its purest operational form: not the acquisition of a new cognition but the reorientation of the one you already have. And notice: the whole of practice is compressed into a direction — "
+     },
+     {
+      "t": "inward",
+      "em": true
+     },
+     {
+      "t": ", not toward a new object but back along the ray of awareness toward its source."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 1.1.3 (sa eva ayam); ŚSū 1.14–15; PH 13 vṛtti; the antarmukha turn as the technical core of śāktopāya. Catechism §§19, 53.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "This sūtra has already been extensively interpreted in the course of the preceding commentary from the angle of the knowable ("
+     },
+     {
+      "t": "prameya-dṛṣṭi",
+      "em": true
+     },
+     {
+      "t": "); now it is briefly interpreted in terms of verbal coherence. When the recognition of one’s own fivefold agency has occurred — when, through the removal of the cause in the form of non-recognition, the bewilderment through one’s own śaktis subsides and self-determination is recovered — what was previously called "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": ", that same citta, having shed its outward-contracted orientation and turned inward — mounting through the successive levels of the knowing subject, and through the dissolution even of the contraction-residue, arriving at its own nature — "
+     },
+     {
+      "t": "becomes",
+      "em": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": ": it enters the wholly luminous supreme level."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "movement": 4,
+   "transliteration": "citi-vahnir avaroha-pade channo ’pi mātrayā meya-indhanaṃ pluṣyati",
+   "rendering": [
+    {
+     "t": "The fire of consciousness, though veiled in the plane of descent, still — in part — consumes the fuel of the knowable."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "A consoling and clarifying image. Even in the bound state ("
+     },
+     {
+      "t": "avaroha-pade",
+      "em": true
+     },
+     {
+      "t": ", the descended plane), the fire of consciousness ("
+     },
+     {
+      "t": "citi-vahni",
+      "em": true
+     },
+     {
+      "t": ") is never fully extinguished; though covered ("
+     },
+     {
+      "t": "channa",
+      "em": true
+     },
+     {
+      "t": "), it goes on burning ("
+     },
+     {
+      "t": "pluṣyati",
+      "em": true
+     },
+     {
+      "t": ") the fuel of objects ("
+     },
+     {
+      "t": "meya-indhana",
+      "em": true
+     },
+     {
+      "t": ") — but only "
+     },
+     {
+      "t": "mātrayā",
+      "em": true
+     },
+     {
+      "t": ", partially, one morsel at a time. This is why ordinary cognition works at all: every act of knowing is the fire assimilating an object, taking the “otherness” of the knowable back into the light. In the bound condition this happens object by object, endlessly; in the liberated condition, as the next sūtra says, it happens all at once. Practice, on this image, is not lighting a fire but ceasing to smother one."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 14 vṛtti; the citi-vahni image; the assimilation (grāsa) of the object in Krama sources. Catechism §§32, 34.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "Citi",
+      "em": true
+     },
+     {
+      "t": " is fire — "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " alone — by reason of her nature of consuming the universe. Even in the descending level — at the level of the Māyā-pramātṛ — though concealed, like a great fire covered by thick ash, through self-determination she burns, partially — in partial degree — the fuel of knowable objects such as blue and yellow: she makes them her own. The significance of "
+     },
+     {
+      "t": "mātrā",
+      "em": true
+     },
+     {
+      "t": " — “partially” — is this: though consuming, she does not consume in fullness, swallowing in her all-self nature, but rather raises them in the form of impressions ("
+     },
+     {
+      "t": "saṃskāras",
+      "em": true
+     },
+     {
+      "t": "). That all knowing subjects assimilate [their objects] in this way is established from self-experience alone. As the venerable Utpaladeva says in his personal hymns:"
+     }
+    ],
+    {
+     "verse": [
+      [
+       {
+        "t": "“All beings, including Brahma, Indra, and Viṣṇu,",
+        "em": true
+       }
+      ],
+      [
+       {
+        "t": "abide consuming — hence I worship you, O Lord, you who are the universe.”",
+        "em": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "movement": 4,
+   "transliteration": "bala-lābhe viśvam ātma-sāt-karoti",
+   "rendering": [
+    {
+     "t": "On gaining the [inherent] power, one makes the universe one’s own."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "What was partial becomes total. When the practitioner gains "
+     },
+     {
+      "t": "bala",
+      "em": true
+     },
+     {
+      "t": " — the inherent power ("
+     },
+     {
+      "t": "svabala",
+      "em": true
+     },
+     {
+      "t": ") of the self-aware light, which is nothing added but the recovered ownership of one’s own "
+     },
+     {
+      "t": "śakti",
+      "em": true
+     },
+     {
+      "t": " — the piecemeal burning of Sūtra 14 becomes a single act of assimilation: one "
+     },
+     {
+      "t": "makes the universe one’s own",
+      "em": true
+     },
+     {
+      "t": " ("
+     },
+     {
+      "t": "ātma-sāt-karoti",
+      "em": true
+     },
+     {
+      "t": "). This is not the megalomaniac’s fantasy of possessing things but the recognition, at full amplitude, that the whole display was never other than the display of one’s own consciousness — the very thesis of Sūtra 4, now lived rather than known. The universe is repossessed not by conquest but by recognition of an ownership that was never in doubt."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 15 vṛtti; the recovery of svabala; ĪPK 4 on the recovery of the powers. Catechism §§4, 12.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "Citi",
+      "em": true
+     },
+     {
+      "t": " itself, causing its own nature to arise by submerging in body, prāṇa, and so forth — gaining the force described as "
+     },
+     {
+      "t": "“seizing that power, the mantras...”",
+      "em": true
+     },
+     {
+      "t": " — on gaining that force, on taking refuge in the nature that has arisen, [she] makes the universe her own — from earth onward. As the Guru’s lineage-teaching in the native-language "
+     },
+     {
+      "t": "krama-sūtras",
+      "em": true
+     },
+     {
+      "t": " says: "
+     },
+     {
+      "t": "“As fire, when kindled, burns what is to be burned, so let [the yogin] consume the bonds of objects.”",
+      "em": true
+     }
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "movement": 4,
+   "transliteration": "cid-ānanda-lābhe dehādiṣu cetyamāneṣv api cid-aikātmya-pratipatti-dārḍhyaṃ jīvanmuktiḥ",
+   "rendering": [
+    {
+     "t": "On the attainment of the bliss of consciousness, the firm establishment of the awareness of oneness-with-consciousness — even while body and the rest continue to be experienced — is liberation-in-life."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The tradition’s normative form of liberation, defined with great care. Note what is "
+     },
+     {
+      "t": "not",
+      "em": true
+     },
+     {
+      "t": " required: the body does not vanish, objects do not cease, the world is not sublated. Body and the rest ("
+     },
+     {
+      "t": "dehādi",
+      "em": true
+     },
+     {
+      "t": ") go on being experienced ("
+     },
+     {
+      "t": "cetyamāneṣv api",
+      "em": true
+     },
+     {
+      "t": ", “even while being cognized”). What changes is the "
+     },
+     {
+      "t": "dārḍhya",
+      "em": true
+     },
+     {
+      "t": ", the firmness, the stabilization, of the recognition of identity with consciousness ("
+     },
+     {
+      "t": "cid-aikātmya-pratipatti",
+      "em": true
+     },
+     {
+      "t": "). Liberation is thus not a new state but a settled one — the difference between a recognition that flickers and a recognition that stands. This is exactly where the tradition’s "
+     },
+     {
+      "t": "bhāvanā",
+      "em": true
+     },
+     {
+      "t": " becomes indispensable: what the fourth movement has established as possible, the fifth movement will show how to stabilize."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "ĪPK 4 on jīvanmukti; TĀ 13; PH 16 vṛtti; dārḍhya and bhāvanā. Catechism §§44, 33.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "When samāveśa — the cosmic appropriation of the universe as one’s own — has been attained, and in the state of emergence ("
+     },
+     {
+      "t": "vyutthāna",
+      "em": true
+     },
+     {
+      "t": ") body, prāṇa, blue, pleasure, and the rest continue to appear as petals, the firm conviction of identity with "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": " — sustained by the force of samāveśa-impressions and the method about to be described — is itself "
+     },
+     {
+      "t": "jīvanmukti",
+      "em": true
+     },
+     {
+      "t": ": liberation "
+     },
+     {
+      "t": "while living",
+      "em": true
+     },
+     {
+      "t": ", while still bearing prāṇa — because all the hosts of bonds have been dissolved by the recognition of one’s own nature. As the "
+     },
+     {
+      "t": "Spandaśāstra",
+      "em": true
+     },
+     {
+      "t": " says: "
+     },
+     {
+      "t": "“Or for one whose awareness of the universe is as play — that person, seeing always, is indeed liberated in life — there is no doubt.”",
+      "em": true
+     }
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "movement": 5,
+   "transliteration": "madhya-vikāsāc cid-ānanda-lābhaḥ",
+   "rendering": [
+    {
+     "t": "Through the unfolding of the center ("
+    },
+    {
+     "t": "madhya",
+     "em": true
+    },
+    {
+     "t": "), the bliss of consciousness is attained."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The pivotal practical sūtra. "
+     },
+     {
+      "t": "Madhya",
+      "em": true
+     },
+     {
+      "t": ", the “center,” has several registers that the tradition deliberately allows to resonate: the central channel ("
+     },
+     {
+      "t": "suṣumnā",
+      "em": true
+     },
+     {
+      "t": ", the "
+     },
+     {
+      "t": "madhya-nāḍī",
+      "em": true
+     },
+     {
+      "t": ") of the subtle body; the central instant between two cognitions, two breaths, two thoughts; and, metaphysically, the pure "
+     },
+     {
+      "t": "saṃvit",
+      "em": true
+     },
+     {
+      "t": " that is the middle and ground of all the contracted "
+     },
+     {
+      "t": "tattvas",
+      "em": true
+     },
+     {
+      "t": ". To unfold the center ("
+     },
+     {
+      "t": "madhya-vikāsa",
+      "em": true
+     },
+     {
+      "t": ") is to expand this ground from its contracted point back to its native amplitude — and the fruit is "
+     },
+     {
+      "t": "cid-ānanda",
+      "em": true
+     },
+     {
+      "t": ", the bliss of consciousness named in Sūtra 16. The next sūtra will enumerate the means; this one names their single aim. Everything the practitioner does converges on one operation: widening the center."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 17 vṛtti; the madhya-nāḍī and the central instant; SK on the pulse (spanda) of the center. Catechism §§32–35.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "The divine consciousness ("
+     },
+     {
+      "t": "saṃvid",
+      "em": true
+     },
+     {
+      "t": ") is the middle — being the innermost of all, for without resting on it nothing can have its own nature. But in the Māyā-state, even though of that nature, she conceals her own self and, as established — "
+     },
+     {
+      "t": "“previously transformed into saṃvit-prāṇa”",
+      "em": true
+     },
+     {
+      "t": " — takes on the level of prāṇa-śakti, and descends through the stages of "
+     },
+     {
+      "t": "buddhi",
+      "em": true
+     },
+     {
+      "t": ", body, and so forth, pervading the thousand "
+     },
+     {
+      "t": "nāḍīs",
+      "em": true
+     },
+     {
+      "t": ". Yet even there, in the manner of the central vein of a leaf, she abides primarily as the middle "
+     },
+     {
+      "t": "nāḍī",
+      "em": true
+     },
+     {
+      "t": " — the "
+     },
+     {
+      "t": "brahmanāḍī",
+      "em": true
+     },
+     {
+      "t": " — from the "
+     },
+     {
+      "t": "brahmarandhra",
+      "em": true
+     },
+     {
+      "t": " at the crown down to the lower opening, the support of the life-force, the place from which all "
+     },
+     {
+      "t": "vṛttis",
+      "em": true
+     },
+     {
+      "t": " arise and into which they all subside. Even so — though of this nature — in the bound she abides with her own nature shut. But when, through the logic described, the divine consciousness — most interior of all — blooms, or when the middle "
+     },
+     {
+      "t": "brahmanāḍī",
+      "em": true
+     },
+     {
+      "t": " blooms as described, then from that blooming the consciousness-bliss described above is attained, and the "
+     },
+     {
+      "t": "jīvanmukti",
+      "em": true
+     },
+     {
+      "t": " previously described follows."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "movement": 5,
+   "transliteration": "vikalpa-kṣaya-śakti-saṃkoca-vikāsa-vāha-ccheda-ādyanta-koṭi-nibhālanādaya ihopāyāḥ",
+   "rendering": [
+    {
+     "t": "The means here are: the dissolution of thought-constructs; the contraction and expansion of energy; the severing of the [breath-]current; the attending to the initial and terminal points; and the rest."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "Kṣemarāja’s compact "
+     },
+     {
+      "t": "upāya",
+      "em": true
+     },
+     {
+      "t": "-catalogue — the sūtra most directly usable in contemplative life. "
+     },
+     {
+      "t": "Vikalpa-kṣaya",
+      "em": true
+     },
+     {
+      "t": ": the settling of discursive thought, so that the nirvikalpa ground shows through the gaps between constructs. "
+     },
+     {
+      "t": "Śakti-saṃkoca",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "śakti-vikāsa",
+      "em": true
+     },
+     {
+      "t": ": the deliberate contraction of the outgoing energy (drawing the senses back to their source) and its deliberate expansion (letting awareness flood outward without losing the center). "
+     },
+     {
+      "t": "Vāha-ccheda",
+      "em": true
+     },
+     {
+      "t": ": the cutting of the twin current of "
+     },
+     {
+      "t": "prāṇa",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "apāna",
+      "em": true
+     },
+     {
+      "t": ", the momentary suspension of the breath-flow that opens the central channel. "
+     },
+     {
+      "t": "Ādyanta-koṭi-nibhālana",
+      "em": true
+     },
+     {
+      "t": ": the attentive dwelling upon the first and last points — the birthplace and dissolution-place of a breath, a thought, a perception — where the center is most nakedly available. The list ends with "
+     },
+     {
+      "t": "ādayaḥ",
+      "em": true
+     },
+     {
+      "t": ", “and so forth,” deliberately open: these are exemplary, not exhaustive. Every one of them is a "
+     },
+     {
+      "t": "madhya-vikāsa",
+      "em": true
+     },
+     {
+      "t": " by another route."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 18 vṛtti; VBh (Vijñānabhairava) as the expanded catalogue of these dhāraṇās; ŚSū 3 on the means. Catechism §§35, 51–54; cf. the VBh translation for the practice-forms of each.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "Here, for the blooming of the middle śakti, the means are dissolution of vikalpa and the rest. By the previously taught cultivation of the fivefold agency and so forth, the blooming of the "
+     },
+     {
+      "t": "saṃvid",
+      "em": true
+     },
+     {
+      "t": " — the middle of all — comes about — that much is established. But other means are now given — since when many means are demonstrated some person will enter by some one of them."
+     }
+    ],
+    [
+     {
+      "t": "Contraction of śakti:",
+      "strong": true
+     },
+     {
+      "t": " the inward turning — by way of withdrawal — of the śakti as it pours out through the sense-gates, like a tortoise drawing in its limbs. As the Kaṭhopaniṣad says: "
+     },
+     {
+      "t": "“The self-born Lord pierced the openings outward; therefore one sees outward, not the inner ātman. Some wise one, seeking immortality, turned his eyes around and saw the inner ātman.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "Or when [śakti] has already poured out — the complete withdrawal into the heart, as in moments of terror or as [a tortoise] entering its shell."
+     }
+    ],
+    [
+     {
+      "t": "Expansion of śakti:",
+      "strong": true
+     },
+     {
+      "t": " the outward flowering of the internally hidden [śakti] through the simultaneous expansion of all the sense-faculties: "
+     },
+     {
+      "t": "“inner focus, outer gaze, without blinking”",
+      "em": true
+     },
+     {
+      "t": " — entering the Bhairavī-mudrā."
+     }
+    ],
+    [
+     {
+      "t": "Cessation of the breath-movement:",
+      "strong": true
+     },
+     {
+      "t": " the severing of the two breaths — prāṇa and apāna, moving right and left — in their moment of resting in the heart, through the interior recitation of unvoweled syllables ("
+     },
+     {
+      "t": "anacka-varṇa",
+      "em": true
+     },
+     {
+      "t": "). As the "
+     },
+     {
+      "t": "Jñānagarbha",
+      "em": true
+     },
+     {
+      "t": " says:"
+     }
+    ],
+    {
+     "verse": [
+      [
+       {
+        "t": "“Within the lotus of the heart, its two flanking nāḍīs severed by the unvoweled recitation — with mind gathered — there arises for you, O tearing through the blind darkness, that sprout of vidyā fully capable of producing the sovereignty of the Lord even in a bound soul.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    [
+     {
+      "t": "Focusing on the beginning and ending points:",
+      "strong": true
+     },
+     {
+      "t": " the beginning-point is the heart; the end-point is the "
+     },
+     {
+      "t": "dvādaśānta",
+      "em": true
+     },
+     {
+      "t": ". Contemplation at both — placement of attention — at the moment of the upsurge and the subsidence of prāṇa. As the Vijñānabhairava says: "
+     },
+     {
+      "t": "“With gaze dissolved inward, established in the middle of the lotus, mind nowhere else — O fair one — one attains the supreme good fortune.”",
+      "em": true
+     },
+     {
+      "t": " And: "
+     },
+     {
+      "t": "“Wherever and however mind is cast toward the dvādaśānta — with each passing moment, for the one whose vṛttis are thinned, an unmistakable difference will come over the days.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "The word "
+     },
+     {
+      "t": "ādi",
+      "em": true
+     },
+     {
+      "t": " — “and others” — encompasses contemplation of the "
+     },
+     {
+      "t": "unmeṣa",
+      "em": true
+     },
+     {
+      "t": " condition, as the Spandaśāstra says: "
+     },
+     {
+      "t": "“This unmeṣa is to be known — let one mark it for oneself.”",
+      "em": true
+     },
+     {
+      "t": " And also the savoring of pleasurable objects, as the Vijñānabhairava says:"
+     }
+    ],
+    {
+     "verse": [
+      [
+       {
+        "t": "“From the expanded joy of eating and drinking, let one contemplate the state of fullness — one becomes saturated with great bliss.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    {
+     "verse": [
+      [
+       {
+        "t": "“For the yogin who, through tasting music and other sense-objects, is wholly of one substance with the delight — through that very identification of mind, there is that identity.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    {
+     "verse": [
+      [
+       {
+        "t": "“Wherever the mind finds satisfaction, there it should be fixed — in every such place the nature of supreme bliss shines forth.”",
+        "em": true
+       }
+      ]
+     ]
+    },
+    [
+     {
+      "t": "Other means of contemplating the ānanda-full Self may similarly be inferred. These are the means for the blooming of the middle."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "movement": 5,
+   "transliteration": "samādhi-saṃskāravati vyutthāne bhūyo bhūyaś cid-aikya-āmarśān nitya-udita-samādhi-lābhaḥ",
+   "rendering": [
+    {
+     "t": "When the emergent [ordinary] state is imbued with the residue of absorption, then — through the repeated, ever-renewed awareness of identity with consciousness — the perpetually-risen absorption ("
+    },
+    {
+     "t": "nitya-udita-samādhi",
+     "em": true
+    },
+    {
+     "t": ") is attained."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "This is the sūtra of stabilization, and thus the sūtra of "
+     },
+     {
+      "t": "bhāvanā",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "abhyāsa",
+      "em": true
+     },
+     {
+      "t": ". Two states are distinguished: "
+     },
+     {
+      "t": "samādhi",
+      "em": true
+     },
+     {
+      "t": ", contemplative absorption, and "
+     },
+     {
+      "t": "vyutthāna",
+      "em": true
+     },
+     {
+      "t": ", the “emergence” back into ordinary transaction. The bound life is a life in which these alternate and cancel. The path consists in letting the emergent state become "
+     },
+     {
+      "t": "samādhi-saṃskāravat",
+      "em": true
+     },
+     {
+      "t": " — saturated with the residue of absorption — so that the ordinary hours carry the savor of the contemplative ones. The instrument is repetition: "
+     },
+     {
+      "t": "bhūyo bhūyaḥ",
+      "em": true
+     },
+     {
+      "t": ", again and again, the "
+     },
+     {
+      "t": "āmarśa",
+      "em": true
+     },
+     {
+      "t": " (the reflective touch) of identity with consciousness. The fruit is "
+     },
+     {
+      "t": "nitya-udita samādhi",
+      "em": true
+     },
+     {
+      "t": ", the “always-arisen” absorption that no longer rises and sets with sitting and standing but stands perpetually — the very "
+     },
+     {
+      "t": "dārḍhya",
+      "em": true
+     },
+     {
+      "t": " that Sūtra 16 named as liberation-in-life. Recognition, repeated until it becomes the standing condition: this is the whole of the practitioner’s labor."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 19 vṛtti; ĪPK on bhāvanā and abhyāsa; the nitya-udita/kādācitka distinction. Catechism §§32–34, 49.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "The great yogin who has attained samāveśa — even in emergence, intoxicated as if by the savor of samādhi, swaying with joy like one pleasantly drunk, watching the mass of appearances dissolving like wisps of autumn cloud into the sky of consciousness — continuously taking refuge in inward turning alone, reflexively cognizing identity with consciousness through the process of the nirvikalpa samādhi of closed-eye contemplation — even at the moment deemed to be emergence, becomes wholly absorbed in samādhi. As the "
+     },
+     {
+      "t": "krama-sūtras",
+      "em": true
+     },
+     {
+      "t": " say: "
+     },
+     {
+      "t": "“Through the kramamudrā — the inward form — the outer-directed practitioner is fully entered. There, first an entering from the outer into the inner; and from the inner into the outer form — an entering by force of the absorption.”",
+      "em": true
+     },
+     {
+      "t": " The meaning: this fourth citiśakti — which seals the "
+     },
+     {
+      "t": "krama",
+      "em": true
+     },
+     {
+      "t": " of creation-subsistence-dissolution as her own — with the kramamudrā in its inward form of complete I-hood, with awareness directed outward toward objects, is nonetheless fully absorbed — the yogin whose supreme śakti-expansion is directly experienced — the great yogin. In it, from the multiplicity of objects being consumed, there is entry into the inner ground of "
+     },
+     {
+      "t": "parā-citi",
+      "em": true
+     },
+     {
+      "t": " through the process of consuming itself — that is samāveśa. And from the inner citiśakti directly realized, through the force of the absorption itself, there is entry into the external appearance of objects — the expansion of "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": " condensing into presence, the outpouring of the bliss of "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": "-rasa — that is the samāveśa. This [posture] — inner and outer together — is the "
+     },
+     {
+      "t": "mudrā",
+      "em": true
+     },
+     {
+      "t": " because it distributes joy, because of its nature as supreme bliss, because it dissolves bonds, because it seals the universe in the fourth "
+     },
+     {
+      "t": "cit",
+      "em": true
+     },
+     {
+      "t": "-being — and it is "
+     },
+     {
+      "t": "krama",
+      "em": true
+     },
+     {
+      "t": " because, as the mode of the appearance of the sequence of creation and the rest, it is of the nature of that sequence."
+     }
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "movement": 5,
+   "transliteration": "tadā prakāśa-ānanda-sāra-mahā-mantra-vīrya-ātmaka-pūrṇāhantā-veśāt sadā sarva-sarga-saṃhāra-kāri nija-saṃvid-devatā-cakra-īśvaratā-prāptir bhavatīti śivam",
+   "rendering": [
+    {
+     "t": "Then, through absorption into the plenary I-ness ("
+    },
+    {
+     "t": "pūrṇāhantā",
+     "em": true
+    },
+    {
+     "t": ") — whose essence is the potency of the great mantra, whose core is the bliss of luminous manifestation — there arises the attainment of lordship over the wheel of the deities of one’s own consciousness, [the Self who] forever effects the emission and reabsorption of the entire [universe]. Thus, the auspicious ("
+    },
+    {
+     "t": "śivam",
+     "em": true
+    },
+    {
+     "t": ")."
+    }
+   ],
+   "reading": [
+    [
+     {
+      "t": "The summit, and a single sentence. "
+     },
+     {
+      "t": "Tadā",
+      "em": true
+     },
+     {
+      "t": ", “then” — when the perpetual absorption of Sūtra 19 is won — the practitioner enters ("
+     },
+     {
+      "t": "veśa",
+      "em": true
+     },
+     {
+      "t": ") the "
+     },
+     {
+      "t": "pūrṇāhantā",
+      "em": true
+     },
+     {
+      "t": ", the full and unrestricted I-ness that is Śiva’s own first person. That I-ness is glossed with the tradition’s highest terms: it is the "
+     },
+     {
+      "t": "vīrya",
+      "em": true
+     },
+     {
+      "t": ", the potency, of the "
+     },
+     {
+      "t": "mahā-mantra",
+      "em": true
+     },
+     {
+      "t": " (the supreme I-consciousness, "
+     },
+     {
+      "t": "aham",
+      "em": true
+     },
+     {
+      "t": ", understood as the seed of all mantras), and its core is "
+     },
+     {
+      "t": "prakāśa-ānanda",
+      "em": true
+     },
+     {
+      "t": ", the bliss of luminous manifestation. And the fruit is "
+     },
+     {
+      "t": "cakreśvaratā",
+      "em": true
+     },
+     {
+      "t": ": lordship over the wheel ("
+     },
+     {
+      "t": "cakra",
+      "em": true
+     },
+     {
+      "t": ") of the deities ("
+     },
+     {
+      "t": "devatā",
+      "em": true
+     },
+     {
+      "t": ") of one’s own consciousness ("
+     },
+     {
+      "t": "nija-saṃvit",
+      "em": true
+     },
+     {
+      "t": ") — the powers of cognition and action, no longer experienced as one’s captors (Sūtra 12) but wielded as one’s retinue. The liberated one does not leave the world; he presides, from the center, over the ceaseless emission and withdrawal ("
+     },
+     {
+      "t": "sarga-saṃhāra",
+      "em": true
+     },
+     {
+      "t": ") that his own awareness has always been performing. The text ends not with a full stop but with a blessing: "
+     },
+     {
+      "t": "iti śivam",
+      "em": true
+     },
+     {
+      "t": " — “thus, the auspicious,” “thus, Śiva.” The last word of the Heart of Recognition is the name of the one who was recognized."
+     }
+    ]
+   ],
+   "loci": [
+    {
+     "t": "PH 20 vṛtti; ĪPV preamble on pūrṇāhantā; TĀ on cakreśvaratā and the mantra-vīrya; the aham as mahāmantra. Catechism §§9, 45, 50.",
+     "em": true
+    }
+   ],
+   "commentary": [
+    [
+     {
+      "t": "When the ever-arisen samādhi has been attained, through immersion in the full and supreme I-hood — that great I-hood which is the essence of luminous bliss, the life-force of all mantras, the natural wonder of one’s own self — [there comes] the attainment of sovereignty over the wheel of one’s own "
+     },
+     {
+      "t": "saṃvid",
+      "em": true
+     },
+     {
+      "t": "-deities — those who at all times enact the creation and dissolution of the universe from Kālāgni up to the ultimate "
+     },
+     {
+      "t": "kalā",
+      "em": true
+     },
+     {
+      "t": " — by the great yogin who is the subject of this teaching."
+     }
+    ],
+    [
+     {
+      "t": "Everything that is experienced has its being only as experiencing. The knowers of that experience are, in their inmost nature, those turned inward, characterized by reflexive awareness ("
+     },
+     {
+      "t": "antarmukhavimarśa",
+      "em": true
+     },
+     {
+      "t": "). The truth of those knowers is the great Sadāśiva-Īśvara level, free from all contraction in the form of body and the rest, having all bodies as their bodies. And the truth of even that is the glorious Maheśvara himself — the source of the wonder of the entire universe made real by the one light alone — for without entry into the ultimate illumination nothing whatsoever can appear. He, the supreme Lord, whose essential nature is self-determination, immeasurably full — overflowing with the outpouring of bliss from total completeness that leaves nothing more to be sought — of his own accord, from the letter "
+     },
+     {
+      "t": "a",
+      "em": true
+     },
+     {
+      "t": " (which is the self-originating Anuttara) through the full expansion of "
+     },
+     {
+      "t": "ha",
+      "em": true
+     },
+     {
+      "t": " (the "
+     },
+     {
+      "t": "vyomāśakti",
+      "em": true
+     },
+     {
+      "t": ") down to the "
+     },
+     {
+      "t": "ha-kalā",
+      "em": true
+     },
+     {
+      "t": " (the "
+     },
+     {
+      "t": "vyoma-kalā",
+      "em": true
+     },
+     {
+      "t": ") and then to "
+     },
+     {
+      "t": "kṣa",
+      "em": true
+     },
+     {
+      "t": " (which by its nature draws that expansion to a standstill) — all this universe that has poured forth, gathered inward through the logic of "
+     },
+     {
+      "t": "pratyāhāra",
+      "em": true
+     },
+     {
+      "t": " by being held within the two letters "
+     },
+     {
+      "t": "a",
+      "em": true
+     },
+     {
+      "t": " and "
+     },
+     {
+      "t": "ha",
+      "em": true
+     },
+     {
+      "t": " together, flashes in the form of "
+     },
+     {
+      "t": "bindu",
+      "em": true
+     },
+     {
+      "t": " — the undivided experience — and comes to rest in the Anuttara alone. This is the uncreated reflexive awareness whose nature is the very mass of language."
+     }
+    ],
+    [
+     {
+      "t": "As the ĪPK says: "
+     },
+     {
+      "t": "“The resting of the light in itself is declared the I-bhāva; and this very resting — because it quenches all need — is also called self-determination, agency, and the essential meaning of sovereignty.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "This very I-hood is the great power-ground ("
+     },
+     {
+      "t": "vīryabhūmi",
+      "em": true
+     },
+     {
+      "t": ") of all mantras — their place of arising and subsiding — and by its force they accomplish their respective purposes. This is established in the "
+     },
+     {
+      "t": "Spandaśāstra",
+      "em": true
+     },
+     {
+      "t": ": "
+     },
+     {
+      "t": "“Seizing that power, the mantras...”",
+      "em": true
+     },
+     {
+      "t": " and the Śivasūtras: "
+     },
+     {
+      "t": "“Through meditation on the great reservoir, the experience of mantra-force.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "Immersion in this great I-hood — through the submersion of identification with body, prāṇa, and the rest, and through flooding even the blue and the rest with the rasa of that I-hood, making them one with it — [is the means]. For in everything that appears, is determined, remembered, or willed — body, pleasure, blue — there the divine "
+     },
+     {
+      "t": "citiśakti",
+      "em": true
+     },
+     {
+      "t": ", as the ground of all appearance, herself flashes. Nothing appears without that flashing. It is simply that even while so flashing, she — through Māyā-śakti, through the superimposing of the coloring ("
+     },
+     {
+      "t": "uparāga",
+      "em": true
+     },
+     {
+      "t": ") of body, blue, and the rest — appears of differentiated character, and is cognized by the Māyā-bound subjects under the names of cognition, vikalpa, determination, and so on. In ultimate truth she is one "
+     },
+     {
+      "t": "citiśakti",
+      "em": true
+     },
+     {
+      "t": " alone. As the ĪPK says: "
+     },
+     {
+      "t": "“And this self-luminosity — adorned with the successive forms of this and that object — the knowing subject is the Maheśvara, the unlimited, sequential-less consciousness.”",
+      "em": true
+     },
+     {
+      "t": " And: "
+     },
+     {
+      "t": "“Through Māyā-śakti, as the very same [power] of the all-pervasive Lord — confined to divided knowable objects — she is described by the names cognition, vikalpa, and determination.”",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "When this one "
+     },
+     {
+      "t": "citiśakti",
+      "em": true
+     },
+     {
+      "t": ", flashing in all conditions, is attained through the method of entering her and resting on her — through that absorption, by the method previously described of the opening and closing of the organs — "
+     },
+     {
+      "t": "sovereignty",
+      "em": true
+     },
+     {
+      "t": " over one’s own wheel of "
+     },
+     {
+      "t": "saṃvid-deities",
+      "em": true
+     },
+     {
+      "t": " — that uncontrived cluster of inner and outer organs, ever enacting all creation and dissolution — arises for the great yogin: the empire of the supreme Bhairava-nature."
+     }
+    ],
+    [
+     {
+      "t": "As it is said: "
+     },
+     {
+      "t": "“When one is firmly established in the one ground, the arising and dissolution are under his control, and he becomes a lord of the wheel.”",
+      "em": true
+     }
+    ]
+   ]
+  }
+ ],
+ "closing": {
+  "verses": [
+   [
+    [
+     {
+      "t": "“The person who, blocked at every point by body, prāṇa, pleasure, and the rest,",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "does not attend to this divine cit of Maheśvara — his own — dense with complete bliss,",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "and who sees the universe as a mass of foam on the ocean of the knowledge of the middle —",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "he, through the grace of teaching, is declared directly to be the one Śiva.”",
+      "em": true
+     }
+    ]
+   ],
+   [
+    [
+     {
+      "t": "“For those in whom the grace of Śaṅkara’s śaktipāta has occurred,",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "who are unfit for penetrating intense reasoning through lack of practice —",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "for those alone who are capable of knowing the Īśvara-recognition —",
+      "em": true
+     }
+    ],
+    [
+     {
+      "t": "what has been said is the teaching of the truth.”",
+      "em": true
+     }
+    ]
+   ]
+  ],
+  "complete": [
+   {
+    "t": "This Pratyabhijñāhṛdaya is complete.",
+    "em": true
+   }
+  ],
+  "colophon": [
+   {
+    "t": "Composed by the great Māheśvara ācārya, the venerable Abhinavagupta’s pupil — the honored Kṣemarāja. "
+   },
+   {
+    "t": "Auspiciousness.",
+    "em": true
+   }
+  ]
+ },
+ "glossary": [
+  {
+   "term": "āmarśa / vimarśa",
+   "definition": [
+    {
+     "t": "Reflective self-touching; the awareness by which consciousness is aware of itself as consciousness. In Sūtra 19, the repeated "
+    },
+    {
+     "t": "āmarśa",
+     "em": true
+    },
+    {
+     "t": " of identity with "
+    },
+    {
+     "t": "cit",
+     "em": true
+    },
+    {
+     "t": " is the operative practice of stabilization."
+    }
+   ]
+  },
+  {
+   "term": "bhūmikā",
+   "definition": [
+    {
+     "t": "“Role,” “stage,” “level.” In Sūtra 8, each philosophical system is a "
+    },
+    {
+     "t": "bhūmikā",
+     "em": true
+    },
+    {
+     "t": " the one Self assumes."
+    }
+   ]
+  },
+  {
+   "term": "cetana",
+   "definition": [
+    {
+     "t": "The experient; consciousness in its aspect as a knowing subject, prior to its contraction into "
+    },
+    {
+     "t": "citta",
+     "em": true
+    },
+    {
+     "t": "."
+    }
+   ]
+  },
+  {
+   "term": "citi",
+   "definition": [
+    {
+     "t": "Consciousness in its active, self-displaying, feminine aspect — the first word of the text and the name for the free ground of all manifestation. Distinguished from "
+    },
+    {
+     "t": "cit",
+     "em": true
+    },
+    {
+     "t": " (bare luminosity) and "
+    },
+    {
+     "t": "saṃvit",
+     "em": true
+    },
+    {
+     "t": " (consciousness as inwardly cognizant)."
+    }
+   ]
+  },
+  {
+   "term": "citta",
+   "definition": [
+    {
+     "t": "The empirical mind; "
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": " descended and contracted to the measure of its objects (Sūtra 5). Not a substance other than consciousness, and therefore reversible into "
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": " (Sūtra 13)."
+    }
+   ]
+  },
+  {
+   "term": "cakreśvaratā",
+   "definition": [
+    {
+     "t": "“Lordship over the wheel.” The fruit named in Sūtra 20: mastery of the "
+    },
+    {
+     "t": "cakra",
+     "em": true
+    },
+    {
+     "t": " of the deities of one’s own consciousness — the cognitive and active powers wielded as one’s retinue rather than suffered as one’s captors."
+    }
+   ]
+  },
+  {
+   "term": "jīvanmukti",
+   "definition": [
+    {
+     "t": "Liberation-in-life; the firm establishment of identity-with-consciousness even while body and world continue to be experienced (Sūtra 16). The tradition’s normative form of release."
+    }
+   ]
+  },
+  {
+   "term": "madhya",
+   "definition": [
+    {
+     "t": "The “center”: at once the central channel of the subtle body, the central instant between two cognitions or breaths, and the pure "
+    },
+    {
+     "t": "saṃvit",
+     "em": true
+    },
+    {
+     "t": " that grounds all the "
+    },
+    {
+     "t": "tattvas",
+     "em": true
+    },
+    {
+     "t": ". Its unfolding ("
+    },
+    {
+     "t": "madhya-vikāsa",
+     "em": true
+    },
+    {
+     "t": ") is the single aim of the means (Sūtras 17–18)."
+    }
+   ]
+  },
+  {
+   "term": "mala",
+   "definition": [
+    {
+     "t": "“Taint.” The threefold self-contraction — "
+    },
+    {
+     "t": "āṇava",
+     "em": true
+    },
+    {
+     "t": " (primal finitude), "
+    },
+    {
+     "t": "māyīya",
+     "em": true
+    },
+    {
+     "t": " (difference), "
+    },
+    {
+     "t": "kārma",
+     "em": true
+    },
+    {
+     "t": " (bound action) — by which the Self veils its own powers (Sūtra 9). Not substantial impurities but modes of "
+    },
+    {
+     "t": "svātantrya",
+     "em": true
+    },
+    {
+     "t": " in self-limitation."
+    }
+   ]
+  },
+  {
+   "term": "māyā-pramātṛ",
+   "definition": [
+    {
+     "t": "The bound cognizer operating under the power of differentiation; made of "
+    },
+    {
+     "t": "citta",
+     "em": true
+    },
+    {
+     "t": " (Sūtra 6)."
+    }
+   ]
+  },
+  {
+   "term": "nitya-udita samādhi",
+   "definition": [
+    {
+     "t": "The “perpetually-arisen” absorption that no longer rises and sets with formal practice but stands as the continuous ground of ordinary life (Sūtra 19). Contrasted with the merely occasional ("
+    },
+    {
+     "t": "kādācitka",
+     "em": true
+    },
+    {
+     "t": ") absorption of the beginner."
+    }
+   ]
+  },
+  {
+   "term": "pañca-kṛtya",
+   "definition": [
+    {
+     "t": "The five great acts — emission, maintenance, reabsorption, concealment, grace — performed by the Lord cosmically and by every subject in every cognition (Sūtras 10–11)."
+    }
+   ]
+  },
+  {
+   "term": "parijñāna / aparijñāna",
+   "definition": [
+    {
+     "t": "Recognition / non-recognition. The single pivot of the text: "
+    },
+    {
+     "t": "aparijñāna",
+     "em": true
+    },
+    {
+     "t": " of one’s five-fold agency is bondage (Sūtra 12); "
+    },
+    {
+     "t": "parijñāna",
+     "em": true
+    },
+    {
+     "t": " is release (Sūtra 13)."
+    }
+   ]
+  },
+  {
+   "term": "paryavasāna",
+   "definition": [
+    {
+     "t": "“Immanent completion.” The tradition’s preferred argumentative mode, licensed by Sūtra 8: one does not refute an opponent but climbs through his position to the standpoint in which it is fulfilled."
+    }
+   ]
+  },
+  {
+   "term": "prakāśa",
+   "definition": [
+    {
+     "t": "Luminous manifestation, the bare being-given of whatever appears; paired with "
+    },
+    {
+     "t": "vimarśa",
+     "em": true
+    },
+    {
+     "t": ". In Sūtra 20, the "
+    },
+    {
+     "t": "prakāśa-ānanda",
+     "em": true
+    },
+    {
+     "t": " is named as the core of the plenary I-ness."
+    }
+   ]
+  },
+  {
+   "term": "pūrṇāhantā",
+   "definition": [
+    {
+     "t": "“Full I-ness.” The unrestricted first-person self-awareness of Śiva, entry into which is the summit of the text (Sūtra 20)."
+    }
+   ]
+  },
+  {
+   "term": "saṃkoca / vikāsa",
+   "definition": [
+    {
+     "t": "Contraction / expansion. The master-pair of the whole text: bondage is "
+    },
+    {
+     "t": "saṃkoca",
+     "em": true
+    },
+    {
+     "t": " (of consciousness into mind, of the Self into the paśu), release is "
+    },
+    {
+     "t": "vikāsa",
+     "em": true
+    },
+    {
+     "t": " (of the center, of awareness back into its amplitude)."
+    }
+   ]
+  },
+  {
+   "term": "svātantrya",
+   "definition": [
+    {
+     "t": "Autonomy, self-dependence — the Lord’s defining freedom, named already in Sūtra 1 ("
+    },
+    {
+     "t": "svatantrā",
+     "em": true
+    },
+    {
+     "t": ") as the very nature of "
+    },
+    {
+     "t": "citi",
+     "em": true
+    },
+    {
+     "t": "."
+    }
+   ]
+  },
+  {
+   "term": "vikalpa / nirvikalpa",
+   "definition": [
+    {
+     "t": "Conceptual construct / the non-conceptual. The dissolution of "
+    },
+    {
+     "t": "vikalpa",
+     "em": true
+    },
+    {
+     "t": " (Sūtra 18) is the first-named means, opening the nirvikalpa ground."
+    }
+   ]
+  }
+ ],
+ "notesOnPrinting": [
+  {
+   "heading": "Notes on this printing",
+   "blocks": [
+    [
+     {
+      "t": "This study printing sets the working translation beside the Sanskrit so that it can be read and argued over in seminar. It precedes external review."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "The Sanskrit",
+   "blocks": [
+    [
+     {
+      "t": "Emendations.",
+      "strong": true
+     },
+     {
+      "t": " Sūtra 8: "
+     },
+     {
+      "t": "sarvadarśanasthitayaḥ",
+      "em": true
+     },
+     {
+      "t": " for the e-text’s "
+     },
+     {
+      "t": "sarvadarśanastitayaḥ",
+      "em": true
+     },
+     {
+      "t": ", as the commentary reads it. Opening verse: "
+     },
+     {
+      "t": "paramārthāvabhāsine",
+      "em": true
+     },
+     {
+      "t": " for "
+     },
+     {
+      "t": "paramarthāvabhāsine",
+      "em": true
+     },
+     {
+      "t": "."
+     }
+    ],
+    [
+     {
+      "t": "Restoration.",
+      "strong": true
+     },
+     {
+      "t": " The e-text line of Sūtra 11 is damaged. It is restored as "
+     },
+     {
+      "t": "ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni",
+      "em": true
+     },
+     {
+      "t": ", from the commentary and the readings recorded with it."
+     }
+    ],
+    [
+     {
+      "t": "Gaps in the transcription.",
+      "strong": true
+     },
+     {
+      "t": " The e-text marks 20 places where text was not transcribed. They fall in: Opening; Sūtra 3 (2); Sūtra 5; Sūtra 7 (4); Sūtra 8; Sūtra 9 (2); Sūtra 10; Sūtra 12 (2); Sūtra 15; Sūtra 16; Sūtra 18; Sūtra 20 (2); Closing verses. Each is printed […]. Where a gap swallowed the opening of a bracketed reading, what survives is printed in the apparatus after […]."
+     }
+    ],
+    [
+     {
+      "t": "Page numbers.",
+      "strong": true
+     },
+     {
+      "t": " The 1911 edition’s pages run 1–54. One page heading in the e-text reads 8 for 26; it is corrected here."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "The English",
+   "blocks": [
+    [
+     {
+      "t": "The renderings of the sūtras in Part One are the editor’s working renderings. Sūtra 4 is rendered more literally than in the working draft (“consists of the whole universe in contracted form”, for "
+     },
+     {
+      "t": "saṃkucitaviśvamayaḥ",
+      "em": true
+     },
+     {
+      "t": "). Sūtra 16 is transliterated as the Sanskrit has it, "
+     },
+     {
+      "t": "cid-aikātmya-pratipatti",
+      "em": true
+     },
+     {
+      "t": ". The translation of Kṣemarāja’s commentary is the July translation, printed as it stands."
+     }
+    ],
+    [
+     {
+      "t": "The editor’s reading of Sūtra 7 explains its numbers in its own way. Kṣemarāja’s commentary, printed directly after it, explains them differently: two forms as light and the appearance of contraction; three as covered by the three "
+     },
+     {
+      "t": "malas",
+      "em": true
+     },
+     {
+      "t": "; four as void, breath, the subtle body, and the body; the seven pentads as the thirty-five "
+     },
+     {
+      "t": "tattvas",
+      "em": true
+     },
+     {
+      "t": ". Both are left standing for discussion."
+     }
+    ]
+   ]
+  }
+ ],
+ "unpublished": [
+  {
+   "heading": "A Turning Inward",
+   "blocks": [
+    [
+     {
+      "t": "to be read before the first sūtra, or omitted"
+     }
+    ],
+    [
+     {
+      "t": "I have looked outward so long that I have taken the outward-looking for myself. I have counted my powers as my limitations, and my limitations as facts about the world. I have performed, in every waking moment, the very acts by which a cosmos is emitted and withdrawn — and I have called them distraction."
+     }
+    ],
+    [
+     {
+      "t": "Let the looking turn. Not toward some inner object, which would be one more outward thing lodged within; but toward the looking itself, which has never once been absent, and which asks for no instrument to find it because it is the finding. The Heart is not a place I must reach. It is the one who has been reaching."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "Closing",
+   "blocks": [
+    [
+     {
+      "t": "Twenty sūtras, and the movement they trace is a single arc: consciousness, autonomous, unfolds a world upon itself (1–4); descends into mind and the many (5–8); veils itself as the bound transmigrant, yet never ceases to perform the five acts (9–12); recognizes itself, and the mind turns back into consciousness (13–16); and, stabilizing that recognition through the unfolding of the center, arrives at the lordship of its own wheel (17–20). The Heart does not carry the reader to a distant summit. It returns the reader to the one who has been reading — who was, in every line, the consciousness the lines describe. As the Catechism said of the whole tradition: the teaching does not point beyond itself; it points the cognizer back to the cognizer."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "A Catena of Primary Loci",
+   "blocks": [
+    [
+     {
+      "t": "Six sūtras marking the central nerves of the Hṛdaya."
+     }
+    ],
+    [
+     {
+      "t": "PH 1.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "citiḥ svatantrā viśva-siddhi-hetuḥ.",
+      "em": true
+     },
+     {
+      "t": " The thesis. Consciousness in its active aspect ("
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": "), and its autonomy ("
+     },
+     {
+      "t": "svatantrā",
+      "em": true
+     },
+     {
+      "t": "), are named in the first two words; the whole system is the unpacking of this."
+     }
+    ],
+    [
+     {
+      "t": "PH 4.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "citi-saṃkocātmā cetano ’pi saṃkucita-viśva-mayaḥ.",
+      "em": true
+     },
+     {
+      "t": " The bridge to the reader. The finite subject "
+     },
+     {
+      "t": "is",
+      "em": true
+     },
+     {
+      "t": " the whole universe in contracted form — the sūtra on which the recognitive (rather than productive) soteriology turns."
+     }
+    ],
+    [
+     {
+      "t": "PH 8.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "tad-bhūmikāḥ sarva-darśana-sthitayaḥ.",
+      "em": true
+     },
+     {
+      "t": " The charter of "
+     },
+     {
+      "t": "paryavasāna",
+      "em": true
+     },
+     {
+      "t": ". Every philosophy is a role the Self plays; none is refuted, each is completed."
+     }
+    ],
+    [
+     {
+      "t": "PH 12.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "tad-aparijñāne … saṃsāritvam.",
+      "em": true
+     },
+     {
+      "t": " The diagnosis. Bondage is non-recognition of one’s own five-fold agency; one is deluded by one’s own powers."
+     }
+    ],
+    [
+     {
+      "t": "PH 13.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "tat-parijñāne cittam eva … citiḥ.",
+      "em": true
+     },
+     {
+      "t": " The cure, exactly inverting the disease of Sūtra 5. The very mind, turned inward, is consciousness again."
+     }
+    ],
+    [
+     {
+      "t": "PH 20.",
+      "strong": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "… nija-saṃvid-devatā-cakra-īśvaratā-prāptir bhavatīti śivam.",
+      "em": true
+     },
+     {
+      "t": " The summit. Lordship over the wheel of one’s own awareness; the text closes on the name Śiva."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "A Practitioner’s Appendix",
+   "blocks": [
+    [
+     {
+      "t": "The means of Sūtra 18"
+     }
+    ],
+    [
+     {
+      "t": "The four named means (with the open “and so forth”) rendered as contemplative instructions rather than doctrine. To be used under a qualified teacher; offered here as a bridge from the philology to the sādhana."
+     }
+    ],
+    [
+     {
+      "t": "Vikalpa-kṣaya — the settling of thought.",
+      "strong": true
+     },
+     {
+      "t": " Do not fight the thoughts; let each construct arise and subside, and rest attention in the interval between one thought and the next. That interval is not blank; it is the nirvikalpa ground in which every "
+     },
+     {
+      "t": "vikalpa",
+      "em": true
+     },
+     {
+      "t": " arises. Widen it by inhabiting it, not by forcing it."
+     }
+    ],
+    [
+     {
+      "t": "Śakti-saṃkoca & śakti-vikāsa — the drawing-in and the flooding-out of energy.",
+      "strong": true
+     },
+     {
+      "t": " In contraction: gently withdraw the outgoing rays of the senses, as a tortoise draws in its limbs, resting the whole of awareness at its source. In expansion: with eyes open, let awareness flood out to fill the entire visual field at once, without settling on any object, so that the seer is as wide as the seen."
+     }
+    ],
+    [
+     {
+      "t": "Vāha-ccheda — the cutting of the current.",
+      "strong": true
+     },
+     {
+      "t": " Attend to the turn of the breath — the still point where the in-breath becomes the out-breath and the out-breath becomes the in. Do not manufacture a retention; simply notice the pause that is already there. In that pause the twin current is momentarily cut, and the center stands open."
+     }
+    ],
+    [
+     {
+      "t": "Ādyanta-koṭi-nibhālana — dwelling on the first and last points.",
+      "strong": true
+     },
+     {
+      "t": " Take any arising — a breath, a sound, a perception, a feeling — and attend closely to the instant of its origin and the instant of its dissolution. The center is most nakedly available at the two "
+     },
+     {
+      "t": "koṭis",
+      "em": true
+     },
+     {
+      "t": ", the birthplace and the death-place of every appearance. To rest there is to rest at the source from which the appearance was emitted and into which it is withdrawn."
+     }
+    ],
+    [
+     {
+      "t": "ādayaḥ — “and so forth.” The catalogue is exemplary, not closed. The Vijñānabhairava expands these into one hundred and twelve dhāraṇās; each is a distinct doorway into the one unfolding of the center."
+     }
+    ]
+   ]
+  },
+  {
+   "heading": "A Map of the Twenty",
+   "blocks": [
+    [
+     {
+      "t": "One row per line: Movement | Sūtras | Turn"
+     }
+    ],
+    [
+     {
+      "t": "I. The Self-Display of Consciousness | 1–4 | "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " is autonomous, unfolds the world upon herself, articulates into subject/object, and is present in the finite self as the whole contracted."
+     }
+    ],
+    [
+     {
+      "t": "II. The Descent into Mind and Māyā | 5–8 | "
+     },
+     {
+      "t": "citi",
+      "em": true
+     },
+     {
+      "t": " descends into "
+     },
+     {
+      "t": "citta",
+      "em": true
+     },
+     {
+      "t": ", constitutes the "
+     },
+     {
+      "t": "māyā",
+      "em": true
+     },
+     {
+      "t": "-experient, and, as one Self, plays the role of every philosophy."
+     }
+    ],
+    [
+     {
+      "t": "III. Bondage & the Five Acts | 9–12 | Veiled by the "
+     },
+     {
+      "t": "malas",
+      "em": true
+     },
+     {
+      "t": ", the Self still performs the five acts; bondage is only the non-recognition of this."
+     }
+    ],
+    [
+     {
+      "t": "IV. Recognition & the Fire | 13–16 | Recognized, the mind turns back into consciousness; its fire, always burning, assimilates the universe; liberation-in-life is the stabilized recognition."
+     }
+    ],
+    [
+     {
+      "t": "V. Center, Means, Lordship | 17–20 | The center is unfolded by concrete means; momentary absorption ripens into the perpetual; the summit is lordship over the wheel of one’s own awareness. "
+     },
+     {
+      "t": "Iti śivam.",
+      "em": true
+     }
+    ]
+   ]
+  }
+ ]
+}
