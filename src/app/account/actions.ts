@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { getAuth } from "../../lib/auth";
+import { absolute } from "../../lib/site";
 
 export interface AuthState { ok: boolean; message: string }
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -53,4 +54,35 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
 export async function signOutAction(): Promise<void> {
   await getAuth()?.signOut();
   redirect("/");
+}
+
+/** Ask for a password reset link. The answer is the same whether or not the address has an account. */
+export async function requestResetAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  const auth = getAuth();
+  if (!auth) return { ok: false, message: "Accounts are not open yet." };
+  const email = String(form.get("email") ?? "").trim();
+  if (!EMAIL.test(email) || email.length > 254) return { ok: false, message: "Please enter a valid email address." };
+  try {
+    const { error } = await auth.requestPasswordReset({ email, redirectTo: absolute("/account/reset") });
+    if (error) console.error("password reset request failed", { status: error.status, message: error.message });
+  } catch (e) {
+    console.error("password reset request threw", e);
+  }
+  return { ok: true, message: "If there is an account for that address, we have sent a link to choose a new password. Check your email, including spam." };
+}
+
+/** Set a new password from the link in the email. */
+export async function resetPasswordAction(_prev: AuthState, form: FormData): Promise<AuthState> {
+  const auth = getAuth();
+  if (!auth) return { ok: false, message: "Accounts are not open yet." };
+  const token = String(form.get("token") ?? "");
+  const password = String(form.get("password") ?? "");
+  if (!token) return { ok: false, message: "This link is not complete. Ask for a new one." };
+  if (password.length < 8 || password.length > 128) return { ok: false, message: "Use a password of 8 to 128 characters." };
+  const { error } = await auth.resetPassword({ newPassword: password, token });
+  if (error) {
+    console.error("password reset failed", { status: error.status, message: error.message });
+    return { ok: false, message: "That link has expired or was already used. Ask for a new one." };
+  }
+  redirect("/account");
 }
