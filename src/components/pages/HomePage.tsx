@@ -80,7 +80,7 @@ export function HomePage() {
             <div className="tier"><p className="eye">Reader</p><p className="tier__price">Free</p><p>Every text, a free account to save your place, the weekly verse</p></div>
             <div className="tier"><p className="eye">Member</p><p className="tier__price">${SITE.prices.memberYear} / year</p><p>or ${SITE.prices.memberMonth} a month. All study materials and the monthly Notebook</p></div>
             <div className="tier"><p className="eye">Reduced rate</p><p className="tier__price">${SITE.prices.reducedMonth} / month</p><p>For students and anyone on a low income. Honour system</p></div>
-            <div className="tier"><p className="eye">Founding member</p><p className="tier__price">${SITE.prices.foundingYear} / year</p><p>Kept for life. First {SITE.foundingPlaces} only</p></div>
+            <div className="tier"><p className="eye">Founding member</p><p className="tier__price">${SITE.prices.foundingYear} / year</p><p>Kept for life. First {SITE.foundingPlaces} only. <Link href="/founding">Reserve a place →</Link></p></div>
           </div>
         </div>
       </section>

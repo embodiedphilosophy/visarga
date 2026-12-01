@@ -5,8 +5,6 @@ export const SITE = {
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
   /** The canonical origin, for permanent links. Unset in preview; links are then relative. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
-  /** Before launch `/` is the founding page; at launch it becomes the home page. */
-  launched: process.env.NEXT_PUBLIC_LAUNCHED === "true",
   launchLabel: "Opening spring 2027",
   foundingPlaces: 200,
   /** The version shown for The Heart of Recognition. */

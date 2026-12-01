@@ -47,7 +47,7 @@ export default async function Join() {
           <div className="plan"><p className="eye">Reader</p><p className="plan__price">Free</p><p>Every text, a free account to save your place and keep notes, and the weekly verse.</p></div>
           <div className="plan"><p className="eye">Member</p><p className="plan__price">${p.memberYear} <span>a year or ${p.memberMonth} a month</span></p><p>All study materials for every text, the monthly Notebook, private notes and exports.</p></div>
           <div className="plan" id="reduced"><p className="eye">Reduced rate</p><p className="plan__price">${p.reducedMonth} <span>a month</span></p><p>Everything members get. For students and anyone on a low income. We don’t ask for proof.</p></div>
-          <div className="plan plan--founding"><p className="eye">Founding member</p><p className="plan__price">${p.foundingYear} <span>a year, kept for life{left === null ? "" : ` · ${left} of ${SITE.foundingPlaces} left`}</span></p><p>Everything members get, at the founding price for as long as you stay.</p></div>
+          <div className="plan plan--founding"><p className="eye">Founding member</p><p className="plan__price">${p.foundingYear} <span>a year, kept for life{left === null ? "" : ` · ${left} of ${SITE.foundingPlaces} left`}</span></p><p>Everything members get, at the founding price for as long as you stay. <Link href="/founding">Reserve a place →</Link></p></div>
           <div className="plan"><p className="eye">Gift</p><p className="plan__price">${p.giftYear}</p><p>One year of membership for someone else. Teachers often buy these for a class.</p></div>
         </div>
         <div className="joinbox">

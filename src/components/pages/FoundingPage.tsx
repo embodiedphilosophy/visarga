@@ -52,7 +52,7 @@ export async function FoundingPage() {
               note="Founding places open soon. Check back shortly."
             />
             <p className="foundcard__fine">We will email you when founding membership opens. Nothing is charged until then.</p>
-            <p className="foundcard__alt"><Link href="/#weekly">Or get the weekly verse, free</Link></p>
+            <p className="foundcard__alt"><Link href="#weekly">Or get the weekly verse, free</Link></p>
           </aside>
         </div>
       </section>
