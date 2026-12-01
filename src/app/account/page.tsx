@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SiteHeader } from "../../components/SiteHeader";
-import { SiteFooter } from "../../components/SiteFooter";
 import { AuthForms } from "../../components/AuthForms";
 import { authConfigured } from "../../lib/auth";
 import { membershipFor } from "../../lib/membership";
@@ -16,8 +14,7 @@ export default async function AccountPage() {
   const row = viewer ? await membershipFor(viewer.email) : null;
   return (
     <>
-      <SiteHeader />
-      <main className="wrap page">
+      <div className="wrap page">
         <p className="eye">Account</p>
         {!authConfigured() ? (
           <>
@@ -38,8 +35,7 @@ export default async function AccountPage() {
         ) : (
           <AuthForms />
         )}
-      </main>
-      <SiteFooter />
+      </div>
     </>
   );
 }
