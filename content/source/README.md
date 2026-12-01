@@ -132,3 +132,15 @@ with Devanāgarī, IAST and translation, plus notes and quoted verses, and the c
 says the Sanskrit is checked against the scan of KSTS 42 (Srinagar, 1925), with the Muktabodha e-text M00163
 as a working base (CC BY-NC 4.0, **not cleared for commercial use**). Importer: `src/import/nirnaya.ts`;
 `npx tsx scripts/parse-nirnaya.ts` regenerates `content/generated/nirnaya.json`.
+
+## siddhitrayi-visarga-edition.md — Utpaladeva's Siddhitrayī, Visarga translation
+
+The editor's own document, "Utpaladeva's Siddhitrayī — Translation", exported from the shared Claude Docs page
+as Markdown (two pages of the connector's output joined by block id; about 225,000 characters, 554 blocks).
+It translates the Ajaḍapramātṛsiddhi (27 kārikās with the modern vṛtti of Harabhaṭṭa Śāstrī), the
+Īśvarasiddhi (56 kārikās with Utpaladeva's own prose, from a damaged manuscript, gaps shown as […]) and the
+Sambandhasiddhi (prose first, then summary kārikās and colophon), in six instalments, after KSTS no. 34 (ed.
+Madhusūdan Kaul Shāstrī, Srinagar, 1921; each of the three texts restarts its page numbers at 1). Each unit has
+Devanāgarī, IAST and translation, with notes. **Not yet imported.** In the document as exported, the vṛtti of
+Ajaḍapramātṛsiddhi kārikās 10–25 sits after the closing "Status" section, out of order; the importer will
+have to place it by its headings.
