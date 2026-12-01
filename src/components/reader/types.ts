@@ -44,6 +44,10 @@ export interface Neighbour { key: string; label: string }
 
 export interface Meta {
   slug: string;
+  /** Where this text's pages live. Defaults to /t/<slug>; a draft preview lives elsewhere. */
+  base?: string;
+  /** A draft, shown to editors only. */
+  draft?: boolean;
   title: string;
   /** Singular, capitalised: "Sūtra", "Kārikā", "Gāthā", "Section". */
   unit: string;

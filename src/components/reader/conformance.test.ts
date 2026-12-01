@@ -73,3 +73,35 @@ describe("every live text meets the standard layout", () => {
     });
   }
 });
+
+describe("a text published from an upload meets the standard layout too", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { parseStandard } = await import("../../import/standard");
+  const { stdKeys, stdMeta, stdPage } = await import("./standard");
+  const std = parseStandard(readFileSync("content/source/manuscript.md", "utf8"));
+  const meta = stdMeta("an-upload", std, "v0.1");
+  const keys = stdKeys(std);
+
+  it("builds every page, with the standard keys and citation", () => {
+    expect(keys.length).toBeGreaterThan(20);
+    for (const k of keys) {
+      expect(k, k).toMatch(/^(?:(?:front|back)\/[a-z0-9-]+|\d+)$/);
+      const p = stdPage("an-upload", std, meta, k);
+      expect(p, k).not.toBeNull();
+      expect(p!.citation, k).toMatch(/^The Visarga editors, trans\., /);
+    }
+  });
+  it("lists every page in the contents once, and never publishes the title or copyright page", () => {
+    const inToc = [...meta.toc.front, ...meta.toc.groups.flatMap((g) => g.items), ...meta.toc.back].map((i) => i.key);
+    expect(inToc.sort()).toEqual([...keys].sort());
+    expect(keys.some((k) => /title-page|copyright-page/.test(k))).toBe(false);
+  });
+  it("fills each sūtra's slots as the layout asks", () => {
+    const p = stdPage("an-upload", std, meta, "1")!;
+    if (p.kind !== "segment") throw new Error("segment expected");
+    expect(p.source.devanagari[0]).toMatch(/[ऀ-ॿ]/);
+    expect(p.translation).not.toBeNull();
+    expect(p.firstInDivision).toBe(true);
+    expect(p.division?.title).toBeTruthy();
+  });
+});

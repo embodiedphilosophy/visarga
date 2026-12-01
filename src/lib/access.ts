@@ -18,6 +18,8 @@ export interface Viewer {
   id: string;
   email: string;
   isMember: boolean;
+  /** Editors are the emails granted by hand in MEMBER_EMAILS. They see the Desk. */
+  isEditor: boolean;
 }
 
 /** The signed-in person, or null for anyone anonymous (and for everyone until sign-in is configured). */
@@ -31,7 +33,8 @@ export async function currentViewer(): Promise<Viewer | null> {
     const user = data?.user;
     if (!user?.email) return null;
     const row = await membershipFor(user.email);
-    return { id: user.id, email: user.email, isMember: isMemberEmail(user.email, grantedEmails(), row) };
+    const granted = grantedEmails();
+    return { id: user.id, email: user.email, isMember: isMemberEmail(user.email, granted, row), isEditor: granted.includes(user.email.trim().toLowerCase()) };
   } catch {
     return null;
   }

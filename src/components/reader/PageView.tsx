@@ -11,14 +11,14 @@ import { Tabs, type TabSpec } from "./Tabs";
 import { ContentsSheet, FacingToggle } from "./Chrome";
 import { SavePlace } from "../SavePlace";
 import { neighbours } from "./models";
-import type { DivisionHead, MatterModel, PageModel, SegmentModel, Toc } from "./types";
+import type { DivisionHead, MatterModel, Meta, PageModel, SegmentModel, Toc } from "./types";
 
-const href = (slug: string, key: string) => `/t/${slug}/${key}`;
+const href = (m: { slug: string; base?: string }, key: string) => `${m.base ?? `/t/${m.slug}`}/${key}`;
 
-function Contents({ slug, toc, current }: { slug: string; toc: Toc; current: string }) {
+function Contents({ m, toc, current }: { m: Meta; toc: Toc; current: string }) {
   const row = (i: { key: string; label: string; n?: string }) => (
     <li key={i.key} className={current === i.key ? "is-current" : ""}>
-      <span className="toc__n">{i.n ?? "—"}</span><Link href={href(slug, i.key)}>{i.label}</Link>
+      <span className="toc__n">{i.n ?? "—"}</span><Link href={href(m, i.key)}>{i.label}</Link>
     </li>
   );
   return (
@@ -60,7 +60,7 @@ function Sidebar({ page, open }: { page: PageModel; open: boolean }) {
   const m = page.meta;
   return (
     <aside className="reader__side">
-      <div className="side-contents"><Contents slug={m.slug} toc={m.toc} current={page.key} /></div>
+      <div className="side-contents"><Contents m={m} toc={m.toc} current={page.key} /></div>
       <CiteBox page={page} />
       <aside className="sources">
         <p className="sources__h">Sources and licences</p>
@@ -82,12 +82,12 @@ function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
   return (
     <div className="reader__bar locbar">
       <span className="locbar__nav">
-        {nb.prev ? <Link href={href(m.slug, nb.prev.key)}>‹ {nb.prev.label}</Link> : <span className="muted">‹</span>}
+        {nb.prev ? <Link href={href(m, nb.prev.key)}>‹ {nb.prev.label}</Link> : <span className="muted">‹</span>}
         <strong>{m.position(page.key)}</strong>
-        {nb.next ? <Link href={href(m.slug, nb.next.key)}>{nb.next.label} ›</Link> : <span className="muted">end ›</span>}
+        {nb.next ? <Link href={href(m, nb.next.key)}>{nb.next.label} ›</Link> : <span className="muted">end ›</span>}
       </span>
       <span className="locbar__tools">
-        <ContentsSheet><Contents slug={m.slug} toc={m.toc} current={page.key} /></ContentsSheet>
+        <ContentsSheet><Contents m={m} toc={m.toc} current={page.key} /></ContentsSheet>
         <span className="locbar__meta">{m.version} · working draft</span>
         <a href="#cite">cite</a>
         <SavePlace slug={m.slug} pageKey={page.key} />
@@ -101,8 +101,8 @@ function PhoneBar({ page }: { page: PageModel }) {
   const nb = neighbours(page.meta, page.key);
   return (
     <nav className="phonebar" aria-label="Previous and next">
-      {nb.prev ? <Link href={href(page.meta.slug, nb.prev.key)}>‹ {nb.prev.label}</Link> : <span />}
-      {nb.next ? <Link href={href(page.meta.slug, nb.next.key)}>{nb.next.label} ›</Link> : <span />}
+      {nb.prev ? <Link href={href(page.meta, nb.prev.key)}>‹ {nb.prev.label}</Link> : <span />}
+      {nb.next ? <Link href={href(page.meta, nb.next.key)}>{nb.next.label} ›</Link> : <span />}
     </nav>
   );
 }

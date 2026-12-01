@@ -305,3 +305,27 @@ export const readingProgress = pgTable(
   },
   (t) => [uniqueIndex("reading_progress_unique").on(t.userId, t.textSlug)],
 );
+
+/** A manuscript an editor has uploaded, with the report of what the importer found. */
+export const textDrafts = pgTable("text_drafts", {
+  id: serial("id").primaryKey(),
+  textSlug: text("text_slug").notNull(),
+  title: text("title").notNull(),
+  unit: text("unit").notNull(),
+  markdown: text("markdown").notNull(),
+  report: jsonb("report").notNull(),
+  createdBy: text("created_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A text published from an upload: its parsed form and version. The standard reader serves it at /t/<slug>. */
+export const publishedTexts = pgTable("published_texts", {
+  textSlug: text("text_slug").primaryKey(),
+  title: text("title").notNull(),
+  unit: text("unit").notNull(),
+  version: text("version").notNull(),
+  std: jsonb("std").notNull(),
+  draftId: integer("draft_id"),
+  publishedBy: text("published_by").notNull(),
+  publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+});

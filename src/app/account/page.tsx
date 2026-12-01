@@ -42,6 +42,7 @@ export default async function AccountPage() {
               </section>
             )}
             <p className="joinband__actions">
+              {viewer.isEditor && <Link href="/desk" className="btn btn-outline">Desk</Link>}
               {!viewer.isMember && <Link href="/join" className="btn btn-gold">Join · see plans</Link>}
               <form action={signOutAction}><button className="btn btn-outline">Sign out</button></form>
             </p>

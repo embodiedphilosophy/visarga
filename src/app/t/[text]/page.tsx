@@ -4,8 +4,12 @@ import { notFound } from "next/navigation";
 import { PUBLISHED, READER, allTexts, collections, textBySlug } from "../../../lib/corpus";
 import { Cover } from "../../../components/Cover";
 import { StatusTag, DoorTag } from "../../../components/Tags";
+import { getPublished } from "../../../lib/drafts";
+import { stdKeys } from "../../../components/reader/standard";
 
 export const dynamicParams = false;
+/** Texts published from an upload appear within a minute, with no new build. */
+export const revalidate = 60;
 export const generateStaticParams = () => allTexts().map((t) => ({ text: t.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ text: string }> }): Promise<Metadata> {
@@ -17,7 +21,9 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
   const t = textBySlug((await params).text);
   if (!t) notFound();
   const c = collections().find((x) => x.number === t.collectionNumber)!;
-  const version = PUBLISHED[t.slug];
+  const fromDb = PUBLISHED[t.slug] ? null : await getPublished(t.slug);
+  const version = PUBLISHED[t.slug] ?? fromDb?.version;
+  const dbKeys = fromDb ? stdKeys(fromDb.std) : [];
   const root = t.commentaryOn ? textBySlug(t.commentaryOn) : null;
 
   return (
@@ -40,7 +46,7 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
           {t.englishTitle && <p className="text-head__iast">{t.titleIast}</p>}
           <p className="lead">{t.description}</p>
           <p className="tags">
-            <StatusTag t={t} />
+            {fromDb ? <span className="tag tag-open">Live · {fromDb.version}</span> : <StatusTag t={t} />}
             <DoorTag t={t} />
           </p>
           {t.approxUnits && <p className="meta">{t.approxUnits}</p>}
@@ -51,15 +57,28 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
           )}
           {version ? (
             <p className="hero__actions">
-              <Link href={`/t/${t.slug}/${READER[t.slug].first}`} className="btn btn-indigo">{READER[t.slug].label}</Link>
-              {READER[t.slug].front && <Link href={`/t/${t.slug}/${READER[t.slug].front!.slug}`} className="btn btn-outline">{READER[t.slug].front!.label}</Link>}
+              {fromDb ? (
+                <>
+                  <Link href={`/t/${t.slug}/${fromDb.std.units[0]?.n ?? dbKeys[0]}`} className="btn btn-indigo">Start reading · {fromDb.unit.toLowerCase()} {fromDb.std.units[0]?.n}</Link>
+                  {dbKeys.find((k) => k.startsWith("front/")) && <Link href={`/t/${t.slug}/${dbKeys.find((k) => k.startsWith("front/"))}`} className="btn btn-outline">Front matter</Link>}
+                </>
+              ) : (
+                <>
+                  <Link href={`/t/${t.slug}/${READER[t.slug].first}`} className="btn btn-indigo">{READER[t.slug].label}</Link>
+                  {READER[t.slug].front && <Link href={`/t/${t.slug}/${READER[t.slug].front!.slug}`} className="btn btn-outline">{READER[t.slug].front!.label}</Link>}
+                </>
+              )}
             </p>
           ) : (
             <p className="notice">This text is planned. It has a page so you can see where it sits, but its translation has not begun.</p>
           )}
           {version ? (
             <p className="meta">
-              {t.slug === "pratyabhijnahrdaya"
+              {fromDb
+                ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "spandasamdoha"
+                ? "Sanskrit: Muktabodha e-text M00084 after KSTS vol. 16 (1917), CC BY-NC 4.0, collated against the print · Translation and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "pratyabhijnahrdaya"
                 ? "Sanskrit: Muktabodha e-text M00350 after KSTS vol. 3 (1911), CC BY-NC 4.0 · Translation and commentary: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "spandanirnaya"
                 ? "Sanskrit: Muktabodha e-text M00163 after KSTS 42 (1925), CC BY-NC 4.0 · A Visarga translation is in preparation"

@@ -101,3 +101,12 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Emphasis inside the IAST.** Three IAST blocks (¶8, ¶37, ¶38) carried stray bold markers in the document. The importer drops unpaired or empty markers and keeps one real bold word (¶37, *pra*).
 - **Notes with quoted verses** are shown under the paragraph at full width; short notes sit in the margin.
 - **Not imported:** the editor's own variant apparatus and footnotes (the document says they are left out on purpose).
+
+## Upload tool (Desk)
+
+- **Who is an editor:** the emails listed in `MEMBER_EMAILS`. There is no separate editor role yet.
+- **Markdown only.** Word and PDF files are not accepted; a manuscript must follow the standard layout (template in `public/templates`). The check reports every departure by line.
+- **A published upload is read from the database**, so it appears within a minute with no new build. It does not yet appear on the shelf lists, in the API, in search, in `/llms.txt` or in the MCP server, and has no Sanskrit commentary tab or variant readings.
+- **Devanāgarī** for an uploaded text is generated from the translator's transliteration and marked unproofed.
+- **Title and copyright pages** are never published as pages, because they name the editors; other front and back matter is, so check it before publishing.
+- **Publishing again replaces the previous version**; versions are not yet kept as an immutable history for uploads.

@@ -36,6 +36,13 @@
       "when": 1796147212670,
       "tag": "0004_reading_progress",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796147386409,
+      "tag": "0005_text_drafts",
+      "breakpoints": true
     }
   ]
 }
