@@ -22,7 +22,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
     <>
       <section className="collection-head cloth on-indigo" style={{ background: c.cloth }}>
         <div className="wrap">
-          <p className="eye eye-on-indigo"><Link href="/shelf" className="crumb">The shelf</Link> · Collection {String(c.number).padStart(2, "0")}</p>
+          <p className="eye eye-on-indigo"><Link href="/shelf" className="crumb">Texts</Link> · Collection {String(c.number).padStart(2, "0")}</p>
           <h1 className="h1 collection-head__title">{c.title}</h1>
           <p className="lead collection-head__lead">{c.description}</p>
           <p className="collection-head__meta">{texts.length} texts</p>

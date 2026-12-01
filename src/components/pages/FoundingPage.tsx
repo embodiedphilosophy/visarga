@@ -69,7 +69,7 @@ export async function FoundingPage() {
             {previews.map((s) => (
               <article key={s.n} className="preview">
                 <p className="eye preview__eye">Sūtra {s.n}</p>
-                <p className="preview__deva" lang="sa">{s.devanagari.replace(/\s*॥.*$/, "")}</p>
+                <p className="preview__deva" lang="sa">{s.devanagari.replace(/[\s\u00A0]*॥.*$/, "")}</p>
                 <p className="preview__en"><Rich p={s.rendering} /></p>
               </article>
             ))}

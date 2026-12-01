@@ -70,12 +70,12 @@ export default async function SegmentPage({ params }: Props) {
           <article className="reader__main">
             <p className="eye">Pratyabhijñāhṛdaya · opening verses</p>
             <h1 className="sr-only">Opening verses</h1>
-            <p className="sutra-deva" lang="sa">{o.invocation.devanagari}</p>
-            <p className="iast iast--lg" lang="sa-Latn">{o.invocation.iast}</p>
+            <p className="sutra-deva sutra-deva--verse" lang="sa">{o.invocation.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+            <p className="iast iast--lg" lang="sa-Latn">{o.invocation.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
             <p className="rendering"><Rich p={o.invocation.translation} /></p>
             <hr />
-            <p className="sutra-deva" lang="sa">{o.verse2.devanagari}</p>
-            <p className="iast iast--lg" lang="sa-Latn">{o.verse2.iast}</p>
+            <p className="sutra-deva sutra-deva--verse" lang="sa">{o.verse2.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+            <p className="iast iast--lg" lang="sa-Latn">{o.verse2.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
             <p className="rendering">{o.verse2.english.map((l, i) => <span key={i} className="verse__line"><Rich p={l} /></span>)}</p>
             <hr />
             <p className="eye">The author introduces his purpose</p>

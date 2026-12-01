@@ -59,6 +59,7 @@ const clean = (s: string) =>
   s
     .replace(/\s*\|?\s*(iti\s+)?(samastaḥ\s+|paryāyopetaḥ\s+)?pāṭhaḥ\s*\|?\s*$/u, "")
     .replace(/\s*\|\s*$/, "")
+    .replace(/\s+iti$/u, "")
     .trim();
 
 function lemmaBefore(text: string, anchor: number): string {
@@ -93,7 +94,8 @@ const saSeg = (key: string) => sanskrit().segments.find((s) => s.key === key);
 function build(s: Sutra): SutraView {
   const seg = saSeg(`ph.${s.n}`);
   const text = seg?.verse?.text ?? "";
-  const sutraLine = `${toDevanagari(text)} ॥ ${deva(s.n)} ॥`;
+  // Non-breaking spaces keep the verse number together on one line.
+  const sutraLine = `${toDevanagari(text)}\u00A0॥\u00A0${deva(s.n)}\u00A0॥`;
   const sutraVariants = variantsOf(seg?.verse);
   return {
     n: s.n,
@@ -117,10 +119,17 @@ export const movements = () => english().movements;
 export const glossary = () => english().glossary;
 
 export interface OpeningView {
-  invocation: { devanagari: string; iast: string; translation: Para };
-  verse2: { devanagari: string; iast: string; english: Para[] };
+  /** Each verse as lines (pādas), Devanāgarī and IAST. */
+  invocation: { devanagari: string[]; iast: string[]; translation: Para };
+  verse2: { devanagari: string[]; iast: string[]; english: Para[] };
   intro: { devanagari: string; english: Para };
   lead: Para;
+}
+
+/** Split a Devanāgarī verse at its single danda, keeping the danda on the line it ends. */
+export function pada(s: string): string[] {
+  const parts = s.split(/\s+।\s+/);
+  return parts.map((l, i) => (i < parts.length - 1 ? `${l} ।` : l));
 }
 
 export function opening(): OpeningView {
@@ -129,8 +138,8 @@ export function opening(): OpeningView {
   const v2 = saSeg("ph.mangala.2")!.verse!.text;
   const intro = saSeg("ph.intro")!.verse!.text;
   return {
-    invocation: { devanagari: `${toDevanagari(v1)} ॥ १ ॥`, iast: m.invocation.transliteration, translation: m.invocation.translation },
-    verse2: { devanagari: `${toDevanagari(v2)} ॥ २ ॥`, iast: m.opening.verse2.sanskrit.join(" / "), english: m.opening.verse2.english },
+    invocation: { devanagari: pada(`${toDevanagari(v1)}\u00A0॥\u00A0१\u00A0॥`), iast: m.invocation.transliteration.split(" / "), translation: m.invocation.translation },
+    verse2: { devanagari: pada(`${toDevanagari(v2)}\u00A0॥\u00A0२\u00A0॥`), iast: m.opening.verse2.sanskrit, english: m.opening.verse2.english },
     intro: { devanagari: toDevanagari(intro), english: m.opening.intro },
     lead: m.opening.lead,
   };

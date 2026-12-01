@@ -67,7 +67,7 @@ export function HomePage() {
 
       <section id="weekly" className="wrap section weekly">
         <p className="eye">This week’s verse</p>
-        <p className="preview__deva big" lang="sa">{s2.devanagari.replace(/\s*॥.*$/, "")}</p>
+        <p className="preview__deva big" lang="sa">{s2.devanagari.replace(/[\s\u00A0]*॥.*$/, "")}</p>
         <p className="layers__en"><Rich p={s2.rendering} /></p>
         <p className="meta">One verse a week, with a short note, in your inbox. Free.</p>
         <WaitlistForm list="weekly-verse" button="Send me the weekly verse" open={open} note="The weekly verse opens soon." />

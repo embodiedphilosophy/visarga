@@ -23,7 +23,7 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
   return (
     <>
       <nav className="crumbs wrap" aria-label="Breadcrumb">
-        <Link href="/shelf">The shelf</Link> / <Link href={`/shelf/${c.slug}`}>{c.short}</Link> / <span>{t.englishTitle ?? t.titleIast}</span>
+        <Link href="/shelf">Texts</Link> / <Link href={`/shelf/${c.slug}`}>{c.short}</Link> / <span>{t.englishTitle ?? t.titleIast}</span>
       </nav>
       <section className="wrap text-head">
         <div className="text-head__cover">
