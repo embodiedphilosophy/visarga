@@ -56,3 +56,25 @@ The importer's output is `content/generated/mahartha.json`.
 
 "2015.485265.Mahartha-Manjari.pdf", 148 pages, 600 dpi bitonal scan of KSTS vol. 11. It has no text layer.
 It contains the Prakrit originals of the gāthās, which the e-text does not.
+
+## rasa-sutra-abhinavabharati.pdf / .txt — The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī
+
+The general editor's working translation, November 2026, of the rasa-sūtra section of Nāṭyaśāstra 6 with
+Abhinavagupta's Abhinavabhāratī (pp. 620–680 of the printed edition; the commentary on vv. 32–33,
+pp. 681–686, is in preparation). Sanskrit (Devanāgarī and IAST), English translation, notes and an
+introduction by Jacob Kyle. Supplied as a PDF printed from a web page; the `.txt` is its text layer
+(`pdftotext -layout`). The importer is `src/import/rasa.ts`; its output is `content/generated/rasa.json`.
+
+The Sanskrit follows the printed text of "Nāṭyaśāstra of Bharata with the Abhinavabhāratī of
+Abhinavagupta and the modern commentaries Madhusūdanī and Bālakrīḍā" (cited by the translator as the
+"MS ed."). Its publisher, editor and year are not recorded in the translation; the rights in that
+edition are not confirmed. The general editor has instructed that the Sanskrit in his translation be used.
+
+The Devanāgarī in the PDF has spaces inside words. The importer repairs it only where it agrees letter for
+letter with the transliteration beside it (56 of 60 sections and both Bharata blocks), and changes spaces
+only.
+
+## Reference scan (not stored in the repo)
+
+"Abhinavabharati 6 – Sanskrit Only.pdf", 196 pages, an image-only scan of the printed edition (no text
+layer). Printed page *n* is PDF page *n* − 586.

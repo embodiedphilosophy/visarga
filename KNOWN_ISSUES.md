@@ -43,6 +43,24 @@ Things the importer or build noticed and did **not** silently settle. Each needs
    by page of the 1919 edition.
 7. **Licence:** CC BY-NC 4.0, not cleared for commercial use, the same condition as M00350.
 
+## Rasa-sūtra with the Abhinavabhāratī
+
+1. **Rights in the Sanskrit.** The Sanskrit follows a modern edition with two Hindi commentaries
+   (the "MS ed."), whose publisher, editor and year are not recorded in the translation. It is probably
+   still in copyright. It is imported because you decided to use it; please confirm that you may
+   publish it, and tell me the edition's details for the source record.
+2. **Four sections' Devanāgarī could not be checked** against the transliteration (§8, §10, §33, §53) and
+   is left exactly as extracted. §33 and §53 are Prakrit, where the transliteration spells a vowel
+   sequence differently from the Devanāgarī. Please proof these four.
+3. **The Devanāgarī spacing was repaired in 56 sections** (368 spaces changed, no letters changed). Where
+   the original joins a word-final consonant to the next vowel or leaves them apart, the original is kept.
+4. **Scope.** The translation stops before the commentary on Bharata's verses 32–33 (pp. 681–686), which
+   is in preparation. The text page should say so.
+5. **Which corpus row.** I have attached it to *Abhinavabhāratī* (collection 5). It also contains
+   Bharata's own prose, so say if it should sit under *Nāṭyaśāstra* instead, or as its own text.
+6. **One paragraph-count mismatch** (§48): the Devanāgarī is one paragraph where the transliteration has
+   two, so its Devanāgarī is kept as one paragraph.
+
 ## Edition and licensing
 
 7. The manuscript's "About this edition" says "This is Edition 1.0 of the text"; Visarga imports it
