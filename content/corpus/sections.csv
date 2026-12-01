@@ -1,0 +1,22 @@
+collection_number,slug,title,sort
+1,pratyabhijna-core,Pratyabhijñā philosophy,1
+2,nyaya,Nyāya,1
+2,vaisesika,Vaiśeṣika,2
+2,mimamsa,Mīmāṃsā,3
+2,vyakarana,Vyākaraṇa,4
+2,vedanta,Vedānta,5
+2,buddhist,Buddhist,6
+2,jaina,Jaina,7
+2,carvaka-surveys,Cārvāka & surveys,8
+3,agamas,Āgamas,1
+3,sivasutra-spanda,Śivasūtra & Spanda,2
+3,abhinavagupta,Abhinavagupta,3
+3,ksemaraja-krama,Kṣemarāja & Krama,4
+3,srividya,Śrīvidyā,5
+3,saiva-siddhanta,Śaiva Siddhānta,6
+4,samkhya,Sāṃkhya,1
+4,yoga,Yoga,2
+4,yoga-other-traditions,Yoga in other traditions,3
+5,alankarasastra,Alaṅkāraśāstra,1
+5,dharma-authority,Dharma & authority,2
+5,kashmiri-setting,Kashmiri setting,3
