@@ -42,6 +42,8 @@ export interface Segment {
   key: string;
   kind: "opening" | "mangala" | "intro" | "root" | "colophon";
   n?: number;
+  /** For texts divided into sections (the Nirṇaya's niḥṣyandas): the section, 1-based. */
+  section?: number;
   /** Sentence introducing the sūtra (avataraṇikā), where there is one. */
   introduction?: Block;
   /** The sūtra or verse itself, without its printed number (see `n`). */
@@ -116,11 +118,11 @@ export const CORRECTIONS: Correction[] = [
   },
 ];
 
-interface ScanOptions {
+export interface ScanOptions {
   sutra: boolean;
 }
 
-function scan(rawIn: string, opts: ScanOptions): Block {
+export function scan(rawIn: string, opts: ScanOptions): Block {
   // Line-break hyphens: a hyphen that touches a word and ends the line (optionally with a
   // bracketed reading before the line break) joins the two halves of the word.
   let raw = rawIn.replace(/(?<=[^\s#])-[ \t]*(\[[^\]]*\])?[ \t]*\n/g, (_m, br: string | undefined) => br ?? "");

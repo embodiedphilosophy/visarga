@@ -75,3 +75,12 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 10. 166 of 177 texts have no tier and 176 have no door level. Their public status stays blank until
    you set them. The sheet's `suggestions` tab (waves 2 and 3) has not been applied.
 11. 121 texts have source edition "[to be confirmed by Jake]". Shown as placeholders.
+
+## Spandakārikā with the Nirṇaya (M00163)
+
+- **Misnumbered closer.** In the source, the commentary on kārikā 3.16 ends with a printed "|| 17 ||". The importer treats it as the end of 3.16's commentary; the real 3.17 follows and has no commentary ("asya ślokasya ṭīkā na labdhā", kept as a note).
+- **Verses printed together.** Twelve kārikās are printed in runs with one commentary after the last (1.6–7, 1.12–13, 1.14–16, 1.23–25, 2.1–2, 2.3–4, 2.6–7, 3.1–2, 3.4–5). The earlier verse in each run has an empty commentary on purpose.
+- **Damaged line.** The commentary on 3.8 opens with a run of asterisks (`************* * * mnā ?`) where the e-text could not be read. Kept as printed; check against the 1925 scan.
+- **Gaps.** 22 `##-` gaps are marked […]. They can be filled from the scan (KSTS 42, held outside the repo).
+- **Closing niḥṣyanda.** The fourth niḥṣyanda (two verses with commentary, then six concluding verses) is kept as one block (`sp.4`) and is not yet split.
+- **Rights.** The Sanskrit is the Muktabodha e-text, CC BY-NC 4.0, not cleared for commercial use. The 1925 scan also carries Shastri's English translation, which Visarga is not using; the Visarga translation is to be new.
