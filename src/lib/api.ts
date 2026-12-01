@@ -1,0 +1,225 @@
+/**
+ * The public read-only API. It returns what is open to everyone: Sanskrit, translation, commentary and
+ * variant readings, with their licences. The members' layer (editorial reading, word by word) is never
+ * included, so an agent sees exactly what an anonymous reader sees.
+ */
+import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
+import { HEART, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
+import { SITE, absolute } from "./site";
+import { isVerse, plain, type Block } from "../import/manuscript";
+
+export const LICENCES = {
+  translation: { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/", credit: "The Visarga editors" },
+  sanskrit: () => {
+    const s = sanskritSource();
+    return {
+      name: s.licence,
+      url: s.licenceUrl,
+      source: "Muktabodha Digital Library e-text M00350 (revision 0, 26 June 2016), from the Kashmir Series of Texts and Studies vol. 3, ed. J. C. Chatterji (Srinagar, 1911)",
+      commercialUse: "Not cleared. Do not use the Sanskrit in anything sold without permission from the Muktabodha Indological Research Institute.",
+      devanagari: "Generated from the e-text's transliteration and not yet proofed.",
+    };
+  },
+};
+
+const paras = (bs: Block[]) => bs.map((b) => (isVerse(b) ? b.verse.map(plain).join("\n") : plain(b)));
+
+export function textSummary(t: TextRow) {
+  const col = collections().find((c) => c.number === t.collectionNumber)!;
+  const live = !!PUBLISHED[t.slug];
+  return {
+    slug: t.slug,
+    title: t.englishTitle ?? t.titleIast,
+    titleIast: t.titleIast,
+    titleDevanagari: t.devanagariTitle,
+    author: t.author,
+    date: t.dateText,
+    place: t.place,
+    collection: { number: col.number, slug: col.slug, title: col.title },
+    status: statusOf(t)?.label ?? null,
+    version: PUBLISHED[t.slug] ?? null,
+    hasContent: live,
+    description: t.description,
+    url: absolute(`/t/${t.slug}`),
+    api: absolute(`/api/v1/texts/${t.slug}`),
+  };
+}
+
+export const listTexts = () => allTexts().map(textSummary);
+
+export function segmentList() {
+  return [
+    { key: "opening", title: "Opening verses", url: absolute(`/t/${HEART}/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/opening`) },
+    ...sutras().map((s) => ({
+      key: String(s.n),
+      segmentKey: s.key,
+      title: `Sūtra ${s.n}`,
+      rendering: plain(s.rendering),
+      url: absolute(`/t/${HEART}/${s.n}`),
+      api: absolute(`/api/v1/texts/${HEART}/segments/${s.n}`),
+    })),
+  ];
+}
+
+export function textDoc(slug: string) {
+  const t = textBySlug(slug);
+  if (!t) return null;
+  const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
+  if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
+  return {
+    ...base,
+    licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
+    movements: undefined,
+    segments: segmentList(),
+  };
+}
+
+export const citation = (s: SutraView) =>
+  `The Visarga editors, trans., The Heart of Recognition, ${SITE.version}, sūtra ${s.n}. Visarga, 2026. ${absolute(`/t/${HEART}/${s.n}`)}`;
+
+export function sutraDoc(n: number) {
+  const s = sutra(n);
+  if (!s) return null;
+  return {
+    text: HEART,
+    segment: s.key,
+    number: s.n,
+    version: SITE.version,
+    status: "working draft",
+    url: absolute(`/t/${HEART}/${s.n}`),
+    citation: citation(s),
+    sanskrit: {
+      devanagari: s.devanagari.replace(/ /g, " "),
+      devanagariStatus: "unproofed",
+      iastDivided: s.iast,
+      printedPages: s.pages ? { from: s.pages[0], to: s.pages[1], edition: "KSTS vol. 3 (1911)" } : null,
+    },
+    translation: plain(s.rendering),
+    commentary: { language: "en", paragraphs: paras(s.commentary), parallels: plain(s.loci) },
+    commentarySanskrit: s.commentarySanskrit
+      ? { text: s.commentarySanskrit, note: "One block, not yet aligned with the English. Gaps in the transcription are marked […]." }
+      : null,
+    variantReadings: s.variants.map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla })),
+    siglaKey: "k, kh, g, ṅ: the manuscripts collated in the 1911 KSTS edition",
+    members: { editorialReading: "members only", wordByWord: "members only", renderingReasons: "members only" },
+    licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
+    navigation: {
+      previous: n > 1 ? absolute(`/api/v1/texts/${HEART}/segments/${n - 1}`) : absolute(`/api/v1/texts/${HEART}/segments/opening`),
+      next: n < 20 ? absolute(`/api/v1/texts/${HEART}/segments/${n + 1}`) : null,
+    },
+  };
+}
+
+export function openingDoc() {
+  const o = opening();
+  return {
+    text: HEART,
+    segment: "opening",
+    version: SITE.version,
+    url: absolute(`/t/${HEART}/opening`),
+    verses: [
+      { key: "ph.mangala.1", devanagari: o.invocation.devanagari.join(" ").replace(/ /g, " "), iastDivided: o.invocation.iast.join(" / "), translation: plain(o.invocation.translation) },
+      { key: "ph.mangala.2", devanagari: o.verse2.devanagari.join(" ").replace(/ /g, " "), iastDivided: o.verse2.iast.join(" / "), translation: o.verse2.english.map(plain).join(" / ") },
+    ],
+    introduction: { translation: plain(o.intro.english) },
+    devanagariStatus: "unproofed",
+    licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
+  };
+}
+
+export function segmentDoc(segment: string) {
+  return segment === "opening" ? openingDoc() : sutraDoc(Number(segment));
+}
+
+/** A sūtra as Markdown, for reading or quoting. */
+export function sutraMarkdown(n: number): string | null {
+  const d = sutraDoc(n);
+  if (!d) return null;
+  const lic = d.licences.sanskrit;
+  return [
+    `# The Heart of Recognition · Sūtra ${d.number}`,
+    "",
+    `**Sanskrit** (Devanāgarī, generated, unproofed): ${d.sanskrit.devanagari}`,
+    "",
+    `**Transliteration:** ${d.sanskrit.iastDivided}`,
+    "",
+    `**Translation:** ${d.translation}`,
+    "",
+    "## Kṣemarāja's commentary",
+    "",
+    ...d.commentary.paragraphs.flatMap((p) => [p, ""]),
+    `Parallels: ${d.commentary.parallels}`,
+    "",
+    "## Variant readings",
+    "",
+    ...(d.variantReadings.length ? d.variantReadings.map((v) => `- ${v.lemma}] ${v.reading} (${(v.sigla ?? []).join(", ")})`) : ["None recorded."]),
+    "",
+    "## Cite",
+    "",
+    d.citation,
+    "",
+    `Sanskrit: ${lic.source}. ${lic.name}. Translation and commentary: ${LICENCES.translation.credit}, ${LICENCES.translation.name}.`,
+    "",
+  ].join("\n");
+}
+
+/** Plain substring search over the open text. Small and exact; not ranked. */
+export function search(q: string, limit = 20) {
+  const needle = q.trim().toLowerCase();
+  if (needle.length < 2) return [];
+  const hits: { segment: string; field: string; snippet: string; url: string }[] = [];
+  const fold = (s: string) => s.toLowerCase();
+  for (const s of sutras()) {
+    const fields: [string, string][] = [
+      ["translation", plain(s.rendering)],
+      ["transliteration", s.iast],
+      ["commentary", paras(s.commentary).join("\n")],
+      ["commentarySanskrit", s.commentarySanskrit ?? ""],
+    ];
+    for (const [field, text] of fields) {
+      const i = fold(text).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: s.key, field, snippet: `${a > 0 ? "…" : ""}${text.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${HEART}/${s.n}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
+  return hits;
+}
+
+export function llmsTxt(): string {
+  const base = absolute("");
+  return `# Visarga
+
+> An open library of Sanskrit philosophy: the texts (Sanskrit, translation, commentary, variant readings) are free to read and cite; the study layer around them is for members. Made by the Visarga editors.
+
+## What is here
+
+- One text is live: The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary, ${SITE.version}, a working draft. Other texts in the library are planned and have a page but no content yet.
+- ${allTexts().length} texts are catalogued in ${collections().length} collections.
+
+## For agents
+
+All of the following is public, read-only JSON or Markdown. No key is needed.
+
+- ${base}/api/v1/texts : every text in the library, with its status
+- ${base}/api/v1/texts/pratyabhijnahrdaya : the live text, with its list of segments
+- ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (use 1 to 20, or "opening" for the opening verses)
+- ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1/markdown : the same sūtra as Markdown
+- ${base}/api/v1/search?q=consciousness : search the open text
+
+Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.
+
+## Rules
+
+- Cite as given in each segment's "citation" field. Versions are dated; a citation points to the version read.
+- The Devanāgarī is generated from the transliteration and is not yet proofed. The transliteration is authoritative.
+- Translation, commentary and variant notes: CC BY-SA 4.0, credited to the Visarga editors.
+- The Sanskrit is from the Muktabodha e-text M00350 (CC BY-NC 4.0). Do not use it in anything sold without the Institute's permission.
+- Members-only material (editorial readings, word by word, rendering notes, the Notebook) is not available through this API.
+
+## More
+
+- ${base}/method : our method, sources and licences
+`;
+}

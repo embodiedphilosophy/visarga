@@ -3,8 +3,10 @@ export const SITE = {
   name: "Visarga",
   /** Public contact address. Unset until the domain is chosen; nothing is rendered in its place. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? null,
-  /** The canonical origin, for permanent links. Unset in preview; links are then relative. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  /** The canonical origin, for permanent links: set explicitly, else Vercel's stable project address, else relative. */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : ""),
   launchLabel: "Opening spring 2027",
   foundingPlaces: 200,
   /** The version shown for The Heart of Recognition. */

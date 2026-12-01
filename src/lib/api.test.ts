@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { listTexts, llmsTxt, search, segmentDoc, sutraDoc, sutraMarkdown, textDoc } from "./api";
+import { sutra } from "./heart";
+import { plain } from "../import/manuscript";
+
+describe("the public API", () => {
+  it("lists every text, and marks only the Heart as having content", () => {
+    const all = listTexts();
+    expect(all).toHaveLength(177);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug)).toEqual(["pratyabhijnahrdaya"]);
+  });
+  it("lists the live text's segments: the opening verses and twenty sūtras", () => {
+    const d = textDoc("pratyabhijnahrdaya") as { segments: { key: string }[] };
+    expect(d.segments.map((s) => s.key)).toEqual(["opening", ...Array.from({ length: 20 }, (_, i) => String(i + 1))]);
+    expect((textDoc("tarkasamgraha") as { segments: unknown[] }).segments).toEqual([]);
+  });
+  it("gives a sūtra with Sanskrit, translation, commentary, variants, citation and licences", () => {
+    const d = sutraDoc(1)!;
+    expect(d.sanskrit.devanagari).toBe("चितिः स्वतन्त्रा विश्वसिद्धिहेतुः ॥ १ ॥");
+    expect(d.sanskrit.devanagariStatus).toBe("unproofed");
+    expect(d.translation).toBe("Consciousness (citi), autonomous, is the cause of the accomplishment of the universe.");
+    expect(d.commentary.paragraphs.length).toBeGreaterThan(5);
+    expect(d.variantReadings.length).toBeGreaterThan(5);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\., The Heart of Recognition, v0\.1, sūtra 1\./);
+    expect(d.licences.sanskrit.name).toBe("CC BY-NC 4.0");
+    expect(d.licences.translation.name).toBe("CC BY-SA 4.0");
+    expect(segmentDoc("opening")).not.toBeNull();
+    expect(segmentDoc("21")).toBeNull();
+  });
+  it("never includes members-only material", () => {
+    for (let n = 1; n <= 20; n++) {
+      const json = JSON.stringify(sutraDoc(n));
+      const reading = plain(sutra(n)!.reading[0]);
+      expect(json, `sūtra ${n}`).not.toContain(reading.slice(0, 60));
+    }
+    expect(JSON.stringify(sutraDoc(1))).not.toContain("citiḥ ← √cit");
+  });
+  it("never names the people behind the site", () => {
+    const everything = JSON.stringify([listTexts(), textDoc("pratyabhijnahrdaya"), sutraDoc(1), segmentDoc("opening")]) + llmsTxt();
+    expect(everything).not.toMatch(/\bTarka\b|\bJacob\b|\bKyle\b|Embodied Philosophy/);
+  });
+  it("renders Markdown and searches the open text", () => {
+    expect(sutraMarkdown(2)).toMatch(/^# The Heart of Recognition · Sūtra 2/);
+    expect(sutraMarkdown(21)).toBeNull();
+    const hits = search("autonomous");
+    expect(hits.length).toBeGreaterThan(0);
+    expect(hits[0].segment).toBe("ph.1");
+    expect(search("x")).toEqual([]);
+  });
+  it("describes the API for agents", () => {
+    const t = llmsTxt();
+    expect(t).toMatch(/^# Visarga/);
+    expect(t).toMatch(/\/api\/v1\/texts\/pratyabhijnahrdaya\/segments\/1/);
+    expect(t).toMatch(/CC BY-NC 4\.0/);
+  });
+});
