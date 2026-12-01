@@ -78,3 +78,12 @@ only.
 
 "Abhinavabharati 6 – Sanskrit Only.pdf", 196 pages, an image-only scan of the printed edition (no text
 layer). Printed page *n* is PDF page *n* − 586.
+
+## M00163-etext.txt — Spandakārikā with Kṣemarāja's Nirṇaya
+
+Muktabodha Digital Library e-text, catalog no. M00163, "spandakārikā with commentary nirṇaya" (Kashmir
+Series of Texts and Studies vol. 42, ed. M. K. Shastri, Srinagar, 1925; revision 1, 16 December 2013).
+Supplied by the general editor as `VISARGA - Spanda Nirnaya - Ksemaraja.pdf` and converted with
+`pdftotext -layout`. Licence CC BY-NC 4.0, **not cleared for commercial use**. Stored for import; not yet
+on the site. Structure noted so far: 51 kārikās in three niḥṣyandas (25, 7, 19), numbered afresh in each;
+page markers as `N)` lines; the same `##-` gap markers and `[g: … pāṭhaḥ |]` readings as M00350.
