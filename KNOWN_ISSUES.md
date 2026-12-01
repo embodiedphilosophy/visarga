@@ -94,3 +94,10 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Devanāgarī for the Mahārthamañjarī and the Spandakārikā** is generated from the transliteration (the Heart's method) and marked unproofed. Prakrit forms in the Mahārthamañjarī may transliterate imperfectly.
 - **Long Sanskrit commentary** in those two texts is one block in the e-text; the page breaks it into display paragraphs after a danda (about every 900 characters) so it can be read in parts. The text itself is unchanged.
 - **Back matter:** the Heart has closing verses and a glossary. Its abbreviations list and front matter name the editors' earlier book and publisher, so they are not shown.
+
+## Spandasaṃdoha, Visarga Edition
+
+- **Source is a shared document.** The text was exported from the editor's Docs page; later edits there are not picked up until it is exported again and re-imported (`npx tsx scripts/parse-samdoha.ts`).
+- **Emphasis inside the IAST.** Three IAST blocks (¶8, ¶37, ¶38) carried stray bold markers in the document. The importer drops unpaired or empty markers and keeps one real bold word (¶37, *pra*).
+- **Notes with quoted verses** are shown under the paragraph at full width; short notes sit in the margin.
+- **Not imported:** the editor's own variant apparatus and footnotes (the document says they are left out on purpose).

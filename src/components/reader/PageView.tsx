@@ -165,6 +165,17 @@ function Source({ p }: { p: SegmentModel }) {
   );
 }
 
+/** Consecutive bullets become one list; each paragraph stays its own. */
+function groupItems(items: { list: boolean; runs: import("../../import/manuscript").Para }[]) {
+  const out: { list: boolean; items: import("../../import/manuscript").Para[] }[] = [];
+  for (const it of items) {
+    const last = out[out.length - 1];
+    if (it.list && last?.list) last.items.push(it.runs);
+    else out.push({ list: it.list, items: [it.runs] });
+  }
+  return out;
+}
+
 function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
   if (!p.translation) {
     return (
@@ -181,17 +192,30 @@ function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
     <section className="slot slot--tr" aria-label="Translation">
       {p.translation.map((t, i) => {
         const ns = p.notesByParagraph[i] ?? [];
+        const wide = ns.some((n) => n.wide);
         return (
-          <div key={i} className={`tr-row ${ns.length ? "tr-row--noted" : ""}`}>
+          <div key={i} className={`tr-row ${ns.length && !wide ? "tr-row--noted" : ""}`}>
             <p className={`tr ${typeof t === "string" && t.length > 320 ? "tr--long" : i === 0 ? "tr--lead" : "tr--run"}`}>
               {t}
               {ns.map((n) => <sup key={n.n} className="tn">{n.n}</sup>)}
             </p>
             {ns.length > 0 && (
               <div className="tr-notes">
-                {ns.map((n) => (
-                  <p key={n.n} className="tnote"><span className="tnote__n">{n.n}</span> {n.text}</p>
-                ))}
+                {ns.map((n) =>
+                  n.items ? (
+                    <div key={n.n} className="tnote tnote--rich">
+                      {groupItems(n.items).map((g, k) =>
+                        g.list ? (
+                          <ul key={k} className="tnote__list">{g.items.map((r, j) => <li key={j}><Rich p={r} /></li>)}</ul>
+                        ) : (
+                          <p key={k}>{k === 0 && <span className="tnote__n">{n.n}</span>} <Rich p={g.items[0]} /></p>
+                        ),
+                      )}
+                    </div>
+                  ) : (
+                    <p key={n.n} className="tnote"><span className="tnote__n">{n.n}</span> {n.text}</p>
+                  ),
+                )}
               </div>
             )}
           </div>

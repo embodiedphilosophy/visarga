@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { listTexts, llmsTxt, rasaDoc, rasaMarkdown, segmentDocFor, search, segmentDoc, sutraDoc, sutraMarkdown, textDoc } from "./api";
+import { listTexts, llmsTxt, segmentMarkdownFor, rasaDoc, rasaMarkdown, segmentDocFor, search, segmentDoc, sutraDoc, sutraMarkdown, textDoc } from "./api";
 import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the four live texts as having content", () => {
+  it("lists every text, and marks only the five live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(177);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya"]);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha"]);
   });
   it("serves Mahārthamañjarī as Sanskrit only", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { verse: string[]; commentarySanskrit: string; translation: null };
@@ -25,6 +25,15 @@ describe("the public API", () => {
     expect(segmentDocFor("spandanirnaya", "3.19")).not.toBeNull();
     expect(segmentDocFor("spandanirnaya", "3.20")).toBeNull();
     expect(segmentDocFor("spandanirnaya", "epilogue")).not.toBeNull();
+  });
+  it("serves the Spandasaṃdoha, translated, with its notes", () => {
+    const d = segmentDocFor("spandasamdoha", "6") as { translation: string[]; notes: unknown[]; sanskrit: { devanagari: string }; citation: string };
+    expect(d.translation.length).toBeGreaterThan(0);
+    expect(d.sanskrit.devanagari).toMatch(/[\u0900-\u097F]/);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\./);
+    expect(segmentDocFor("spandasamdoha", "43")).toBeNull();
+    expect(segmentDocFor("spandasamdoha", "back/closing")).not.toBeNull();
+    expect(segmentMarkdownFor("spandasamdoha", "6")).toContain("## Cite");
   });
   it("serves the Rasa-sūtra sections, with citation and no names", () => {
     const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };

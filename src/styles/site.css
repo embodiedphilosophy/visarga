@@ -313,7 +313,8 @@
 .toc__part > summary { list-style: none; display: flex; justify-content: space-between; gap: 8px; cursor: pointer; font-family: var(--font-sans); font-size: 14px; font-weight: 600; padding: 10px 0; min-height: 44px; align-items: center; }
 .toc__part > summary::after { content: "+"; margin-left: auto; font-weight: 400; }
 .toc__part[open] > summary::after { content: "−"; }
-.toc__range { font-weight: 400; color: var(--ink-soft); margin-right: auto; padding-left: 6px; }
+.toc__range { font-weight: 400; color: var(--ink-soft); margin-right: auto; padding-left: 6px; white-space: nowrap; }
+.toc__gl { min-width: 0; }
 .toc__part ol { list-style: none; margin: 0 0 8px; padding: 0; }
 .toc li.is-current a { color: var(--indigo); }
 .toc li { display: grid; grid-template-columns: 38px 1fr; gap: 6px; padding: 6px 0; font-size: 16px; line-height: 1.35; }
@@ -420,3 +421,11 @@
   html[data-facing="1"] .deva { font-size: 28px; }
   html[data-facing="1"] .tr-row--noted { width: 100%; display: block; }
 }
+
+/* Notes that quote verses (Spandasaṃdoha) and unit blocks on matter pages */
+.tnote--rich p { margin: 0 0 8px; }
+.tnote__list { margin: 4px 0 10px; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.tnote__list li { margin: 0 0 6px; }
+.tr-notes .tnote--rich { max-width: 46em; }
+.sd-unit { margin: 0 0 34px; }
+.sd-unit .h3 { margin-bottom: 8px; }

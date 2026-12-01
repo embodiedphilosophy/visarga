@@ -110,3 +110,14 @@ set under a rule at the foot of the page.
 
 `VISARGA - Spanda Sandoha Manuscript.pdf`, 36 pages, an image scan with no text layer, supplied by the
 general editor as the check copy for the e-text.
+
+## spandasamdoha-visarga-edition.md — Spandasaṃdoha, Visarga Edition (English translation)
+
+The editor's own document, "Spandasaṃdoha of Kṣemarāja — Visarga Edition", exported from the shared Claude
+Docs page as Markdown (emphasis kept as `*…*` and `**…**`; the page's byline date and mention dropped).
+It holds "About this translation", the root verse, §1–§8 with 42 numbered paragraphs (¶1–¶42), notes, the
+closing verses and the colophon. Each unit gives the Devanāgarī, the IAST, the translation and notes. The
+document says the Sanskrit follows KSTS vol. 16 (Srinagar, 1917), from the Muktabodha e-text M00084
+(`M00084-etext.txt`, CC BY-NC 4.0, **not cleared for commercial use**), collated by the editor against the
+scan. The importer (`src/import/samdoha.ts`) checks every Devanāgarī block against its IAST, letter for
+letter, and the test checks that every paragraph of the document is held unchanged.

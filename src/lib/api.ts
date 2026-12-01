@@ -9,6 +9,8 @@ import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaS
 import { MM, MM_LICENCE, mmCitation, mmClosing, mmGatha, mmGathas, mmOverview, mmOpening, text as mmText, verseLines } from "./mahartha";
 import { SN, SN_LICENCE, snCitation, snColophon, snEnd, snEpilogue, snFront, snIntro, snKarika, snKarikas, snMangala, snSegmentKeys, text as snText, verseLines as snVerse } from "./spanda";
 import { canonicalKey, legacyKey, pageKeys } from "./keys";
+import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "./samdoha";
+import type { NoteItem, SdUnit } from "../import/samdoha";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -140,6 +142,47 @@ export function mmMarkdown(segment: string): string | null {
   return `# Mahārthamañjarī · Gāthā ${d.number}\n\n${d.introduction}\n\n${(d.verse as string[]).join("\n")}\n\n## Parimala commentary\n\n${d.commentarySanskrit}\n\n## Cite\n\n${d.citation}\n\nSanskrit: ${MM_LICENCE().source}. ${MM_LICENCE().name}; not cleared for commercial use.\n`;
 }
 
+const sdNotes = (n: NoteItem[][]) => n.map((items) => items.map((i) => ({ list: i.list, text: plain(i.runs) })));
+const sdUnitDoc = (u: SdUnit) => ({ label: u.label, pages: u.pages, title: u.title, devanagari: u.devanagari, iast: u.iast, translation: u.translation.map(plain), notes: sdNotes(u.notes) });
+
+export function sdSegmentList() {
+  return pageKeys(SD).map((key) => {
+    const u = /^\d+$/.test(key) ? sdPara(Number(key)) : null;
+    const title = u ? `Paragraph ${u.n}${u.title ? ` · ${u.title}` : ""}` : { "front/about": "About this translation", "front/root": "The root text", "front/opening": "Opening verses", "back/closing": "Closing verses and colophon" }[key as string] ?? key;
+    return { key, title, url: absolute(`/t/${SD}/${key}`), api: absolute(`/api/v1/texts/${SD}/segments/${key}`) };
+  });
+}
+
+export function sdDoc(key: string) {
+  const l = SD_LICENCE();
+  const base = { text: SD, segment: key, version: SITE.version, status: "working draft", url: absolute(`/t/${SD}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, name: l.licence, url: l.licenceUrl, commercialUse: l.commercialUse } } };
+  if (key === "front/about") return { ...base, items: sdAbout().map((a) => ({ list: a.kind === "li", text: plain(a.runs) })) };
+  if (key === "front/root") { const r = sdRoot(); return { ...base, devanagari: r.devanagari, iast: r.iast, translation: plain(r.translation), notes: sdNotes(r.notes) }; }
+  if (key === "front/opening") return { ...base, section: { n: 1, title: sdSections()[0].title }, introduction: sdSections()[0].intro.map(plain), units: sdOpeningUnits().map(sdUnitDoc) };
+  if (key === "back/closing") return { ...base, introduction: sdClosing().intro.map(plain), units: sdClosing().units.map(sdUnitDoc) };
+  const u = /^\d+$/.test(key) ? sdPara(Number(key)) : undefined;
+  if (!u) return null;
+  const un = u.n!;
+  return {
+    ...base, number: un, citation: `The Visarga editors, trans., ${SD_TITLE}, ${SITE.version}, paragraph ${un}. Visarga, ${SITE.year}. ${absolute(`/t/${SD}/${un}`)}`,
+    section: { n: u.section.n, title: u.section.title, pages: u.section.pages, introduction: u.section.intro.map(plain) },
+    title: u.title, printedPages: SD_PAGES(u.pages), sanskrit: { devanagari: u.devanagari, iast: u.iast }, translation: u.translation.map(plain), notes: sdNotes(u.notes),
+    navigation: { previous: absolute(`/api/v1/texts/${SD}/segments/${un === 1 ? "front/opening" : un - 1}`), next: un < sdParas().length ? absolute(`/api/v1/texts/${SD}/segments/${un + 1}`) : absolute(`/api/v1/texts/${SD}/segments/back/closing`) },
+  };
+}
+
+export function sdMarkdown(key: string): string | null {
+  const d = sdDoc(key) as Record<string, any> | null;
+  if (!d) return null;
+  if (/^\d+$/.test(key)) {
+    return [`# ${SD_TITLE} · Paragraph ${d.number}${d.title ? `: ${d.title}` : ""}`, "", `**§${d.section.n} ${d.section.title}** (${d.printedPages})`, "", d.sanskrit.devanagari, "", d.sanskrit.iast, "", ...d.translation.flatMap((t: string) => [t, ""]), ...d.notes.flatMap((n: { list: boolean; text: string }[]) => ["", ...n.map((i) => (i.list ? `- ${i.text}` : i.text))]), "", "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.name}; not cleared for commercial use.`, ""].join("\n");
+  }
+  if (key === "front/about") return `# ${SD_TITLE} · About this translation\n\n${d.items.map((i: { list: boolean; text: string }) => (i.list ? `- ${i.text}` : i.text)).join("\n\n")}\n`;
+  if (key === "front/root") return `# ${SD_TITLE} · The root text\n\n${d.devanagari}\n\n${d.iast}\n\n${d.translation}\n`;
+  const units: Record<string, any>[] = d.units;
+  return `# ${SD_TITLE} · ${key === "front/opening" ? "Opening verses" : "Closing verses and colophon"}\n\n${units.map((u) => `## ${u.label}\n\n${u.devanagari}\n\n${u.iast}\n\n${u.translation.join("\n\n")}`).join("\n\n")}\n`;
+}
+
 export function snSegmentList() {
   return pageKeys(SN).map((key) => ({ key, title: key === "front/opening" ? "Opening verses" : key === "back/epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
 }
@@ -190,6 +233,7 @@ export function textDoc(slug: string) {
   if (!t) return null;
   const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
   if (slug === SN) return { ...base, licences: { sanskrit: SN_LICENCE() }, segments: snSegmentList() };
+  if (slug === SD) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SD_LICENCE() }, segments: sdSegmentList() };
   if (slug === MM) return { ...base, licences: { sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
@@ -259,7 +303,7 @@ export function segmentDocFor(slug: string, key: string) {
   const canon = canonicalKey(slug, key);
   if (!canon) return null;
   const k = legacyKey(slug, canon);
-  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : null;
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : null;
   return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
 }
 
@@ -273,7 +317,7 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
-  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : null;
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -360,6 +404,16 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const u of sdParas()) {
+    const fields: [string, string][] = [["translation", u.translation.map(plain).join("\n")], ["transliteration", u.iast], ["notes", u.notes.flat().map((n) => plain(n.runs)).join("\n")]];
+    for (const [field, t] of fields) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${SD}/${u.n}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${SD}/${u.n}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   for (const k of snKarikas()) {
     const key = `${k.section}.${k.n}`;
     for (const [field, t] of [["verse", snText(k.verse)], ["commentarySanskrit", snText(k.commentary)]] as const) {
@@ -381,7 +435,7 @@ export function llmsTxt(): string {
 
 ## What is here
 
-- Four texts are live, working drafts: (Sanskrit only) Maheśvarānanda's Mahārthamañjarī with his Parimala commentary, 71 gāthās, and Kṣemarāja's Spanda-nirṇaya on the Spandakārikā, 51 kārikās in three parts; and, both with English, The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
+- Five texts are live, working drafts: Kṣemarāja's Spandasaṃdoha, a Visarga translation with the Sanskrit (42 paragraphs); (Sanskrit only) Maheśvarānanda's Mahārthamañjarī with his Parimala commentary, 71 gāthās, and Kṣemarāja's Spanda-nirṇaya on the Spandakārikā, 51 kārikās in three parts; and, both with English, The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
 - ${allTexts().length} texts are catalogued in ${collections().length} collections.
 
 ## For agents
@@ -396,6 +450,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/search?q=consciousness : search the open text
 - ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "front/opening", "back/closing")
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
+- ${base}/api/v1/texts/spandasamdoha/segments/1 : the Spandasaṃdoha (paragraphs 1 to 42; "front/about", "front/root", "front/opening", "back/closing")
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

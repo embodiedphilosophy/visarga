@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { SITE } from "../../lib/site";
 import { isConfigured } from "../../lib/waitlist";
-import { collections, textBySlug } from "../../lib/corpus";
+import { PUBLISHED, collections, textBySlug } from "../../lib/corpus";
 import { sutra } from "../../lib/heart";
 import { Cover } from "../Cover";
 import { Rich } from "../RichText";
 import { WaitlistForm } from "../WaitlistForm";
 
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const LIVE_COUNT_WORD = WORDS[Object.keys(PUBLISHED).length] ?? String(Object.keys(PUBLISHED).length);
 const NEXT = ["isvarapratyabhijnakarika", "spandakarika", "paramarthasara"];
 
 export function HomePage() {
@@ -36,7 +38,7 @@ export function HomePage() {
       </section>
 
       <section className="wrap section">
-        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">Four texts live, the rest planned</h2></div><Link href="/shelf">All texts →</Link></div>
+        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">{LIVE_COUNT_WORD} texts live, the rest planned</h2></div><Link href="/shelf">All texts →</Link></div>
         <ul className="shelf-now">
           <li><span className="tag tag-open">Live · {SITE.version}</span> <strong><Link href="/t/pratyabhijnahrdaya">The Heart of Recognition</Link></strong> <span className="meta">Kṣemarāja · 20 sūtras</span></li>
           {NEXT.map((slug) => { const t = textBySlug(slug); return t ? (

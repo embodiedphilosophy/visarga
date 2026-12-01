@@ -9,6 +9,8 @@ import {
   SECTION_NAMES, SN, SN_LICENCE, SN_TITLE, snColophon, snEnd, snEpilogue, snIntro, snKarika, snKarikas, snMangala, text as st, verseLines as svl,
 } from "../../lib/spanda";
 import { FRONT_BACK, pageKeys } from "../../lib/keys";
+import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
+import type { NoteItem, SdUnit } from "../../import/samdoha";
 import { publicDescription, publicLoci, publicNotes } from "../../lib/public-text";
 import { bibtex, citation, pathOf } from "../../lib/cite";
 import { SITE } from "../../lib/site";
@@ -82,6 +84,23 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
       licenceLines: <>English: in preparation.</>,
       position: (k) => (/^\d+$/.test(k) ? `Gāthā ${k} of 71` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === SD) {
+    const l = SD_LICENCE();
+    const groups: TocGroup[] = sdSections().map((sec) => {
+      const ns = sec.units.filter((u) => u.kind === "para").map((u) => u.n!);
+      return {
+        id: `s${sec.n}`, label: `§${sec.n} ${sec.title}`, range: ns.length ? (ns.length > 1 ? `¶${ns[0]}–${ns[ns.length - 1]}` : `¶${ns[0]}`) : undefined,
+        items: sec.units.filter((u) => u.kind === "para").map((u) => ({ key: String(u.n), label: u.title ?? `Paragraph ${u.n}`, n: `¶${u.n}` })),
+      };
+    });
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation", root: "The root text", opening: "Opening verses" }), groups, back: tocItems(slug, "back", { closing: "Closing verses and colophon" }) };
+    return {
+      ...base, title: SD_TITLE, unit: "Paragraph", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Paragraph ${k} of ${sdParas().length}` : keyLabel(toc, k)),
     };
   }
   const l = SN_LICENCE();
@@ -362,11 +381,120 @@ function snPage(key: string, meta: Meta): PageModel | null {
 
 void snEnd;
 
+/* ── Spandasaṃdoha (Visarga Edition) ────────────────────────────────── */
+
+const noteText = (n: NoteItem[]) => n.map((i) => i.runs.map((r) => r.t).join("")).join(" ");
+const toNotes = (notes: NoteItem[][]): MarginNote[] =>
+  notes.map((n, i) => ({ n: i + 1, text: noteText(n), items: n, wide: noteText(n).length > 380 || n.some((x) => x.list) || n.length > 1 }));
+
+function UnitBlock({ u }: { u: SdUnit }) {
+  return (
+    <section className="sd-unit">
+      <h2 className="h3">{u.label}{u.pages ? ` · ${u.pages}` : ""}</h2>
+      <p className="deva" lang="sa">{u.devanagari}</p>
+      <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
+      {u.translation.map((t, i) => <p key={i} className="tr tr--long"><Rich p={t} /></p>)}
+      {u.notes.map((n, i) => <NoteBlock key={i} items={n} />)}
+    </section>
+  );
+}
+
+function NoteBlock({ items }: { items: NoteItem[] }) {
+  const out: React.ReactNode[] = [];
+  let list: NoteItem[] = [];
+  const flush = () => { if (list.length) out.push(<ul key={`l${out.length}`} className="tnote__list">{list.map((x, j) => <li key={j}><Rich p={x.runs} /></li>)}</ul>); list = []; };
+  items.forEach((it, k) => {
+    if (it.list) { list.push(it); return; }
+    flush();
+    out.push(<p key={k}>{k === 0 && <span className="eye">Note </span>}<Rich p={it.runs} /></p>);
+  });
+  flush();
+  return <div className="tnote tnote--rich">{out}</div>;
+}
+
+function sdPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/about") {
+    const about = sdAbout();
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    about.forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spandasaṃdoha", title: "About this translation", body: <>{nodes}</>, citation: matterCite(meta, key, "About this translation") };
+  }
+  if (key === "front/root") {
+    const r = sdRoot();
+    return {
+      kind: "matter", meta, key, eyebrow: "Spandakārikā 1.1", title: "The root text", citation: matterCite(meta, key, "The root text"),
+      body: (
+        <>
+          <p className="deva" lang="sa">{r.devanagari}</p>
+          <p className="iast iast--lg" lang="sa-Latn"><Rich p={r.iastRuns} /></p>
+          <p className="tr tr--lead"><Rich p={r.translation} /></p>
+          {r.notes.map((n, i) => <NoteBlock key={i} items={n} />)}
+        </>
+      ),
+    };
+  }
+  if (key === "front/opening") {
+    const sec = sdSections()[0];
+    return {
+      kind: "matter", meta, key, eyebrow: `§${sec.n} · ${sec.pages}`, title: `Kṣemarāja’s opening verses`, citation: matterCite(meta, key, "Opening verses"),
+      body: (
+        <>
+          {sec.intro.map((p, i) => <p key={i} className="divhead__desc"><Rich p={p} /></p>)}
+          {sdOpeningUnits().map((u) => <UnitBlock key={u.key} u={u} />)}
+        </>
+      ),
+    };
+  }
+  if (key === "back/closing") {
+    const c = sdClosing();
+    return {
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spandasaṃdoha", title: "Closing verses and colophon", citation: matterCite(meta, key, "Closing verses"),
+      body: (
+        <>
+          {c.intro.map((p, i) => <p key={i} className="divhead__desc"><Rich p={p} /></p>)}
+          {c.units.map((u) => <UnitBlock key={u.key} u={u} />)}
+        </>
+      ),
+    };
+  }
+  const n = Number(key);
+  const u = Number.isInteger(n) ? sdPara(n) : undefined;
+  if (!u) return null;
+  const sec = u.section;
+  const first = sec.units.find((x) => x.kind === "para")!.n === u.n;
+  const notes = toNotes(u.notes);
+  const c = mk(meta, key, "paragraph");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Paragraph ${u.n}`, referenceMore: [`§${sec.n}`, SD_PAGES(u.pages), meta.version],
+    heading: u.title ?? undefined,
+    division: {
+      id: `s${sec.n}`, eyebrow: `§${sec.n} · ${sec.pages}`, title: sec.title,
+      description: sec.intro.length ? <>{sec.intro.map((p, i) => <span key={i}>{i > 0 && <br />}<Rich p={p} /></span>)}</> : undefined,
+    },
+    firstInDivision: first,
+    source: { devanagari: [u.devanagari], iast: [u.iast], unproofed: false },
+    translation: u.translation.map((t, i) => <Rich key={i} p={t} />),
+    notesByParagraph: notes.length ? { [u.translation.length - 1]: notes } : {},
+    notes,
+    commentary: { english: null, sanskrit: null, label: "" },
+    apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 export function getPage(slug: string, key: string): PageModel | null {
   const meta = metaOf(slug);
   if (!meta || !pageKeys(slug).includes(key)) return null;
   if (slug === HEART) return heartPage(key, meta);
   if (slug === RASA) return rasaPage(key, meta);
   if (slug === MM) return mmPage(key, meta);
+  if (slug === SD) return sdPage(key, meta);
   return snPage(key, meta);
 }

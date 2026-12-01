@@ -28,7 +28,8 @@ export interface Apparatus {
   sigla: string | null;
 }
 
-export interface MarginNote { n: number; text: string }
+/** A translator's note: plain text, or items (paragraphs and bullets) when it quotes verses. Wide notes sit under the paragraph. */
+export interface MarginNote { n: number; text: string; items?: { list: boolean; runs: Para }[]; wide?: boolean }
 
 export interface WordRows { rows: { word: string; form: string; root: string; sense: string }[]; compound: string }
 
