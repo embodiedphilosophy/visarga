@@ -2,6 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaParts, rasaSection, rasaSections, rasaUnverified } from "../../lib/rasa";
 import { SITE } from "../../lib/site";
+import { canAccess, currentViewer } from "../../lib/access";
+import { isConfigured } from "../../lib/waitlist";
+import { MembersPanel } from "../MembersPanel";
+import { WaitlistForm } from "../WaitlistForm";
 import { CopyButton } from "../CopyButton";
 
 function Contents({ current }: { current: string }) {
@@ -37,7 +41,7 @@ function Sources() {
   );
 }
 
-export function RasaReader({ segment }: { segment: string }) {
+export async function RasaReader({ segment }: { segment: string }) {
   if (segment === "introduction") {
     return (
       <div className="wrap reader">
@@ -73,6 +77,9 @@ export function RasaReader({ segment }: { segment: string }) {
   const opensPart = part.sections[0] === s.n;
   const unchecked = rasaUnverified().includes(s.n);
   const cite = rasaCitation(s.n);
+  const viewer = await currentViewer();
+  const member = canAccess(viewer, "study:editorial-reading");
+  const open = isConfigured();
 
   return (
     <div className="wrap reader">
@@ -114,6 +121,24 @@ export function RasaReader({ segment }: { segment: string }) {
             {s.translation.map((t, i) => <p key={i} className="rasa-en">{t}</p>)}
           </div>
           {s.notes.map((t, i) => <p key={i} className="tnote"><span className="eye">Note</span> {t}</p>)}
+          <h2 className="h2 studying">Studying this section</h2>
+          <p className="meta studying__sub">The text and translator’s notes above are open to everyone; the study layer is for members.</p>
+          <MembersPanel title="Word by word" preview={false}>
+            {member ? <p>Word-by-word analysis for this section will appear here as it is prepared.</p> : <p className="meta">Each key term parsed and glossed, section by section. In preparation. Members will find it here as it arrives.</p>}
+          </MembersPanel>
+          <MembersPanel title="Why this rendering" preview={false}>
+            {member ? <p>The reasons behind the rendering of each key term in this section will appear here as they are prepared.</p> : <p className="meta">The reasons behind each choice of English term. In preparation. Members will find it here as it arrives.</p>}
+          </MembersPanel>
+          <MembersPanel title="Editorial reading" preview={false}>
+            {member ? <p>The editors’ reading of this section will appear here as it is prepared.</p> : <p className="meta">A short essay on what the section argues and why it matters. In preparation. Members will find it here as it arrives.</p>}
+          </MembersPanel>
+          <div className="joinband">
+            <p>Read the full study of the Rasa-sūtra</p>
+            <p className="joinband__actions">
+              <Link href="/join" className="btn btn-gold">Join · ${SITE.prices.memberYear} a year</Link>
+              <Link href="/join#reduced" className="joinband__alt">Reduced rate ${SITE.prices.reducedMonth} a month</Link>
+            </p>
+          </div>
           {s.n === 60 && <p className="notice">The commentary on Bharata’s two concluding verses (vv. 32–33, pp. 681–686) is in preparation.</p>}
         </article>
         <aside className="reader__side">
@@ -124,6 +149,10 @@ export function RasaReader({ segment }: { segment: string }) {
             <p className="meta">Permanent link to this version · <CopyButton text={cite} /></p>
           </div>
           <Sources />
+          <div className="weekbox">
+            <p>Get the weekly verse, free.</p>
+            <WaitlistForm list="weekly-verse" button="Send it to me" open={open} note="The weekly verse opens soon." />
+          </div>
         </aside>
       </div>
     </div>
