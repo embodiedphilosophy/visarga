@@ -26,6 +26,10 @@ export async function FoundingPage() {
               Sanskrit, translation and commentary, open to everyone and improved in dated versions. Members get the
               close reading: every word parsed, every rendering explained, every argument mapped.
             </p>
+            <p className="hero__actions">
+              <Link href="/t/pratyabhijnahrdaya/1" className="btn btn-gold">Start reading The Heart of Recognition</Link>
+              <Link href="/shelf" className="btn btn-outline-light">Browse all the texts</Link>
+            </p>
           </div>
           <aside className="foundcard" aria-labelledby="founding-title">
             <p id="founding-title" className="eye">Founding members</p>
