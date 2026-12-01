@@ -87,3 +87,11 @@ Supplied by the general editor as `VISARGA - Spanda Nirnaya - Ksemaraja.pdf` and
 `pdftotext -layout`. Licence CC BY-NC 4.0, **not cleared for commercial use**. Stored for import; not yet
 on the site. Structure noted so far: 51 kārikās in three niḥṣyandas (25, 7, 19), numbered afresh in each;
 page markers as `N)` lines; the same `##-` gap markers and `[g: … pāṭhaḥ |]` readings as M00350.
+
+### Reference scan for M00163 (not stored in the repo)
+
+`VISARGA - Spanda Nirnaya Manuscript.pdf`, 230 pages: a scan of KSTS no. XLII (Srinagar, 1925), *The
+Spandakārikās of Vasugupta with the Nirṇaya by Kṣemarāja, edited with preface, introduction and English
+translation by Pandit Madhusudan Kaul Shastri*. It is an image scan with no text layer. It is the authority
+for checking the gaps (`##-`) in the e-text, and it contains Shastri's 1925 English translation, which is a
+separate, earlier work and not a Visarga translation. Rights in that translation have not been looked at.

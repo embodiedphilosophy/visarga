@@ -287,3 +287,11 @@
 .toc__part ol { margin: 4px 0 4px; }
 .toc__part li { grid-template-columns: 34px 1fr; font-size: 15px; padding: 6px 0; border-bottom: 0; }
 .toc li:not(:has(.toc__n)) { display: block; }
+
+/* Accounts */
+.authform { display: grid; gap: 14px; max-width: 420px; }
+.authform label { display: grid; gap: 6px; font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); }
+.authform input { font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid var(--rule); background: var(--white); color: var(--ink); min-height: 44px; }
+.linklike { background: none; border: 0; color: var(--indigo); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.site-header__cta { display: flex; align-items: center; gap: 18px; }
+.site-header__signin { color: var(--indigo-tint); font-family: var(--font-sans); font-size: 14px; }

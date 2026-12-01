@@ -273,3 +273,22 @@ export const waitlistSignups = pgTable("waitlist_signups", {
   page: text("page").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Who has the study layer. Keyed by email so a grant can exist before the person signs up. */
+export const memberships = pgTable(
+  "memberships",
+  {
+    id: serial("id").primaryKey(),
+    email: text("email").notNull(),
+    /** founding | member | reduced | teacher | gift | editor | comp */
+    plan: text("plan").notNull(),
+    isFounding: boolean("is_founding").notNull().default(false),
+    /** The merchant of record's customer id, once payments exist. */
+    providerCustomerId: text("provider_customer_id"),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Null means no end date. */
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    cancelReason: text("cancel_reason"),
+  },
+  (t) => [uniqueIndex("memberships_email_unique").on(t.email)],
+);

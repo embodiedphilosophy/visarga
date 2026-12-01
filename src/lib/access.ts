@@ -16,12 +16,25 @@ export type Feature =
 
 export interface Viewer {
   id: string;
+  email: string;
   isMember: boolean;
 }
 
-/** No accounts exist yet, so every visitor is anonymous. */
+/** The signed-in person, or null for anyone anonymous (and for everyone until sign-in is configured). */
 export async function currentViewer(): Promise<Viewer | null> {
-  return null;
+  const { getAuth } = await import("./auth");
+  const { grantedEmails, isMemberEmail, membershipFor } = await import("./membership");
+  const auth = getAuth();
+  if (!auth) return null;
+  try {
+    const { data } = await auth.getSession();
+    const user = data?.user;
+    if (!user?.email) return null;
+    const row = await membershipFor(user.email);
+    return { id: user.id, email: user.email, isMember: isMemberEmail(user.email, grantedEmails(), row) };
+  } catch {
+    return null;
+  }
 }
 
 export function canAccess(viewer: Viewer | null, feature: Feature): boolean {

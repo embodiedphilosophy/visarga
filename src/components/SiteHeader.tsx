@@ -27,6 +27,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
         </Link>
         <NavMenu />
         <div className="site-header__cta">
+          <Link href="/account" className="site-header__signin">Sign in</Link>
           <Link href="/join" className="btn btn-gold">Join</Link>
         </div>
       </div>
