@@ -12,7 +12,7 @@ export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [HEART]: { front: ["opening"], back: ["closing", "glossary"] },
   [RASA]: { front: ["introduction"], back: [] },
   [MM]: { front: ["opening"], back: ["closing"] },
-  [SN]: { front: ["opening"], back: ["epilogue"] },
+  [SN]: { front: ["about", "opening"], back: ["epilogue"] },
   [SD]: { front: ["about", "root", "opening"], back: ["closing"] },
 };
 

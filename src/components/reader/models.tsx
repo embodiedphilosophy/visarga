@@ -11,11 +11,13 @@ import {
 import { FRONT_BACK, pageKeys } from "../../lib/keys";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
+import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
+import type { NnExtra, NnQuote, NnSection, NnUnit } from "../../import/nirnaya";
 import { publicDescription, publicLoci, publicNotes } from "../../lib/public-text";
 import { bibtex, citation, pathOf } from "../../lib/cite";
 import { SITE } from "../../lib/site";
 import { Blocks, Rich } from "../RichText";
-import { isVerse, plain } from "../../import/manuscript";
+import { isVerse, plain, type Para } from "../../import/manuscript";
 import type { Block } from "../../import/sanskrit";
 import type { Apparatus, MarginNote, MatterModel, Meta, PageModel, SegmentModel, Toc, TocGroup, TocItem } from "./types";
 
@@ -108,11 +110,11 @@ function buildMeta(slug: string): Meta {
     id: `s${sec}`, label: `${ORD[sec]} niḥṣyanda`, range: `${sec}.1–${sec}.${[0, 25, 7, 19][sec]}`,
     items: snKarikas().filter((k) => k.section === sec).map((k) => ({ key: `${sec}.${k.n}`, label: firstWords(svl(k.verse)[0] ?? "", 4), n: `${sec}.${k.n}` })),
   }));
-  const toc: Toc = { front: tocItems(slug, "front", { opening: "Opening verses" }), groups, back: tocItems(slug, "back", { epilogue: "Closing niḥṣyanda" }) };
+  const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation", opening: "Opening verses and introduction" }), groups, back: tocItems(slug, "back", { epilogue: "Closing verses and colophon" }) };
   return {
-    ...base, title: SN_TITLE, unit: "Kārikā", hasTranslation: false, toc,
-    sourceLines: <>Sanskrit: {l.source}. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
-    licenceLines: <>English: in preparation.</>,
+    ...base, title: SN_TITLE, unit: "Kārikā", hasTranslation: true, toc,
+    sourceLines: <>Sanskrit: {l.source}, checked by the editors against the printed volume. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
+    licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0.</>,
     position: (k) => (/^\d/.test(k) ? `Kārikā ${k} of 51` : keyLabel(toc, k)),
   };
 }
@@ -320,58 +322,142 @@ function mmPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
-/* ── Spandakārikā with the Nirṇaya ──────────────────────────────────── */
+/* ── Spandakārikā with the Nirṇaya (Visarga translation) ────────────── */
+
+function NnQuoteView({ q }: { q: NnQuote }) {
+  return (
+    <div className="nn-quote">
+      {q.verses.map((v, i) => (
+        <div key={i}>
+          <p className="deva deva--under" lang="sa">{v.devanagari}</p>
+          <p className="iast" lang="sa-Latn"><Rich p={v.iastRuns} /></p>
+        </div>
+      ))}
+      {q.translation.map((t, i) => <p key={i} className="tr tr--long"><Rich p={t} /></p>)}
+    </div>
+  );
+}
+
+function NnExtras({ extras }: { extras: NnExtra[] }) {
+  const out: React.ReactNode[] = [];
+  let list: Para[] = [];
+  const flush = () => { if (list.length) out.push(<ul key={`l${out.length}`} className="tnote__list">{list.map((r, j) => <li key={j}><Rich p={r} /></li>)}</ul>); list = []; };
+  extras.forEach((e, k) => {
+    if (e.kind === "item") { list.push(e.runs); return; }
+    flush();
+    if (e.kind === "note") out.push(<p key={k} className="tnote"><Rich p={e.runs} /></p>);
+    else if (e.kind === "text") out.push(<p key={k}><Rich p={e.runs} /></p>);
+    else out.push(<NnQuoteView key={k} q={e.quote} />);
+  });
+  flush();
+  return <>{out}</>;
+}
+
+/** One numbered paragraph of the commentary: its heading, the translation, then notes and quoted verses. */
+function NnUnitView({ u }: { u: NnUnit }) {
+  return (
+    <div className="nn-unit">
+      <p className="nn-unit__h">{u.label && <span className="nn-unit__n">{u.label}</span>} {u.title}{u.pages && <span className="meta"> ({u.pages})</span>}</p>
+      {u.translation.map((t, i) => <p key={i}><Rich p={t} /></p>)}
+      <NnExtras extras={u.extras} />
+    </div>
+  );
+}
+
+const unitsOf = (secs: (NnSection | null | undefined)[]) => secs.flatMap((s) => s?.units ?? []);
 
 function snPage(key: string, meta: Meta): PageModel | null {
+  const cite = (u: string) => matterCite(meta, key, u);
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    nnAbout().forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "About this translation", body: <>{nodes}</>, citation: cite("About this translation") };
+  }
   if (key === "front/opening") {
     return {
-      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Opening verses", citation: matterCite(meta, key, "Opening verses"),
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Opening verses and introduction", citation: cite("Opening verses"),
       body: (
         <>
-          {snMangala().map((s) => <section key={s.key}>{svl(s.verse).map((l, i) => <p key={i} className="iast" lang="sa-Latn">{l}</p>)}</section>)}
-          <hr />
-          <h2 className="h3">Introduction to the first niḥṣyanda</h2>
-          <p className="commentary-p" lang="sa-Latn">{st(snIntro(1)?.verse)}</p>
+          {nnOpening().map((s) => (
+            <section key={s.heading}>
+              <h2 className="h3">{s.heading}</h2>
+              {s.units.map((u, i) => (
+                <div key={i}>
+                  <NnUnitView u={u} />
+                  <p className="deva deva--under" lang="sa">{u.devanagari}</p>
+                  <p className="iast" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
+                </div>
+              ))}
+            </section>
+          ))}
         </>
       ),
     };
   }
   if (key === "back/epilogue") {
     return {
-      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Closing niḥṣyanda and colophon", citation: matterCite(meta, key, "Closing niḥṣyanda"),
-      body: <><p className="commentary-p" lang="sa-Latn">{st(snEpilogue()?.verse)}</p><hr /><p className="commentary-p" lang="sa-Latn">{st(snColophon()?.verse)}</p></>,
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Closing verses and colophon", citation: cite("Closing verses"),
+      body: (
+        <>
+          {nnClosing().map((s) => (
+            <section key={s.heading}>
+              <h2 className="h3">{s.heading.replace(/ · p+\. [\d–]+$/, "")}</h2>
+              {s.preface.map((e, i) => (e.kind === "quote" ? <NnQuoteView key={i} q={e.quote} /> : e.kind === "note" ? <p key={i} className="tnote"><Rich p={e.runs} /></p> : <p key={i}><Rich p={e.runs} /></p>))}
+              {s.units.map((u, i) => (
+                <div key={i}>
+                  <NnUnitView u={u} />
+                  <p className="deva deva--under" lang="sa">{u.devanagari}</p>
+                  <p className="iast" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
+                </div>
+              ))}
+            </section>
+          ))}
+        </>
+      ),
     };
   }
   const m = /^([123])\.(\d+)$/.exec(key);
   const k = m ? snKarika(Number(m[1]), Number(m[2])) : undefined;
-  if (!k) return null;
+  const nn = nnVerses().get(key);
+  if (!k || !nn) return null;
   const sec = k.section!;
-  const lines = svl(k.verse);
   const blocks = [k.verse, k.commentary, k.introduction];
   const variants = blocks.flatMap((b) => variantsOf(b as never)).map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla }));
-  const notes = blocks.flatMap((b) => editionNotesOf(b as never));
+  const enotes = blocks.flatMap((b) => editionNotesOf(b as never));
   const sigla = [...new Set(variants.flatMap((v) => v.sigla ?? []))];
-  const paras = displayParas([st(k.introduction), st(k.commentary)].filter(Boolean));
-  const grouped = !st(k.commentary);
-  const first = k.n === 1;
+  const units = unitsOf([nn.lead, nn.commentary]);
   const c = mk(meta, key, "kārikā");
   const pageNo = k.verse?.pages?.[0]?.n ?? k.commentary?.pages?.[0]?.n;
+  const lead = nnLeadText(nn.instalment, nn.lead);
+  const notes: MarginNote[] = nn.notes.map((n, i) => ({ n: i + 1, text: n.map((r) => r.t).join(""), items: [{ list: false, runs: n }], wide: true }));
   return {
     kind: "segment", meta, key, referenceLabel: `Kārikā ${key}`,
-    referenceMore: [`${ORD[sec]} niḥṣyanda`, `KSTS 42 (1925)${pageNo ? `, p. ${pageNo}` : ""}`, "Sanskrit only"],
+    referenceMore: [`${ORD[sec]} niḥṣyanda`, `KSTS 42 (1925)${pageNo ? `, p. ${pageNo}` : ""}`, meta.version],
     division: {
       id: `s${sec}`, eyebrow: `${ORD[sec]} niḥṣyanda · kārikās ${sec}.1–${sec}.${[0, 25, 7, 19][sec]}`, title: SECTION_NAMES[sec],
       note: st(snIntro(sec)?.verse) ? { label: "Kṣemarāja’s overview of this niḥṣyanda, in Sanskrit", text: st(snIntro(sec)?.verse) } : undefined,
     },
-    firstInDivision: first,
-    source: { devanagari: devaLines(lines), iast: lines, unproofed: true },
-    translation: null, notesByParagraph: {}, notes: [],
+    firstInDivision: k.n === 1,
+    lead: nn.firstOfInstalment ? { title: nn.instalment.title, pages: nn.instalment.pages, body: <>{lead.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: { devanagari: [nn.verse.devanagari], iast: [nn.verse.iast], unproofed: false },
+    translation: nn.translation.length ? nn.translation.map((t, i) => <Rich key={i} p={t} />) : null,
+    translationNote: nn.translatedWithNext ? `Translated together with ${nn.groupRefs[nn.groupRefs.length - 1]}, below.` : undefined,
+    notesByParagraph: notes.length ? { [Math.max(0, nn.translation.length - 1)]: notes } : {}, notes,
     commentary: {
-      english: null, sanskrit: paras.length ? paras : null, label: "Kṣemarāja’s Nirṇaya",
-      note: grouped ? "Printed together with the next kārikā: the commentary follows the last of the group." : undefined,
+      english: units.length ? units.map((u, i) => <NnUnitView key={i} u={u} />) : null,
+      sanskrit: units.length ? units.map((u) => u.iast) : null,
+      devanagari: units.length ? units.map((u) => u.devanagari) : null,
+      label: "Kṣemarāja’s Nirṇaya",
+      note: !nn.isLastOfGroup ? `Printed together with ${nn.groupRefs[nn.groupRefs.length - 1]}: the commentary follows the last verse of the group.` : undefined,
     },
     apparatus: {
-      variants, parallels: null, notes,
+      variants, parallels: null, notes: enotes,
       sigla: sigla.length ? `Sigla used here: ${sigla.join(", ")}. Their key is given in the 1925 edition and is not yet transcribed on this site.` : null,
     },
     study: { any: false },

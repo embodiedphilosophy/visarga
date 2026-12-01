@@ -440,3 +440,14 @@
 .linklike, .linklike { cursor: pointer; }
 .draft-banner { margin: 12px auto; }
 .notice { background: var(--paper-band); border-left: 3px solid var(--rust); padding: 12px 16px; margin: 12px 0; font-family: var(--font-sans); font-size: 14px; }
+
+/* The Nirṇaya translation: numbered commentary paragraphs, quoted verses, instalment lead-ins */
+.nn-unit { margin: 0 0 26px; }
+.nn-unit__h { font-family: var(--font-sans); font-size: 14px; font-weight: 600; margin: 0 0 6px; color: var(--ink); }
+.nn-unit__n { color: var(--rust); margin-right: 4px; }
+.nn-unit p:not(.nn-unit__h) { font-size: 19px; line-height: 1.65; margin: 0 0 10px; }
+.nn-unit .tnote { font-size: 15px; line-height: 1.5; }
+.nn-quote { border-left: 3px solid var(--indigo); padding: 4px 0 4px 18px; margin: 10px 0 16px; }
+.nn-quote .tr { font-size: 18px; }
+.lead-box { background: var(--paper); border-top: 3px solid var(--rust); padding: 14px 20px 6px; margin: 0 0 26px; }
+.lead-box__body p { font-style: italic; font-size: 17px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 10px; }

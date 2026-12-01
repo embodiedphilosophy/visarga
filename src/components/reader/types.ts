@@ -72,10 +72,14 @@ export interface SegmentModel {
   firstInDivision: boolean;
   source: { devanagari: string[]; iast: string[]; unproofed: boolean };
   translation: ReactNode[] | null;
+  /** Shown in place of the translation when it is given with another verse of the group. */
+  translationNote?: string;
+  /** An editor's lead-in shown above the first verse of a stretch of the work (an instalment). */
+  lead?: { title: string; pages: string; body: ReactNode };
   /** Translator's notes by the paragraph they follow (index into `translation`). */
   notesByParagraph: Record<number, MarginNote[]>;
   notes: MarginNote[];
-  commentary: { english: ReactNode[] | null; sanskrit: string[] | null; label: string; note?: string };
+  commentary: { english: ReactNode[] | null; sanskrit: string[] | null; devanagari?: string[] | null; label: string; note?: string };
   apparatus: Apparatus;
   study: Study;
   citation: string;

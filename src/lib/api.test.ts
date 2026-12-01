@@ -17,14 +17,17 @@ describe("the public API", () => {
     expect(segmentDocFor("maharthamanjari", "72")).toBeNull();
     expect(segmentDocFor("maharthamanjari", "closing")).not.toBeNull();
   });
-  it("serves the Spandakārikā with the Nirṇaya as Sanskrit only", () => {
-    const d = segmentDocFor("spandanirnaya", "1.1") as { verse: string[]; commentarySanskrit: string; translation: null };
-    expect(d.verse.length).toBeGreaterThan(1);
-    expect(d.commentarySanskrit.length).toBeGreaterThan(1000);
-    expect(d.translation).toBeNull();
+  it("serves the Spandakārikā with the Nirṇaya, translated, with its commentary", () => {
+    const d = segmentDocFor("spandanirnaya", "1.1") as { sanskrit: { iast: string }; translation: string[]; commentary: { paragraphs: { translation: string[] }[] }; citation: string };
+    expect(d.sanskrit.iast).toMatch(/^yasyonmeṣa/);
+    expect(d.translation.join(" ")).toMatch(/We praise/);
+    expect(d.commentary.paragraphs.length).toBeGreaterThan(5);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\./);
     expect(segmentDocFor("spandanirnaya", "3.19")).not.toBeNull();
     expect(segmentDocFor("spandanirnaya", "3.20")).toBeNull();
-    expect(segmentDocFor("spandanirnaya", "epilogue")).not.toBeNull();
+    expect(segmentDocFor("spandanirnaya", "back/epilogue")).not.toBeNull();
+    expect(segmentDocFor("spandanirnaya", "front/about")).not.toBeNull();
+    expect(segmentMarkdownFor("spandanirnaya", "1.7")).toContain("## Cite");
   });
   it("serves the Spandasaṃdoha, translated, with its notes", () => {
     const d = segmentDocFor("spandasamdoha", "6") as { translation: string[]; notes: unknown[]; sanskrit: { devanagari: string }; citation: string };

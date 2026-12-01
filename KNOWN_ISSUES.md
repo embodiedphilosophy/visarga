@@ -110,3 +110,11 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Devanāgarī** for an uploaded text is generated from the translator's transliteration and marked unproofed.
 - **Title and copyright pages** are never published as pages, because they name the editors; other front and back matter is, so check it before publishing.
 - **Publishing again replaces the previous version**; versions are not yet kept as an immutable history for uploads.
+
+## Spandakārikā with the Nirṇaya, Visarga translation
+
+- **Source is a shared document** (see `content/source/README.md`). The document said it was still in instalments when imported; later edits are not picked up until it is exported and re-imported.
+- **Devanāgarī check.** Each block was compared with its IAST after the word divisions were removed (the document's IAST shows sandhi junctions, its Devanāgarī joins them). All 198 units and 83 quoted verse blocks match.
+- **The e-text is still used** for the variant readings and the edition's notes in the apparatus box, and for the Sanskrit overview of each niḥṣyanda. The verse and commentary text on the page now come from the translation document.
+- **Verses printed together** share one translation, shown on the last verse of the group; earlier verses say so.
+- **Section colophons and headings** (§-less named units such as "Heading (p. 44)") appear at the end of the commentary they follow in the document, not at the start of the next niḥṣyanda.

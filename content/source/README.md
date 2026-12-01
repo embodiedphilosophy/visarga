@@ -121,3 +121,14 @@ document says the Sanskrit follows KSTS vol. 16 (Srinagar, 1917), from the Mukta
 (`M00084-etext.txt`, CC BY-NC 4.0, **not cleared for commercial use**), collated by the editor against the
 scan. The importer (`src/import/samdoha.ts`) checks every Devanāgarī block against its IAST, letter for
 letter, and the test checks that every paragraph of the document is held unchanged.
+
+## spandanirnaya-visarga-edition.md — Spandakārikā with Kṣemarāja's Spandanirṇaya, Visarga translation
+
+The editor's own document, "The Spandakārikā with Kṣemarāja's Spandanirṇaya — Translation", exported from the
+shared Claude Docs page as Markdown (about 330,000 characters, three pages of the connector's output joined
+by block id). It holds "About this translation", eleven instalments covering all 51 verses (I.1–III.19) with
+the commentary in 191 numbered paragraphs (§1–§191) and 7 named units (section colophons, headings), each
+with Devanāgarī, IAST and translation, plus notes and quoted verses, and the closing verses. The document
+says the Sanskrit is checked against the scan of KSTS 42 (Srinagar, 1925), with the Muktabodha e-text M00163
+as a working base (CC BY-NC 4.0, **not cleared for commercial use**). Importer: `src/import/nirnaya.ts`;
+`npx tsx scripts/parse-nirnaya.ts` regenerates `content/generated/nirnaya.json`.

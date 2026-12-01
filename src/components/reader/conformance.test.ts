@@ -45,7 +45,7 @@ describe("every live text meets the standard layout", () => {
           expect(p.source.devanagari.length, k).toBeGreaterThan(0);
           expect(p.referenceLabel, k).toMatch(new RegExp(`^${meta.unit} `));
           // a translation exists exactly when the text has one
-          expect(!!p.translation, k).toBe(meta.hasTranslation);
+          expect(!!p.translation || !!p.translationNote, k).toBe(meta.hasTranslation);
           // notes are anchored to a paragraph that exists
           for (const para of Object.keys(p.notesByParagraph)) expect(Number(para), k).toBeLessThan(p.translation?.length ?? 0);
           // the text says "ed." until it has a translation

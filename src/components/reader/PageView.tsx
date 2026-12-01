@@ -179,6 +179,9 @@ function groupItems(items: { list: boolean; runs: import("../../import/manuscrip
 }
 
 function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
+  if (!p.translation && p.translationNote) {
+    return <section className="slot slot--tr" aria-label="Translation"><p className="meta">{p.translationNote}</p></section>;
+  }
   if (!p.translation) {
     return (
       <section className="slot slot--tr inprep-box" aria-label="Translation">
@@ -248,9 +251,13 @@ function Commentary({ p }: { p: SegmentModel }) {
       <p className="meta">Gaps in the transcription are marked […].</p>
     </div>
   ) : null;
+  const deva = c.devanagari ? (
+    <div className="commentary commentary--sa" lang="sa">{rest(c.devanagari.map((t, i) => <p key={i} className="deva deva--under">{t}</p>))}</div>
+  ) : null;
   const tabs: TabSpec[] = [
     { id: "en", label: c.english ? "English" : "English · in preparation", disabled: !c.english, content: english },
-    ...(c.sanskrit ? [{ id: "sa", label: "Sanskrit", content: sanskrit }] : []),
+    ...(c.sanskrit ? [{ id: "sa", label: c.devanagari ? "Transliteration" : "Sanskrit", content: sanskrit }] : []),
+    ...(c.devanagari ? [{ id: "dv", label: "Devanāgarī", content: deva }] : []),
   ];
   return (
     <section className="slot slot--commentary" aria-label="Commentary">
@@ -360,6 +367,12 @@ export async function PageView({ page }: { page: PageModel }) {
       <div className="reader__grid">
         <article className="reader__main">
           {showDivision}
+          {page.lead && (
+            <aside className="lead-box" aria-label={page.lead.title}>
+              <p className="eye">{page.lead.title} · {page.lead.pages}</p>
+              <div className="lead-box__body">{page.lead.body}</div>
+            </aside>
+          )}
           <p className="ref"><span className="ref__label">{page.referenceLabel.toUpperCase()}</span>{page.referenceMore.length > 0 && <span className="ref__more"> · {page.referenceMore.join(" · ")}</span>}</p>
           {page.heading ? <h1 className="seg-title">{page.heading}</h1> : <h1 className="sr-only">{page.referenceLabel}</h1>}
           <div className="slot-pair">

@@ -16,7 +16,7 @@ const SHORT: Record<number, string> = {
  * Texts that have a published version on the site. Placeholder until the database holds releases;
  * the Pratyabhijñāhṛdaya is v0.1, the editors' draft.
  */
-export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit", spandanirnaya: "Sanskrit", spandasamdoha: "v0.1" };
+export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit", spandanirnaya: "v0.1", spandasamdoha: "v0.1" };
 
 /** Where each live text's reader begins, and its front matter, if any. */
 export const READER: Record<string, { first: string; label: string; front?: { slug: string; label: string } }> = {
@@ -24,7 +24,7 @@ export const READER: Record<string, { first: string; label: string; front?: { sl
   abhinavabharati: { first: "1", label: "Start reading · §1", front: { slug: "front/introduction", label: "Note and introduction" } },
   maharthamanjari: { first: "1", label: "Start reading · gāthā 1", front: { slug: "front/opening", label: "Opening verses" } },
   spandasamdoha: { first: "1", label: "Start reading · paragraph 1", front: { slug: "front/about", label: "About this translation" } },
-  spandanirnaya: { first: "1.1", label: "Start reading · kārikā 1.1", front: { slug: "front/opening", label: "Opening verses" } },
+  spandanirnaya: { first: "1.1", label: "Start reading · kārikā 1.1", front: { slug: "front/about", label: "About this translation" } },
 };
 
 /** Covers on the home page, in order (board 25). Replaces the sheet's `featured` flag for now. */
