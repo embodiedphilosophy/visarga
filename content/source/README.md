@@ -95,3 +95,18 @@ Spandakārikās of Vasugupta with the Nirṇaya by Kṣemarāja, edited with pre
 translation by Pandit Madhusudan Kaul Shastri*. It is an image scan with no text layer. It is the authority
 for checking the gaps (`##-`) in the e-text, and it contains Shastri's 1925 English translation, which is a
 separate, earlier work and not a Visarga translation. Rights in that translation have not been looked at.
+
+## M00084-etext.txt — Spandasaṃdoha (Kṣemarāja)
+
+Muktabodha Digital Library e-text, catalog no. M00084, "spandasandoha" (Kashmir Series of Texts and
+Studies vol. 16, ed. M. R. Shastri, Srinagar, 1917; revision 0, 29 November 2005). Kṣemarāja's
+commentary on the first verse of the Spandakārikā. Supplied as `VISARGA - Spanda Sandoha - Ksemaraja.pdf`
+and converted with `pdftotext -layout`. Licence CC BY-NC 4.0, **not cleared for commercial use**. Stored
+for import; not yet on the site. Its layout differs from M00350 and M00163: page markers are
+`------------- page N -------------` lines, and footnotes are numbered `[1]` in the text with the notes
+set under a rule at the foot of the page.
+
+### Reference scan for M00084 (not stored in the repo)
+
+`VISARGA - Spanda Sandoha Manuscript.pdf`, 36 pages, an image scan with no text layer, supplied by the
+general editor as the check copy for the e-text.
