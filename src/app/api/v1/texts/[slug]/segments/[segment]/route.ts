@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { HEART, sutras } from "../../../../../../../lib/heart";
+import { SN, snSegmentKeys } from "../../../../../../../lib/spanda";
 import { MM, mmGathas } from "../../../../../../../lib/mahartha";
 import { RASA, rasaSections } from "../../../../../../../lib/rasa";
 import { segmentDocFor } from "../../../../../../../lib/api";
@@ -14,6 +15,7 @@ export const generateStaticParams = () => [
   { slug: MM, segment: "opening" },
   ...mmGathas().map((g) => ({ slug: MM, segment: String(g.n) })),
   { slug: MM, segment: "closing" },
+  ...snSegmentKeys().map((k) => ({ slug: SN, segment: k })),
 ];
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; segment: string }> }) {

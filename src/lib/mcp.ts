@@ -6,7 +6,8 @@ import { listTexts, search, segmentDocFor, textDoc, rasaMarkdown, sutraMarkdown 
 import { HEART } from "./heart";
 import { RASA } from "./rasa";
 import { MM } from "./mahartha";
-import { mmMarkdown } from "./api";
+import { SN } from "./spanda";
+import { mmMarkdown, snMarkdown } from "./api";
 
 const PROTOCOL = "2025-03-26";
 
@@ -23,7 +24,7 @@ const TOOLS = [
   },
   {
     name: "get_segment",
-    description: "One segment of a live text: Sanskrit, transliteration, translation, notes or commentary, citation and licences. Use format=markdown for a quotable page.",
+    description: "One segment of a live text (Heart 1–20/opening; Rasa-sūtra 1–60/introduction; Mahārthamañjarī 1–71/opening/closing; Spandanirṇaya 1.1–3.19/opening/epilogue): Sanskrit, transliteration, translation, notes or commentary, citation and licences. Use format=markdown for a quotable page.",
     inputSchema: {
       type: "object",
       properties: {
@@ -57,7 +58,7 @@ export function callTool(name: string, args: Record<string, unknown>) {
       const slug = String(args.slug ?? "");
       const seg = String(args.segment ?? "");
       if (args.format === "markdown") {
-        const md = slug === HEART ? sutraMarkdown(Number(seg)) : slug === RASA ? rasaMarkdown(seg) : slug === MM ? mmMarkdown(seg) : null;
+        const md = slug === HEART ? sutraMarkdown(Number(seg)) : slug === RASA ? rasaMarkdown(seg) : slug === MM ? mmMarkdown(seg) : slug === SN ? snMarkdown(seg) : null;
         return md ? text(md) : text("No such segment.", true);
       }
       const d = segmentDocFor(slug, seg);

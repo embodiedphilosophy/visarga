@@ -8,6 +8,8 @@ import { isConfigured } from "../../../../lib/waitlist";
 import { RASA, rasaSections } from "../../../../lib/rasa";
 import { MM, mmGathas } from "../../../../lib/mahartha";
 import { MahaarthaReader } from "../../../../components/readers/MahaarthaReader";
+import { SN, snSegmentKeys } from "../../../../lib/spanda";
+import { SpandaReader } from "../../../../components/readers/SpandaReader";
 import { RasaReader } from "../../../../components/readers/RasaReader";
 import { Blocks, Rich } from "../../../../components/RichText";
 import { MembersPanel } from "../../../../components/MembersPanel";
@@ -24,12 +26,14 @@ export const generateStaticParams = () => [
   { text: MM, segment: "opening" },
   ...mmGathas().map((g) => ({ text: MM, segment: String(g.n) })),
   { text: MM, segment: "closing" },
+  ...snSegmentKeys().map((k) => ({ text: SN, segment: k })),
 ];
 
 type Props = { params: Promise<{ text: string; segment: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { text, segment } = await params;
+  if (text === SN) return { title: `Spanda-nirṇaya · ${segment}` };
   if (text === MM) return { title: `Mahārthamañjarī · ${segment === "opening" || segment === "closing" ? segment : `gāthā ${segment}`}` };
   if (text === RASA) return { title: segment === "introduction" ? "The Rasa-sūtra · Note and introduction" : `The Rasa-sūtra · §${segment}` };
   return { title: segment === "opening" ? "The Heart of Recognition · Opening verses" : `The Heart of Recognition · Sūtra ${segment}` };
@@ -72,6 +76,7 @@ export default async function SegmentPage({ params }: Props) {
   const { text, segment } = await params;
   if (text === RASA) return <RasaReader segment={segment} />;
   if (text === MM) return <MahaarthaReader segment={segment} />;
+  if (text === SN) return <SpandaReader segment={segment} />;
   if (text !== HEART) notFound();
 
   if (segment === "opening") {

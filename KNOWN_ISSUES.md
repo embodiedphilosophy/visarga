@@ -79,7 +79,7 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 ## Spandakārikā with the Nirṇaya (M00163)
 
 - **Misnumbered closer.** In the source, the commentary on kārikā 3.16 ends with a printed "|| 17 ||". The importer treats it as the end of 3.16's commentary; the real 3.17 follows and has no commentary ("asya ślokasya ṭīkā na labdhā", kept as a note).
-- **Verses printed together.** Twelve kārikās are printed in runs with one commentary after the last (1.6–7, 1.12–13, 1.14–16, 1.23–25, 2.1–2, 2.3–4, 2.6–7, 3.1–2, 3.4–5). The earlier verse in each run has an empty commentary on purpose.
+- **Verses printed together.** Eleven kārikās are printed in runs with one commentary after the last (1.6–7, 1.12–13, 1.14–16, 1.23–25, 2.1–2, 2.3–4, 2.6–7, 3.1–2, 3.4–5). The earlier verse in each run has an empty commentary on purpose.
 - **Damaged line.** The commentary on 3.8 opens with a run of asterisks (`************* * * mnā ?`) where the e-text could not be read. Kept as printed; check against the 1925 scan.
 - **Gaps.** 22 `##-` gaps are marked […]. They can be filled from the scan (KSTS 42, held outside the repo).
 - **Closing niḥṣyanda.** The fourth niḥṣyanda (two verses with commentary, then six concluding verses) is kept as one block (`sp.4`) and is not yet split.

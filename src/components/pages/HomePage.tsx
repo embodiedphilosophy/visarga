@@ -36,7 +36,7 @@ export function HomePage() {
       </section>
 
       <section className="wrap section">
-        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">Three texts live, the rest planned</h2></div><Link href="/shelf">All texts →</Link></div>
+        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">Four texts live, the rest planned</h2></div><Link href="/shelf">All texts →</Link></div>
         <ul className="shelf-now">
           <li><span className="tag tag-open">Live · {SITE.version}</span> <strong><Link href="/t/pratyabhijnahrdaya">The Heart of Recognition</Link></strong> <span className="meta">Kṣemarāja · 20 sūtras</span></li>
           {NEXT.map((slug) => { const t = textBySlug(slug); return t ? (

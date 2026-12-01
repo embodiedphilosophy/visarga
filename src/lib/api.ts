@@ -7,6 +7,7 @@ import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } 
 import { HEART, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
 import { MM, MM_LICENCE, mmCitation, mmClosing, mmGatha, mmGathas, mmOverview, mmOpening, text as mmText, verseLines } from "./mahartha";
+import { SN, SN_LICENCE, snCitation, snColophon, snEnd, snEpilogue, snFront, snIntro, snKarika, snKarikas, snMangala, snSegmentKeys, text as snText, verseLines as snVerse } from "./spanda";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -138,6 +139,35 @@ export function mmMarkdown(segment: string): string | null {
   return `# Mahārthamañjarī · Gāthā ${d.number}\n\n${d.introduction}\n\n${(d.verse as string[]).join("\n")}\n\n## Parimala commentary\n\n${d.commentarySanskrit}\n\n## Cite\n\n${d.citation}\n\nSanskrit: ${MM_LICENCE().source}. ${MM_LICENCE().name}; not cleared for commercial use.\n`;
 }
 
+export function snSegmentList() {
+  return snSegmentKeys().map((key) => ({ key, title: key === "opening" ? "Opening verses" : key === "epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
+}
+
+export function snDoc(segment: string) {
+  const base = { text: SN, segment, version: "Sanskrit only, working draft", url: absolute(`/t/${SN}/${segment}`), licences: { sanskrit: SN_LICENCE() } };
+  if (segment === "opening") return { ...base, verses: snMangala().map((s) => ({ key: s.key, lines: snVerse(s.verse) })), introduction: snText(snIntro(1)?.verse) };
+  if (segment === "epilogue") return { ...base, closing: snText(snEpilogue()?.verse), colophon: snText(snColophon()?.verse) };
+  const m = /^([123])\.(\d+)$/.exec(segment);
+  const s = m ? snKarika(Number(m[1]), Number(m[2])) : undefined;
+  if (!s) return null;
+  return {
+    ...base, section: s.section, number: s.n, citation: snCitation(segment),
+    sectionIntroduction: s.n === 1 ? snText(snIntro(s.section!)?.verse) : null,
+    introduction: snText(s.introduction), verse: snVerse(s.verse), commentarySanskrit: snText(s.commentary) || null,
+    sectionEnd: s.n === [0, 25, 7, 19][s.section!] ? snText(snEnd(s.section!)?.verse) : null,
+    printedPages: s.verse?.pages?.[0]?.n ?? s.commentary?.pages?.[0]?.n ?? null,
+    translation: null, note: "No English translation yet. Where verses are printed together, the commentary follows the last of the group.",
+  };
+}
+
+export function snMarkdown(segment: string): string | null {
+  const d = snDoc(segment) as Record<string, unknown> | null;
+  if (!d) return null;
+  if (segment === "opening") return `# Spanda-nirṇaya · Opening verses\n\n${(d.verses as { lines: string[] }[]).map((v) => v.lines.join("\n")).join("\n\n")}\n\n## Introduction\n\n${d.introduction}\n`;
+  if (segment === "epilogue") return `# Spanda-nirṇaya · Closing niḥṣyanda\n\n${d.closing}\n\n${d.colophon}\n`;
+  return `# Spanda-nirṇaya · Kārikā ${segment}\n\n${d.introduction ? d.introduction + "\n\n" : ""}${(d.verse as string[]).join("\n")}\n\n## Nirṇaya\n\n${d.commentarySanskrit ?? "(printed with the next kārikā)"}\n\n## Cite\n\n${d.citation}\n\nSanskrit: ${SN_LICENCE().source}. ${SN_LICENCE().name}; not cleared for commercial use.\n`;
+}
+
 export function segmentList() {
   return [
     { key: "opening", title: "Opening verses", url: absolute(`/t/${HEART}/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/opening`) },
@@ -156,6 +186,7 @@ export function textDoc(slug: string) {
   const t = textBySlug(slug);
   if (!t) return null;
   const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
+  if (slug === SN) return { ...base, licences: { sanskrit: SN_LICENCE() }, segments: snSegmentList() };
   if (slug === MM) return { ...base, licences: { sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
@@ -221,7 +252,7 @@ export function openingDoc() {
 }
 
 export function segmentDocFor(slug: string, segment: string) {
-  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : slug === MM ? mmDoc(segment) : null;
+  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : slug === MM ? mmDoc(segment) : slug === SN ? snDoc(segment) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -304,6 +335,16 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const k of snKarikas()) {
+    const key = `${k.section}.${k.n}`;
+    for (const [field, t] of [["verse", snText(k.verse)], ["commentarySanskrit", snText(k.commentary)]] as const) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${SN}/${key}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${SN}/${key}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   return hits;
 }
 
@@ -315,7 +356,7 @@ export function llmsTxt(): string {
 
 ## What is here
 
-- Three texts are live, working drafts: (Sanskrit only) Maheśvarānanda's Mahārthamañjarī with his Parimala commentary, 71 gāthās; and, both with English, The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
+- Four texts are live, working drafts: (Sanskrit only) Maheśvarānanda's Mahārthamañjarī with his Parimala commentary, 71 gāthās, and Kṣemarāja's Spanda-nirṇaya on the Spandakārikā, 51 kārikās in three parts; and, both with English, The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
 - ${allTexts().length} texts are catalogued in ${collections().length} collections.
 
 ## For agents
@@ -329,6 +370,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
 - ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "opening", "closing")
+- ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "opening", "epilogue")
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.
