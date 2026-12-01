@@ -5,6 +5,8 @@ import { HEART, opening, renderingLine, sanskritSource, sutra, sutras, wordByWor
 import { SITE, absolute } from "../../../../lib/site";
 import { canAccess, currentViewer, preview } from "../../../../lib/access";
 import { isConfigured } from "../../../../lib/waitlist";
+import { RASA, rasaSections } from "../../../../lib/rasa";
+import { RasaReader } from "../../../../components/readers/RasaReader";
 import { Blocks, Rich } from "../../../../components/RichText";
 import { MembersPanel } from "../../../../components/MembersPanel";
 import { CopyButton } from "../../../../components/CopyButton";
@@ -15,12 +17,15 @@ export const dynamicParams = false;
 export const generateStaticParams = () => [
   { text: HEART, segment: "opening" },
   ...sutras().map((s) => ({ text: HEART, segment: String(s.n) })),
+  { text: RASA, segment: "introduction" },
+  ...rasaSections().map((s) => ({ text: RASA, segment: String(s.n) })),
 ];
 
 type Props = { params: Promise<{ text: string; segment: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { segment } = await params;
+  const { text, segment } = await params;
+  if (text === RASA) return { title: segment === "introduction" ? "The Rasa-sūtra · Note and introduction" : `The Rasa-sūtra · §${segment}` };
   return { title: segment === "opening" ? "The Heart of Recognition · Opening verses" : `The Heart of Recognition · Sūtra ${segment}` };
 }
 
@@ -59,6 +64,7 @@ function Sources() {
 
 export default async function SegmentPage({ params }: Props) {
   const { text, segment } = await params;
+  if (text === RASA) return <RasaReader segment={segment} />;
   if (text !== HEART) notFound();
 
   if (segment === "opening") {

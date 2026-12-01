@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PUBLISHED, allTexts, collections, textBySlug } from "../../../lib/corpus";
+import { PUBLISHED, READER, allTexts, collections, textBySlug } from "../../../lib/corpus";
 import { Cover } from "../../../components/Cover";
 import { StatusTag, DoorTag } from "../../../components/Tags";
 
@@ -51,14 +51,19 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
           )}
           {version ? (
             <p className="hero__actions">
-              <Link href="/t/pratyabhijnahrdaya/1" className="btn btn-indigo">Start reading · sūtra 1</Link>
-              <Link href="/t/pratyabhijnahrdaya/opening" className="btn btn-outline">Opening verses</Link>
+              <Link href={`/t/${t.slug}/${READER[t.slug].first}`} className="btn btn-indigo">{READER[t.slug].label}</Link>
+              {READER[t.slug].front && <Link href={`/t/${t.slug}/${READER[t.slug].front!.slug}`} className="btn btn-outline">{READER[t.slug].front!.label}</Link>}
             </p>
           ) : (
             <p className="notice">This text is planned. It has a page so you can see where it sits, but its translation has not begun.</p>
           )}
           {version ? (
-            <p className="meta">Sanskrit: Muktabodha e-text M00350 after KSTS vol. 3 (1911), CC BY-NC 4.0 · Translation and commentary: the Visarga editors, CC BY-SA 4.0 · <Link href="/method">Our method</Link></p>
+            <p className="meta">
+              {t.slug === "pratyabhijnahrdaya"
+                ? "Sanskrit: Muktabodha e-text M00350 after KSTS vol. 3 (1911), CC BY-NC 4.0 · Translation and commentary: the Visarga editors, CC BY-SA 4.0"
+                : "Sanskrit as printed in the Madhusūdanī–Bālakrīḍā edition · Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0"}
+              {" · "}<Link href="/method">Our method</Link>
+            </p>
           ) : (
             <p className="meta">{t.sourceEdition ? `Source edition: ${t.sourceEdition}` : "Source edition: to be confirmed."}</p>
           )}

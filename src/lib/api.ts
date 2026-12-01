@@ -5,6 +5,7 @@
  */
 import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
 import { HEART, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
+import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -47,6 +48,68 @@ export function textSummary(t: TextRow) {
 
 export const listTexts = () => allTexts().map(textSummary);
 
+const RASA_LICENCES = () => ({
+  translation: LICENCES.translation,
+  sanskrit: { source: RASA_SOURCE, note: "Sanskrit as printed in that edition; rights in the edition have not yet been confirmed. Devanāgarī is generated from the transliteration and not yet proofed." },
+});
+
+export function rasaSegmentList() {
+  return [
+    { key: "introduction", title: "Note and introduction", url: absolute(`/t/${RASA}/introduction`), api: absolute(`/api/v1/texts/${RASA}/segments/introduction`) },
+    ...rasaSections().map((x) => ({
+      key: String(x.n), title: x.title, part: x.part, pages: x.pages,
+      url: absolute(`/t/${RASA}/${x.n}`), api: absolute(`/api/v1/texts/${RASA}/segments/${x.n}`),
+    })),
+  ];
+}
+
+export function rasaDoc(segment: string) {
+  if (segment === "introduction") {
+    return {
+      text: RASA, segment, version: SITE.version, title: RASA_TITLE, url: absolute(`/t/${RASA}/introduction`),
+      sections: rasaFront().map((f) => ({ heading: f.heading, paragraphs: f.paragraphs })),
+      licences: RASA_LICENCES(),
+    };
+  }
+  const n = Number(segment);
+  const x = Number.isInteger(n) ? rasaSection(n) : undefined;
+  if (!x) return null;
+  const part = rasaPart(x.part);
+  return {
+    text: RASA, segment: String(x.n), number: x.n, title: x.title, version: SITE.version, status: "working draft",
+    part: { number: part.n, title: part.title, pages: part.pages },
+    printedPages: x.pages,
+    url: absolute(`/t/${RASA}/${x.n}`),
+    citation: rasaCitation(x.n),
+    sanskrit: { devanagari: x.devanagari, devanagariStatus: rasaUnverified().includes(x.n) ? "unchecked against transliteration" : "unproofed", iast: x.iast },
+    translation: x.translation,
+    translatorNotes: x.notes,
+    partIntroduction: part.sections[0] === x.n ? { description: part.description, bharata: part.bharata } : null,
+    licences: RASA_LICENCES(),
+    navigation: {
+      previous: absolute(`/api/v1/texts/${RASA}/segments/${x.n === 1 ? "introduction" : x.n - 1}`),
+      next: x.n < 60 ? absolute(`/api/v1/texts/${RASA}/segments/${x.n + 1}`) : null,
+    },
+  };
+}
+
+export function rasaMarkdown(segment: string): string | null {
+  const d = rasaDoc(segment);
+  if (!d) return null;
+  if ("sections" in d && d.sections) {
+    return [`# ${RASA_TITLE} · Note and introduction`, "", ...d.sections.flatMap((f) => [f.heading ? `## ${f.heading}` : "", ...f.paragraphs.flatMap((p) => [p, ""])]), ""].join("\n");
+  }
+  return [
+    `# ${RASA_TITLE} · §${d.number}. ${d.title}`, "",
+    `**Part ${d.part.number}: ${d.part.title}** (${d.printedPages})`, "",
+    "## Sanskrit", "", ...d.sanskrit.devanagari.flatMap((l) => [l, ""]), ...d.sanskrit.iast.flatMap((l) => [l, ""]),
+    "## Translation", "", ...d.translation.flatMap((p) => [p, ""]),
+    ...(d.translatorNotes.length ? ["## Translator's notes", "", ...d.translatorNotes.flatMap((p) => [p, ""])] : []),
+    "## Cite", "", d.citation, "",
+    `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${RASA_SOURCE}.`, "",
+  ].join("\n");
+}
+
 export function segmentList() {
   return [
     { key: "opening", title: "Opening verses", url: absolute(`/t/${HEART}/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/opening`) },
@@ -65,6 +128,7 @@ export function textDoc(slug: string) {
   const t = textBySlug(slug);
   if (!t) return null;
   const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
+  if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
   return {
     ...base,
@@ -127,6 +191,10 @@ export function openingDoc() {
   };
 }
 
+export function segmentDocFor(slug: string, segment: string) {
+  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : null;
+}
+
 export function segmentDoc(segment: string) {
   return segment === "opening" ? openingDoc() : sutraDoc(Number(segment));
 }
@@ -184,6 +252,20 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const x of rasaSections()) {
+    const fields: [string, string][] = [
+      ["translation", x.translation.join("\n")],
+      ["transliteration", x.iast.join("\n")],
+      ["notes", x.notes.join("\n")],
+    ];
+    for (const [field, text] of fields) {
+      const i = fold(text).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${RASA}/${x.n}`, field, snippet: `${a > 0 ? "…" : ""}${text.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${RASA}/${x.n}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   return hits;
 }
 
@@ -195,7 +277,7 @@ export function llmsTxt(): string {
 
 ## What is here
 
-- One text is live: The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary, ${SITE.version}, a working draft. Other texts in the library are planned and have a page but no content yet.
+- Two texts are live, both ${SITE.version} working drafts: The Heart of Recognition (Kṣemarāja's Pratyabhijñāhṛdaya), twenty sūtras with the author's commentary; and The Rasa-sūtra with Abhinavagupta's Abhinavabhāratī, sixty sections in seven parts. Other texts in the library are planned and have a page but no content yet.
 - ${allTexts().length} texts are catalogued in ${collections().length} collections.
 
 ## For agents
@@ -206,6 +288,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya : the live text, with its list of segments
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (use 1 to 20, or "opening" for the opening verses)
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1/markdown : the same sūtra as Markdown
+- ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

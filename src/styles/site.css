@@ -265,3 +265,24 @@
 .qa p { margin: 0; color: var(--ink-soft); }
 
 .sutra-deva--verse { font-size: clamp(26px, 3.8vw, 38px); }
+
+/* The Rasa-sūtra reader */
+.rasa-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.12; margin: 8px 0 18px; }
+.rasa-deva { font-family: var(--font-deva); font-weight: 500; color: var(--indigo); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.85; margin: 0 0 14px; }
+.rasa-sa .iast { font-size: 19px; line-height: 1.6; margin: 0 0 14px; }
+.rasa-en { font-size: 21px; line-height: 1.7; margin: 0 0 18px; max-width: 46em; }
+.rasa-front .commentary-p, .commentary-p { font-size: 20px; line-height: 1.75; margin: 0 0 18px; max-width: 46em; }
+.tnote { border-left: 2px solid var(--rust); padding-left: 14px; font-size: 16px; line-height: 1.6; color: var(--ink-soft); font-style: italic; margin: 6px 0 22px; max-width: 46em; }
+.tnote .eye { font-style: normal; margin-right: 6px; }
+.part-head { background: var(--paper); border-top: 3px solid var(--indigo); padding: 22px 26px 8px; margin: 0 0 36px; }
+.part-head .h2 { margin: 4px 0 8px; }
+.bharata { background: var(--paper-light); border: 1px solid var(--rule); padding: 20px 24px 6px; margin: 18px 0; }
+.parts-list { padding-left: 20px; font-size: 19px; line-height: 1.9; }
+.toc--parts { margin-bottom: 8px; }
+.toc__intro { margin: 10px 0; font-size: 17px; }
+.toc__intro.is-current a { color: var(--indigo); }
+.toc__part { border-top: 1px solid var(--rule); padding: 8px 0; }
+.toc__part > summary { cursor: pointer; font-size: 16px; line-height: 1.35; min-height: 44px; display: flex; gap: 8px; align-items: center; }
+.toc__pn { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--indigo); flex: none; }
+.toc__part ol { margin: 4px 0 4px; }
+.toc__part li { grid-template-columns: 34px 1fr; font-size: 15px; padding: 6px 0; border-bottom: 0; }

@@ -1,13 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { listTexts, llmsTxt, search, segmentDoc, sutraDoc, sutraMarkdown, textDoc } from "./api";
+import { listTexts, llmsTxt, rasaDoc, rasaMarkdown, segmentDocFor, search, segmentDoc, sutraDoc, sutraMarkdown, textDoc } from "./api";
 import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the Heart as having content", () => {
+  it("lists every text, and marks only the Heart and the Rasa-sūtra as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(177);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug)).toEqual(["pratyabhijnahrdaya"]);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug)).toEqual(["pratyabhijnahrdaya", "abhinavabharati"]);
+  });
+  it("serves the Rasa-sūtra sections, with citation and no names", () => {
+    const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };
+    expect(d.translation.length).toBeGreaterThan(0);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\./);
+    expect(segmentDocFor("abhinavabharati", "introduction")).not.toBeNull();
+    expect(segmentDocFor("abhinavabharati", "61")).toBeNull();
+    expect(rasaMarkdown("60")).toContain("## Translation");
+    expect(JSON.stringify(rasaDoc("1"))).not.toMatch(/\bTarka\b|\bJacob\b|\bKyle\b|Embodied Philosophy/);
   });
   it("lists the live text's segments: the opening verses and twenty sūtras", () => {
     const d = textDoc("pratyabhijnahrdaya") as { segments: { key: string }[] };
