@@ -1,0 +1,275 @@
+import {
+  boolean,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  serial,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
+
+/* ── Enums ───────────────────────────────────────────────────────────── */
+
+export const doorLevel = pgEnum("door_level", ["open_door", "some_sanskrit", "deep_water"]);
+export const tier = pgEnum("tier", ["launch", "in_progress", "P1", "P2", "P3"]);
+export const segmentKind = pgEnum("segment_kind", [
+  "opening", "mangala", "intro", "root", "commentary", "colophon",
+]);
+export const sanskritRole = pgEnum("sanskrit_role", ["verse", "introduction", "commentary"]);
+export const noteKind = pgEnum("apparatus_kind", ["variant", "ksts", "gap-tail"]);
+export const devanagariStatus = pgEnum("devanagari_status", ["unproofed", "proofed"]);
+export const renderingStatus = pgEnum("rendering_status", [
+  "in_text", "on_record", "under_review", "declined",
+]);
+export const roleName = pgEnum("role_name", ["admin", "general_editor", "editor", "member"]);
+
+/* ── Corpus ──────────────────────────────────────────────────────────── */
+
+export const collections = pgTable("collections", {
+  id: serial("id").primaryKey(),
+  number: integer("number").notNull().unique(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description").notNull().default(""),
+  clothColour: text("cloth_colour").notNull().default(""),
+  sort: integer("sort").notNull().default(0),
+});
+
+export const collectionSections = pgTable(
+  "collection_sections",
+  {
+    id: serial("id").primaryKey(),
+    collectionId: integer("collection_id").notNull().references(() => collections.id),
+    slug: text("slug").notNull(),
+    title: text("title").notNull(),
+    sort: integer("sort").notNull().default(0),
+  },
+  (t) => [uniqueIndex("collection_sections_slug").on(t.slug)],
+);
+
+export const people = pgTable("people", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").unique(),
+  affiliation: text("affiliation"),
+  position: text("position"),
+  orcid: text("orcid"),
+  creditName: text("credit_name"),
+  initials: text("initials"),
+  initialsColour: text("initials_colour"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const texts = pgTable("texts", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  collectionId: integer("collection_id").notNull().references(() => collections.id),
+  sectionId: integer("section_id").references(() => collectionSections.id),
+  sort: integer("sort").notNull().default(0),
+  titleIast: text("title_iast").notNull(),
+  devanagariTitle: text("devanagari_title").notNull().default(""),
+  englishTitle: text("english_title"),
+  author: text("author").notNull().default(""),
+  dateText: text("date_text"),
+  place: text("place"),
+  kind: text("kind"),
+  commentaryOnId: integer("commentary_on_id"),
+  approxUnits: text("approx_units"),
+  tier: tier("tier"),
+  wave: integer("wave"),
+  doorLevel: doorLevel("door_level"),
+  generalEditorId: integer("general_editor_id").references(() => people.id),
+  featured: boolean("featured").notNull().default(false),
+  description: text("description").notNull().default(""),
+  /** Internal verification notes from the corpus sheet. Never shown publicly. */
+  verifyNote: text("verify_note"),
+  sourceEdition: text("source_edition"),
+  etext: text("etext"),
+});
+
+export const textDivisions = pgTable("text_divisions", {
+  id: serial("id").primaryKey(),
+  textId: integer("text_id").notNull().references(() => texts.id),
+  key: text("key").notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  ordinal: integer("ordinal").notNull(),
+});
+
+/* ── Sources and licences ────────────────────────────────────────────── */
+
+export const sources = pgTable("sources", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  basedOn: text("based_on"),
+  credit: text("credit"),
+  licenceName: text("licence_name").notNull(),
+  licenceUrl: text("licence_url"),
+  /** Must be true before this source's text goes into anything sold, exported or printed. */
+  commercialCleared: boolean("commercial_cleared").notNull().default(false),
+  notice: text("notice"),
+});
+
+export const textSources = pgTable(
+  "text_sources",
+  {
+    textId: integer("text_id").notNull().references(() => texts.id),
+    sourceId: integer("source_id").notNull().references(() => sources.id),
+    role: text("role").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.textId, t.sourceId, t.role] })],
+);
+
+/* ── Versioned content ───────────────────────────────────────────────── */
+
+export const releases = pgTable(
+  "releases",
+  {
+    id: serial("id").primaryKey(),
+    textId: integer("text_id").notNull().references(() => texts.id),
+    version: text("version").notNull(),
+    isEdition: boolean("is_edition").notNull().default(false),
+    changelog: text("changelog").notNull().default(""),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    doi: text("doi"),
+    isbn: text("isbn"),
+    printStatus: text("print_status"),
+    teiUrl: text("tei_url"),
+    textUrl: text("text_url"),
+    pdfUrl: text("pdf_url"),
+  },
+  (t) => [uniqueIndex("releases_text_version").on(t.textId, t.version)],
+);
+
+export const segments = pgTable(
+  "segments",
+  {
+    id: serial("id").primaryKey(),
+    textId: integer("text_id").notNull().references(() => texts.id),
+    key: text("key").notNull(),
+    kind: segmentKind("kind").notNull(),
+    ordinal: integer("ordinal").notNull(),
+    divisionId: integer("division_id").references(() => textDivisions.id),
+    parentKey: text("parent_key"),
+    /** Printed sūtra or verse number. */
+    number: integer("number"),
+  },
+  (t) => [uniqueIndex("segments_text_key").on(t.textId, t.key)],
+);
+
+export const segmentRevisions = pgTable("segment_revisions", {
+  id: serial("id").primaryKey(),
+  segmentId: integer("segment_id").notNull().references(() => segments.id),
+  /** IAST with compounds divided, as in the manuscript. */
+  iast: text("iast"),
+  devanagari: text("devanagari"),
+  devanagariStatus: devanagariStatus("devanagari_status").notNull().default("unproofed"),
+  /** Rich text: paragraphs of runs ({t, em?}) and note anchors. */
+  translation: jsonb("translation"),
+  /** Kṣemarāja's commentary in English, as an array of paragraph rich text. */
+  commentaryEn: jsonb("commentary_en"),
+  /** The editor's reading (collapsed by default in the reader). */
+  readingEn: jsonb("reading_en"),
+  readingCredit: text("reading_credit"),
+  loci: text("loci"),
+  editorId: integer("editor_id").references(() => people.id),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Which revisions make up a release: the frozen snapshot. */
+export const releaseRevisions = pgTable(
+  "release_revisions",
+  {
+    releaseId: integer("release_id").notNull().references(() => releases.id),
+    revisionId: integer("revision_id").notNull().references(() => segmentRevisions.id),
+  },
+  (t) => [primaryKey({ columns: [t.releaseId, t.revisionId] })],
+);
+
+/* ── Sanskrit and its apparatus ──────────────────────────────────────── */
+
+export const sanskritBlocks = pgTable("sanskrit_blocks", {
+  id: serial("id").primaryKey(),
+  revisionId: integer("revision_id").notNull().references(() => segmentRevisions.id),
+  sourceId: integer("source_id").notNull().references(() => sources.id),
+  role: sanskritRole("role").notNull(),
+  text: text("text").notNull(),
+  /** 1911 page breaks as [{n, offset}]. */
+  pages: jsonb("pages").notNull().default([]),
+  /** Offsets of […] transcription gaps. */
+  gaps: jsonb("gaps").notNull().default([]),
+});
+
+export const apparatusEntries = pgTable("apparatus_entries", {
+  id: serial("id").primaryKey(),
+  blockId: integer("block_id").notNull().references(() => sanskritBlocks.id),
+  ordinal: integer("ordinal").notNull(),
+  anchor: integer("anchor").notNull(),
+  kind: noteKind("kind").notNull(),
+  /** [{sigla: ["k","kh"] | null, text}] */
+  groups: jsonb("groups").notNull(),
+  raw: text("raw").notNull(),
+});
+
+/** Corrections the importer or an editor applied to a source, kept on record. */
+export const sourceCorrections = pgTable("source_corrections", {
+  id: serial("id").primaryKey(),
+  sourceId: integer("source_id").notNull().references(() => sources.id),
+  segmentKey: text("segment_key").notNull(),
+  kind: text("kind").notNull(),
+  fromText: text("from_text").notNull(),
+  toText: text("to_text").notNull(),
+  note: text("note").notNull(),
+});
+
+/* ── Editorial and margin notes (used from Phase 2) ──────────────────── */
+
+export const notes = pgTable("notes", {
+  id: serial("id").primaryKey(),
+  revisionId: integer("revision_id").notNull().references(() => segmentRevisions.id),
+  number: integer("number").notNull(),
+  anchor: jsonb("anchor"),
+  body: jsonb("body").notNull(),
+  authorId: integer("author_id").references(() => people.id),
+  creditLine: text("credit_line"),
+  addedInVersion: text("added_in_version"),
+});
+
+export const renderings = pgTable("renderings", {
+  id: serial("id").primaryKey(),
+  segmentId: integer("segment_id").notNull().references(() => segments.id),
+  span: jsonb("span"),
+  body: text("body").notNull(),
+  status: renderingStatus("status").notNull().default("under_review"),
+  proposerId: integer("proposer_id").references(() => people.id),
+  version: text("version"),
+});
+
+/* ── People, roles, settings ─────────────────────────────────────────── */
+
+export const userRoles = pgTable(
+  "user_roles",
+  {
+    personId: integer("person_id").notNull().references(() => people.id),
+    role: roleName("role").notNull(),
+    /** Set for general_editor, which is per text. */
+    textId: integer("text_id").references(() => texts.id),
+  },
+  (t) => [uniqueIndex("user_roles_unique").on(t.personId, t.role, t.textId)],
+);
+
+export const settings = pgTable("settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").notNull(),
+});
+
+export const waitlistSignups = pgTable("waitlist_signups", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull(),
+  page: text("page").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
