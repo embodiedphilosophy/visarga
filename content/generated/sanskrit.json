@@ -1,0 +1,5208 @@
+{
+ "source": {
+  "slug": "muktabodha-m00350",
+  "title": "Pratyabhijñāhṛdaya, text and commentary (e-text M00350, rev. 0, 26 June 2016)",
+  "basedOn": "Kashmir Series of Texts and Studies vol. 3, ed. J. C. Chatterji (Srinagar, 1911)",
+  "licence": "CC BY-NC 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "commercialCleared": false,
+  "etextFooter": "E-texts may be viewed only online or downloaded for private study."
+ },
+ "corrections": [
+  {
+   "segment": "ph.mangala.1",
+   "kind": "emendation",
+   "from": "paramarthāvabhāsine",
+   "to": "paramārthāvabhāsine",
+   "note": "Emended by the general editor; the e-text omits the long ā."
+  },
+  {
+   "segment": "ph.8",
+   "kind": "emendation",
+   "from": "sarvadarśanastitayaḥ",
+   "to": "sarvadarśanasthitayaḥ",
+   "note": "Emended by the general editor, as the commentary reads it."
+  },
+  {
+   "segment": "ph.11",
+   "kind": "restoration",
+   "from": "ābhāsana…rakti-vimarśana##- pana-vilāpanatastāni",
+   "to": "ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni",
+   "note": "The e-text line is damaged; restored by the general editor from the commentary and the readings recorded with it."
+  },
+  {
+   "segment": "ph.7",
+   "kind": "repair",
+   "from": "[vāmadevena ca … || 3 ||",
+   "to": "[vāmadevena ca … || 3 ||]",
+   "note": "The e-text never closes this KSTS footnote. The importer closes it after the third verse, where the printed note ends. Flagged for the general editor to confirm against the 1911 page 15."
+  },
+  {
+   "segment": "pages",
+   "kind": "page-number",
+   "from": "p. 8)",
+   "to": "p. 26)",
+   "note": "The e-text page heading is corrupted; repaired from the sequence of page numbers."
+  }
+ ],
+ "gapCount": 20,
+ "segments": [
+  {
+   "key": "ph.opening",
+   "kind": "opening",
+   "verse": {
+    "text": "oṃ namo maṅgalamūrtaye | atha pratyabhijñāhṛdayam |",
+    "notes": [],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 1,
+      "offset": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "ph.mangala.1",
+   "kind": "mangala",
+   "n": 1,
+   "verse": {
+    "text": "namaḥ śivāya satataṃ pañcakṛtyavidhāyine | cidānandaghanasvātmaparamārthāvabhāsine",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.mangala.2",
+   "kind": "mangala",
+   "n": 2,
+   "verse": {
+    "text": "śāṃkaropaniṣatsārapratyabhijñāmahodadheḥ | kṣemeṇoddhriyate sāraḥ saṃsāraviṣaśāntaye",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 84,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "kh",
+         "g"
+        ],
+        "text": "uddharāmi paraṃ sāraṃ saṃsāraviṣaśāntidam || iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, kh, g: uddharāmi paraṃ sāraṃ saṃsāraviṣaśāntidam || iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.intro",
+   "kind": "intro",
+   "verse": {
+    "text": "iha ye sukumāramatayo'kṛtatīkṣṇatarkaśāstrapariśramāḥ śaktipātonmiṣita[…] katicit bhaktibhājaḥ teṣām īśvarapratyabhijñopadeśatattvaṃ manāk unmīlyate |",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 53,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "kṛtatīkṣṇaśāstra iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: kṛtatīkṣṇaśāstra iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 73,
+      "kind": "gap-tail",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "śaktipātavaśonmiṣatpārameśvareti pāṭhaḥ"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "samāveśābhilāṣāḥ iti pāṭhaḥ"
+       }
+      ],
+      "raw": "śaktipātavaśonmiṣatpārameśvareti pāṭhaḥ; g: samāveśābhilāṣāḥ iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 132,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "tattvaṃ hi cidānandaiṣaṇājñānakriyāṇāṃ susphuṭatvataḥ | śiva-śakti-sadīśāna-vidyākhyaṃ tattvapañcakam || iti pañcakatvena āmnātam | unmīlyate iti teṣāṃ kṛte saṃkṣipya prakaṭīkriyate iti vākyārthaḥ |"
+       }
+      ],
+      "raw": "tattvaṃ hi cidānandaiṣaṇājñānakriyāṇāṃ susphuṭatvataḥ | śiva-śakti-sadīśāna-vidyākhyaṃ tattvapañcakam || iti pañcakatvena āmnātam | unmīlyate iti teṣāṃ kṛte saṃkṣipya prakaṭīkriyate iti vākyārthaḥ |"
+     }
+    ],
+    "gaps": [
+     70
+    ],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.1",
+   "kind": "root",
+   "n": 1,
+   "verse": {
+    "text": "citiḥ svatantrā viśvasiddhihetuḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "viśvasya - sadāśivādeḥ bhūmyantasya siddhau-niṣpattau prakāśane sthityātmani parapramātṛviśrāntyātmani ca saṃhāre parāśaktirūpā citiḥ eva bhagavatī svatantrā - anuttaravimarśamayī śivabhaṭṭārakābhinnā hetuḥ - kāraṇam | asyāṃ hi prasarantyāṃ jagat unmiṣati vyavatiṣṭhate ca nivṛttaprasarāyāṃ ca nimiṣati - iti svānubhava eva atra sākṣī | anyasya tu māyāprakṛtyādeḥ citprakāśabhinnasya aprakāśamānatvena asattvāt na kvacidapi hetutvam prakāśamānatve tu prakāśaikātmyāt prakāśarūpā citireva hetuḥ na tvasau kaścit | ata eva deśakālākārā etatsṛṣṭā etadanuprāṇitāśca naitatsvarūpaṃ bhettumalam - iti vyāpaka-nityodita-paripūrṇarūpā iyam | - ityarthalabhyameva etat | nanu jagadapi cito bhinnaṃ naiva kiñcit abhede ca kathaṃ hetuhetumadbhāvaḥ ? ucyate | cideva bhagavatī svacchasvatantrarūpā tattadanantajagadātmanā sphurati- ityetāvatparamārtho'yaṃ kāryakāraṇabhāvaḥ | yataśca iyameva pramātṛ-pramāṇa-prameya-mayasya viśvasya siddhau-prakāśane hetuḥ tato'syāḥ svatantrāparicchinnasvaprakāśarūpāyāḥ siddhau abhinavārthaprakāśanarūpaṃ na pramāṇavarākamupayuktam upapannaṃ vā | taduktaṃ trikasāre svapadā svaśiraśchāyāṃ yadvallaṅghitumīhate | pādoddeśe śiro na syāttatheyaṃ baindavī kalā || iti | yataśca iyaṃ viśvasya siddhau parādvayasāmarasyāpādanātmani ca saṃhāre hetuḥ tata eva svatantrā | pratyabhijñātasvātantryā satī bhogamokṣasvarūpāṇāṃ viśvasiddhīnāṃ hetuḥ | - iti āvṛttyā vyākhyeyam | api ca viśvaṃ - nīla-sukha-deha-prāṇādi tasya yā siddhiḥ - pramāṇopārohakrameṇa vimarśamayapramātrāveśaḥ saiva hetuḥ - parijñāne upāyo yasyāḥ | anena ca sukhopāyatvamuktam | yaduktaṃ śrīvijñānabhaṭṭārake grāhyagrāhakasaṃvittiḥ sāmānyā sarvadehinām | yogināṃ tu viśeṣo'yaṃ saṃbandhe sāvadhānatā || iti | citiḥ - iti ekavacanaṃ deśakālādyanavacchinnatām abhidadhat samastabhedavādānām avāstavatāṃ vyanakti | svatantra-śabdo brahmavādavailakṣaṇyam ācakṣāṇaḥ cito māheśvaryasāratāṃ brūte | viśva ityādipadam aśeṣaśaktitvaṃ sarvakāraṇatvaṃ sukhopāyatvaṃ mahāphalaṃ ca āha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 76,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "sve cetyātmani iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: sve cetyātmani iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 179,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "tantrānantavimarśamayī iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: tantrānantavimarśamayī iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 293,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "ca iti padaṃ nāsti"
+       }
+      ],
+      "raw": "kh, g: ca iti padaṃ nāsti"
+     },
+     {
+      "id": 4,
+      "anchor": 401,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "aprakāśatvena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: aprakāśatvena iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 432,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "asattvādapi na kvacit hetutvam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: asattvādapi na kvacit hetutvam iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 487,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "cideva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: cideva iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 510,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "na tvanyaḥ kaściditi pāṭhaḥ"
+       }
+      ],
+      "raw": "g: na tvanyaḥ kaściditi pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 533,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yaduktam deśakālākārabhedaḥ saṃvido nahi yujyate | tasmādekaiva pūrṇāhaṃ-vimarśātmā ciducyate || iti |"
+       }
+      ],
+      "raw": "yaduktam deśakālākārabhedaḥ saṃvido nahi yujyate | tasmādekaiva pūrṇāhaṃ-vimarśātmā ciducyate || iti |"
+     },
+     {
+      "id": 9,
+      "anchor": 561,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "etatprāṇitā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: etatprāṇitā iti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 631,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "paripūrṇo'yam iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "paripūrṇeyam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: paripūrṇo'yam iti; g: paripūrṇeyam iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 654,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g",
+         "ṅ"
+        ],
+        "text": "ityayatralabhyameva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g, ṅ: ityayatralabhyameva iti pāṭhaḥ"
+     },
+     {
+      "id": 12,
+      "anchor": 736,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "kathaṃ hetusadbhāva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: kathaṃ hetusadbhāva iti pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 809,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g",
+         "ṅ"
+        ],
+        "text": "jagadātmanā viśvarūpeṇa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g, ṅ: jagadātmanā viśvarūpeṇa iti pāṭhaḥ"
+     },
+     {
+      "id": 14,
+      "anchor": 879,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ataśceyamiti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "yat ca iyameveti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: ataśceyamiti; ṅ: yat ca iyameveti pāṭhaḥ"
+     },
+     {
+      "id": 15,
+      "anchor": 992,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "svatantrāvicchinneti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: svatantrāvicchinneti pāṭhaḥ"
+     },
+     {
+      "id": 16,
+      "anchor": 1027,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "siddhau prakāśane'bhinavārthaprakāśaneti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "abhinavaprakāśarūpam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g: siddhau prakāśane'bhinavārthaprakāśaneti; k: abhinavaprakāśarūpam iti pāṭhaḥ"
+     },
+     {
+      "id": 17,
+      "anchor": 1067,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "nahi sūryaprakāśane dīpāntaramupayujyate iti bhāvaḥ |"
+       }
+      ],
+      "raw": "nahi sūryaprakāśane dīpāntaramupayujyate iti bhāvaḥ |"
+     },
+     {
+      "id": 18,
+      "anchor": 1179,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yo laṅghitumīhate tasya yathā pādoddeśe śiro na syāt tathā iyamityatra saṃbandhaḥ |"
+       }
+      ],
+      "raw": "yo laṅghitumīhate tasya yathā pādoddeśe śiro na syāt tathā iyamityatra saṃbandhaḥ |"
+     },
+     {
+      "id": 19,
+      "anchor": 1274,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "ṅ"
+        ],
+        "text": "ata eveti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, ṅ: ata eveti pāṭhaḥ"
+     },
+     {
+      "id": 20,
+      "anchor": 1337,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "pratyabhijñātasvātantryā bhogamokṣasiddhīnāṃ hetuḥ iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: pratyabhijñātasvātantryā bhogamokṣasiddhīnāṃ hetuḥ iti pāṭhaḥ"
+     },
+     {
+      "id": 21,
+      "anchor": 1427,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "nīlaṃ bahirindriyagamyam sukhamantarindriyagamyam prāṇādi jīvaceṣṭāgamyam |"
+       }
+      ],
+      "raw": "nīlaṃ bahirindriyagamyam sukhamantarindriyagamyam prāṇādi jīvaceṣṭāgamyam |"
+     },
+     {
+      "id": 22,
+      "anchor": 1467,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "pramāṇopahārakrameṇa iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "pramāṇopāharaṇakrameṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: pramāṇopahārakrameṇa iti; g: pramāṇopāharaṇakrameṇeti pāṭhaḥ"
+     },
+     {
+      "id": 23,
+      "anchor": 1492,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "vimarśamātrāveśa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: vimarśamātrāveśa iti pāṭhaḥ"
+     },
+     {
+      "id": 24,
+      "anchor": 1498,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yathā dūrasthasya agneḥ anumitau dhūmaḥ sādhanaṃ tadvadityarthaḥ |"
+       }
+      ],
+      "raw": "yathā dūrasthasya agneḥ anumitau dhūmaḥ sādhanaṃ tadvadityarthaḥ |"
+     },
+     {
+      "id": 25,
+      "anchor": 1504,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "sa eva heturiti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: sa eva heturiti pāṭhaḥ"
+     },
+     {
+      "id": 26,
+      "anchor": 1614,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "grāhyagrāhakasaṃbandha iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: grāhyagrāhakasaṃbandha iti pāṭhaḥ"
+     },
+     {
+      "id": 27,
+      "anchor": 1750,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "avacchinnatāmevābhidhat iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: avacchinnatāmevābhidhat iti pāṭhaḥ"
+     },
+     {
+      "id": 28,
+      "anchor": 1871,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "māheśvaratāṃ brūte iti"
+       },
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "māheśvarasāratām iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: māheśvaratāṃ brūte iti; kh, ṅ: māheśvarasāratām iti pāṭhaḥ"
+     },
+     {
+      "id": 29,
+      "anchor": 1906,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "aśeṣaśaktimattvam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "aśeṣaśaktimattvam iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 3,
+      "offset": 494
+     },
+     {
+      "n": 4,
+      "offset": 993
+     },
+     {
+      "n": 5,
+      "offset": 1532
+     }
+    ]
+   },
+   "introduction": {
+    "text": "tatra svātmadevatāyā eva sarvatra kāraṇatvaṃ sukhopāyaprāpyatvaṃ mahāphalatvaṃ ca abhivyaṅktumāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 33,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "sarvatra iti padaṃ nāsti"
+       }
+      ],
+      "raw": "kh, ṅ: sarvatra iti padaṃ nāsti"
+     },
+     {
+      "id": 2,
+      "anchor": 97,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "mahāphalābhivyaktiṃ cāha iti pāṭhaḥ |"
+       }
+      ],
+      "raw": "k, g: mahāphalābhivyaktiṃ cāha iti pāṭhaḥ |"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 2,
+      "offset": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "ph.2",
+   "kind": "root",
+   "n": 2,
+   "verse": {
+    "text": "svecchayā svabhittau viśvamunmīlayati",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "svecchayā na tu brahmādivat anyecchayā tayaiva ca na tu upādānādyapekṣayā - evaṃ hi prāguktasvātantryahānyā cittvameva na ghaṭeta-svabhittau na tu anyatra kvāpi prāk nirṇītaṃ viśvaṃ darpaṇe nagaravat abhinnamapi bhinnamiva unmīlayati | unmīlanaṃ ca avasthitasyaiva prakaṭīkaraṇam | - ityanena jagataḥ prakāśaikātmyena avasthānam uktam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 49,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "tathaiva ceti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: tathaiva ceti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 118,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "cittattvameva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k:cittattvameva iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 199,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "darpaṇanagaravat iti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: darpaṇanagaravat iti samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 264,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "unmīlayatītyanantaram avabhāsayati ityapyadhikaḥ pāṭhosti"
+       }
+      ],
+      "raw": "k: unmīlayatītyanantaram avabhāsayati ityapyadhikaḥ pāṭhosti"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 6,
+      "offset": 39
+     }
+    ]
+   },
+   "introduction": {
+    "text": "nanu viśvasya yadi citiḥ hetuḥ tat asyā upādānādyapekṣāyāṃ bhedavādāparityāgaḥ syāt - ityāśaṅkya āha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 39,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "tadā asyā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: tadā asyā iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.3",
+   "kind": "root",
+   "n": 3,
+   "verse": {
+    "text": "tannānā anurūpagrāhyagrāhakabhedāt",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "tat viśvaṃ nānā-anekaprakāram | kathaṃ ? anurūpāṇāṃ - parasparaucityāvasthitīnāṃ grāhyāṇāṃ grāhakāṇāṃ ca bhedāt […] sadāśivatattve ahantācchādita-asphuṭedantāmayaṃ yādṛśaṃ parāpararūpaṃ viśvaṃ grāhyaṃ tādṛgeva śrīsadāśivabhaṭṭārakādhiṣṭhito mantramaheśvarākhyaḥ pramātṛvargaḥ parameśvarecchāvakalpitatathāvasthānaḥ | īśvaratattve sphuṭedantāhantāsāmānādhikaraṇyātma yādṛk viśvaṃ grāhyaṃ tathāvidha eva īśvarabhaṭṭārakādhiṣṭhito mantreśvaravargaḥ | vidyāpade śrīmadanantabhaṭṭārakādhiṣṭhitā bahuśākhāvāntarabhedabhinnā yathābhūtā mantrāḥ pramātāraḥ tathābhūtameva bhedaikasāraṃ viśvamapi prameyam | māyordhve yādṛśā vijñānākalāḥ kartṛtāśūnyaśuddhabodhātmānaḥ tādṛgeva tadabhedasāraṃ sakala-pralayākalātmaka-pūrvāvasthāparicitam eṣāṃ prameyam | māyāyāṃ śūnyapramātṝṇāṃ pralayakevalināṃ svocitaṃ pralīnakalpaṃ prameyam | kṣitiparyantāvasthitānāṃ tu sakalānāṃ sarvato bhinnānāṃ parimitānāṃ tathābhūtameva prameyam | taduttīrṇaśivabhaṭṭārakasya prakāśaikavapuṣaḥ prakāśaikarūpā eva bhāvāḥ | śrīmatparamaśivasya punaḥ viśvottīrṇa-viśvātmaka[…] grāhakaṃ vā api tu śrīparamaśivabhaṭṭāraka eva itthaṃ nānāvaicitryasahasraiḥ sphurati | - ityabhihitaprāyam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 51,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "anaṇurūpāṇām iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: anaṇurūpāṇām iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 101,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "grāhakāḥ sapta pramātāraḥ te ca (1) śivaḥ (2) mantramaheśvarāḥ (3) mantreśvarāḥ (4) mantrāḥ (5) vijñānākalāḥ (6) pralayākalāḥ (7) sakalāḥ ityāgamaprasiddhāḥ |"
+       }
+      ],
+      "raw": "grāhakāḥ sapta pramātāraḥ te ca (1) śivaḥ (2) mantramaheśvarāḥ (3) mantreśvarāḥ (4) mantrāḥ (5) vijñānākalāḥ (6) pralayākalāḥ (7) sakalāḥ ityāgamaprasiddhāḥ |"
+     },
+     {
+      "id": 3,
+      "anchor": 111,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "grāhakatābhedāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: grāhakatābhedāt iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 163,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ahantācchādite'pi sphuṭe idantāmayam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: ahantācchādite'pi sphuṭe idantāmayam iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 261,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "bhaṭṭārako mantramaheśvarākhya iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: bhaṭṭārako mantramaheśvarākhya iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 365,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "samānādhikārātma iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "sāmānādhikaraṇyātmatayā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: samānādhikārātma iti; g: sāmānādhikaraṇyātmatayā iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 457,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vidyātattve iti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "vidyāpadeśa-śrīmat iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: vidyātattve iti; kh: vidyāpadeśa-śrīmat iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 517,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "adhiṣṭhitānantabahuśākheti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "bahuśākhā avāntara bhinnā iti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "adhiṣṭhitabahuśākheti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: adhiṣṭhitānantabahuśākheti; k: bahuśākhā avāntara bhinnā iti; kh: adhiṣṭhitabahuśākheti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 657,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "kartṛtvaśūnyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: kartṛtvaśūnyeti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 681,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "abhedasārasakaleti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: abhedasārasakaleti samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 766,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "māyāyāḥ pramātṝṇāmiti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: māyāyāḥ pramātṝṇāmiti pāṭhaḥ"
+     },
+     {
+      "id": 12,
+      "anchor": 842,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sthitiparyanteti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sthitiparyanteti pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1114,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "itthamitthametaditi nānāvidhavaicitryeti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: itthamitthametaditi nānāvidhavaicitryeti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     112,
+     1034
+    ],
+    "pages": [
+     {
+      "n": 7,
+      "offset": 116
+     },
+     {
+      "n": 8,
+      "offset": 787
+     }
+    ]
+   },
+   "introduction": {
+    "text": "atha viśvasya svarūpaṃ vibhāgena pratipādayitumāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.4",
+   "kind": "root",
+   "n": 4,
+   "verse": {
+    "text": "citisaṃkocātmā cetano'pi saṃkucitaviśvamayaḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "śrīparamaśivaḥ svātmaikyena sthitaṃ viśvaṃ sadāśivādyucitena rūpeṇa avabibhāsayiṣuḥ pūrvaṃ cidaikyākhyātimayānāśritaśivaparyāya-śūnyātiśūnyātmatayā prakāśābhedena prakāśamānatayā sphurati tataḥ cidrasāśyānatārūpāśeṣatattvabhuvana -bhāva-tattatpramātrādyātmatayāpi prathate | yathā ca evaṃ bhagavān viśvaśarīraḥ tathā citisaṃkocātmā saṃkucitacidrūpaḥ cetano grāhako'pi vaṭadhānikāvat saṃkucitāśeṣaviśvarūpaḥ | tathā ca siddhāntavacanam vigraho vigrahī caiva sarvavigrahavigrahī | iti | triśiromate'pi sarvadevamayaḥ kāyastaṃ cedānīṃ śṛṇu priye | pṛthivī kaṭhinatvena dravatve'mbhaḥ prakīrtitam || ityupakramya triśirobhairavaḥ sākṣādvyāpya viśvaṃ vyavasthitaḥ || ityantena granthena grāhakasya saṃkucitaviśvamayatvameva vyāharati | ayaṃ ca atrāśayaḥ - grāhako'pi ayaṃ prakāśaikātmyena uktāgamayuktyā ca viśvaśarīraśivaikarūpa eva kevalaṃ tanmāyāśaktyā anabhivyaktasvarūpatvāt saṃkucita iva ābhāti saṃkoco'pi vicāryamāṇaḥ cidaikātmyena prathamānatvāt cinmaya eva anyathā tu na kiṃcit | - iti sarvo grāhako viśvaśarīraḥ śivabhaṭṭāraka eva | taduktaṃ mayaiva akhyātiryadi na khyāti khyātirevāvaśiṣyate | khyāti cet khyātirūpatvāt khyātirevāvaśiṣyate || iti | anenaiva āśayena śrīspandaśāstreṣu yasmātsarvamayo jīvaḥ ......................... | ityupakramya tena śabdārthacintāsu na sāvasthā na yaḥ śivaḥ || ityādinā śivajīvayorabheda eva uktaḥ | etattattvaparijñānameva muktiḥ etattattvāparijñānameva ca bandhaḥ - iti bhaviṣyati eva etat",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 60,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "sadāśivādyuditeneti"
+       },
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "sadāśivābhyuditena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: sadāśivādyuditeneti; kh, ṅ: sadāśivābhyuditena iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 229,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "rasāśyānarūpaḥ aśe.ṣa0 iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: rasāśyānarūpaḥ aśe.ṣa0 iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 349,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "asaṃkucita iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: asaṃkucita iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 531,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "kālastaccedānīm iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: kālastaccedānīm iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 718,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "grāhakeṇa saṃkuciteti0"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "grāhakeṇāsaṃkucita0 iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: grāhakeṇa saṃkuciteti0; g: grāhakeṇāsaṃkucita0 iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 874,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "kevalaṃ māyāśaktyanabhivyakteti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: kevalaṃ māyāśaktyanabhivyakteti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 888,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "eva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: eva iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 956,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yaduktaṃ nyāyabhūṣaṇe kartṛkarmādikārakalakṣaṇavicāre | saṃbhūya kārakāṇāṃ kriyājanakatve hi tulyavyāpāratvāt kaḥ sādhakatamārthaḥ svatantrārtho vā iti sārvapāriṣadaṃ vyākaraṇaṃ virudhyeta | ata eva jñātṛvyāpārasya pramāṇatvamāhuḥ sa ca jñātṛvyāpāraḥ cidrūpe jñātari tādātmyena sthitatvāt bodhātmakaḥ iti | tathā ca atraiva vivakṣātaḥ kārakāṇi bhavanti iti | yathā citiḥ viśvaṃ sādhayati citimāsādya viśvaṃ bhavati cityā viśvamīśvaraḥ karoti citeḥ viśvaṃ bhavati citeḥ vikāro viśvaṃ bhavati citau viśvaṃ sthitamiti |"
+       }
+      ],
+      "raw": "yaduktaṃ nyāyabhūṣaṇe kartṛkarmādikārakalakṣaṇavicāre | saṃbhūya kārakāṇāṃ kriyājanakatve hi tulyavyāpāratvāt kaḥ sādhakatamārthaḥ svatantrārtho vā iti sārvapāriṣadaṃ vyākaraṇaṃ virudhyeta | ata eva jñātṛvyāpārasya pramāṇatvamāhuḥ sa ca jñātṛvyāpāraḥ cidrūpe jñātari tādātmyena sthitatvāt bodhātmakaḥ iti | tathā ca atraiva vivakṣātaḥ kārakāṇi bhavanti iti | yathā citiḥ viśvaṃ sādhayati citimāsādya viśvaṃ bhavati cityā viśvamīśvaraḥ karoti citeḥ viśvaṃ bhavati citeḥ vikāro viśvaṃ bhavati citau viśvaṃ sthitamiti |"
+     },
+     {
+      "id": 9,
+      "anchor": 1035,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "viśvaśarīraśivabhaṭṭāraka eveti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: viśvaśarīraśivabhaṭṭāraka eveti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 1125,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "khyātiḥ khyātireva iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "yadi khyātiścet khyātireva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: khyātiḥ khyātireva iti; g: yadi khyātiścet khyātireva iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 1274,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "tasmācchabdārtheti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "tasmātsarvārtha iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: tasmācchabdārtheti; g: tasmātsarvārtha iti pāṭhaḥ"
+     },
+     {
+      "id": 12,
+      "anchor": 1274,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "anyathā taṭaḥ pipatiṣati ityādi-śabdārthacintāsu niścetanasya taṭasya kathamicchā ghaṭeta |"
+       }
+      ],
+      "raw": "anyathā taṭaḥ pipatiṣati ityādi-śabdārthacintāsu niścetanasya taṭasya kathamicchā ghaṭeta |"
+     },
+     {
+      "id": 13,
+      "anchor": 1339,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "jīvaśivayorabheda ukta iti pāṭhaḥ"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "eva padaṃ nāsti"
+       }
+      ],
+      "raw": "ṅ: jīvaśivayorabheda ukta iti pāṭhaḥ; ṅ: eva padaṃ nāsti"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 9,
+      "offset": 91
+     },
+     {
+      "n": 10,
+      "offset": 775
+     },
+     {
+      "n": 11,
+      "offset": 1190
+     }
+    ]
+   },
+   "introduction": {
+    "text": "yathā ca bhagavān viśvaśarīraḥ tathā",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 36,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yathā ca ityā avataraṇikāvākyapāṭhaḥ kh, ṅ pustakābhyāmupanyasta"
+       }
+      ],
+      "raw": "yathā ca ityā avataraṇikāvākyapāṭhaḥ kh, ṅ pustakābhyāmupanyasta"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.5",
+   "kind": "root",
+   "n": 5,
+   "verse": {
+    "text": "citireva cetanapadādavarūḍhā cetyasaṃkocinī cittam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 43,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "cetyabhāvaiḥ saṃkocinī iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: cetyabhāvaiḥ saṃkocinī iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "na cittaṃ nāma anyat kiṃcit api tu saiva bhagavatī tat | tathā hi sā svaṃ svarūpaṃ gopayitvā yadā saṃkocaṃ gṛhṇāti tadā dvayī gatiḥ kadācit ullasitamapi saṃkocaṃ guṇīkṛtya citprādhānyena sphurati kadācit saṃkocapradhānatayā | citprādhānyapakṣe sahaje prakāśamātrapradhānatve vijñānākalatā prakāśaparāmarśapradhānatve tu vidyāpramātṛtā | tatrāpi krameṇa saṃkocasya tanutāyām īśa-sadāśivānāśritarūpatā | samādhiprayatnopārjite tu citpradhānatve śuddhādhvapramātṛtā kramātkramaṃ prakarṣavatī | saṃkocaprādhānye tu śūnyādipramātṛtā | evamavasthite sati citireva saṃkucitagrāhakarūpā cetanapadāt avarūḍhā - arthagrahaṇonmukhī satī cetyena-nīla-sukhādinā saṃkocinī ubhayasaṃkocasaṃkucitaiva cittam | tathā ca svāṅgarūpeṣu bhāveṣu patyurjñānaṃ kriyā ca yā | māyātṛtīye te eva paśoḥ sattvaṃ rajastamaḥ || ityādinā svātantryātmā citiśaktireva jñānakriyā-māyāśaktirūpā paśudaśāyāṃ saṃkocaprakarṣāt sattva[…] | ata eva śrītattvagarbhastotre vikalpadaśāyāmapi tāttvikasvarūpasadbhāvāt tadanusaraṇābhiprāyeṇa uktam ata eva tu ye kecitparamārthānusāriṇaḥ | teṣāṃ tatra svarūpasya svajyotiṣṭvaṃ na lupyate || iti",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 40,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "citireveti cittaṃ na cānyatkiṃcit iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "cittaṃ nānyat kiṃcit api tu saiva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: citireveti cittaṃ na cānyatkiṃcit iti; g: cittaṃ nānyat kiṃcit api tu saiva iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 106,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "saṃkocaṃ iti padaṃ nāsti"
+       }
+      ],
+      "raw": "k, g: saṃkocaṃ iti padaṃ nāsti"
+     },
+     {
+      "id": 3,
+      "anchor": 288,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "pradhānavijñānākalatā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: pradhānavijñānākalatā iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 373,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "saṃkocāṃśatanutāyām iti; saṃkocatanutāyām iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: saṃkocāṃśatanutāyām iti; saṃkocatanutāyām iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 442,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "samādhiprayatnopārjitena citpradhānatvena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: samādhiprayatnopārjitena citpradhānatvena iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 507,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "saṃkocāṃśaprādhānyena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: saṃkocāṃśaprādhānyena iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 548,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "evameva sthite sati iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: evameva sthite sati iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 620,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "asaṃkucitagrāhakarūpāccetanādavarūḍhārthagraheti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: asaṃkucitagrāhakarūpāccetanādavarūḍhārthagraheti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 819,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "iti pratyabhijñoktanītyā svātantryeti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: iti pratyabhijñoktanītyā svātantryeti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 887,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "saṃkocaprakāśāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: saṃkocaprakāśāt iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 897,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "śrīpratyabhijñāyāmuktam iti vākyaṃ nāsti"
+       }
+      ],
+      "raw": "g: śrīpratyabhijñāyāmuktam iti vākyaṃ nāsti"
+     },
+     {
+      "id": 12,
+      "anchor": 995,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "tadanusāriṇā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: tadanusāriṇā iti pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1040,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ata eva tu keṣāṃcitparamārtheti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: ata eva tu keṣāṃcitparamārtheti pāṭhaḥ"
+     },
+     {
+      "id": 14,
+      "anchor": 1065,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g",
+         "ṅ"
+        ],
+        "text": "teṣāṃ tatrāpi rūpasya (tatrāpi vikalpadaśāyāmapi) iti paryāyopetaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "g, ṅ: teṣāṃ tatrāpi rūpasya (tatrāpi vikalpadaśāyāmapi) iti paryāyopetaḥ pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     894
+    ],
+    "pages": [
+     {
+      "n": 12,
+      "offset": 83
+     },
+     {
+      "n": 13,
+      "offset": 703
+     }
+    ]
+   },
+   "introduction": {
+    "text": "nanu grāhako'yaṃ vikalpamayaḥ vikalpanaṃ ca cittahetukaṃ sati ca citte kathamasya śivātmakatvam ? - iti śaṅkitvā cittameva nirṇetumāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.6",
+   "kind": "root",
+   "n": 6,
+   "verse": {
+    "text": "tanmayo māyāpramātā",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "dehaprāṇapadaṃ tāvat cittapradhānameva śūnyabhūmirapi cittasaṃskāravatyeva anyathā tato vyutthitasya svakartavyānudhāvanābhāvaḥ syāt - iti cittamaya eva māyīyaḥ pramātā | amunaiva āśayena śivasūtreṣu vastuvṛttānusāreṇa caitanyamātmā (1-1) ityabhidhāya māyāpramātṛlakṣaṇāvasare punaḥ cittamātmā (3-1) ityuktam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 38,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "dehaprāṇapadāt tāvaccittaṃ pradhānameva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: dehaprāṇapadāt tāvaccittaṃ pradhānameva iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 218,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vastuvṛttyanusāreṇa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: vastuvṛttyanusāreṇa iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 232,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "caitanyamātmā iti cetayate iti cetanaḥ sarveṣ jñāneṣu sarvāsu ca kriyāsu svatantraḥ tasya bhāvaḥ caitanyaṃ sarvajñānakriyāsaṃbandhamayaṃ paripūrṇaṃ svātantryaṃ tacca paramaśivasyaiva bhagavataḥ saṃbhavati nānyeṣāṃ tatparatantrāṇāmiti prathamasūtramuktvā punaḥ tṛtīyonmeṣe cittamātmā ityuktam | asyārthaḥ yadetat viṣayavāsanācchuritatvāt nityaṃ tadadhyavasāyādivyāpārabuddhyahaṃkṛnmanorūpaṃ cittaṃ tadeva atati cidātmakasvasvarūpākhyātyā sattvādivṛttyavalambanena yonīḥ saṃcarati iti ātmā aṇurityarthaḥ na tu cidekarūpasya asya atanamasti ata eva caitanyamātmā iti svabhāvabhūtatāttvikaitatsvarūpapratipādanāśayena pūrvamātmā lakṣitaḥ anena tu etadīyasaṃkocāvabhāsapradhānāṇavadaśaucityena iti na pūrvāparavaiṣamyam |"
+       }
+      ],
+      "raw": "caitanyamātmā iti cetayate iti cetanaḥ sarveṣ jñāneṣu sarvāsu ca kriyāsu svatantraḥ tasya bhāvaḥ caitanyaṃ sarvajñānakriyāsaṃbandhamayaṃ paripūrṇaṃ svātantryaṃ tacca paramaśivasyaiva bhagavataḥ saṃbhavati nānyeṣāṃ tatparatantrāṇāmiti prathamasūtramuktvā punaḥ tṛtīyonmeṣe cittamātmā ityuktam | asyārthaḥ yadetat viṣayavāsanācchuritatvāt nityaṃ tadadhyavasāyādivyāpārabuddhyahaṃkṛnmanorūpaṃ cittaṃ tadeva atati cidātmakasvasvarūpākhyātyā sattvādivṛttyavalambanena yonīḥ saṃcarati iti ātmā aṇurityarthaḥ na tu cidekarūpasya asya atanamasti ata eva caitanyamātmā iti svabhāvabhūtatāttvikaitatsvarūpapratipādanāśayena pūrvamātmā lakṣitaḥ anena tu etadīyasaṃkocāvabhāsapradhānāṇavadaśaucityena iti na pūrvāparavaiṣamyam |"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 14,
+      "offset": 44
+     }
+    ]
+   },
+   "introduction": {
+    "text": "cittameva tu māyāpramātuḥ svarūpam - ityāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.7",
+   "kind": "root",
+   "n": 7,
+   "verse": {
+    "text": "sa caiko dvirūpastrimayaścaturātmā saptapañcakasvabhāvaḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 15,
+      "offset": 0
+     }
+    ]
+   },
+   "commentary": {
+    "text": "nirṇītadṛśā cidātmā śivabhaṭṭāraka eva eka ātmā na tu anyaḥ kaścit prakāśasya deśakālādibhiḥ bhedāyogāt jaḍasya tu grāhakatvānupapatteḥ | prakāśa eva yataḥ svātantryāt gṛhītaprāṇādisaṃkocaḥ saṃkucitārthagrāhakatāmaśnute tataḥ asau prakāśarūpatva-saṃkocāvabhāsavattvābhyāṃ dvirūpaḥ | āṇava tatra āṇavenaikena malena saṃyukto vijñānākalaḥ dvābhyāmāṇava[…] māyīya-kārmamalāvṛtatvāt trimayaḥ | śūnya[…] śarīrasvabhāvatvāt caturātmā | saptapañcakāni - śivādipṛthivyantāni pañcatriṃśattattvāni tatsvabhāvaḥ | tathā śivādi-sakalānta[…] cidānandecchā-jñāna-kriyāśaktirūpatve'pi akhyātivaśāt kalā[…] ca śivaikarūpatvena pañcatriṃśattattvamayatvena pramātṛsaptakasvabhāvatvena cidādiśaktipañcakātmakatvena ca ayaṃ pratyabhijñāyamāno muktidaḥ anyathā tu saṃsārahetuḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 155,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g",
+         "ṅ"
+        ],
+        "text": "eva ca iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g, ṅ: eva ca iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 288,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 ||"
+       }
+      ],
+      "raw": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 ||"
+     },
+     {
+      "id": 3,
+      "anchor": 378,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "māyīyāṇavakārmamalinatvāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: māyīyāṇavakārmamalinatvāt iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 387,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "malāntrimaya iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: malāntrimaya iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 466,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "pañcakāni pṛthivyantāni iti śivādi padahīnaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k: pañcakāni pṛthivyantāni iti śivādi padahīnaḥ pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 610,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "śivaikatvena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: śivaikatvena iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     350,
+     395,
+     525,
+     587
+    ],
+    "pages": [
+     {
+      "n": 16,
+      "offset": 399
+     }
+    ]
+   },
+   "introduction": {
+    "text": "asyaiva samyak svarūpajñānāt yato muktiḥ asamyak tu saṃsāraḥ tataḥ tilaśa etatsvarūpaṃ nirbhaṅktumāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 101,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vibhaṅkum iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: vibhaṅkum iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.8",
+   "kind": "root",
+   "n": 8,
+   "verse": {
+    "text": "tadbhūmikāḥ sarvadarśanasthitayaḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "sarveṣāṃ cārvākādidarśanānāṃ sthitayaḥ - siddhāntāḥ tasya etasya ātmano naṭasyeva svecchāvagṛhītāḥ kṛttrimā bhūmikāḥ | tathā ca caitanyaviśiṣṭaṃ śarīramātmā | iti cārvākāḥ | naiyāyikādayo jñānādiguṇagaṇāśrayaṃ buddhitattvaprāyameva ātmānaṃ saṃsṛtau manyante apavarge tu taducchede śūnyaprāyam | ahaṃ-pratītipratyeyaḥ sukhaduḥkhādyupādhibhiḥ tiraskṛtaḥ ātmā-iti manvānā mīmāṃsakā api buddhāveva niviṣṭāḥ | jñānasaṃtāna eva tattvam - iti saugatā buddhivṛttiṣu eva paryavasitāḥ | prāṇa eva ātmā - iti kecit śrutyantavidaḥ | asadeva idamāsīt - ityabhāvabrahmavādinaḥ śūnyabhuvamavagāhya sthitāḥ | mādhyamikā api evameva | parā prakṛtiḥ bhagavān vāsudevaḥ tadvisphuliṅgaprāyā eva jīvāḥ - iti pāñcarātrāḥ parasyāḥ prakṛteḥ pariṇāmābhyupagamāt avyakte eva abhiniviṣṭāḥ | sāṃkhyādayastu vijñānākalaprāyāṃ bhūmim avalambante | sadeva idamagra āsīt-iti īśvaratattvapadamāśritā apare śrutyantavidaḥ | śabdabrahmamayaṃ paśyantīrūpam ātmatattvam - iti vaiyākaraṇāḥ śrīsadāśivapadamadhyāsitāḥ | evamanyadapi anumantavyam | etacca āgameṣu buddhitattve sthitā bauddhā guṇeṣvevārhatāḥ sthitāḥ | sthitā vedavidaḥ puṃsi avyakte pāñcarātrikāḥ || ityādinā nirūpitam | viśvottīrṇamātmatattvam - iti tāntrikāḥ | viśvamayam - iti kulādyāmnāyaniviṣṭāḥ | viśvottīrṇaṃ viśvamayaṃ ca - iti trikādidarśanavidaḥ | evam ekasyaiva cidātmano bhagavataḥ svātantryāvabhāsitāḥ sarvā imā bhūmikāḥ svātantryapracchādanonmīlanatāratamyabheditāḥ ata eka eva etāvadvyāptika ātmā | mitadṛṣṭayastu aṃśāṃśikāsu tadicchayaiva abhimānaṃ grāhitāḥ yena dehādiṣu bhūmiṣu pūrvapūrvapramātṛvyāptisāratāprathāyāmapi uktarūpāṃ mahāvyāptiṃ paraśaktipātaṃ vinā na labhante | yathoktam vaiṣṇavādyāstu ye kecidvidyārāgeṇa rañjitāḥ | na vidanti paraṃ devaṃ sarvajñaṃ jñānaśālinam || iti | tathā bhramatyeva tānmāyā hyamokṣe mokṣalipsayā | iti | ta ātmopāsakāḥ śaivaṃ na gacchanti paraṃ padam || iti ca | api ca sarveṣāṃ darśanānāṃ - samastānāṃ nīlasukhādijñānānāṃ yāḥ sthitayaḥ - antarmukharūpā viśrāntayaḥ tāḥ tadbhūmikāḥ - cidānandaghanasvātmasvarūpābhivyaktyupāyāḥ | tathā hi yadā yadā bahirmukhaṃ rūpaṃ svarūpe viśrāmyati tadā tadā bāhyavastūpasaṃhāraḥ antaḥpraśāntapadāvasthitiḥ tattadudeṣyatsaṃvitsaṃtatyāsūtraṇam - iti sṛṣṭi-sthiti[…] udvamantī saṃharantī ca sadā pūrṇā ca kṛśā ca ubhaya rūpā ca anubhayātmā ca akramameva sphurantī sthitā | uktaṃ ca śrīpratabhijñāṭīkāyām tāvadarthāvalehena uttiṣṭhati pūrṇā ca bhavati iti | eṣā ca bhaṭṭārikā kramātkramam adhikamanuśīlyamānā svātmasātkarotyeva bhaktajanam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 116,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "ṅ"
+        ],
+        "text": "kṛttrimabhūmaya iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, ṅ: kṛttrimabhūmaya iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 340,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ahaṃpratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: ahaṃpratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 518,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śūnyavādina iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śūnyavādina iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 650,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "vāsudevapadaṃ nāsti"
+       }
+      ],
+      "raw": "k: vāsudevapadaṃ nāsti"
+     },
+     {
+      "id": 5,
+      "anchor": 815,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "avatiṣṭhante iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g: avatiṣṭhante iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 887,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śūnyāntavida iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śūnyāntavida iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 920,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "mayaṃ rūpaṃ paśyati iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: mayaṃ rūpaṃ paśyati iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 1281,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "darśanavādina iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: darśanavādina iti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 1432,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "etadvyāptyā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: etadvyāptyā iti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 1521,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "dehādibhūmiṣu iti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g: dehādibhūmiṣu iti samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 1721,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sarvajñaṃ jñānaśālinam iti ślokapādo nāsti"
+       }
+      ],
+      "raw": "k: sarvajñaṃ jñānaśālinam iti ślokapādo nāsti"
+     },
+     {
+      "id": 12,
+      "anchor": 1756,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "tanmāyā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: tanmāyā iti pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1808,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "anātmopāsakā hyete iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: anātmopāsakā hyete iti pāṭhaḥ"
+     },
+     {
+      "id": 14,
+      "anchor": 2009,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "cidānandātmarūpeti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: cidānandātmarūpeti pāṭhaḥ"
+     },
+     {
+      "id": 15,
+      "anchor": 2221,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "saṃpūrṇā ceti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: saṃpūrṇā ceti pāṭhaḥ"
+     },
+     {
+      "id": 16,
+      "anchor": 2280,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "krameṇaiva sphurantī iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: krameṇaiva sphurantī iti pāṭhaḥ"
+     },
+     {
+      "id": 17,
+      "anchor": 2339,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "arthāvahelena iti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "arthāvahelanā uttiṣṭhanti iti pāṭhaḥ | g: pūrṇā ca bhaviṣyati iti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: arthāvahelena iti; ṅ: arthāvahelanā uttiṣṭhanti iti pāṭhaḥ | g: pūrṇā ca bhaviṣyati iti ca pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     2180
+    ],
+    "pages": [
+     {
+      "n": 17,
+      "offset": 174
+     },
+     {
+      "n": 18,
+      "offset": 764
+     },
+     {
+      "n": 19,
+      "offset": 1414
+     },
+     {
+      "n": 20,
+      "offset": 2021
+     }
+    ]
+   },
+   "introduction": {
+    "text": "evaṃ ca",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.9",
+   "kind": "root",
+   "n": 9,
+   "verse": {
+    "text": "cidvattacchaktisaṃkocāt malāvṛtaḥ saṃsārī",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 23,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "cidvibhuḥ śaktisaṃkoceti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: cidvibhuḥ śaktisaṃkoceti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 21,
+      "offset": 0
+     }
+    ]
+   },
+   "commentary": {
+    "text": "yadā cidātmā parameśvaraḥ svasvātantryāt abhedavyāptiṃ nimajjya bhedavyāptim avalambate tadā tadīyā icchādiśaktayaḥ asaṃkucitā api saṃkocavatyo bhānti tadānīmeva ca ayaṃ malāvṛtaḥ saṃsārī bhavati | tathā ca apratihatasvātantryarūpā icchāśaktiḥ saṃkucitā satī apūrṇaṃmanyatārūpam āṇavaṃ malam jñānaśaktiḥ krameṇa saṃkocāt bhede sarvajñatvasya kiṃcijjñatvāpteḥ anaḥkaraṇa[…] bhinnavedyaprathārūpaṃ māyīyaṃ malam kriyāśaktiḥ krameṇa bhede sarvakartṛtvasya kiṃcitkartṛtvāpteḥ karmendriyarūpasaṃkocagrahaṇapūrvam atyantaṃ parimitatāṃ prāptā śubhāśubhānuṣṭhānamayaṃ kārmaṃ malam | tathā sarva-kartṛtva-sarvajñatva-pūrṇatva-nityatva[…] saṃsārī ucyate svaśaktivikāse tu śiva eva",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 54,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "svātantryābhedavṛttivyāptim iti"
+       }
+      ],
+      "raw": "k, g: svātantryābhedavṛttivyāptim iti"
+     },
+     {
+      "id": 2,
+      "anchor": 76,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "ahedaprāptim iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: ahedaprāptim iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 126,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śaktayaḥ saṃkucitā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śaktayaḥ saṃkucitā iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 150,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "bhavanti iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: bhavanti iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 311,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "jñānaśaktikrameṇa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: jñānaśaktikrameṇa iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 358,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "bhedasarvajñatvakiṃcijjñatvāntaḥkaraṇetyādi pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g: bhedasarvajñatvakiṃcijjñatvāntaḥkaraṇetyādi pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 372,
+      "kind": "gap-tail",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "iti pāṭhaḥ"
+       }
+      ],
+      "raw": "iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 429,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "kriyāśaktikrameṇa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: kriyāśaktikrameṇa iti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 507,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "g"
+        ],
+        "text": "bhedasarvakartṛtvakiṃcitkartṛtvakarmendriyetyādi pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, g: bhedasarvakartṛtvakiṃcitkartṛtvakarmendriyetyādi pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     369,
+     625
+    ],
+    "pages": [
+     {
+      "n": 22,
+      "offset": 436
+     }
+    ]
+   },
+   "introduction": {
+    "text": "yadi evaṃbhūtasya ātmano vibhūtiḥ tat katham ayaṃ malāvṛtaḥ aṇuḥ kalādivalitaḥ saṃsārī abhidhīyate ? - ityāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.10",
+   "kind": "root",
+   "n": 10,
+   "verse": {
+    "text": "tathāpi tadvat pañcakṛtyāni karoti",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "iha īśvarādvayadarśanasya brahmavādibhyaḥ ayameva viśeṣaḥ yat sṛṣṭisaṃhārakartāraṃ vilayasthitikārakam | anugrahakaraṃ devaṃ praṇatārtivināśanam || iti śrīmatsvacchandādiśāsanoktanītyā sadā pañcavidhakṛtyakāritvaṃ cidātmano bhagavataḥ | yathā ca bhagavān śuddhetarādhvasphāraṇakrameṇa svarūpavikāsarūpāṇi sṛṣṭyādīni karoti tathā saṃkucitacicchaktitayā saṃsārabhūmikāyāmapi pañcakṛtyāni vidhatte | tathā hi tadevaṃ vyavahāre'pi prabhurdehādimāviśan | bhāntamevāntararthaughamicchayā bhāsayedbahiḥ || iti pratyabhijñākārikoktārthadṛṣṭyā dehaprāṇādipadam āviśan cidrūpo maheśvaro bahirmukhībhāvāvasare nīlādikamarthaṃ niyatadeśakālāditayā yadā ābhāsayati tadā niyatadeśakālādyābhāsāṃśe asya sraṣṭṛtā anyadeśakālādyābhāsāṃśe asya saṃhartṛtā nīlādyābhāsāṃśe sthāpakatā bhedena ābhāsāṃśe vilayakāritā prakāśaikyena prakāśane anugrahītṛtā | yathā ca sadā pañcavidhakṛtyakāritvaṃ bhagavataḥ tathā mayā vitatya spandasaṃdohe nirṇītam | evamidaṃ pañcavidhakṛtyakāritvam ātmīyaṃ sadā dṛḍhapratipattyā pariśīlyamānaṃ māheśvaryam unmīlayatyeva bhaktibhājām | ata eva ye sadā etat pariśīlayanti te svarūpavikāsamayaṃ viśvaṃ jānānā jīvanmuktā[…] baddhātmānaḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 61,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "yataḥ iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: yataḥ iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 351,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "tathā tathā saṃkucacchaktitayā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: tathā tathā saṃkucacchaktitayā iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 534,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "pratyabhijñākāroktadṛśā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: pratyabhijñākāroktadṛśā iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 576,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "cidrūpamaheśvara iti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: cidrūpamaheśvara iti samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 687,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "asya padaṃ nāsti"
+       }
+      ],
+      "raw": "kh, ṅ: asya padaṃ nāsti"
+     },
+     {
+      "id": 6,
+      "anchor": 781,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "bhedanāṃśe iti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "bhedenābhedāṃśe iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: bhedanāṃśe iti; ṅ: bhedenābhedāṃśe iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 959,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "pañcakṛtyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: pañcakṛtyeti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 1030,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "māheśvaryamevonmīlayet iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: māheśvaryamevonmīlayet iti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 1066,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sadaiva tat iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "sadaivaitatpariśīlayanta iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sadaiva tat iti; g: sadaivaitatpariśīlayanta iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     1127
+    ],
+    "pages": [
+     {
+      "n": 23,
+      "offset": 148
+     },
+     {
+      "n": 24,
+      "offset": 843
+     }
+    ]
+   },
+   "introduction": {
+    "text": "nanu saṃsāryavasthāyām asya kiṃcit śivatocitam abhijñānamasti yena śiva eva tathāvasthitaḥ ? - ityudghoṣyate | asti | ityāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 61,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "śivatocitaṃ kiñcidabhijñānamasti ? iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: śivatocitaṃ kiñcidabhijñānamasti ? iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 108,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "yena tathāvasthānaḥ śiva evetyudghoṣyate iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: yena tathāvasthānaḥ śiva evetyudghoṣyate iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.11",
+   "kind": "root",
+   "n": 11,
+   "verse": {
+    "text": "ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 8,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ābhāsamāna iti"
+       }
+      ],
+      "raw": "k: ābhāsamāna iti"
+     },
+     {
+      "id": 2,
+      "anchor": 51,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g",
+         "ṅ"
+        ],
+        "text": "bījāvasthānatadvilāpaneti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g, ṅ: bījāvasthānatadvilāpaneti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "pañcavidhakṛtyāni karoti - iti pūrvataḥ saṃbadhyate | śrīmanmahārthadṛṣṭyā dṛgādidevīprasaraṇakrameṇa yat yat ābhāti tat tat sṛjyate tathā sṛṣṭe pade tatra yadā praśāntanimeṣaṃ kaṃcit kālaṃ rajyati tadā sthitidevyā tat sthāpyate camatkārāparaparyāyavimarśanasamaye tu saṃhriyate | yathoktaṃ śrīrāmeṇa samādhivajreṇāpyanyairabhedyo bhedabhūdharaḥ | parāmṛṣṭaśca naṣṭaśca tvadbhaktibalaśālibhiḥ || iti | yadā tu saṃhriyamāṇamapi etat antaḥ vicitrāśaṅkādisaṃskāram ādhatte tadā tat punaḥ udbhaviṣyatsaṃsārabījabhāvamāpannaṃ vilayapadam adhyāropitam | yadā punaḥ tat tathā antaḥ sthāpitam anyat vā anubhūyamānameva haṭhapākakrameṇa alaṃgrāsayuktyā cidagnisādbhāvam āpadyate tadā pūrṇatāpādanena anugṛhyate eva | īdṛśaṃ ca pañcavidhakṛtyakāritvaṃ sarvasya sadā saṃnihitamapi sadgurūpadeśaṃ vinā na prakāśate iti sadgurusaparyaiva etatprathārtham anusartavyā",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 17,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g",
+         "ṅ"
+        ],
+        "text": "pañcakṛtyāni iti"
+       }
+      ],
+      "raw": "k, g, ṅ: pañcakṛtyāni iti"
+     },
+     {
+      "id": 2,
+      "anchor": 51,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "pūrveṇa saṃbandha iti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: pūrveṇa saṃbandha iti ca pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 101,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "mahādṛgādidevīprasaraṇakrameṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: mahādṛgādidevīprasaraṇakrameṇeti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 149,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "pade iti padaṃ nāsti"
+       }
+      ],
+      "raw": "ṅ: pade iti padaṃ nāsti"
+     },
+     {
+      "id": 5,
+      "anchor": 264,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "vimarśasamaye iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: vimarśasamaye iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 392,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "bhaktibharaśālibhiriti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: bhaktibharaśālibhiriti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 593,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "punastadantastathā sthāpitamanyadā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: punastadantastathā sthāpitamanyadā iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 741,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "īdṛśapañcakṛtyakāritā sadā saṃnihitāpi iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: īdṛśapañcakṛtyakāritā sadā saṃnihitāpi iti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 852,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sadgurūpasattyaiveti anumantavyeti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sadgurūpasattyaiveti anumantavyeti ca pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 25,
+      "offset": 54
+     },
+     {
+      "n": 26,
+      "offset": 751
+     }
+    ]
+   },
+   "introduction": {
+    "text": "na ca ayameva prakāraḥ pañcavidhakṛtyakāritve yāvat anyo'pi kaścit rahasyarūpo'sti | - ityāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 45,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g",
+         "ṅ"
+        ],
+        "text": "pañcakṛtyakāritve iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g, ṅ: pañcakṛtyakāritve iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 82,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "anyadapi kiṃcidrahasyarūpamastīti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: anyadapi kiṃcidrahasyarūpamastīti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.12",
+   "kind": "root",
+   "n": 12,
+   "verse": {
+    "text": "tadaparijñāne svaśaktibhirvyāmohitatā saṃsāritvam",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 33,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "svaśaktivyāmohitatā iti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "śaktivyāmohitatvam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: svaśaktivyāmohitatā iti; ṅ: śaktivyāmohitatvam iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "tasya etasya sadā saṃbhavataḥ pañcavidhakṛtyakāritvasya aparijñāne - śaktipātahetukasvabalonmīlanābhāvāt aprakāśane svābhiḥ śaktibhiḥ vyāmohitatvaṃ - vividhalaukikaśāstrīyaśaṅkāśaṅkukīlitatvaṃ yat idameva saṃsāritvam | taduktaṃ śrīsarvavīrabhaṭṭārake ajñānācchaṅkate lokastataḥ sṛṣṭiśca saṃhṛtiḥ || iti | mantrā varṇātmakāḥ sarve sarve varṇāḥ śivātmakāḥ || iti ca | tathā hi-citprakāśāt avyatiriktā nityoditamahāmantrarūpā pūrṇāhaṃvimarśamayī yā iyaṃ parā vākśaktiḥ ādi-kṣāntarūpāśeṣaśakticakragarbhiṇī sā tāvat paśyantīmadhyamādikrameṇa grāhakabhūmikāṃ bhāsayati | tatra ca parārūpatvena svarūpam aprathayantī māyāpramātuḥ asphuṭāsādhāraṇārthāvabhāsarūpāṃ pratikṣaṇaṃ navanavāṃ vikalpakriyāmullāsayati śuddhāmapi ca avikalpabhūmiṃ tadācchāditāmeva darśayati | tatra ca brāhmyādidevatādiṣṭhitakakārādivicitraśaktibhiḥ vyāmohito dehaprāṇādimeva parimitam avaśam ātmānaṃ manyate mūḍhajanaḥ | brāhmyādidevyaḥ paśudaśāyāṃ bhedaviṣaye sṛṣṭisthitī abhedaviṣaye ca saṃhāraṃ prathayantya parimitavikalpapātratāmeva saṃpādayanti patidaśāyāṃ tu bhede saṃhāram abhede ca sargasthitī prakaṭayantyaḥ kramātkramaṃ vikalpanirhrāsanena śrīmadbhairavamudrānupraveśamayīṃ mahatīm avikalpabhūmimeva unmīlayanti | sarvo mamāyaṃ vibhava ityevaṃ parijānataḥ | viśvātmano vikalpānāṃ prasare'pi maheśatā || ityādirūpāṃ cidānandāveśamagnāṃ śuddhavikalpaśaktim ullāsayanti | tataḥ uktanītyā svaśaktivyāmohitataiva saṃsāritvam | kiṃca citiśaktireva bhagavatī viśvavamanāt saṃsāravāmācāratvācca vāmeśvaryākhyā satī khecarī-gocarīdikcarī[…] parisphurantī paśubhūmikābhyāṃ śūnyapadaviśrāntā kiṃcitkartṛtvādyātmaka-kalādiśaktyātmanā khecarīcakreṇa gopitapāramārthikacidgaganacarītvasvarūpeṇa cakāsti bhedaniścayābhimāna[…] gopitābhedaniścayādyātmakapāramārthikasvarūpeṇa prakāśate bhedālocanādipradhānabahiṣkaraṇadevatātmanā ca dikcarīcakreṇa gopitābhedaprathātmakapāramārthikasvarūpeṇa sphurati sarvato vyavacchinnābhāsasvabhāvaprameyātmanā ca bhūcarīcakreṇa gopitasārvātmyasvarūpeṇa paśuhṛdayavyāmohinā bhāti | patibhūmikāyāṃ tu sarvakartṛtvādiśaktyātmakacidgaganacarītvena abhedaniścayādyātmanā gocarītvena abhedālocanādyātmanā dikcarītvena svāṅgakalpādvayaprathāsāraprameyātmanā ca bhūcarītvena patihṛdayavikāsinā sphurati | tathā ca uktaṃ sahajacamatkāraparijanitākṛtakādareṇa bhaṭṭadāmodareṇa vimuktakeṣu pūrṇāvacchinnamātrantarbahiṣkaraṇabhāvagāḥ | vāmeśādyāḥ parijñānājñānātsyurmuktibandhadāḥ || iti | evaṃ ca nijaśaktivyāmohitataiva saṃsāritvam | api ca cidātmanaḥ parameśvarasya svā anapāyinī ekaiva sphurattāsārakartṛtātmā aiśvaryāśaktiḥ | sā yadā svarūpaṃ gopayitvā pāśave pade prāṇāpāna-samāna-śaktidaśābhiḥ jāgratsvapna suṣuptabhūmibhiḥ deha-prāṇa-puryaṣṭakakalābhiśca vyāmohayati tadā tadvyāmohitatā saṃsāritvam yadā tu madhyamāmollāsām udānaśaktiṃ viśvavyāptisārāṃ ca vyānaśaktiṃ turyadaśārūpāṃ turyātītadaśārūpāṃ ca cidānandaghanām unmīlayati tadā desādyavasthāyāmapi patidaśātmā jīvanmuktirbhavati | evaṃ tridhā svaśaktivyāmohitatā vyākhyātā | cidvat iti (9) sūtre citprakāśo gṛhītasaṃkocaḥ saṃsārī ityuktam iha tu svaśaktivyāmohitatvena asya saṃsāritvaṃ bhavati - iti bhaṅgyantareṇa uktam | evaṃ saṃkucitaśaktiḥ prāṇādimānapi yadā svaśaktivyāmohito na bhavati tadā ayam ............................... śarīri parameśvaraḥ | ityāmnāyasthityā śivabhaṭṭāraka eva - iti bhaṅgyā nirūpitaṃ bhavati | yadāgamaḥ manuṣyadehamāsthāya channāste parameśvarāḥ | iti | uktaṃ ca pratyabhijñāṭīkāyām śarīrameva ghaṭādyapi vā ye ṣaṭtriṃśattatvamayaṃ śivarūpatayā paśyanti te'pi sidhyanti iti",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 17,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "tadā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: tadā iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 353,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "mantrāḥ śivātmakā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: mantrāḥ śivātmakā iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 422,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "nityoditamantrarūpā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: nityoditamantrarūpā iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 502,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "ādikṣāntaśeṣaśaktīti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: ādikṣāntaśeṣaśaktīti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 537,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "madhyamādigrāhaketi pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: madhyamādigrāhaketi pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 610,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "svarūpaṃ prathayantīti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: svarūpaṃ prathayantīti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 668,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "arthābhāsāṃ pratikṣaṇe iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: arthābhāsāṃ pratikṣaṇe iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 827,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "śaktivyāmohita iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: śaktivyāmohita iti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 979,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "prayāntya iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: prayāntya iti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 1119,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "vikalpahrāsena iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: vikalpahrāsena iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 1199,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "vijñānabhairavepi sarvajñaḥ sarvakartā ca vyāpakaḥ parameśvaraḥ | sa evāhaṃ śaivadharma iti dārḍhyācchivo bhavet || iti |"
+       }
+      ],
+      "raw": "vijñānabhairavepi sarvajñaḥ sarvakartā ca vyāpakaḥ parameśvaraḥ | sa evāhaṃ śaivadharma iti dārḍhyācchivo bhavet || iti |"
+     },
+     {
+      "id": 12,
+      "anchor": 1235,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "ityevaṃ parītyādi-pādatrayahīnaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: ityevaṃ parītyādi-pādatrayahīnaḥ pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1334,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "nandāveśasārām iti aśuddhāṃ vikalpaśaktimiti ca"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "śuddhavikalpāṃ śaktim śuddhāmavikalpeti pāṭhāntarayuktaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: nandāveśasārām iti aśuddhāṃ vikalpaśaktimiti ca; kh: śuddhavikalpāṃ śaktim śuddhāmavikalpeti pāṭhāntarayuktaḥ pāṭhaḥ"
+     },
+     {
+      "id": 14,
+      "anchor": 1387,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śaktibhirvyāmohitatvam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śaktibhirvyāmohitatvam iti pāṭhaḥ"
+     },
+     {
+      "id": 15,
+      "anchor": 1444,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "viśvāvasānanāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: viśvāvasānanāt iti pāṭhaḥ"
+     },
+     {
+      "id": 16,
+      "anchor": 1511,
+      "kind": "gap-tail",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "bahiṣkaraṇabhāvābhāvasyabhāvairiti pāṭhaḥ"
+       }
+      ],
+      "raw": "bahiṣkaraṇabhāvābhāvasyabhāvairiti pāṭhaḥ"
+     },
+     {
+      "id": 17,
+      "anchor": 1560,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "viśrāntakiṃcit iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: viśrāntakiṃcit iti pāṭhaḥ"
+     },
+     {
+      "id": 18,
+      "anchor": 1616,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "khecarīkrameṇa iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "khecarītvakrameṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: khecarīkrameṇa iti; g: khecarītvakrameṇeti pāṭhaḥ"
+     },
+     {
+      "id": 19,
+      "anchor": 1660,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "gaganacarītvakrameṇa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: gaganacarītvakrameṇa iti pāṭhaḥ"
+     },
+     {
+      "id": 20,
+      "anchor": 1793,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "pradhānatābahiṣkaraṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: pradhānatābahiṣkaraṇeti pāṭhaḥ"
+     },
+     {
+      "id": 21,
+      "anchor": 1953,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "sarvātmasvarūpeṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: sarvātmasvarūpeṇeti pāṭhaḥ"
+     },
+     {
+      "id": 22,
+      "anchor": 2186,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "patihṛdaye vikāsitā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: patihṛdaye vikāsitā iti pāṭhaḥ"
+     },
+     {
+      "id": 23,
+      "anchor": 2212,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "tathā cetyārabhya muktibandhadā ityantaḥ pāṭhaḥ k, g pu0 nāsti upanyastaścātra kh, ṅ pustakābhyāṃ tatra ṅ pu0 pūrṇāvicchinnamātrāstu iti pāṭhaḥ"
+       }
+      ],
+      "raw": "tathā cetyārabhya muktibandhadā ityantaḥ pāṭhaḥ k, g pu0 nāsti upanyastaścātra kh, ṅ pustakābhyāṃ tatra ṅ pu0 pūrṇāvicchinnamātrāstu iti pāṭhaḥ"
+     },
+     {
+      "id": 24,
+      "anchor": 2471,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "sānapāyinīti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: sānapāyinīti pāṭhaḥ"
+     },
+     {
+      "id": 25,
+      "anchor": 2517,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sphuraṇasārā kartṛtā ātmaiśvaryaśaktiriti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sphuraṇasārā kartṛtā ātmaiśvaryaśaktiriti pāṭhaḥ"
+     },
+     {
+      "id": 26,
+      "anchor": 2546,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "gūhayitvā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: gūhayitvā iti pāṭhaḥ"
+     },
+     {
+      "id": 27,
+      "anchor": 2602,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "ātmā manasā mana indriyeṇa indriyamarthena saṃyujyate iti catuṣṭayasaṃnikarṣaḥ jāgradavasthā | ātmā manasā mano viṣayeṇa iti tritayasaṃnikarṣaḥ svapnāvasthā | ātmā viṣayeṇa iti dvayoḥ saṃnikarṣaḥ suṣuptiḥ | kevalātmasaṃnikarṣaḥ turyā | nistaraṅgamahodadhikalpāvasthānaṃ tu turyātītāvasthā iti |"
+       }
+      ],
+      "raw": "ātmā manasā mana indriyeṇa indriyamarthena saṃyujyate iti catuṣṭayasaṃnikarṣaḥ jāgradavasthā | ātmā manasā mano viṣayeṇa iti tritayasaṃnikarṣaḥ svapnāvasthā | ātmā viṣayeṇa iti dvayoḥ saṃnikarṣaḥ suṣuptiḥ | kevalātmasaṃnikarṣaḥ turyā | nistaraṅgamahodadhikalpāvasthānaṃ tu turyātītāvasthā iti |"
+     },
+     {
+      "id": 28,
+      "anchor": 2695,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "tadā vyāmohatā saṃsārīti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: tadā vyāmohatā saṃsārīti pāṭhaḥ"
+     },
+     {
+      "id": 29,
+      "anchor": 2764,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "dhāmollāsāt udānaśaktivyāptisārāṃ vyāneti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "udānaśaktiṃ vyāptīti viśvapadahīnaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k: dhāmollāsāt udānaśaktivyāptisārāṃ vyāneti; kh: udānaśaktiṃ vyāptīti viśvapadahīnaḥ pāṭhaḥ"
+     },
+     {
+      "id": 30,
+      "anchor": 3209,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "parameśvara eveti eva padādhikaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k: parameśvara eveti eva padādhikaḥ pāṭhaḥ"
+     },
+     {
+      "id": 31,
+      "anchor": 3458,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śarīrameva ye ṣaṭtriṃśattattvamayaṃ śivarūpatayā paśyanti arcayanti ca tepi sidhyanti ghaṭādikamapi tathābhiniviśanti tepi iti nāstyatra vivāda ityuktasūtrārtheti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śarīrameva ye ṣaṭtriṃśattattvamayaṃ śivarūpatayā paśyanti arcayanti ca tepi sidhyanti ghaṭādikamapi tathābhiniviśanti tepi iti nāstyatra vivāda ityuktasūtrārtheti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     1508,
+     1688
+    ],
+    "pages": [
+     {
+      "n": 27,
+      "offset": 251
+     },
+     {
+      "n": 28,
+      "offset": 923
+     },
+     {
+      "n": 29,
+      "offset": 1445
+     },
+     {
+      "n": 30,
+      "offset": 2005
+     },
+     {
+      "n": 31,
+      "offset": 2559
+     },
+     {
+      "n": 32,
+      "offset": 3158
+     }
+    ]
+   },
+   "introduction": {
+    "text": "yasya punaḥ sadgurūpadeśaṃ vinā etatparijñānaṃ nāsti tasya avacchāditasvasvarūpābhiḥ nijābhiḥ śaktibhiḥ vyāmohitatvaṃ bhavati | ityāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 84,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "tasya chāditasvarūpābhiḥ iti pāṭhaḥ; nijābhiḥ iti padaṃ ṅ pustakādupakṣiptam"
+       }
+      ],
+      "raw": "k: tasya chāditasvarūpābhiḥ iti pāṭhaḥ; nijābhiḥ iti padaṃ ṅ pustakādupakṣiptam"
+     },
+     {
+      "id": 2,
+      "anchor": 117,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "śaktivyāmohitatvaṃ saṃsāritvamityāheti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: śaktivyāmohitatvaṃ saṃsāritvamityāheti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.13",
+   "kind": "root",
+   "n": 13,
+   "verse": {
+    "text": "tatparijñāne cittameva antarmukhībhāvena cetanapadādhyārohāt citiḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 40,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "antarmukhībhāve cetaneti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: antarmukhībhāve cetaneti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 57,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "padādyāropāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: padādyāropāt iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "pūrvasūtravyākhyāprasaṅgena prameyadṛṣṭyā vitatya vyākhyāprāyametat sūtram śabdasaṃgatyā tu adhunā vyākhyāyate | tasya ātmīyasya pañcakṛtyakāritvasya parijñāne sati aparijñānalakṣaṇakāraṇāpagamāt svaśaktivyāmohitatānivṛttau svātantryalābhāt prāk vyākhyātaṃ yat cittaṃ tadeva saṃkocinīṃ bahirmukhatāṃ jagat antarmukhībhāvena cetanapadādhyārohāt - grāhakabhūmikākramaṇakrameṇa saṃkocakalāyā api vigalanena svarūpāpattyā citir bhavati svāṃ cinmayīṃ parāṃ bhūmimāviśati ityarthaḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 41,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "dṛṣṭyā vitataprāyametat śabdasaṃgatyā vyākriyate iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: dṛṣṭyā vitataprāyametat śabdasaṃgatyā vyākriyate iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 195,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "karaṇāpagamāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: karaṇāpagamāditi pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 240,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "svātantryālābhāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: svātantryālābhāditi pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 299,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "saṃkocinī bahirmukhatāiti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: saṃkocinī bahirmukhatāiti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 403,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vigalane iti saptamīnirdiṣṭaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "g: vigalane iti saptamīnirdiṣṭaḥ pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 436,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "tathā coktam sa punaḥ śāmbhavecchātaḥ śivābhedaṃ parāmṛśan | kramānmantreśa-tannetṛrūpo yāti śivātmatām || iti"
+       }
+      ],
+      "raw": "tathā coktam sa punaḥ śāmbhavecchātaḥ śivābhedaṃ parāmṛśan | kramānmantreśa-tannetṛrūpo yāti śivātmatām || iti"
+     },
+     {
+      "id": 7,
+      "anchor": 465,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "parābhūmim iti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k: parābhūmim iti samastaḥ pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 33,
+      "offset": 50
+     }
+    ]
+   },
+   "introduction": {
+    "text": "uktasūtrārthaprātipakṣyeṇa tattvadṛṣṭiṃ darśayitumāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.14",
+   "kind": "root",
+   "n": 14,
+   "verse": {
+    "text": "citivahniravarohapade channo'pi mātrayā meyendhanaṃ pluṣyati",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "citireva viśvagrasanaśīlatvāt vahniḥ asau eva avarohapade - māyāpramātṛtāyāṃ channo'pi - svātantryāt ācchāditasvabhāvo'pi bhūribhūticchannāgnivat mātrayā - aṃśena nīlapītādiprameyendhanaṃ pluṣyati - svātmasāt karoti | mātrāpadasya idam ākūtam - yat kavalayan api sārvātmyena na grasate api tu aṃśena saṃskārātmanā utthāpayati | grāsakatvaṃ ca sarvapramātṝṇāṃ svānubhavata eva siddham | yaduktaṃ śrīmadutpaladevapādaiḥ nijastotreṣu vartante jantavo'śeṣā api brahmendraviṣṇavaḥ | grasamānāstato vande deva viśvaṃ bhavanmayam || iti",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 57,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "citireva grasaneti viśvapadahīnaḥ asāvārohipade iti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: citireva grasaneti viśvapadahīnaḥ asāvārohipade iti ca pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 162,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "mātrayāpyacetanayā nīleti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "pītādimeyamevendhanamiti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: mātrayāpyacetanayā nīleti; k: pītādimeyamevendhanamiti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 325,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "sarvātmakatveneti pāṭhaḥ | k, g: saṃskārātmakaṃ tatsthāpayatīti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "g: sarvātmakatveneti pāṭhaḥ | k, g: saṃskārātmakaṃ tatsthāpayatīti ca pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 35,
+      "offset": 431
+     }
+    ]
+   },
+   "introduction": {
+    "text": "nanu yadi pāramārthikaṃ cicchaktipadaṃ sakalabhedakavalanasvabhāvaṃ tat asya māyāpade'pi tathārūpeṇa bhavitavyaṃ yathā jaladācchāditasyāpi bhānoḥ bhāvāvabhāsakatvam | ityāśaṅkya āha",
+    "notes": [],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 34,
+      "offset": 133
+     }
+    ]
+   }
+  },
+  {
+   "key": "ph.15",
+   "kind": "root",
+   "n": 15,
+   "verse": {
+    "text": "balalābhe viśvamātmasātkaroti",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "citireva dehaprāṇādyācchādananimajjanena svarūpam unmagnatvena sphārayantī balam yathoktaṃ tadākramya balaṃ mantrāḥ....................... | iti | evaṃ ca balalābhe - unmagnasvarūpāśrayaṇe kṣityādi[…] taduktaṃ pūrvagurubhiḥ svabhāṣāmayeṣu kramasūtreṣu yathā vahnirudbodhito dāhyaṃ dahati tathā viṣayapāśān bhakṣayet iti | na caivaṃ vaktavyam - viśvātmasatkārarūpā samāveśabhūḥ kādācitkī katham upādeyā iyaṃ syāt iti yato dehādyunmajjananimajjanavaśena idam asyāḥ kādācitkatvam iva ābhāti | vastutastu citisvātantryāvabhāsitadehādyunmajjanāt eva kādācitkatvam | eṣā tu sadaiva prakāśamānā anyathā tat dehādi api na prakāśeta | ata eva dehādipramātṛtābhimānanimajjanāya abhyāsaḥ na tu sadā prathamānatāsārapramātṛtāprāptyartham iti śrīpratyabhijñākārāḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 188,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "tanmajjanasvarūpāśrayeṇeti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "śrayatveneti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: tanmajjanasvarūpāśrayeṇeti; g: śrayatveneti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 209,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "yathoktamiti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: yathoktamiti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 363,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "viśvātmasākṣātkāreti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: viśvātmasākṣātkāreti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 401,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "ṅ"
+        ],
+        "text": "upādeyamiti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "upādeyā syāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k, ṅ: upādeyamiti; kh: upādeyā syāditi pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 540,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "svātantryāvabhāsitaṃ dehetyādi pāṭhaḥ"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "unmajjanādi eveti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: svātantryāvabhāsitaṃ dehetyādi pāṭhaḥ; kh: unmajjanādi eveti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 676,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "nimajjanayā abhyāsa iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: nimajjanayā abhyāsa iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 725,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "sāraparapramātṛtā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: sāraparapramātṛtā iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     197
+    ],
+    "pages": [
+     {
+      "n": 36,
+      "offset": 322
+     }
+    ]
+   },
+   "introduction": {
+    "text": "yadā punaḥ karaṇeśvarīprasarasaṃkocaṃ saṃpādya sargasaṃhārakramapariśīlanayuktim āviśati tadā",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 80,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sarvasaṃhāreti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sarvasaṃhāreti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.16",
+   "kind": "root",
+   "n": 16,
+   "verse": {
+    "text": "cidānandalābhe dehādiṣu cetyamāneṣvapi cidaikātmyapratipattidārḍhyaṃ jīvanmuktiḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 33,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "dehādiṣvapi cetyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "dehādiṣvapi cetyeti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "viśvātmasātkārātmani samāveśarūpe cidānande labdhe vyutthānadaśāyāṃ dalakalpatayā dehaprāṇanīlasukhādiṣu ābhāsamāneṣu api yatsamāveśasaṃskārabalāt pratipādayiṣyamāṇayuktikramopabṛṃhitāt cidaikātmyapratipattidārḍhyam […] saiva jīvanmuktiḥ - jīvataḥ prāṇān api dhārayato muktiḥ pratyabhijñātanijasvarūpavidrāvitāśeṣapāśarāśitvāt | yathoktaṃ spandaśāstre iti vā yasya saṃvittiḥ krīḍātvenākhilaṃ jagat | sa paśyansatataṃ yukto jīvanmukto na saṃśayaḥ || iti",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 185,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "muktikrameṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: muktikrameṇeti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 326,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "muktiḥ nijasvarūpavidrāviteti pāṭhaḥ | k: rūpe vidrāviteti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: muktiḥ nijasvarūpavidrāviteti pāṭhaḥ | k: rūpe vidrāviteti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 416,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "saṃpaśyan iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: saṃpaśyan iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     216
+    ],
+    "pages": [
+     {
+      "n": 37,
+      "offset": 122
+     }
+    ]
+   },
+   "introduction": {
+    "text": "evaṃ ca",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.17",
+   "kind": "root",
+   "n": 17,
+   "verse": {
+    "text": "madhyavikāsāccidānandalābhaḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "sarvāntaratamatvena vartamānatvāt tadbhittilagnatāṃ vinā ca kasyacit api svarūpānupapatteḥ saṃvideva bhagavatī madhyam | sā tu māyādaśāyāṃ tathābhūtāpi svarūpaṃ gūhayitvā prāk saṃvitprāṇe pariṇatā iti nītyā prāṇaśaktibhūmiṃ svīkṛtya avarohakrameṇa buddhidehādibhuvam adhiśayānā nāḍīsahasrasaraṇim anusṛtā | tatrāpi ca palāśaparṇamadhyaśākhānyāyena ā brahmarandhrāt adhovaktraparyantaṃ prāṇaśaktibrahmāśrayamadhyamanāḍīrūpatayā prādhānyena sthitā tata eva sarvavṛttīnām udayāt tatraiva ca viśrāmāt | evaṃbhūtāpi eṣā paśūnāṃ nimīlitasvarūpaiva sthitā | yadā tu uktayuktikrameṇa sarvāntaratamatve madhyabhūtā saṃvidbhagavatī vikasati yadi vā vakṣyamāṇakrameṇa madhyabhūta brahmanāḍī vikasati tadā tadvikāsāt cidānandasya uktarūpasya lābhaḥ - prāptirbhavati | tataśca prāguktā jīvanmuktiḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 90,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "svātmatvānupapatteḥ iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: svātmatvānupapatteḥ iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 160,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "svātmasvarūpamiti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: svātmasvarūpamiti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 223,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "yathā sarvavāhanasaṃpatsamṛddhopi rājā svecchayā padbhyāṃ gacchati tatheyaṃ saṃvidbhagavatyapi svecchayā parimitapramātrātmadehādibhūmiṃ svīkurute iti bhāvaḥ"
+       }
+      ],
+      "raw": "yathā sarvavāhanasaṃpatsamṛddhopi rājā svecchayā padbhyāṃ gacchati tatheyaṃ saṃvidbhagavatyapi svecchayā parimitapramātrātmadehādibhūmiṃ svīkurute iti bhāvaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 296,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "nānānāḍīti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: nānānāḍīti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 426,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "prāṇaśaktirbrahmāśrayamadhyanāḍīrūpatveneti; prāṇabrahmāśrayeṇa madhyamabrahmanāḍīrūpatayeti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "brahmāśayeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: prāṇaśaktirbrahmāśrayamadhyanāḍīrūpatveneti; prāṇabrahmāśrayeṇa madhyamabrahmanāḍīrūpatayeti; g: brahmāśayeti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 468,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "sarvacittavṛttīnāmiti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "sarvavṛttīnāṃ pralayāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: sarvacittavṛttīnāmiti; ṅ: sarvavṛttīnāṃ pralayāt iti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 496,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "viśramaṇāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: viśramaṇāditi pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 522,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "paśavaḥ avijñātaparatattvāḥ | tathā ca avijñāte pare tattve yogābhyāso hi niṣphalaḥ | vijñāte ca pare tattve yogābhyāso hi niṣphalaḥ || iti"
+       }
+      ],
+      "raw": "paśavaḥ avijñātaparatattvāḥ | tathā ca avijñāte pare tattve yogābhyāso hi niṣphalaḥ | vijñāte ca pare tattve yogābhyāso hi niṣphalaḥ || iti"
+     },
+     {
+      "id": 9,
+      "anchor": 548,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "svarūpāvasthiteti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: svarūpāvasthiteti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 605,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "tamatvena saṃbhūtā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: tamatvena saṃbhūtā iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 679,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "madhyā brahmanāḍīti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: madhyā brahmanāḍīti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 38,
+      "offset": 171
+     },
+     {
+      "n": 39,
+      "offset": 551
+     }
+    ]
+   },
+   "introduction": {
+    "text": "atha kathaṃ cidānandalābho bhavati ? - ityāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.18",
+   "kind": "root",
+   "n": 18,
+   "verse": {
+    "text": "vikalpakṣayaśaktisaṃkocavikāsavāhacchedādyantakoṭinibhālanādaya ihopāyāḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 72,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "dayo hyupāyā iti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "upāya ityekavacanāntaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: dayo hyupāyā iti; k: upāya ityekavacanāntaḥ pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "iha madhyaśaktivikāse vikalpakṣayādaya upāyāḥ | prāgupadiṣṭapañcavidhakṛtyakāritvādyanusaraṇena sarvamadhyabhūtāyāḥ saṃvido vikāso jāyate - iti abhihitaprāyam | upāyāntaram api tu ucyate - prāṇāyāma-mudrābandhādisamastayantraṇātantratroṭanena sukhopāyameva hṛdaye nihitacittaḥ uktayuktyā svasthitipratibandhakaṃ vikalpam akiṃciccintakatvena praśamayan avikalpaparāmarśena dehādyakaluṣasvacitpramātṛtānibhālanapravaṇaḥ acirādeva unmiṣadvikāsāṃ turya-turyātītasamāveśadaśām āsādayati | yathoktam vikalpahānenaikāgryātkrameṇeśvaratāpadam | iti śrīpratyabhijñāyām | śrīspande'pi yadā kṣobhaḥ pralīyeta tadā syātparamaṃ padam || iti | śrījñānagarbhe'pi vihāya sakalāḥ kriyā janani mānasīḥ sarvato vimuktakaraṇakriyānusṛtipāratantryojjvalam | sthitaistvadanubhāvataḥ sapadi vedyate sā parā daśā nṛbhiratandritāsamasukhāmṛtasyandinī || iti | ayaṃ ca upāyo mūrdhanyatvāt pratyabhijñāyāṃ pratipāditatvāt ādau uktaḥ | śaktisaṃkocādayastu yadyapi pratyabhijñāyāṃ na pratipāditāḥ tathāpi āmnāyikatvāt asmābhiḥ prasaṅgāt pradarśyante bahuṣu hi pradarśiteṣu kaścit kenacit pravekṣyati iti | śakteḥ saṃkoca - indriyadvāreṇa prasarantyā eva ākuñcanakrameṇa unmukhīkaraṇam | yathoktam ātharvaṇikopaniṣatsu kaṭhavallyāṃ caturthavalliprathamamantre parāñci khāni vyatṛṇatsvayaṃbhūstasmātparāṅpaśyati nāntarātman | kaściddhiraḥ pratyagātmānamaikṣad āvṛttacakṣuramṛtatvamaśnan || iti | prasṛtāyā api vā kūrmāṅgasaṃkocavat trāsasamaye hṛtpraveśavacca sarvato nivartanam | yathoktam tadapoddhṛte nityoditasthitiḥ | iti | śaktervikāsaḥ antarnigūḍhāyā akramameva sakalakaraṇacakravisphāraṇena antarlakṣyo bahidṛṣṭirnimeṣonmeṣavarjitaḥ | iti | bhairavīyamudrānupraveśayuktyā bahiḥ prasaraṇam | yathoktaṃ kakṣyāstotre sarvāḥ śaktīścetasā darśanādyāḥ sve sve vedye yaugapadyena viṣvak | kṣiptvā madhye hāṭakastambhabhūtastiṣṭhanviśvādhāra eko'vabhāsi || iti | śrībhaṭṭakallaṭenāpi uktam rūpādiṣu pariṇāmāt tatsiddhiḥ | iti | śakteśca saṃkocavikāsau nāsāpuṭaspandanakramonmiṣatsūkṣmaprāṇaśaktyā bhrūbhedanena kramāsāditordhvakuṇḍalinīpade prasaraviśrāntidaśāpariśīlanam adhaḥkuṇḍalinyāṃ ca ṣaṣṭhavaktrarūpāyāṃ praguṇīkṛtya śaktiṃ tanmūlatadagra[…] vahnerviṣasya madhye tu cittaṃ sukhamayaṃ kṣipet | kevalaṃ vāyupūrṇaṃ vā smarānandena yujyate || iti | atra vahniḥ anupraveśakrameṇa saṃkocabhūḥ viṣasthānam prasarayuktyā vikāsapadam viṣḷ vyāptau iti arthānugamāt vāhayoḥ - vāmadakṣiṇagatayoḥ prāṇāpānayoḥ chedo - hṛdayaviśrāntipuraḥsaram antaḥ kakārahakārādiprāyānackavarṇoccāreṇa vicchedanam | yathoktaṃ jñānagarbhe anackakakṛtāyatiprasṛtapārśvanāḍīdvayacchido vidhṛtacetaso hṛdayapaṅkajasyodare | udeti tava dāritāndhatamasaḥ sa vidyāṅkuro ya eṣa parameśatāṃ janayituṃ paśorapyalam || iti | ādikoṭiḥ hṛdayam antakoṭiḥ dvādaśāntaḥ tayoḥ prāṇollāsaviśrāntyavasare nibhālanaṃ - cittaniveśanena pariśīlanam | yathoktaṃ vijñānabhairave hṛdyākāśe nilīnākṣaḥ padmasaṃpuṭamadhyagaḥ | ananyacetāḥ subhage paraṃ saubhāgyamāpnuyāt || iti | tathā yathā tathā yatra tatra dvādaśānte manaḥ kṣipet | pratikṣaṇaṃ kṣīṇavṛttervailakṣaṇyaṃ dinairbhavet || iti | ādipadāt unmeṣadaśāniṣevaṇam | yathoktam unmeṣaḥ sa tu vijñeyaḥ svayaṃ tamupalakṣayet || iti spande | tathā ramaṇīyaviṣayacarvaṇādayaśca saṃgṛhītāḥ | yathoktaṃ śrīvijñānabhairave eva jagdhipānakṛtollāsarasānandavijṛmbhaṇāt | bhāvayedbharitāvasthāṃ mahānandamayo bhavet || gītādiviṣayāsvādāsamasaukhyaikatātmanaḥ | yoginastanmayatvena manorūḍhestadātmatā || yatra yatra manastuṣṭirmanastatraiva dhārayet | tatra tatra parānandasvarūpaṃ saṃprakāśate || iti | evamanyadapi ānandapūrṇasvātmabhāvanādikam anumantavyam | ityevamādayaḥ atra madhyavikāse upāyāḥ",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 38,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "sūtrādanantaram prāṇāvārohārohacchedā vikalpakṣayādaya iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: sūtrādanantaram prāṇāvārohārohacchedā vikalpakṣayādaya iti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 242,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "samastayantratroṭaneneti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "hṛdayanihiteti ca samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: samastayantratroṭaneneti; kh: hṛdayanihiteti ca samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 276,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "saṃnihiteti"
+       }
+      ],
+      "raw": "g: saṃnihiteti"
+     },
+     {
+      "id": 4,
+      "anchor": 311,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "pratibandhanāt iti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "k: pratibandhanāt iti ca pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 760,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "sthitastvadanubhāveti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: sthitastvadanubhāveti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 825,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "tandritā śamasukheti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: tandritā śamasukheti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 862,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "mūrdhatvāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: mūrdhatvāditi pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 927,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "śaktisaṃkocaḥ pratipāditaḥ pradarśyate ityeteṣāmekavacanatvenaiva pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: śaktisaṃkocaḥ pratipāditaḥ pradarśyate ityeteṣāmekavacanatvenaiva pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 1027,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "upāyeṣu |"
+       }
+      ],
+      "raw": "upāyeṣu |"
+     },
+     {
+      "id": 10,
+      "anchor": 1070,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "kena praviśet iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: kena praviśet iti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 1355,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "kaściddhīmān iti vyāvṛttacakṣuriti ca pāṭhaḥ | sarveṣu mūlaupaniṣadapustakeṣu mudriteṣu amṛtatvamicchan iti pāṭhaḥ saṃdṛśyate |"
+       }
+      ],
+      "raw": "k: kaściddhīmān iti vyāvṛttacakṣuriti ca pāṭhaḥ | sarveṣu mūlaupaniṣadapustakeṣu mudriteṣu amṛtatvamicchan iti pāṭhaḥ saṃdṛśyate |"
+     },
+     {
+      "id": 12,
+      "anchor": 1489,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "nityasthitiriti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: nityasthitiriti pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1537,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "vikāsontarvimūḍhāyā api kramameva iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vikāso mūḍhāyā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: vikāsontarvimūḍhāyā api kramameva iti; g: vikāso mūḍhāyā iti pāṭhaḥ"
+     },
+     {
+      "id": 14,
+      "anchor": 1648,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "bhairavīyamudrā khecarīmudrā | tallakṣaṇaṃ ca yathā manaḥ sthiraṃ yasya vināvalambanaṃ vāyuḥ sthiro yasya vināvarodhanam | dṛṣṭiḥ sthirā yasya vināvalokanaṃ syātsaiva mudrā vimalā ca khecarī || iti |"
+       }
+      ],
+      "raw": "bhairavīyamudrā khecarīmudrā | tallakṣaṇaṃ ca yathā manaḥ sthiraṃ yasya vināvalambanaṃ vāyuḥ sthiro yasya vināvarodhanam | dṛṣṭiḥ sthirā yasya vināvalokanaṃ syātsaiva mudrā vimalā ca khecarī || iti |"
+     },
+     {
+      "id": 15,
+      "anchor": 1756,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "samyak iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: samyak iti pāṭhaḥ"
+     },
+     {
+      "id": 16,
+      "anchor": 1810,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "viśvākāra iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: viśvākāra iti pāṭhaḥ"
+     },
+     {
+      "id": 17,
+      "anchor": 1920,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "vikāsa ityekavacanapāṭhaḥ"
+       }
+      ],
+      "raw": "k: vikāsa ityekavacanapāṭhaḥ"
+     },
+     {
+      "id": 18,
+      "anchor": 1979,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "svābhedena krameti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "bhrūbhedasamāsāditā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: svābhedena krameti; g: bhrūbhedasamāsāditā iti pāṭhaḥ"
+     },
+     {
+      "id": 19,
+      "anchor": 2080,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "ṣaṣṭhacakrarūpām iti"
+       },
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vakrarūpāyāmiti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: ṣaṣṭhacakrarūpām iti; g: vakrarūpāyāmiti pāṭhaḥ"
+     },
+     {
+      "id": 20,
+      "anchor": 2132,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "ṣaṣṭhavaktrātmanaḥ śaktermūlabhūrvahniḥ saṃkocahetutvāt prasaraṇātmavyāptiheturviṣaṃ tayormadhye sṛṣṭigranthau madhyanāḍyātmani kevalamārohāvarohaviṣayasaṃbandharahitaṃ vāyupūrṇaṃ vā madhyanāḍīsthitākramoccārānackakalātmakaprāṇabharitam īdṛśaṃ sukhamayaṃ hlādātmakaṃ cittaṃ bhāvanayā kṣipet tataḥ smarānandena yukto bhavati sarvaviṣayavismārakāraṇatvātkāmānandasya ānandāntarebhyaḥ paratvāt iti |"
+       }
+      ],
+      "raw": "ṣaṣṭhavaktrātmanaḥ śaktermūlabhūrvahniḥ saṃkocahetutvāt prasaraṇātmavyāptiheturviṣaṃ tayormadhye sṛṣṭigranthau madhyanāḍyātmani kevalamārohāvarohaviṣayasaṃbandharahitaṃ vāyupūrṇaṃ vā madhyanāḍīsthitākramoccārānackakalātmakaprāṇabharitam īdṛśaṃ sukhamayaṃ hlādātmakaṃ cittaṃ bhāvanayā kṣipet tataḥ smarānandena yukto bhavati sarvaviṣayavismārakāraṇatvātkāmānandasya ānandāntarebhyaḥ paratvāt iti |"
+     },
+     {
+      "id": 21,
+      "anchor": 2301,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "prasarantyā vikāseti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: prasarantyā vikāseti pāṭhaḥ"
+     },
+     {
+      "id": 22,
+      "anchor": 2331,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "arthāvagamāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: arthāvagamāt iti pāṭhaḥ"
+     },
+     {
+      "id": 23,
+      "anchor": 2360,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "vāmadakṣiṇagatyoriti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: vāmadakṣiṇagatyoriti pāṭhaḥ"
+     },
+     {
+      "id": 24,
+      "anchor": 2449,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "prāyeṇānackoccāreṇeti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "anackavarṇoccāraṇe iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: prāyeṇānackoccāreṇeti; kh: anackavarṇoccāraṇe iti pāṭhaḥ"
+     },
+     {
+      "id": 25,
+      "anchor": 2761,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "citiniveśaneneti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: citiniveśaneneti pāṭhaḥ"
+     },
+     {
+      "id": 26,
+      "anchor": 3004,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "vailakṣyaṃ dinaśo bhavediti"
+       },
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "vailakṣaṇyaṃ kṣaṇairbhavet iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: vailakṣyaṃ dinaśo bhavediti; kh: vailakṣaṇyaṃ kṣaṇairbhavet iti pāṭhaḥ"
+     },
+     {
+      "id": 27,
+      "anchor": 3042,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "daśāpariśīlanaṃ viśeṣeṇeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: daśāpariśīlanaṃ viśeṣeṇeti pāṭhaḥ"
+     },
+     {
+      "id": 28,
+      "anchor": 3261,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "bhairavāvasthām iti"
+       }
+      ],
+      "raw": "kh, ṅ: bhairavāvasthām iti"
+     },
+     {
+      "id": 29,
+      "anchor": 3282,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sadānandastato bhavediti; mahānandodaya iti mūle tu mahāndastato bhavediti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sadānandastato bhavediti; mahānandodaya iti mūle tu mahāndastato bhavediti pāṭhaḥ"
+     },
+     {
+      "id": 30,
+      "anchor": 3325,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "viṣayāsvādātsamasaukhyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: viṣayāsvādātsamasaukhyeti pāṭhaḥ"
+     },
+     {
+      "id": 31,
+      "anchor": 3367,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "manorūḍhyā tadeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: manorūḍhyā tadeti pāṭhaḥ"
+     },
+     {
+      "id": 32,
+      "anchor": 3416,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "tuṣṭistatra tatraiva dhārayediti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: tuṣṭistatra tatraiva dhārayediti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     2115
+    ],
+    "pages": [
+     {
+      "n": 40,
+      "offset": 216
+     },
+     {
+      "n": 41,
+      "offset": 879
+     },
+     {
+      "n": 42,
+      "offset": 1460
+     },
+     {
+      "n": 43,
+      "offset": 1859
+     },
+     {
+      "n": 44,
+      "offset": 2332
+     },
+     {
+      "n": 45,
+      "offset": 3008
+     }
+    ]
+   },
+   "introduction": {
+    "text": "madhyavikāse yuktimāha",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 22,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "vikāse jīvanmuktiyuktimiti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: vikāse jīvanmuktiyuktimiti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.19",
+   "kind": "root",
+   "n": 19,
+   "verse": {
+    "text": "samādhisaṃskāravati vyutthāne bhūyo bhūyaścidaikyāmarśānnityoditasamādhilābhaḥ",
+    "notes": [],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 46,
+      "offset": 0
+     }
+    ]
+   },
+   "commentary": {
+    "text": "āsāditasamāveśo yogivaro vyutthāne api samādhirasasaṃskāreṇa kṣīva iva sānandaṃ ghūrṇamāno bhāvarāśiṃ śaradabhralavam iva cidgagana eva līyamānaṃ paśyan bhūyo bhūyaḥ antarmukhatām eva samavalambamāno nimīlanasamādhikrameṇa cidaikyameva vimṛśan vyutthānābhimatāvasare api samādhyekarasa eva bhavati | yathoktaṃ kramasūtreṣu kramamudrayā antaḥsvarūpayā bahirmukhaḥ samāviṣṭo bhavati sādhakaḥ | tatrādau bāhyāt antaḥ praveśaḥ ābhyantarāt bāhyasvarūpe praveśaḥ āveśavaśāt jāyate - iti sabāhyābhyantaro'yaṃ mudrākramaḥ iti | atrāyamarthaḥ sṛṣṭi-sthiti-saṃhṛtisaṃviccakrātmakaṃ kramaṃ mudrayati svādhiṣṭhitam ātmasāt karoti yeyaṃ turīyā citiśaktiḥ tayā kramamudrayā antariti - pūrṇāhantāsvarūpayā bahirmukha - iti viṣayeṣu vyāpṛtaḥ api samāviṣṭaḥ - sākṣātkṛtaparaśaktisphāraḥ sādhakaḥ - paramayogī bhavati | tatra ca bāhyād grasyamānāt viṣayagrāmāt antaḥ - parasyāṃ citi bhūmau grasanakrameṇaiva praveśaḥ - samāveśo bhavati | ābhyantarāt citiśaktisvarūpāt ca sākṣātkṛtāt āveśavaśāt - samāveśasāmarthyāt eva bāhyasvarūpe - idantānirbhāse viṣayagrāme vamanayuktyā praveśaḥ - cidrasāśyānatāprathanātmā samāveśo jāyate - iti | sabāhyābhyantaraḥ ayaṃ nityoditasamāveśātmā mudo - harṣasya vitaraṇāt paramānandasvarūpatvāt pāśadrāvaṇāt viśvasya antaḥ turīyasattāyāṃ mudraṇāt ca mudrātmā kramaḥ api sṛṣṭyādikramābhāsakatvāt tatkramābhāsarūpatvāt ca krama iti abhidhīyate iti",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 101,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "samādhisaṃskāreti kṣīva iva cātmānaṃ pūryamāṇabhāveti ca pāṭhaḥ"
+       }
+      ],
+      "raw": "k: samādhisaṃskāreti kṣīva iva cātmānaṃ pūryamāṇabhāveti ca pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 372,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "bahirmukhasamāviṣṭa iti samastaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "k: bahirmukhasamāviṣṭa iti samastaḥ pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 400,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "tatra cetyasti | tatrādau iti vākyaṃ (ṅa0 pustakāt) upanyastam |"
+       }
+      ],
+      "raw": "kh: tatra cetyasti | tatrādau iti vākyaṃ (ṅa0 pustakāt) upanyastam |"
+     },
+     {
+      "id": 4,
+      "anchor": 456,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "bāhyānupraveśo'bhyantarāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: bāhyānupraveśo'bhyantarāditi pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 623,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "yaiva iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: yaiva iti pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 690,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "antaritapūrṇāhantārūpayeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: antaritapūrṇāhantārūpayeti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 949,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "abhyantarasthacitiśaktirūpāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "g: abhyantarasthacitiśaktirūpāditi pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 1013,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sākṣātkṛtāveśasāmarthyādeva bāhyeti"
+       },
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "sākṣātkṛtātsamāveśasāmarthyādeva bāhyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sākṣātkṛtāveśasāmarthyādeva bāhyeti; ṅ: sākṣātkṛtātsamāveśasāmarthyādeva bāhyeti pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 1055,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "vamanetisthāne grasanayuktyā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: vamanetisthāne grasanayuktyā iti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 1252,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "turīyadaśāyāḥ sattāyāmiti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: turīyadaśāyāḥ sattāyāmiti pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 1309,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sṛṣṭyādikramābhāsarūpatvāt ca krama iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sṛṣṭyādikramābhāsarūpatvāt ca krama iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": [
+     {
+      "n": 47,
+      "offset": 562
+     },
+     {
+      "n": 48,
+      "offset": 1238
+     }
+    ]
+   },
+   "introduction": {
+    "text": "madhyavikāsāccidānandalābhaḥ sa eva ca paramayoginaḥ samāveśasamāpattyādiparyāyaḥ samādhiḥ tasya nityoditatve yuktimāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.20",
+   "kind": "root",
+   "n": 20,
+   "verse": {
+    "text": "tadā prakāśānandasāramahāmantravīryātmakapūrṇāhantāveśātsadā sarvasargasaṃhārakārinijasaṃviddevatācakreśvaratāprāptirbhavatīti śivam",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   },
+   "commentary": {
+    "text": "nityodite samādhau labdhe sati prakāśānandasārā - cidāhlādaikaghanā mahatī mantravīryātmikā - sarvamantrajīvitabhūtā pūrṇā parābhaṭṭārikārūpā yā iyam ahantā - akṛtrimaḥ svātmacamatkāraḥ tatra āveśāt sadā kālāgnyādeḥ caramakalāparyantasya viśvasya yau sargasaṃhārau - vicitrau sṛṣṭipralayau tatkāri yat nijaṃ saṃviddevatācakraṃ tadaiśvaryasya prāptiḥ - āsādanaṃ bhavati prākaraṇikasya paramayogina ityarthaḥ iti etat sarvaṃ śivasvarūpameva iti upasaṃhāraḥ - iti saṃgatiḥ | tatra yāvat idaṃ kiṃcit saṃvedyate tasya saṃvedanameva svarūpaṃ tasyāpi antarmukhavimarśamayāḥ pramātāraḥ tattvam teṣāmapi vigalitadehādyupādhisaṃkocābhimānā aśeṣaśarīrā sadāśiveśvarataiva sāram asyā api prakāśaikasadbhāvāpāditāśeṣaviśvacamatkāramayaḥ śrīmān maheśvara eva paramārthaḥ - nahi pāramārthikaprakāśāveśaṃ vinā kasyāpi prakāśamānatā ghaṭate - sa ca parameśvaraḥ svātantryasāratvāt ādi[…] etatsvīkṛtasamastavācya […] paraṃ paripūrṇatvāt sarvākāṅkṣāśūnyatayā ānandaprasaranirbharaḥ ata eva anuttarākulasvarūpāt akārāt ārabhya śaktisphārarūpahakalāparyantaṃ yat viśvaṃ prasṛtaṃ kṣakārasya prasaraśamanarūpatvāt tat akārahakārābhyāmeva saṃpuṭīkārayuktyā pratyāhāranyāyena antaḥ svīkṛtaṃ sat avibhāgavedanātmakabindurūpatayā sphuritam anuttara eva viśrāmyati - iti śabdarāśisvarūpa eva ayam akṛtako vimarśaḥ | yathoktaṃ prakāśasyātmaviśrāntirahaṃ-bhāvo hi kīrtitaḥ | uktā ca saiva viśrāntiḥ sarvāpekṣānirodhataḥ || svātantryamatha kartṛtvaṃ mukhyamīśvaratāpi ca | iti | eṣaiva ca ahantā sarvamantrāṇām udayaviśrāntisthānatvāt etadbalenaiva ca tattadarthakriyākāritvāt mahatī vīryabhūmiḥ | taduktam tadākramya balaṃ mantrā.......................... | ityādi ....................ṭa ete śivadharmiṇaḥ || ityantam śrīspande | śivasūtreṣu api mahāhradānusaṃdhānānmantravīryānubhavaḥ (1u0 22sū0) iti | tadatra mahāmantravīryātmikāyāṃ pūrṇāhantāyām āveśo - dehaprāṇādinimajjanāt tatpadāvāptyavaṣṭambhena dehādīnāṃ nīlādīnāmapi tadrasāplāvanena tanmayīkaraṇam | tathā hi - dehasukhanīlādi yat kiṃcit prathate adhyavasīyate smaryate saṃkalpyate vā tatra sarvatraiva bhagavatī citiśaktimayī prathā bhittibhūtaiva sphurati - tadasphuraṇe kasyāpi asphuraṇāt iti uktatvāt | kevalaṃ tathā sphurantyapi sā tanmāyāśaktyā avabhāsitadehanīlādyuparāgadatābhimānavaśāt bhinnabhinnasvabhāvā iva bhāntī jñānasaṃkalpādhyavasāyādirūpatayā māyāpramātṛbhiḥ abhimanyate vastutastu ekaiva asau citiśaktiḥ | yathoktam yā caiṣā pratibhā tattatpadārthakramarūṣitā | akramānantacidrūpaḥ pramātā sa maheśvaraḥ || iti | tathā māyāśaktyā vibhoḥ saiva bhinnasaṃvedyagocarā | kathitā jñānasaṃkalpādhyavasāyādināmabhiḥ || iti | evam eṣā sarvadaśāsu ekaiva citiśaktiḥ vijṛmbhamāṇā yadi tadanupraveśa-tadavaṣṭambhayuktyā samāsādyate tat tadāveśāt pūrvoktayuktyā karaṇonmīlananimīlanakrameṇa sarvasya sarvamayatvāt tattatsaṃhārādau api sadā sarvasargasaṃhārakāri yat sahajasaṃvittidevatācakram - amāyīyāntarbahiṣkaraṇamarīcipuñjaḥ tatra īśvaratā - sāmrājyaṃ parabhairavātmatā tatprāptiḥ bhavati paramayoginaḥ | yathoktam - yadā tvekatra saṃrūḍhastadā tasya layodbhavau | niyacchanbhoktṛtāmeti tataścakreśvaro bhavet || iti | atra ekatra iti ekatrāropayetsarvam ............................. | iti | citsāmānyaspandabhūḥ unmeṣātmā vyākhyātavyā | tasya iti anena puryaṣṭakena saṃruddha............................. | iti | upakrāntaṃ puryaṣṭakam eva parāmraṣṭavyam na tu yathā vivaraṇakṛtaḥ ekatra sūkṣme sthūle śarīre vā iti vyākṛtavantaḥ | stutaṃ ca mayā svatantraściticakrāṇāṃ cakravartī maheśvaraḥ | saṃvittidevatācakrajuṣṭaḥ ko'pi jayatyasau || iti | itiśabda upasaṃhāre yat etāvat uktaprakaraṇaśarīraṃ tat sarvaṃ śivam - śivaprāptihetutvāt śivāt prasṛtatvāt śivasvarūpābhinnatvāt ca śivamayameva iti śivam ||",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 215,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "sadāśivāntaṃ kālāgnyāderityādi"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sadā kālāgnyādīśvarasatattvakalāntasyeti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: sadāśivāntaṃ kālāgnyāderityādi; k: sadā kālāgnyādīśvarasatattvakalāntasyeti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 396,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "prākaraṇikayogina iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: prākaraṇikayogina iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 488,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "yadidam iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: yadidam iti pāṭhaḥ"
+     },
+     {
+      "id": 4,
+      "anchor": 566,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "antarmukhamayā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: antarmukhamayā iti pāṭhaḥ"
+     },
+     {
+      "id": 5,
+      "anchor": 629,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "dehādisaṃkoceti upādhi padahīnaḥ pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: dehādisaṃkoceti upādhi padahīnaḥ pāṭhaḥ"
+     },
+     {
+      "id": 6,
+      "anchor": 660,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sadāśiveśvaratā tatraiveti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: sadāśiveśvaratā tatraiveti pāṭhaḥ"
+     },
+     {
+      "id": 7,
+      "anchor": 756,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "śrīmaheśaḥ paramārtha iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: śrīmaheśaḥ paramārtha iti pāṭhaḥ"
+     },
+     {
+      "id": 8,
+      "anchor": 870,
+      "kind": "gap-tail",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "pāṭhaḥ"
+       }
+      ],
+      "raw": "pāṭhaḥ"
+     },
+     {
+      "id": 9,
+      "anchor": 894,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "tatsvīkṛteti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: tatsvīkṛteti pāṭhaḥ"
+     },
+     {
+      "id": 10,
+      "anchor": 898,
+      "kind": "gap-tail",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "ānandamayasaṃbhavāpādāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "ānandamayasaṃbhavāpādāditi pāṭhaḥ"
+     },
+     {
+      "id": 11,
+      "anchor": 918,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "paripūrṇatveneti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: paripūrṇatveneti pāṭhaḥ"
+     },
+     {
+      "id": 12,
+      "anchor": 991,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "anuttarākulasaṃbhavāpādanasvarūpāditi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: anuttarākulasaṃbhavāpādanasvarūpāditi pāṭhaḥ"
+     },
+     {
+      "id": 13,
+      "anchor": 1037,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "hakāraparyantam iti"
+       }
+      ],
+      "raw": "kh, ṅ: hakāraparyantam iti"
+     },
+     {
+      "id": 14,
+      "anchor": 1037,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "hakāro vyomaśaktirūpaḥ hakalā vyomakalā tataḥ paraṃ kimapi nāsti tatsarvatrāsti tatra na kiṃcidastīti bhāvaḥ |"
+       }
+      ],
+      "raw": "hakāro vyomaśaktirūpaḥ hakalā vyomakalā tataḥ paraṃ kimapi nāsti tatsarvatrāsti tatra na kiṃcidastīti bhāvaḥ |"
+     },
+     {
+      "id": 15,
+      "anchor": 1090,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "kṣakārasyāpyaprasararūpatvāt akāreti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "kṣakārasyāpiprasaraṇatvāttaditi ca pāṭhaḥ"
+       }
+      ],
+      "raw": "g: kṣakārasyāpyaprasararūpatvāt akāreti; k: kṣakārasyāpiprasaraṇatvāttaditi ca pāṭhaḥ"
+     },
+     {
+      "id": 16,
+      "anchor": 1564,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "mahatī vīryabhūmiḥ iti vākyaṃ nāsti"
+       }
+      ],
+      "raw": "k: mahatī vīryabhūmiḥ iti vākyaṃ nāsti"
+     },
+     {
+      "id": 17,
+      "anchor": 1755,
+      "kind": "ksts",
+      "groups": [
+       {
+        "sigla": null,
+        "text": "śabdarāśisphārātmakaparāhantāvimarśo yasya tasya mantravīryasyānubhavaḥ svātmatayā sphuraṇaṃ bhavatītyarthaḥ |"
+       }
+      ],
+      "raw": "śabdarāśisphārātmakaparāhantāvimarśo yasya tasya mantravīryasyānubhavaḥ svātmatayā sphuraṇaṃ bhavatītyarthaḥ |"
+     },
+     {
+      "id": 18,
+      "anchor": 1884,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "dehādīnāmapi vā tadrasetyādi pāṭhaḥ"
+       }
+      ],
+      "raw": "k: dehādīnāmapi vā tadrasetyādi pāṭhaḥ"
+     },
+     {
+      "id": 19,
+      "anchor": 1992,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "vyavasīyate iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: vyavasīyate iti pāṭhaḥ"
+     },
+     {
+      "id": 20,
+      "anchor": 2226,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "uparāgedantābhimāneti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: uparāgedantābhimāneti pāṭhaḥ"
+     },
+     {
+      "id": 21,
+      "anchor": 2308,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "rūpatāpramātṛbhiriti pāthaḥ"
+       }
+      ],
+      "raw": "k, g: rūpatāpramātṛbhiriti pāthaḥ"
+     },
+     {
+      "id": 22,
+      "anchor": 2454,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "pramātā parameśvara iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: pramātā parameśvara iti pāṭhaḥ"
+     },
+     {
+      "id": 23,
+      "anchor": 2768,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "tatsamādhāviti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: tatsamādhāviti pāṭhaḥ"
+     },
+     {
+      "id": 24,
+      "anchor": 2830,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh",
+         "ṅ"
+        ],
+        "text": "yannijaṃ saṃviddeveti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh, ṅ: yannijaṃ saṃviddeveti pāṭhaḥ"
+     },
+     {
+      "id": 25,
+      "anchor": 2882,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "īśvaratvasāmrājyaparabhairavātmā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k: īśvaratvasāmrājyaparabhairavātmā iti pāṭhaḥ"
+     },
+     {
+      "id": 26,
+      "anchor": 3045,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "tadā cakreśvara iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: tadā cakreśvara iti pāṭhaḥ"
+     },
+     {
+      "id": 27,
+      "anchor": 3156,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "itivatsāmānyeti"
+       },
+       {
+        "sigla": [
+         "k"
+        ],
+        "text": "sāmānyabhūrunmeṣeti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: itivatsāmānyeti; k: sāmānyabhūrunmeṣeti pāṭhaḥ"
+     },
+     {
+      "id": 28,
+      "anchor": 3179,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "kh"
+        ],
+        "text": "vyākhyātā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "kh: vyākhyātā iti pāṭhaḥ"
+     },
+     {
+      "id": 29,
+      "anchor": 3598,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "g"
+        ],
+        "text": "śivātmasatattvāt iti pāṭhaḥ"
+       }
+      ],
+      "raw": "g: śivātmasatattvāt iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [
+     867,
+     895
+    ],
+    "pages": [
+     {
+      "n": 49,
+      "offset": 313
+     },
+     {
+      "n": 50,
+      "offset": 899
+     },
+     {
+      "n": 51,
+      "offset": 1487
+     },
+     {
+      "n": 52,
+      "offset": 2183
+     },
+     {
+      "n": 53,
+      "offset": 2885
+     },
+     {
+      "n": 54,
+      "offset": 3576
+     }
+    ]
+   },
+   "introduction": {
+    "text": "idānīm asya samādhilābhasya phalamāha",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.colophon.1",
+   "kind": "colophon",
+   "n": 1,
+   "verse": {
+    "text": "dehaprāṇasukhādibhiḥ pratikilaṃ saṃrudhyamāno janaḥ pūrṇānandaghanāmimāṃ na cinute māheśvarīṃ svāṃ citim | madhyebodhasudhabdhi viśvamabhitastatphenapiṇḍopamaṃ yaḥ paśyedupadeśatastu kathitaḥ sākṣātsa ekaḥ śivaḥ || yeṣāṃ vṛttaḥ śāṃkaraḥ śaktipāto ye'nabhyāsāttīkṣṇayuktiṣvayogyāḥ | śaktā jñātuṃ neśvarapratyabhijñāmuktasteṣāmeva tattvopadeśaḥ ||",
+    "notes": [
+     {
+      "id": 1,
+      "anchor": 159,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "viśvamakhilamiti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: viśvamakhilamiti pāṭhaḥ"
+     },
+     {
+      "id": 2,
+      "anchor": 182,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "ṅ"
+        ],
+        "text": "yaḥ paśyatyupadeśata iti pāṭhaḥ"
+       }
+      ],
+      "raw": "ṅ: yaḥ paśyatyupadeśata iti pāṭhaḥ"
+     },
+     {
+      "id": 3,
+      "anchor": 279,
+      "kind": "variant",
+      "groups": [
+       {
+        "sigla": [
+         "k",
+         "g"
+        ],
+        "text": "yuktiṣvatīkṣṇā iti pāṭhaḥ"
+       }
+      ],
+      "raw": "k, g: yuktiṣvatīkṣṇā iti pāṭhaḥ"
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.colophon.2",
+   "kind": "colophon",
+   "n": 2,
+   "verse": {
+    "text": "samāptamidaṃ pratyabhijñāhṛdayam ||",
+    "notes": [],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.colophon",
+   "kind": "colophon",
+   "verse": {
+    "text": "kṛtistatrabhavanmahāmāheśvarācāryavaryaśrīmadabhi[…] śubhamastu ||",
+    "notes": [],
+    "gaps": [
+     49
+    ],
+    "pages": []
+   }
+  }
+ ]
+}

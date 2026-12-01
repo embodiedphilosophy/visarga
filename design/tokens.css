@@ -1,0 +1,90 @@
+/*
+  Visarga — edition style design tokens
+  Taken from the edition-style mockups (boards 18–22 and 25–33) on the
+  "Tarka Translations — Open Editorial System" design canvas.
+  This is the chosen direction (confirmed by Jake, 1 Dec 2026).
+
+  Load fonts from Google Fonts (or self-host via @fontsource):
+    Newsreader: ital, opsz 6..72, wght 400, 500; italic 400
+    IBM Plex Sans: 400, 500, 600
+    Noto Serif Devanagari: 500, 700
+*/
+
+:root {
+  /* ── Grounds ─────────────────────────────────────────────── */
+  --paper:        #F6F3EC;  /* page ground (most pages) */
+  --paper-light:  #FBF9F4;  /* reader page, cards, raised panels */
+  --paper-band:   #EDE8DD;  /* alternating bands */
+  --shelf:        #E2DCCF;  /* "the shelf" band, table rules in the reader */
+  --white:        #FFFFFF;  /* Desk cards and tiles only */
+
+  /* ── Ink ─────────────────────────────────────────────────── */
+  --ink:          #1B1A17;  /* text, heavy rules, dark buttons */
+  --ink-soft:     #3A3832;  /* secondary text, table headers */
+  --rule:         #D9D4C7;  /* hairlines, card borders */
+
+  /* ── Indigo (Tarka) ──────────────────────────────────────── */
+  --indigo:       #2E3F7F;  /* links, Devanāgarī, primary buttons, collection 01 cloth */
+  --indigo-deep:  #1F2C5C;  /* header bar, Desk sidebar, dark bands, lexicon panel, link hover */
+  --indigo-tint:  #DCE2F4;  /* text on indigo-deep, selected option fill */
+
+  /* ── Rust ────────────────────────────────────────────────── */
+  --rust:         #9C3B22;  /* eyebrow labels, note numbers, "waiting" states, collection 02 cloth */
+  --rust-light:   #C25A3C;  /* lower dot of the logo mark only */
+
+  /* ── Gold ────────────────────────────────────────────────── */
+  --gold:         #D9A441;  /* "Take a seat" button fill, MEMBERS tag, badges, upper logo dot,
+                               eyebrows on indigo. NEVER as text on paper (2.0:1 fails). */
+  --gold-soft:    #F3E6C6;  /* highlighted word / changed span in the reader and diffs */
+  --gold-pale:    #F3D9A0;
+  --gold-deep:    #A97B2C;  /* collection 05 cloth */
+
+  /* ── Collection cloth colours (the shelf, covers, spines) ── */
+  --cloth-01-pratyabhijna: #2E3F7F; /* indigo */
+  --cloth-02-darsanas:     #9C3B22; /* rust */
+  --cloth-03-tantra-krama: #1B1A17; /* black */
+  --cloth-04-yoga-samkhya: #20302A; /* green-black */
+  --cloth-05-rasa-kashmir: #A97B2C; /* ochre */
+
+  /* ── Type ────────────────────────────────────────────────── */
+  --font-serif: 'Newsreader', Georgia, serif;          /* body, headings, translations, wordmark */
+  --font-sans:  'IBM Plex Sans', system-ui, sans-serif; /* UI, nav, labels, buttons, tables, Desk */
+  --font-deva:  'Noto Serif Devanagari', serif;         /* all Devanāgarī */
+
+  /* Sizes seen in the mockups (px) */
+  --size-hero: 56px;        /* home hero; text-page title ~64px */
+  --size-h1: 44px;
+  --size-h2: 30px;
+  --size-h3: 24px;
+  --size-lead: 22px;
+  --size-body: 19px;        /* serif body; reader translation ~28px, commentary ~19px */
+  --size-ui: 14px;          /* Plex UI text */
+  --size-meta: 13px;
+  --size-eyebrow: 12px;     /* Plex 600, uppercase, letter-spacing 3px */
+
+  --measure: 1280px;        /* max content width; 32px side padding */
+}
+
+/* Eyebrow label: rust on paper, gold on indigo */
+.eye { font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+       letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
+
+/* Halftone dots over indigo (hero, jackets, fund panel) */
+.ht { background-image: radial-gradient(rgba(246,243,236,0.16) 1.2px, transparent 1.5px);
+      background-size: 7px 7px; }
+
+/* Book-cloth weave on spines and covers */
+.cloth { background-image:
+  repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px),
+  repeating-linear-gradient(-45deg, rgba(0,0,0,0.08) 0 1px, transparent 1px 3px); }
+
+/* A cover card: 2:3, offset shadow like a book on a table */
+.cover { aspect-ratio: 2 / 3; box-shadow: 6px 8px 0 rgba(0,0,0,0.12); }
+
+/* Word buttons in the IAST line of the reader */
+.w { font-family: var(--font-serif); font-style: italic; background: transparent; border: 0;
+     border-bottom: 1px dotted var(--indigo); cursor: pointer; }
+.w[aria-pressed="true"] { background: var(--gold-soft); }
+
+/* Margin note in the reader */
+.mn { border-left: 2px solid var(--rust); padding-left: 14px; font-size: 15px; line-height: 1.5; }
