@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mark } from "./Mark";
 import { SITE } from "../lib/site";
 import { NavMenu } from "./NavMenu";
+import { HeaderAuth } from "./HeaderAuth";
 
 /** `minimal` is the founding page's bare bar: the mark and the opening date only. */
 export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
@@ -27,7 +28,7 @@ export function SiteHeader({ minimal = false }: { minimal?: boolean }) {
         </Link>
         <NavMenu />
         <div className="site-header__cta">
-          <Link href="/account" className="site-header__signin">Sign in</Link>
+          <HeaderAuth />
           <Link href="/join" className="btn btn-gold">Join</Link>
         </div>
       </div>

@@ -46,4 +46,14 @@ describe("migrations", () => {
   it("still allow a new revision for the next version", async () => {
     await db.exec(`INSERT INTO segment_revisions (segment_id, iast) VALUES (1, 'citiḥ svatantrā viśva-siddhi-hetuḥ')`);
   });
+
+  it("keeps one place per reader per text, and updates it", async () => {
+    const { UPSERT_PLACE, SELECT_PLACES } = await import("../lib/progress");
+    await db.query(UPSERT_PLACE, ["u1", "pratyabhijnahrdaya", "3"]);
+    await db.query(UPSERT_PLACE, ["u1", "pratyabhijnahrdaya", "5"]);
+    await db.query(UPSERT_PLACE, ["u1", "abhinavabharati", "12"]);
+    await db.query(UPSERT_PLACE, ["u2", "pratyabhijnahrdaya", "1"]);
+    const r = await db.query(SELECT_PLACES, ["u1"]);
+    expect(r.rows.map((x) => `${(x as { text_slug: string }).text_slug}:${(x as { page_key: string }).page_key}`).sort()).toEqual(["abhinavabharati:12", "pratyabhijnahrdaya:5"]);
+  });
 });

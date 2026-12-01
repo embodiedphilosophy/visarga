@@ -292,3 +292,16 @@ export const memberships = pgTable(
   },
   (t) => [uniqueIndex("memberships_email_unique").on(t.email)],
 );
+
+/** Where a signed-in reader left off in each text: one row per person per text. */
+export const readingProgress = pgTable(
+  "reading_progress",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    textSlug: text("text_slug").notNull(),
+    pageKey: text("page_key").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("reading_progress_unique").on(t.userId, t.textSlug)],
+);

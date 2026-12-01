@@ -9,6 +9,7 @@ import { WaitlistForm } from "../WaitlistForm";
 import { Rich } from "../RichText";
 import { Tabs, type TabSpec } from "./Tabs";
 import { ContentsSheet, FacingToggle } from "./Chrome";
+import { SavePlace } from "../SavePlace";
 import { neighbours } from "./models";
 import type { DivisionHead, MatterModel, PageModel, SegmentModel, Toc } from "./types";
 
@@ -89,6 +90,7 @@ function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
         <ContentsSheet><Contents slug={m.slug} toc={m.toc} current={page.key} /></ContentsSheet>
         <span className="locbar__meta">{m.version} · working draft</span>
         <a href="#cite">cite</a>
+        <SavePlace slug={m.slug} pageKey={page.key} />
         {withFacing && <FacingToggle />}
       </span>
     </div>
