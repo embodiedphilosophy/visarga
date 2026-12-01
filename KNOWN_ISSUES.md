@@ -27,15 +27,15 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 
 ## Edition and licensing
 
-6. The manuscript's "About this edition" says "This is Edition 1.0 of the text"; Visarga imports it
+7. The manuscript's "About this edition" says "This is Edition 1.0 of the text"; Visarga imports it
    as **v0.1**. That sentence needs rewording.
-7. The manuscript says "All rights reserved" for the English. The site-wide licence is undecided
+8. The manuscript says "All rights reserved" for the English. The site-wide licence is undecided
    (BRIEF open decision 1); each source's licence is shown separately until you decide.
 
 ## Corpus sheet
 
-8. The sheet has 177 texts; the brief and the home-page mockup say "about 160". The site shows the
+9. The sheet has 177 texts; the brief and the home-page mockup say "about 160". The site shows the
    real count.
-9. 166 of 177 texts have no tier and 176 have no door level. Their public status stays blank until
+10. 166 of 177 texts have no tier and 176 have no door level. Their public status stays blank until
    you set them. The sheet's `suggestions` tab (waves 2 and 3) has not been applied.
-10. 121 texts have source edition "[to be confirmed by Jake]". Shown as placeholders.
+11. 121 texts have source edition "[to be confirmed by Jake]". Shown as placeholders.
