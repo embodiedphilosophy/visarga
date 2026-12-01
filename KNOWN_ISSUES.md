@@ -84,3 +84,13 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Gaps.** 22 `##-` gaps are marked […]. They can be filled from the scan (KSTS 42, held outside the repo).
 - **Closing niḥṣyanda.** The fourth niḥṣyanda (two verses with commentary, then six concluding verses) is kept as one block (`sp.4`) and is not yet split.
 - **Rights.** The Sanskrit is the Muktabodha e-text, CC BY-NC 4.0, not cleared for commercial use. The 1925 scan also carries Shastri's English translation, which Visarga is not using; the Visarga translation is to be new.
+
+## Standard text layout (built from design's answer, 1 Dec 2026)
+
+- **Left out of the public text (decided by the engineer, reversible in `src/lib/public-text.ts`).** Nine of the Rasa-sūtra translator's notes and one sentence in the Part 4 description that refer to the "Tasting Together" handout, and the closing "Catechism §§…" clause of the Heart's parallels lines. The source files and generated data still hold them. One Heart reading paragraph (members only, sūtra 8) still says "which the Catechism named *paryavasāna*"; it is prose, so it was not edited.
+- **Not built yet:** "history" (version history page), "save my place" (needs accounts' reading history), and Facing mode beyond the source text beside the translation (row-by-row alignment of commentary needs paragraph keys the importers do not record).
+- **Division titles and descriptions** come from the data. The Spandakārikā's niḥṣyandas have a Sanskrit name and a collapsed Sanskrit overview, but no English description, and individual sūtras have no titles of their own.
+- **Sigla of the Spandakārikā** are shown as found; their key belongs to the 1925 edition's introduction, which is not transcribed.
+- **Devanāgarī for the Mahārthamañjarī and the Spandakārikā** is generated from the transliteration (the Heart's method) and marked unproofed. Prakrit forms in the Mahārthamañjarī may transliterate imperfectly.
+- **Long Sanskrit commentary** in those two texts is one block in the e-text; the page breaks it into display paragraphs after a danda (about every 900 characters) so it can be read in parts. The text itself is unchanged.
+- **Back matter:** the Heart has closing verses and a glossary. Its abbreviations list and front matter name the editors' earlier book and publisher, so they are not shown.

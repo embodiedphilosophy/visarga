@@ -6,7 +6,10 @@ export const LISTS = [
   "founding", "weekly-verse", "editors-table", "reading-rooms", "adopt-a-text",
   "institutions", "print-editions", "teacher-membership",
 ] as const;
-export type ListName = (typeof LISTS)[number];
+export type ListName = (typeof LISTS)[number] | `text:${string}`;
+
+/** A list name is one of the fixed lists, or "text:<slug>" for the "tell me when it is ready" list of a text. */
+export const isListName = (s: string): s is ListName => (LISTS as readonly string[]).includes(s) || /^text:[a-z0-9-]{2,60}$/.test(s);
 
 export const isConfigured = () => !!process.env.DATABASE_URL;
 

@@ -2,12 +2,7 @@
  * A small MCP (Model Context Protocol) server over HTTP, stateless, read-only. It exposes the same open
  * content as the public API and nothing from the members' layer.
  */
-import { listTexts, search, segmentDocFor, textDoc, rasaMarkdown, sutraMarkdown } from "./api";
-import { HEART } from "./heart";
-import { RASA } from "./rasa";
-import { MM } from "./mahartha";
-import { SN } from "./spanda";
-import { mmMarkdown, snMarkdown } from "./api";
+import { listTexts, search, segmentDocFor, segmentMarkdownFor, textDoc } from "./api";
 
 const PROTOCOL = "2025-03-26";
 
@@ -24,12 +19,12 @@ const TOOLS = [
   },
   {
     name: "get_segment",
-    description: "One segment of a live text (Heart 1–20/opening; Rasa-sūtra 1–60/introduction; Mahārthamañjarī 1–71/opening/closing; Spandanirṇaya 1.1–3.19/opening/epilogue): Sanskrit, transliteration, translation, notes or commentary, citation and licences. Use format=markdown for a quotable page.",
+    description: "One segment of a live text (keys: 1–20 for the Heart, 1–60 for the Rasa-sūtra, 1–71 for the Mahārthamañjarī, 1.1–3.19 for the Spandanirṇaya; plus front/opening, front/introduction, back/closing, back/glossary and back/epilogue where a text has them): Sanskrit, transliteration, translation, notes or commentary, citation and licences. Use format=markdown for a quotable page.",
     inputSchema: {
       type: "object",
       properties: {
         slug: { type: "string" },
-        segment: { type: "string", description: "Heart: 1–20 or 'opening'. Rasa-sūtra: 1–60 or 'introduction'." },
+        segment: { type: "string", description: "A page key: a number, or front/…, back/… (see list)." },
         format: { type: "string", enum: ["json", "markdown"], default: "json" },
       },
       required: ["slug", "segment"],
@@ -58,7 +53,7 @@ export function callTool(name: string, args: Record<string, unknown>) {
       const slug = String(args.slug ?? "");
       const seg = String(args.segment ?? "");
       if (args.format === "markdown") {
-        const md = slug === HEART ? sutraMarkdown(Number(seg)) : slug === RASA ? rasaMarkdown(seg) : slug === MM ? mmMarkdown(seg) : slug === SN ? snMarkdown(seg) : null;
+        const md = segmentMarkdownFor(slug, seg);
         return md ? text(md) : text("No such segment.", true);
       }
       const d = segmentDocFor(slug, seg);

@@ -37,7 +37,7 @@ describe("the public API", () => {
   });
   it("lists the live text's segments: the opening verses and twenty sūtras", () => {
     const d = textDoc("pratyabhijnahrdaya") as { segments: { key: string }[] };
-    expect(d.segments.map((s) => s.key)).toEqual(["opening", ...Array.from({ length: 20 }, (_, i) => String(i + 1))]);
+    expect(d.segments.map((s) => s.key)).toEqual(["front/opening", ...Array.from({ length: 20 }, (_, i) => String(i + 1)), "back/closing", "back/glossary"]);
     expect((textDoc("tarkasamgraha") as { segments: unknown[] }).segments).toEqual([]);
   });
   it("gives a sūtra with Sanskrit, translation, commentary, variants, citation and licences", () => {
@@ -50,7 +50,8 @@ describe("the public API", () => {
     expect(d.citation).toMatch(/^The Visarga editors, trans\., The Heart of Recognition, v0\.1, sūtra 1\./);
     expect(d.licences.sanskrit.name).toBe("CC BY-NC 4.0");
     expect(d.licences.translation.name).toBe("CC BY-SA 4.0");
-    expect(segmentDoc("opening")).not.toBeNull();
+    expect(segmentDocFor("pratyabhijnahrdaya", "opening")).not.toBeNull();
+    expect(segmentDocFor("pratyabhijnahrdaya", "front/opening")).not.toBeNull();
     expect(segmentDoc("21")).toBeNull();
   });
   it("never includes members-only material", () => {

@@ -1,0 +1,51 @@
+import { HEART } from "./heart";
+import { RASA, rasaSections } from "./rasa";
+import { MM, mmGathas } from "./mahartha";
+import { SN, snKarikas } from "./spanda";
+
+const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+
+/* ── Keys ───────────────────────────────────────────────────────────── */
+
+export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
+  [HEART]: { front: ["opening"], back: ["closing", "glossary"] },
+  [RASA]: { front: ["introduction"], back: [] },
+  [MM]: { front: ["opening"], back: ["closing"] },
+  [SN]: { front: ["opening"], back: ["epilogue"] },
+};
+
+export const LIVE_SLUGS = [HEART, RASA, MM, SN];
+
+function segmentKeys(slug: string): string[] {
+  if (slug === HEART) return range(1, 20).map(String);
+  if (slug === RASA) return rasaSections().map((s) => String(s.n));
+  if (slug === MM) return mmGathas().map((g) => String(g.n));
+  if (slug === SN) return snKarikas().map((s) => `${s.section}.${s.n}`);
+  return [];
+}
+
+/** Every page key of a text, in reading order: front matter, segments, back matter. */
+export function pageKeys(slug: string): string[] {
+  const fb = FRONT_BACK[slug];
+  if (!fb) return [];
+  return [...fb.front.map((k) => `front/${k}`), ...segmentKeys(slug), ...fb.back.map((k) => `back/${k}`)];
+}
+
+/** Keys used before the standard layout, mapped to the standard ones. */
+export const LEGACY: Record<string, Record<string, string>> = {
+  [HEART]: { opening: "front/opening" },
+  [RASA]: { introduction: "front/introduction" },
+  [MM]: { opening: "front/opening", closing: "back/closing" },
+  [SN]: { opening: "front/opening", epilogue: "back/epilogue" },
+};
+export const canonicalKey = (slug: string, key: string): string | null => {
+  const k = LEGACY[slug]?.[key] ?? key;
+  return pageKeys(slug).includes(k) ? k : null;
+};
+
+
+/** The standard key back to the one the page builders used before the standard layout. */
+export const legacyKey = (slug: string, key: string): string => {
+  for (const [old, canon] of Object.entries(LEGACY[slug] ?? {})) if (canon === key) return old;
+  return key;
+};

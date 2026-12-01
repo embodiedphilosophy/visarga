@@ -1,0 +1,372 @@
+import type { ReactNode } from "react";
+import Link from "next/link";
+import {
+  HEART, closingVerses, editionNotesOf, glossary, movements, opening, renderingLine, sanskritSource, sutra, sutras, toDevanagari, variantsOf, wordByWord,
+} from "../../lib/heart";
+import { RASA, RASA_SOURCE, RASA_TITLE, rasaFront, rasaParts, rasaSection, rasaSections, rasaUnverified } from "../../lib/rasa";
+import { MM, MM_LICENCE, MM_TITLE, mmGatha, mmGathas, mmClosing, mmOpening, mmOverview, text as mt, verseLines } from "../../lib/mahartha";
+import {
+  SECTION_NAMES, SN, SN_LICENCE, SN_TITLE, snColophon, snEnd, snEpilogue, snIntro, snKarika, snKarikas, snMangala, text as st, verseLines as svl,
+} from "../../lib/spanda";
+import { FRONT_BACK, pageKeys } from "../../lib/keys";
+import { publicDescription, publicLoci, publicNotes } from "../../lib/public-text";
+import { bibtex, citation, pathOf } from "../../lib/cite";
+import { SITE } from "../../lib/site";
+import { Blocks, Rich } from "../RichText";
+import { isVerse, plain } from "../../import/manuscript";
+import type { Block } from "../../import/sanskrit";
+import type { Apparatus, MarginNote, MatterModel, Meta, PageModel, SegmentModel, Toc, TocGroup, TocItem } from "./types";
+
+const ORD = ["", "First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh"];
+/** A long single block of Sanskrit is shown in display paragraphs, broken only after a danda (the text is not changed). */
+function displayParas(blocks: string[], target = 900): string[] {
+  const out: string[] = [];
+  for (const b of blocks) {
+    if (b.length <= target * 1.6) { out.push(b); continue; }
+    let cur = "";
+    for (const piece of b.split(/(?<=\s\|\s?)/)) {
+      cur += piece;
+      if (cur.length >= target) { out.push(cur.trim()); cur = ""; }
+    }
+    if (cur.trim()) out.push(cur.trim());
+  }
+  return out;
+}
+const firstWords = (s: string, n = 4) => s.split(/\s+/).slice(0, n).join(" ");
+
+/* ── Shared pieces ──────────────────────────────────────────────────── */
+
+const tocItems = (slug: string, part: "front" | "back", labels: Record<string, string>): TocItem[] =>
+  (FRONT_BACK[slug]?.[part] ?? []).map((k) => ({ key: `${part}/${k}`, label: labels[k] ?? k }));
+
+function buildMeta(slug: string): Meta {
+  const keys = pageKeys(slug);
+  const base = { slug, keys, version: SITE.version };
+  if (slug === HEART) {
+    const ss = sutras();
+    const groups: TocGroup[] = movements().map((m) => ({
+      id: `m${m.n}`, label: `${ORD[m.n]} movement`, range: `${m.sutras[0]}–${m.sutras[1]}`,
+      items: ss.filter((s) => s.movement === m.n).map((s) => ({ key: String(s.n), label: renderingLine(s), n: String(s.n) })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { opening: "Opening verses" }), groups, back: tocItems(slug, "back", { closing: "Closing verses", glossary: "Glossary" }) };
+    const src = sanskritSource();
+    return {
+      ...base, title: "The Heart of Recognition", unit: "Sūtra", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: Muktabodha e-text M00350, from the Kashmir Series of Texts and Studies vol. 3, ed. J. C. Chatterji (1911). <a href={src.licenceUrl}>{src.licence}</a>, not cleared for commercial use.</>,
+      licenceLines: <>Translation, commentary and notes in English: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Sūtra ${k} of 20` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === RASA) {
+    const groups: TocGroup[] = rasaParts().map((p) => ({
+      id: `p${p.n}`, label: `Part ${p.n}`, range: `${p.sections[0]}–${p.sections[1]}`,
+      items: rasaSections().filter((s) => s.part === p.n).map((s) => ({ key: String(s.n), label: s.title, n: String(s.n) })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { introduction: "Note and introduction" }), groups, back: [] };
+    return {
+      ...base, title: RASA_TITLE, unit: "Section", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: as printed in the {RASA_SOURCE}. Rights in that edition have not yet been confirmed.</>,
+      licenceLines: <>Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Section ${k} of 60` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === MM) {
+    const l = MM_LICENCE();
+    const toc: Toc = {
+      front: tocItems(slug, "front", { opening: "Opening verses and overview" }),
+      groups: [{ id: "all", label: "", items: mmGathas().map((g) => ({ key: String(g.n), label: firstWords(verseLines(g.verse)[0] ?? "", 4), n: String(g.n) })) }],
+      back: tocItems(slug, "back", { closing: "Closing verses and colophon" }),
+    };
+    return {
+      ...base, title: MM_TITLE, unit: "Gāthā", hasTranslation: false, toc,
+      sourceLines: <>Sanskrit: {l.source}. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
+      licenceLines: <>English: in preparation.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Gāthā ${k} of 71` : keyLabel(toc, k)),
+    };
+  }
+  const l = SN_LICENCE();
+  const groups: TocGroup[] = [1, 2, 3].map((sec) => ({
+    id: `s${sec}`, label: `${ORD[sec]} niḥṣyanda`, range: `${sec}.1–${sec}.${[0, 25, 7, 19][sec]}`,
+    items: snKarikas().filter((k) => k.section === sec).map((k) => ({ key: `${sec}.${k.n}`, label: firstWords(svl(k.verse)[0] ?? "", 4), n: `${sec}.${k.n}` })),
+  }));
+  const toc: Toc = { front: tocItems(slug, "front", { opening: "Opening verses" }), groups, back: tocItems(slug, "back", { epilogue: "Closing niḥṣyanda" }) };
+  return {
+    ...base, title: SN_TITLE, unit: "Kārikā", hasTranslation: false, toc,
+    sourceLines: <>Sanskrit: {l.source}. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
+    licenceLines: <>English: in preparation.</>,
+    position: (k) => (/^\d/.test(k) ? `Kārikā ${k} of 51` : keyLabel(toc, k)),
+  };
+}
+
+function keyLabel(toc: Toc, key: string): string {
+  return [...toc.front, ...toc.back].find((i) => i.key === key)?.label ?? key;
+}
+
+const metas: Record<string, Meta> = {};
+export const metaOf = (slug: string): Meta | null => {
+  if (!FRONT_BACK[slug]) return null;
+  return (metas[slug] ??= buildMeta(slug));
+};
+
+/** Previous and next page keys, with labels. */
+export function neighbours(meta: Meta, key: string) {
+  const i = meta.keys.indexOf(key);
+  const label = (k: string | undefined) => (k ? { key: k, label: meta.position(k).replace(/ of \d+$/, "") } : null);
+  return { prev: label(meta.keys[i - 1]), next: label(meta.keys[i + 1]), index: i };
+}
+
+const NO_APPARATUS: Apparatus = { variants: [], parallels: null, notes: [], sigla: null };
+const mk = (meta: Meta, key: string, unitLabel: string) => ({
+  citation: citation({ title: meta.title, version: meta.version, unit: unitLabel, key, translated: meta.hasTranslation, slug: meta.slug, path: pathOf(meta.slug, key) }),
+  bibtex: bibtex({ title: meta.title, version: meta.version, unit: unitLabel, key, slug: meta.slug, path: pathOf(meta.slug, key) }),
+  permalink: pathOf(meta.slug, key),
+});
+
+/** Devanāgarī generated from verse lines: each line ends in a danda, the last in a double danda. Unproofed. */
+function devaLines(lines: string[], number?: string): string[] {
+  return lines.map((l, i) => {
+    const d = toDevanagari(l);
+    return i < lines.length - 1 ? `${d} ।` : `${d} ॥${number ? ` ${number} ॥` : ""}`;
+  });
+}
+const DIG = "०१२३४५६७८९";
+const devNum = (n: number | string) => [...String(n)].map((c) => (/\d/.test(c) ? DIG[Number(c)] : c)).join("");
+
+const matterCite = (meta: Meta, key: string, title: string) =>
+  citation({ title: meta.title, version: meta.version, unit: title, key, translated: meta.hasTranslation, slug: meta.slug, path: pathOf(meta.slug, key) });
+
+/* ── The Heart of Recognition ───────────────────────────────────────── */
+
+function heartPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/opening") {
+    const o = opening();
+    return {
+      kind: "matter", meta, key, eyebrow: "Pratyabhijñāhṛdaya · opening verses", title: "Opening verses", citation: matterCite(meta, key, "Opening verses"),
+      body: (
+        <>
+          <p className="sutra-deva sutra-deva--verse" lang="sa">{o.invocation.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+          <p className="iast iast--lg" lang="sa-Latn">{o.invocation.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+          <p className="rendering"><Rich p={o.invocation.translation} /></p>
+          <hr />
+          <p className="sutra-deva sutra-deva--verse" lang="sa">{o.verse2.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+          <p className="iast iast--lg" lang="sa-Latn">{o.verse2.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
+          <p className="rendering">{o.verse2.english.map((l, i) => <span key={i} className="verse__line"><Rich p={l} /></span>)}</p>
+          <hr />
+          <p className="eye">The author introduces his purpose</p>
+          <p className="commentary"><Rich p={o.intro.english} /></p>
+        </>
+      ),
+    };
+  }
+  if (key === "back/glossary") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Reference", title: "Glossary", citation: matterCite(meta, key, "Glossary"),
+      body: (
+        <dl className="glossary">
+          {glossary().map((g, i) => (
+            <div key={i} className="glossary__row"><dt lang="sa-Latn"><em>{g.term}</em></dt><dd><Rich p={g.definition} /></dd></div>
+          ))}
+        </dl>
+      ),
+    };
+  }
+  if (key === "back/closing") {
+    const closing = closingVerses();
+    return {
+      kind: "matter", meta, key, eyebrow: "After the text", title: "Kṣemarāja’s closing verses", citation: matterCite(meta, key, "Closing verses"),
+      body: <>{closing.map((v, i) => <p key={i} className="rendering">{v.map((line, j) => <span key={j} className="verse__line"><Rich p={line} /></span>)}</p>)}</>,
+    };
+  }
+  const n = Number(key);
+  const s = Number.isInteger(n) ? sutra(n) : undefined;
+  if (!s) return null;
+  const mv = movements()[s.movement - 1];
+  const c = mk(meta, key, "sūtra");
+  const loci = publicLoci(s.loci);
+  const toPara = (b: Block | (typeof s.commentary)[number]): ReactNode => <Blocks blocks={[b as never]} />;
+  void toPara;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${s.n}`,
+    referenceMore: [`${ORD[s.movement]} movement`, ...(s.pages ? [`KSTS 3, pp. ${s.pages[0]}–${s.pages[1]}`] : []), meta.version],
+    division: { id: `m${s.movement}`, eyebrow: `${ORD[s.movement]} movement · sūtras ${mv.sutras[0]}–${mv.sutras[1]}`, title: mv.title, description: <Rich p={mv.description} /> },
+    firstInDivision: s.n === mv.sutras[0],
+    source: { devanagari: [s.devanagari], iast: [s.iast], unproofed: true },
+    translation: [<Rich key="r" p={s.rendering} />], notesByParagraph: {}, notes: [],
+    commentary: {
+      english: s.commentary.map((b, i) => (isVerse(b) ? <Blocks key={i} blocks={[b]} /> : <p key={i}><Rich p={b} /></p>)),
+      sanskrit: s.commentarySanskrit ? displayParas(s.commentarySanskrit.split(/\n\n/)) : null,
+      label: "Kṣemarāja’s commentary",
+    },
+    apparatus: {
+      variants: s.variants.filter((v) => v.kind === "variant").map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla })),
+      parallels: plain(loci).trim() ? <Rich p={loci} /> : null,
+      notes: [],
+      sigla: "k, kh, g, ṅ are the manuscripts collated in the Kashmir Series edition (1911).",
+    },
+    study: { any: true, wordByWord: wordByWord(s.n), reading: s.reading },
+    ...c,
+  } satisfies SegmentModel;
+}
+
+
+/* ── The Rasa-sūtra ─────────────────────────────────────────────────── */
+
+function rasaPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/introduction") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Abhinavabhāratī · Nāṭyaśāstra 6", title: "Note and introduction", citation: matterCite(meta, key, "Note and introduction"),
+      body: (
+        <>
+          <p className="meta">A complete translation of the rasa-sūtra section, with the commentary on Bharata’s verses 32–33 still in preparation.</p>
+          {rasaFront().map((f, i) => (
+            <section key={i} className="rasa-front">
+              {f.heading && (f.paragraphs.length === 0 ? <h2 className="h2">{f.heading}</h2> : <h3 className="h3">{f.heading}</h3>)}
+              {f.paragraphs.map((p, j) => <p key={j} className="commentary-p">{p}</p>)}
+            </section>
+          ))}
+          <h2 className="h3">The seven parts</h2>
+          <ol className="parts-list">
+            {rasaParts().map((p) => (
+              <li key={p.n}><Link href={`/t/${RASA}/${p.sections[0]}`}>{p.title}</Link> <span className="meta">{p.pages} · §{p.sections[0]}–§{p.sections[1]}</span></li>
+            ))}
+          </ol>
+        </>
+      ),
+    };
+  }
+  const n = Number(key);
+  const s = Number.isInteger(n) ? rasaSection(n) : undefined;
+  if (!s) return null;
+  const part = rasaParts().find((p) => p.n === s.part)!;
+  const pn = publicNotes(s.notes, s.noteAfter);
+  const notes: MarginNote[] = pn.map((x, i) => ({ n: i + 1, text: x.text }));
+  const byPara: Record<number, MarginNote[]> = {};
+  pn.forEach((x, i) => { (byPara[x.after - 1] ??= []).push(notes[i]); });
+  const c = mk(meta, key, "section");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Section ${s.n}`, referenceMore: [`Part ${s.part}`, `MS ed., ${s.pages}`, meta.version],
+    heading: s.title,
+    division: {
+      id: `p${part.n}`, eyebrow: `Part ${part.n} · sections ${part.sections[0]}–${part.sections[1]}`, title: part.title,
+      description: publicDescription(part.description),
+      root: part.bharata ? { label: part.bharata.label, devanagari: [part.bharata.devanagari], iast: [part.bharata.iast], translation: [part.bharata.translation], notes: part.bharata.notes } : undefined,
+    },
+    firstInDivision: part.sections[0] === s.n,
+    source: { devanagari: s.devanagari, iast: s.iast, unproofed: rasaUnverified().includes(s.n) },
+    translation: s.translation, notesByParagraph: byPara, notes,
+    commentary: { english: null, sanskrit: null, label: "" },
+    apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
+/* ── Mahārthamañjarī ────────────────────────────────────────────────── */
+
+function mmPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/opening") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Mahārthamañjarī", title: "Opening verses and overview", citation: matterCite(meta, key, "Opening verses"),
+      body: (
+        <>
+          {mmOpening().filter((s) => s.kind === "mangala").map((s) => <section key={s.key}>{verseLines(s.verse).map((l, i) => <p key={i} className="iast" lang="sa-Latn">{l}</p>)}</section>)}
+          <hr />
+          <h2 className="h3">Overview (Parimala)</h2>
+          <p className="commentary-p" lang="sa-Latn">{mt(mmOverview()?.verse)}</p>
+        </>
+      ),
+    };
+  }
+  if (key === "back/closing") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Mahārthamañjarī", title: "Closing verses and colophon", citation: matterCite(meta, key, "Closing verses"),
+      body: <>{mmClosing().map((s) => <p key={s.key} className="commentary-p" lang="sa-Latn">{mt(s.verse)}</p>)}</>,
+    };
+  }
+  const n = Number(key);
+  const g = Number.isInteger(n) ? mmGatha(n) : undefined;
+  if (!g) return null;
+  const lines = verseLines(g.verse);
+  const paras = displayParas([mt(g.introduction), mt(g.commentary)].filter(Boolean));
+  const c = mk(meta, key, "gāthā");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Gāthā ${g.n}`, referenceMore: ["TSS 66 (1919)", "Sanskrit only"],
+    firstInDivision: false,
+    source: { devanagari: devaLines(lines, devNum(g.n!)), iast: lines, unproofed: true },
+    translation: null, notesByParagraph: {}, notes: [],
+    commentary: { english: null, sanskrit: paras, label: "Maheśvarānanda’s Parimala" },
+    apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
+/* ── Spandakārikā with the Nirṇaya ──────────────────────────────────── */
+
+function snPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/opening") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Opening verses", citation: matterCite(meta, key, "Opening verses"),
+      body: (
+        <>
+          {snMangala().map((s) => <section key={s.key}>{svl(s.verse).map((l, i) => <p key={i} className="iast" lang="sa-Latn">{l}</p>)}</section>)}
+          <hr />
+          <h2 className="h3">Introduction to the first niḥṣyanda</h2>
+          <p className="commentary-p" lang="sa-Latn">{st(snIntro(1)?.verse)}</p>
+        </>
+      ),
+    };
+  }
+  if (key === "back/epilogue") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Spanda-nirṇaya", title: "Closing niḥṣyanda and colophon", citation: matterCite(meta, key, "Closing niḥṣyanda"),
+      body: <><p className="commentary-p" lang="sa-Latn">{st(snEpilogue()?.verse)}</p><hr /><p className="commentary-p" lang="sa-Latn">{st(snColophon()?.verse)}</p></>,
+    };
+  }
+  const m = /^([123])\.(\d+)$/.exec(key);
+  const k = m ? snKarika(Number(m[1]), Number(m[2])) : undefined;
+  if (!k) return null;
+  const sec = k.section!;
+  const lines = svl(k.verse);
+  const blocks = [k.verse, k.commentary, k.introduction];
+  const variants = blocks.flatMap((b) => variantsOf(b as never)).map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla }));
+  const notes = blocks.flatMap((b) => editionNotesOf(b as never));
+  const sigla = [...new Set(variants.flatMap((v) => v.sigla ?? []))];
+  const paras = displayParas([st(k.introduction), st(k.commentary)].filter(Boolean));
+  const grouped = !st(k.commentary);
+  const first = k.n === 1;
+  const c = mk(meta, key, "kārikā");
+  const pageNo = k.verse?.pages?.[0]?.n ?? k.commentary?.pages?.[0]?.n;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Kārikā ${key}`,
+    referenceMore: [`${ORD[sec]} niḥṣyanda`, `KSTS 42 (1925)${pageNo ? `, p. ${pageNo}` : ""}`, "Sanskrit only"],
+    division: {
+      id: `s${sec}`, eyebrow: `${ORD[sec]} niḥṣyanda · kārikās ${sec}.1–${sec}.${[0, 25, 7, 19][sec]}`, title: SECTION_NAMES[sec],
+      note: st(snIntro(sec)?.verse) ? { label: "Kṣemarāja’s overview of this niḥṣyanda, in Sanskrit", text: st(snIntro(sec)?.verse) } : undefined,
+    },
+    firstInDivision: first,
+    source: { devanagari: devaLines(lines), iast: lines, unproofed: true },
+    translation: null, notesByParagraph: {}, notes: [],
+    commentary: {
+      english: null, sanskrit: paras.length ? paras : null, label: "Kṣemarāja’s Nirṇaya",
+      note: grouped ? "Printed together with the next kārikā: the commentary follows the last of the group." : undefined,
+    },
+    apparatus: {
+      variants, parallels: null, notes,
+      sigla: sigla.length ? `Sigla used here: ${sigla.join(", ")}. Their key is given in the 1925 edition and is not yet transcribed on this site.` : null,
+    },
+    study: { any: false },
+    ...c,
+  };
+}
+
+void snEnd;
+
+export function getPage(slug: string, key: string): PageModel | null {
+  const meta = metaOf(slug);
+  if (!meta || !pageKeys(slug).includes(key)) return null;
+  if (slug === HEART) return heartPage(key, meta);
+  if (slug === RASA) return rasaPage(key, meta);
+  if (slug === MM) return mmPage(key, meta);
+  return snPage(key, meta);
+}

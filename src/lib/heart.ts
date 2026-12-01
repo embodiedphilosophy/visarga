@@ -68,7 +68,7 @@ function lemmaBefore(text: string, anchor: number): string {
   return word.replace(/^[|\-–—\[\]]+|[|\-–—\[\]]+$/g, "");
 }
 
-function variantsOf(block: SaBlock | undefined): Variant[] {
+export function variantsOf(block: SaBlock | undefined): Variant[] {
   if (!block) return [];
   const out: Variant[] = [];
   for (const n of block.notes as Note[]) {
@@ -78,6 +78,12 @@ function variantsOf(block: SaBlock | undefined): Variant[] {
     }
   }
   return out;
+}
+
+/** The edition's own notes (bracketed remarks that are not manuscript readings) in a block. */
+export function editionNotesOf(block: SaBlock | undefined): string[] {
+  if (!block) return [];
+  return (block.notes as Note[]).filter((n) => n.kind !== "variant").map((n) => n.groups.map((g) => g.text).join("; "));
 }
 
 function pageRange(...blocks: (SaBlock | undefined)[]): [number, number] | null {
@@ -117,6 +123,7 @@ export const sutras = (): SutraView[] => english().sutras.map(build);
 export const sutra = (n: number) => sutras().find((s) => s.n === n);
 export const movements = () => english().movements;
 export const glossary = () => english().glossary;
+export const closingVerses = () => english().closing.verses;
 
 export interface OpeningView {
   /** Each verse as lines (pādas), Devanāgarī and IAST. */

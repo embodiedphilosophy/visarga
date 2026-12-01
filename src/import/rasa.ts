@@ -22,6 +22,8 @@ export interface RasaSection {
   translation: string[];
   /** The editor's short notes. */
   notes: string[];
+  /** For each note, how many translation paragraphs came before it: the paragraph it belongs to is that number minus one. */
+  noteAfter: number[];
   /** True if the Devanāgarī was checked against the transliteration and its spacing repaired. */
   devanagariRepaired: boolean;
 }
@@ -341,7 +343,7 @@ export function parseRasa(source: string): ParsedRasa {
 
     const section: RasaSection = {
       n: h.n, part: partOf(h.n), title: h.title, pages: h.pages,
-      devanagari: [], iast: [], translation: [], notes: [], devanagariRepaired: false,
+      devanagari: [], iast: [], translation: [], notes: [], noteAfter: [], devanagariRepaired: false,
     };
     // A paragraph interrupted by a page break is rejoined when its first half does not end a sentence
     // (English) or a verse (Devanāgarī, transliteration).
@@ -357,7 +359,7 @@ export function parseRasa(source: string): ParsedRasa {
     for (const p of merged) {
       if (p.kind === "deva") section.devanagari.push(squash(p.lines.join(" ")));
       else if (p.kind === "iast") section.iast.push(joinIast(p.lines));
-      else if (p.kind === "note") section.notes.push(joinEn(p.lines).replace(/^Note:\s*/, ""));
+      else if (p.kind === "note") { section.notes.push(joinEn(p.lines).replace(/^Note:\s*/, "")); section.noteAfter.push(section.translation.length); }
       else section.translation.push(joinEn(p.lines));
     }
 

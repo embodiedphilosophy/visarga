@@ -101,3 +101,15 @@ describe("the Devanāgarī", () => {
     }
   });
 });
+
+describe("note anchors", () => {
+  it("records, for every note, the translation paragraph it follows", () => {
+    for (const s of parsed.sections) {
+      expect(s.noteAfter, `§${s.n}`).toHaveLength(s.notes.length);
+      for (const a of s.noteAfter) {
+        expect(a).toBeGreaterThanOrEqual(1);
+        expect(a).toBeLessThanOrEqual(s.translation.length);
+      }
+    }
+  });
+});

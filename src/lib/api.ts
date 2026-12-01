@@ -4,10 +4,11 @@
  * included, so an agent sees exactly what an anonymous reader sees.
  */
 import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
-import { HEART, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
+import { HEART, closingVerses, glossary, opening, sanskritSource, sutra, sutras, type SutraView } from "./heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
 import { MM, MM_LICENCE, mmCitation, mmClosing, mmGatha, mmGathas, mmOverview, mmOpening, text as mmText, verseLines } from "./mahartha";
 import { SN, SN_LICENCE, snCitation, snColophon, snEnd, snEpilogue, snFront, snIntro, snKarika, snKarikas, snMangala, snSegmentKeys, text as snText, verseLines as snVerse } from "./spanda";
+import { canonicalKey, legacyKey, pageKeys } from "./keys";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -57,7 +58,7 @@ const RASA_LICENCES = () => ({
 
 export function rasaSegmentList() {
   return [
-    { key: "introduction", title: "Note and introduction", url: absolute(`/t/${RASA}/introduction`), api: absolute(`/api/v1/texts/${RASA}/segments/introduction`) },
+    { key: "front/introduction", title: "Note and introduction", url: absolute(`/t/${RASA}/front/introduction`), api: absolute(`/api/v1/texts/${RASA}/segments/front/introduction`) },
     ...rasaSections().map((x) => ({
       key: String(x.n), title: x.title, part: x.part, pages: x.pages,
       url: absolute(`/t/${RASA}/${x.n}`), api: absolute(`/api/v1/texts/${RASA}/segments/${x.n}`),
@@ -68,7 +69,7 @@ export function rasaSegmentList() {
 export function rasaDoc(segment: string) {
   if (segment === "introduction") {
     return {
-      text: RASA, segment, version: SITE.version, title: RASA_TITLE, url: absolute(`/t/${RASA}/introduction`),
+      text: RASA, segment, version: SITE.version, title: RASA_TITLE, url: absolute(`/t/${RASA}/front/introduction`),
       sections: rasaFront().map((f) => ({ heading: f.heading, paragraphs: f.paragraphs })),
       licences: RASA_LICENCES(),
     };
@@ -89,7 +90,7 @@ export function rasaDoc(segment: string) {
     partIntroduction: part.sections[0] === x.n ? { description: part.description, bharata: part.bharata } : null,
     licences: RASA_LICENCES(),
     navigation: {
-      previous: absolute(`/api/v1/texts/${RASA}/segments/${x.n === 1 ? "introduction" : x.n - 1}`),
+      previous: absolute(`/api/v1/texts/${RASA}/segments/${x.n === 1 ? "front/introduction" : x.n - 1}`),
       next: x.n < 60 ? absolute(`/api/v1/texts/${RASA}/segments/${x.n + 1}`) : null,
     },
   };
@@ -114,7 +115,7 @@ export function rasaMarkdown(segment: string): string | null {
 
 export function mmSegmentList() {
   const row = (key: string, title: string) => ({ key, title, url: absolute(`/t/${MM}/${key}`), api: absolute(`/api/v1/texts/${MM}/segments/${key}`) });
-  return [row("opening", "Opening verses and overview"), ...mmGathas().map((g) => row(String(g.n), `Gāthā ${g.n}`)), row("closing", "Closing verses and colophon")];
+  return [row("front/opening", "Opening verses and overview"), ...mmGathas().map((g) => row(String(g.n), `Gāthā ${g.n}`)), row("back/closing", "Closing verses and colophon")];
 }
 
 export function mmDoc(segment: string) {
@@ -140,7 +141,7 @@ export function mmMarkdown(segment: string): string | null {
 }
 
 export function snSegmentList() {
-  return snSegmentKeys().map((key) => ({ key, title: key === "opening" ? "Opening verses" : key === "epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
+  return pageKeys(SN).map((key) => ({ key, title: key === "front/opening" ? "Opening verses" : key === "back/epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
 }
 
 export function snDoc(segment: string) {
@@ -170,7 +171,7 @@ export function snMarkdown(segment: string): string | null {
 
 export function segmentList() {
   return [
-    { key: "opening", title: "Opening verses", url: absolute(`/t/${HEART}/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/opening`) },
+    { key: "front/opening", title: "Opening verses", url: absolute(`/t/${HEART}/front/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/front/opening`) },
     ...sutras().map((s) => ({
       key: String(s.n),
       segmentKey: s.key,
@@ -179,6 +180,8 @@ export function segmentList() {
       url: absolute(`/t/${HEART}/${s.n}`),
       api: absolute(`/api/v1/texts/${HEART}/segments/${s.n}`),
     })),
+    { key: "back/closing", title: "Closing verses", url: absolute(`/t/${HEART}/back/closing`), api: absolute(`/api/v1/texts/${HEART}/segments/back/closing`) },
+    { key: "back/glossary", title: "Glossary", url: absolute(`/t/${HEART}/back/glossary`), api: absolute(`/api/v1/texts/${HEART}/segments/back/glossary`) },
   ];
 }
 
@@ -228,7 +231,7 @@ export function sutraDoc(n: number) {
     members: { editorialReading: "members only", wordByWord: "members only", renderingReasons: "members only" },
     licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
     navigation: {
-      previous: n > 1 ? absolute(`/api/v1/texts/${HEART}/segments/${n - 1}`) : absolute(`/api/v1/texts/${HEART}/segments/opening`),
+      previous: n > 1 ? absolute(`/api/v1/texts/${HEART}/segments/${n - 1}`) : absolute(`/api/v1/texts/${HEART}/segments/front/opening`),
       next: n < 20 ? absolute(`/api/v1/texts/${HEART}/segments/${n + 1}`) : null,
     },
   };
@@ -240,7 +243,7 @@ export function openingDoc() {
     text: HEART,
     segment: "opening",
     version: SITE.version,
-    url: absolute(`/t/${HEART}/opening`),
+    url: absolute(`/t/${HEART}/front/opening`),
     verses: [
       { key: "ph.mangala.1", devanagari: o.invocation.devanagari.join(" ").replace(/ /g, " "), iastDivided: o.invocation.iast.join(" / "), translation: plain(o.invocation.translation) },
       { key: "ph.mangala.2", devanagari: o.verse2.devanagari.join(" ").replace(/ /g, " "), iastDivided: o.verse2.iast.join(" / "), translation: o.verse2.english.map(plain).join(" / ") },
@@ -251,12 +254,34 @@ export function openingDoc() {
   };
 }
 
-export function segmentDocFor(slug: string, segment: string) {
-  return slug === HEART ? segmentDoc(segment) : slug === RASA ? rasaDoc(segment) : slug === MM ? mmDoc(segment) : slug === SN ? snDoc(segment) : null;
+/** A segment under the standard key ("front/opening", "1", "1.1", "back/closing") or an older one ("opening"). */
+export function segmentDocFor(slug: string, key: string) {
+  const canon = canonicalKey(slug, key);
+  if (!canon) return null;
+  const k = legacyKey(slug, canon);
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : null;
+  return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
+}
+
+/** Markdown for a segment under the standard key, or null. */
+export function segmentMarkdownFor(slug: string, key: string): string | null {
+  const canon = canonicalKey(slug, key);
+  if (!canon) return null;
+  const k = legacyKey(slug, canon);
+  const heartMatter = (): string | null => {
+    if (k === "back/closing") return `# The Heart of Recognition · Closing verses\n\n${closingVerses().map((v) => v.map(plain).join("\n")).join("\n\n")}\n`;
+    if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
+    return null;
+  };
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : null;
 }
 
 export function segmentDoc(segment: string) {
-  return segment === "opening" ? openingDoc() : sutraDoc(Number(segment));
+  const base = { text: HEART, segment, version: SITE.version, url: absolute(`/t/${HEART}/${segment}`), licences: { translation: LICENCES.translation } };
+  if (segment === "opening") return openingDoc();
+  if (segment === "back/closing") return { ...base, verses: closingVerses().map((v) => v.map(plain)) };
+  if (segment === "back/glossary") return { ...base, entries: glossary().map((g) => ({ term: g.term, definition: plain(g.definition) })) };
+  return sutraDoc(Number(segment));
 }
 
 /** A sūtra as Markdown, for reading or quoting. */
@@ -365,12 +390,12 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 
 - ${base}/api/v1/texts : every text in the library, with its status
 - ${base}/api/v1/texts/pratyabhijnahrdaya : the live text, with its list of segments
-- ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (use 1 to 20, or "opening" for the opening verses)
-- ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1/markdown : the same sūtra as Markdown
-- ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "introduction"
+- ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (1 to 20; "front/opening" for the opening verses; "back/glossary" for the glossary)
+- ${base}/api/v1/texts/pratyabhijnahrdaya/markdown/1 : the same sūtra as Markdown
+- ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "front/introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
-- ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "opening", "closing")
-- ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "opening", "epilogue")
+- ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "front/opening", "back/closing")
+- ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

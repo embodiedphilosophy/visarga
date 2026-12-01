@@ -1,0 +1,91 @@
+import type { ReactNode } from "react";
+import type { Para } from "../../import/manuscript";
+
+/** The one standard layout for a text (see docs/text-layout). Each text supplies a model; one component renders it. */
+
+export interface TocItem { key: string; label: string; n?: string }
+export interface TocGroup { id: string; label: string; range?: string; items: TocItem[] }
+export interface Toc { front: TocItem[]; groups: TocGroup[]; back: TocItem[] }
+
+export interface RootText { label: string; devanagari: string[]; iast: string[]; translation: string[]; notes: string[] }
+
+export interface DivisionHead {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description?: ReactNode;
+  root?: RootText;
+  /** Kṣemarāja's or the author's overview of the division, in Sanskrit, collapsed. */
+  note?: { label: string; text: string };
+}
+
+export interface Variant { lemma: string; reading: string; sigla: string[] | null }
+
+export interface Apparatus {
+  variants: Variant[];
+  parallels: ReactNode | null;
+  notes: string[];
+  sigla: string | null;
+}
+
+export interface MarginNote { n: number; text: string }
+
+export interface WordRows { rows: { word: string; form: string; root: string; sense: string }[]; compound: string }
+
+export interface Study {
+  /** True when this text has any study material at all. */
+  any: boolean;
+  wordByWord?: WordRows | null;
+  reading?: Para[] | null;
+}
+
+export interface Neighbour { key: string; label: string }
+
+export interface Meta {
+  slug: string;
+  title: string;
+  /** Singular, capitalised: "Sūtra", "Kārikā", "Gāthā", "Section". */
+  unit: string;
+  hasTranslation: boolean;
+  version: string;
+  sourceLines: ReactNode;
+  licenceLines: ReactNode;
+  toc: Toc;
+  keys: string[];
+  /** "Sūtra 1 of 20" style label for a segment key. */
+  position: (key: string) => string;
+}
+
+export interface SegmentModel {
+  kind: "segment";
+  meta: Meta;
+  key: string;
+  referenceLabel: string;
+  referenceMore: string[];
+  heading?: string;
+  division?: DivisionHead;
+  firstInDivision: boolean;
+  source: { devanagari: string[]; iast: string[]; unproofed: boolean };
+  translation: ReactNode[] | null;
+  /** Translator's notes by the paragraph they follow (index into `translation`). */
+  notesByParagraph: Record<number, MarginNote[]>;
+  notes: MarginNote[];
+  commentary: { english: ReactNode[] | null; sanskrit: string[] | null; label: string; note?: string };
+  apparatus: Apparatus;
+  study: Study;
+  citation: string;
+  bibtex: string;
+  permalink: string;
+}
+
+export interface MatterModel {
+  kind: "matter";
+  meta: Meta;
+  key: string;
+  eyebrow: string;
+  title: string;
+  body: ReactNode;
+  citation: string;
+}
+
+export type PageModel = SegmentModel | MatterModel;

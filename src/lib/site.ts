@@ -11,6 +11,8 @@ export const SITE = {
   foundingPlaces: 200,
   /** The version shown for The Heart of Recognition. */
   version: "v0.1",
+  /** The year printed in citations: the year of the release. */
+  year: 2026,
   prices: { memberYear: 80, memberMonth: 8, reducedMonth: 4, foundingYear: 60, giftYear: 80 },
 } as const;
 
