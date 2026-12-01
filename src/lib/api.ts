@@ -290,6 +290,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1/markdown : the same sūtra as Markdown
 - ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
+- ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.
 
