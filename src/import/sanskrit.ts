@@ -23,6 +23,8 @@ export interface Note {
   anchor: number;
   kind: NoteKind;
   groups: NoteGroup[];
+  /** True when a transcription gap swallowed the end of the note: only its beginning survives. */
+  truncated?: boolean;
   /** The bracket exactly as it stood in the e-text (whitespace normalised). */
   raw: string;
 }
@@ -50,14 +52,16 @@ export interface Segment {
 
 export interface Correction {
   segment: string;
-  kind: "emendation" | "restoration" | "page-number" | "repair";
+  kind: "emendation" | "restoration" | "page-number";
   from: string;
   to: string;
   note: string;
 }
 
 export interface ParsedEtext {
-  /** The e-text's own closing notice, kept verbatim and not printed as text. */
+  /** The Muktabodha catalogue header that precedes page 1, kept verbatim. */
+  header: string | null;
+  /** A closing notice, if the copy carries one (some downloads do), kept verbatim and not printed. */
   footer: string | null;
   segments: Segment[];
   corrections: Correction[];
@@ -88,10 +92,6 @@ const S11_RAW_DAMAGED =
 const S11_RAW_RESTORED =
   "ābhāsana[k: ābhāsamāna iti]raktivimarśanabījāvasthāpanavilāpanatastāni[k, g, ṅ: bījāvasthānatadvilāpaneti pāṭhaḥ] || 11 ||";
 
-/** The e-text opens a KSTS footnote in sūtra 7 ("[vāmadevena ca …") and never closes it. */
-const S7_UNCLOSED = "|| 3 ||\ntatra āṇavenaikena";
-const S7_CLOSED = "|| 3 ||]\ntatra āṇavenaikena";
-
 export const CORRECTIONS: Correction[] = [
   {
     segment: "ph.mangala.1",
@@ -113,13 +113,6 @@ export const CORRECTIONS: Correction[] = [
     from: "ābhāsana…rakti-vimarśana##- pana-vilāpanatastāni",
     to: "ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni",
     note: "The e-text line is damaged; restored by the general editor from the commentary and the readings recorded with it.",
-  },
-  {
-    segment: "ph.7",
-    kind: "repair",
-    from: "[vāmadevena ca … || 3 ||",
-    to: "[vāmadevena ca … || 3 ||]",
-    note: "The e-text never closes this KSTS footnote. The importer closes it after the third verse, where the printed note ends. Flagged for the general editor to confirm against the 1911 page 15.",
   },
 ];
 
@@ -174,6 +167,23 @@ function scan(rawIn: string, opts: ScanOptions): Block {
       const close = raw.indexOf("]", i);
       const nested = raw.indexOf("[", i + 1);
       if (close === -1 || (nested !== -1 && nested < close)) {
+        // A transcription gap can swallow the closing bracket (sūtra 7, KSTS p. 15). The note then
+        // runs up to the gap and is marked truncated.
+        const gapAt = raw.indexOf("##-", i + 1);
+        const limit = Math.min(...[close, nested].filter((x) => x !== -1), Infinity);
+        if (gapAt !== -1 && gapAt < limit) {
+          const content = squash(raw.slice(i + 1, gapAt).replace(/⟪p:\d+⟫/g, ""));
+          notes.push({
+            id: ++id,
+            anchor: trimmedLen(),
+            kind: "ksts",
+            groups: [{ sigla: null, text: `${content} […]` }],
+            truncated: true,
+            raw: content,
+          });
+          i = gapAt;
+          continue;
+        }
         throw new Error(`Unbalanced bracket near: ${raw.slice(i, i + 80)}`);
       }
       const content = squash(raw.slice(i + 1, close).replace(/⟪p:\d+⟫/g, ""));
@@ -214,6 +224,20 @@ function scan(rawIn: string, opts: ScanOptions): Block {
   };
 }
 
+/**
+ * How each sūtra begins, with hyphens and spaces removed. Some copies of the e-text run the
+ * introductory sentence into the sūtra without a blank line, so the sūtra is located by its words.
+ */
+const SUTRA_STARTS: Record<number, string> = {
+  1: "citiḥsvatantrā", 2: "svecchayāsvabhittau", 3: "tannānāanurūpa", 4: "citisaṃkocātmā",
+  5: "citirevacetanapadād", 6: "tanmayomāyāpramātā", 7: "sacaikodvirūpas", 8: "tadbhūmikāḥ",
+  9: "cidvattacchaktisaṃkocāt", 10: "tathāpitadvatpañcakṛtyāni", 11: "ābhāsana",
+  12: "tadaparijñāne", 13: "tatparijñāne", 14: "citivahniravarohapade", 15: "balalābhe",
+  16: "cidānandalābhe", 17: "madhyavikāsāccidānanda", 18: "vikalpakṣayaśaktisaṃkoca",
+  19: "samādhisaṃskāravati", 20: "tadāprakāśānandasāra",
+};
+const squashKey = (lines: string[]) => lines.map(stripSentinel).join("").replace(/[-\s]/g, "");
+
 /** Sūtra 2 breaks mid-word across two lines in the e-text, without a hyphen. */
 function fixSutraMidWordBreak(raw: string): string {
   return raw.replace("viśvamunmī\nlayati", "viśvamunmīlayati");
@@ -222,6 +246,7 @@ function fixSutraMidWordBreak(raw: string): string {
 interface Prepared {
   blocks: string[][];
   corrections: Correction[];
+  header: string | null;
   footer: string | null;
 }
 
@@ -230,6 +255,18 @@ const FOOTER = /\n*E-texts may be viewed only online or downloaded for private\s
 
 function prepare(source: string): Prepared {
   let text = source.normalize("NFC").replace(/\r|\f/g, "");
+  let header: string | null = null;
+  const first = /^p\.\s*1\)\s*$/m.exec(text);
+  if (first && first.index > 0 && /MUKTABODHA/.test(text.slice(0, first.index))) {
+    header = text
+      .slice(0, first.index)
+      .split("\n")
+      .filter((l) => !/^#+\s*$/.test(l.trim()))
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .join("\n");
+    text = text.slice(first.index);
+  }
   const fm = FOOTER.exec(text);
   const footer = fm ? squash(fm[0]) : null;
   if (fm) text = text.slice(0, fm.index);
@@ -281,9 +318,11 @@ function prepare(source: string): Prepared {
     } else {
       cur.push(l);
     }
+    // A printed verse number closes the block even if the copy has no blank line after it.
+    if (/\|\|\s*\d+\s*\|\|\s*$/.test(l) || /iti śivam \|\|\s*$/.test(l)) flush();
   }
   flush();
-  return { blocks, corrections, footer };
+  return { blocks, corrections, footer, header };
 }
 
 const stripSentinel = (s: string) => s.replace(/⟪p:\d+⟫/g, "");
@@ -305,8 +344,16 @@ function stripNumber(b: Block): Block {
   };
 }
 
+function scanAt(key: string, raw: string, opts: ScanOptions): Block {
+  try {
+    return scan(raw, opts);
+  } catch (e) {
+    throw new Error(`${key}: ${(e as Error).message}`);
+  }
+}
+
 export function parseEtext(source: string): ParsedEtext {
-  const { blocks, corrections: pageCorrections, footer } = prepare(source);
+  const { blocks, corrections: pageCorrections, footer, header } = prepare(source);
   const segments: Segment[] = [];
   let p = 0;
 
@@ -327,9 +374,16 @@ export function parseEtext(source: string): ParsedEtext {
   segments.push({ key: "ph.intro", kind: "intro", verse: scan(joinBlocks(introBlocks), { sutra: false }) });
 
   for (let n = 1; n <= 20; n++) {
-    const introduction: string[][] = [];
-    while (!endsWithNumber(blocks[p], n)) introduction.push(blocks[p++]);
-    let sutraRaw = blocks[p++].join("\n");
+    const chunk: string[][] = [];
+    do {
+      chunk.push(blocks[p]);
+    } while (!endsWithNumber(blocks[p++], n));
+    const chunkLines = chunk.flat();
+    let k = 0;
+    while (k < chunkLines.length && !squashKey(chunkLines.slice(k)).startsWith(SUTRA_STARTS[n])) k++;
+    if (k === chunkLines.length) throw new Error(`ph.${n}: could not find where the sūtra begins`);
+    const introduction: string[][] = k > 0 ? [chunkLines.slice(0, k)] : [];
+    let sutraRaw = chunkLines.slice(k).join("\n");
     if (n === 2) sutraRaw = fixSutraMidWordBreak(sutraRaw);
     if (n === 8) sutraRaw = sutraRaw.replace("sarvadarśanastitayaḥ", "sarvadarśanasthitayaḥ");
     if (n === 11) {
@@ -345,27 +399,37 @@ export function parseEtext(source: string): ParsedEtext {
       commentary.push(b);
       if (isEnd(b)) break;
     }
-    let commentaryRaw = joinBlocks(commentary);
-    if (n === 7) {
-      if (!commentaryRaw.includes(S7_UNCLOSED)) throw new Error("Sūtra 7: expected the unclosed footnote");
-      commentaryRaw = commentaryRaw.replace(S7_UNCLOSED, S7_CLOSED);
-    }
+    const commentaryRaw = joinBlocks(commentary);
     const seg: Segment = {
       key: `ph.${n}`,
       kind: "root",
       n,
-      verse: scan(sutraRaw, { sutra: true }),
-      commentary: scan(commentaryRaw, { sutra: false }),
+      verse: scanAt(`ph.${n} verse`, sutraRaw, { sutra: true }),
+      commentary: scanAt(`ph.${n} commentary`, commentaryRaw, { sutra: false }),
     };
-    if (introduction.length) seg.introduction = scan(joinBlocks(introduction), { sutra: false });
+    if (introduction.length) seg.introduction = scanAt(`ph.${n} introduction`, joinBlocks(introduction), { sutra: false });
     segments.push(seg);
   }
 
   // Closing verses and colophon.
-  segments.push({ key: "ph.colophon.1", kind: "colophon", n: 1, verse: scan(blocks[p++].join("\n"), { sutra: false }) });
-  segments.push({ key: "ph.colophon.2", kind: "colophon", n: 2, verse: scan(blocks[p++].join("\n"), { sutra: false }) });
-  const rest = blocks.slice(p);
-  segments.push({ key: "ph.colophon", kind: "colophon", verse: scan(joinBlocks(rest), { sutra: false }) });
+  // The closing verses, the closing line and the scribe's line each end in "||".
+  const tailLines = blocks.slice(p).flat();
+  const pieces: string[][] = [];
+  let curPiece: string[] = [];
+  for (const l of tailLines) {
+    curPiece.push(l);
+    if (/\|\|\s*$/.test(l)) {
+      pieces.push(curPiece);
+      curPiece = [];
+    }
+  }
+  if (curPiece.length || pieces.length !== 4) {
+    throw new Error(`Expected 4 closing pieces (2 verses, closing line, scribe's line); found ${pieces.length}`);
+  }
+  const piece = (i: number) => pieces[i].join("\n");
+  segments.push({ key: "ph.colophon.1", kind: "colophon", n: 1, verse: scan(piece(0), { sutra: false }) });
+  segments.push({ key: "ph.colophon.2", kind: "colophon", n: 2, verse: scan(piece(1), { sutra: false }) });
+  segments.push({ key: "ph.colophon", kind: "colophon", verse: scan(`${piece(2)}\n${piece(3)}`, { sutra: false }) });
 
   for (const sg of segments) {
     if (sg.verse) sg.verse = stripNumber(sg.verse);
@@ -375,7 +439,7 @@ export function parseEtext(source: string): ParsedEtext {
   let gapCount = 0;
   for (const s of segments) for (const b of [s.introduction, s.verse, s.commentary]) if (b) gapCount += b.gaps.length;
 
-  return { footer, segments, corrections: [...CORRECTIONS, ...pageCorrections], gapCount };
+  return { header, footer, segments, corrections: [...CORRECTIONS, ...pageCorrections], gapCount };
 }
 
 /** Gaps per segment key, for reporting and tests. */
