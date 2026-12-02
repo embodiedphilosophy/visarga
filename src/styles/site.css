@@ -475,3 +475,18 @@
 .result__h { font-family: var(--font-serif); font-size: 21px; margin: 0 0 6px; }
 .result__s { font-size: 17px; line-height: 1.55; margin: 0 0 6px; color: var(--ink-soft); }
 .result__s mark, .results mark { background: var(--gold-soft); color: var(--ink); padding: 0 2px; }
+
+/* Method page: the life of a text */
+.stages__text p { margin: 0 0 10px; }
+.stages__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; }
+.stages__tags li { display: inline-block; border: 1px solid var(--indigo); color: var(--indigo); font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.5px; padding: 3px 10px; border-top: 1px solid var(--indigo); grid-template-columns: none; }
+.standards .stages__tags li { display: inline-block; padding-top: 3px; }
+.stages__close { margin-top: 28px; }
+.stages__strip { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 24px; }
+.stages__strip .eye { margin-right: 8px; }
+.stage-track { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 18px 0 8px; padding: 0; font-family: var(--font-sans); font-size: 13px; }
+.stage-track li { border-top: 4px solid var(--rule); padding-top: 8px; color: var(--ink-soft); }
+.stage-track li span { font-weight: 600; margin-right: 4px; }
+.stage-track li.is-done { border-top-color: var(--indigo); color: var(--indigo); }
+.stage-track li.is-current { border-top-color: var(--rust); color: var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .stage-track { grid-template-columns: 1fr 1fr; } }
