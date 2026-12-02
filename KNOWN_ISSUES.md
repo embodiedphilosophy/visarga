@@ -118,3 +118,11 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **The e-text is still used** for the variant readings and the edition's notes in the apparatus box, and for the Sanskrit overview of each niḥṣyanda. The verse and commentary text on the page now come from the translation document.
 - **Verses printed together** share one translation, shown on the last verse of the group; earlier verses say so.
 - **Section colophons and headings** (§-less named units such as "Heading (p. 44)") appear at the end of the commentary they follow in the document, not at the start of the next niḥṣyanda.
+
+## Search across the texts (members)
+
+- **How it matches.** The query and the text are folded (no diacritics, hyphens, avagrahas or word divisions) and matched as substrings, so *svatantra* finds *svātantrya* and also any compound that contains it. It does not know sandhi or inflection beyond that, and does not rank by meaning.
+- **Themes** are curated lists of Sanskrit terms and English words in `content/themes/themes.json` (14 to start). They are a starting point for the editors to refine, not a finished index.
+- **What is searched:** the Sanskrit (transliteration), translations, commentary in English and Sanskrit, notes, and for members the editorial readings. The Devanāgarī is not indexed; a Devanāgarī query is transliterated.
+- **Gating.** Readers who are not members see the number of pages found and the first three; the rest, and the filters by text and by kind of text, are for members. The server sends only what the reader may see.
+- **Not yet in search:** texts published from an upload on the Desk, front and back matter pages, and the Mahārthamañjarī's translation (there is none yet).
