@@ -4,7 +4,8 @@ import {
   HEART, closingVerses, editionNotesOf, glossary, movements, opening, renderingLine, sanskritSource, sutra, sutras, toDevanagari, variantsOf, wordByWord,
 } from "../../lib/heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaFront, rasaParts, rasaSection, rasaSections, rasaUnverified } from "../../lib/rasa";
-import { MM, MM_LICENCE, MM_TITLE, mmGatha, mmGathas, mmClosing, mmOpening, mmOverview, text as mt, verseLines } from "../../lib/mahartha";
+import { MM, MM_LICENCE, MM_TITLE, mmAbout, mmClosing, mmConcordance, mmOpening, mmParimala, mmRootIntro, mmUnitLabel, mmVerse, mmVerses } from "../../lib/mahartha";
+import type { MmUnit } from "../../import/mahartha";
 import {
   SECTION_NAMES, SN, SN_LICENCE, SN_TITLE, snColophon, snEnd, snEpilogue, snIntro, snKarika, snKarikas, snMangala, text as st, verseLines as svl,
 } from "../../lib/spanda";
@@ -80,15 +81,15 @@ function buildMeta(slug: string): Meta {
   if (slug === MM) {
     const l = MM_LICENCE();
     const toc: Toc = {
-      front: tocItems(slug, "front", { opening: "Opening verses and overview" }),
-      groups: [{ id: "all", label: "", items: mmGathas().map((g) => ({ key: String(g.n), label: firstWords(verseLines(g.verse)[0] ?? "", 4), n: String(g.n) })) }],
-      back: tocItems(slug, "back", { closing: "Closing verses and colophon" }),
+      front: tocItems(slug, "front", { about: "About this translation", opening: "The Parimala begins" }),
+      groups: [{ id: "all", label: "", items: mmVerses().map((v) => ({ key: String(v.n), label: firstWords(v.sanskrit.iast, 4), n: String(v.n) })) }],
+      back: tocItems(slug, "back", { closing: "The coming-down of the tantra, and colophon" }),
     };
     return {
-      ...base, title: MM_TITLE, unit: "Gāthā", hasTranslation: false, toc,
-      sourceLines: <>Sanskrit: {l.source}. <a href={l.url}>{l.name}</a>, not cleared for commercial use.</>,
-      licenceLines: <>English: in preparation.</>,
-      position: (k) => (/^\d+$/.test(k) ? `Gāthā ${k} of 71` : keyLabel(toc, k)),
+      ...base, title: MM_TITLE, unit: "Verse", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
+      licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Verse ${k} of 71` : keyLabel(toc, k)),
     };
   }
   if (slug === SD) {
@@ -299,40 +300,104 @@ function rasaPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
-/* ── Mahārthamañjarī ────────────────────────────────────────────────── */
+/* ── Mahārthamañjarī (Visarga Edition) ──────────────────────────────── */
+
+const mmNoteBlock = (n: Para[]) => n.map((x, i) => <p key={i} className="mm-note"><span className="eye">Note </span><Rich p={x} /></p>);
+
+function MmUnitBlock({ u }: { u: MmUnit }) {
+  return (
+    <section className="sd-unit">
+      <h2 className="h3">{mmUnitLabel(u)}</h2>
+      <p className="deva" lang="sa">{u.text.devanagari}</p>
+      <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.text.iastRuns} /></p>
+      <p className="tr tr--long"><Rich p={u.translation} /></p>
+      {u.notes.map((n, i) => <p key={i} className="tnote tnote--rich"><span className="eye">Note </span><Rich p={n} /></p>)}
+    </section>
+  );
+}
 
 function mmPage(key: string, meta: Meta): PageModel | null {
-  if (key === "front/opening") {
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    mmAbout().forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else if (a.kind === "p") { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    const conc = mmConcordance();
     return {
-      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Mahārthamañjarī", title: "Opening verses and overview", citation: matterCite(meta, key, "Opening verses"),
+      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Mahārthamañjarī", title: "About this translation", citation: matterCite(meta, key, "About this translation"),
       body: (
         <>
-          {mmOpening().filter((s) => s.kind === "mangala").map((s) => <section key={s.key}>{verseLines(s.verse).map((l, i) => <p key={i} className="iast" lang="sa-Latn">{l}</p>)}</section>)}
-          <hr />
-          <h2 className="h3">Overview (Parimala)</h2>
-          <p className="commentary-p" lang="sa-Latn">{mt(mmOverview()?.verse)}</p>
+          {nodes}
+          <h2 className="h3">Concordance of verse numbers</h2>
+          {conc.intro.map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+          {conc.rows.length > 0 && (
+            <table className="wit-table">
+              <thead><tr>{conc.rows[0].map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
+              <tbody>{conc.rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          )}
+          {mmRootIntro().map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+        </>
+      ),
+    };
+  }
+  if (key === "front/opening") {
+    const o = mmOpening();
+    return {
+      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Parimala", title: "The Parimala begins", citation: matterCite(meta, key, "The Parimala begins"),
+      body: (
+        <>
+          {o.intro.map((p, i) => <p key={i} className="divhead__desc"><Rich p={p} /></p>)}
+          {o.units.map((u) => <MmUnitBlock key={`${u.kind}${u.n}`} u={u} />)}
         </>
       ),
     };
   }
   if (key === "back/closing") {
+    const c = mmClosing();
     return {
-      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Mahārthamañjarī", title: "Closing verses and colophon", citation: matterCite(meta, key, "Closing verses"),
-      body: <>{mmClosing().map((s) => <p key={s.key} className="commentary-p" lang="sa-Latn">{mt(s.verse)}</p>)}</>,
+      kind: "matter", meta, key, eyebrow: "Maheśvarānanda · Parimala", title: "The coming-down of the tantra, and colophon", citation: matterCite(meta, key, "The coming-down of the tantra, and colophon"),
+      body: (
+        <>
+          {c.intro.map((p, i) => <p key={i} className="divhead__desc"><Rich p={p} /></p>)}
+          {c.units.map((u) => <MmUnitBlock key={`${u.kind}${u.n}`} u={u} />)}
+        </>
+      ),
     };
   }
   const n = Number(key);
-  const g = Number.isInteger(n) ? mmGatha(n) : undefined;
-  if (!g) return null;
-  const lines = verseLines(g.verse);
-  const paras = displayParas([mt(g.introduction), mt(g.commentary)].filter(Boolean));
-  const c = mk(meta, key, "gāthā");
+  const v = Number.isInteger(n) ? mmVerse(n) : undefined;
+  if (!v) return null;
+  const par = mmParimala(v.n);
+  const notes: MarginNote[] = v.notes.map((p, i) => ({ n: i + 1, text: plain(p), items: [{ list: false, runs: p }], wide: plain(p).length > 380 }));
+  const c = mk(meta, key, "verse");
+  const label = (u: MmUnit) => mmUnitLabel(u);
   return {
-    kind: "segment", meta, key, referenceLabel: `Gāthā ${g.n}`, referenceMore: ["TSS 66 (1919)", "Sanskrit only"],
+    kind: "segment", meta, key, referenceLabel: `Verse ${v.n}`, referenceMore: [v.gatha ? `KSTS gāthā ${v.gatha}${v.pages ? `, ${v.pages}` : ""}` : "not in KSTS", "TSS 66 (1919)", meta.version],
     firstInDivision: false,
-    source: { devanagari: devaLines(lines, devNum(g.n!)), iast: lines, unproofed: true },
-    translation: null, notesByParagraph: {}, notes: [],
-    commentary: { english: null, sanskrit: paras, label: "Maheśvarānanda’s Parimala" },
+    source: {
+      devanagari: [v.sanskrit.devanagari], iast: [v.sanskrit.iast], unproofed: true,
+      prakrit: { label: v.prakrit ? "KSTS Prakrit, as printed" : "KSTS Prakrit", devanagari: v.prakrit?.devanagari ?? null, iast: v.prakrit?.iast ?? null, note: v.prakritNote?.replace(/^Prakrit: /, "Prakrit: ") },
+    },
+    translation: [<Rich key="t" p={v.translation} />],
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: {
+      english: par.units.map((u) => (
+        <div key={`${u.kind}${u.n}`} className="mm-unit">
+          <p className="eye">{label(u)}</p>
+          <p><Rich p={u.translation} /></p>
+          {mmNoteBlock(u.notes)}
+        </div>
+      )),
+      sanskrit: par.units.map((u) => `${label(u).split(":")[0]}. ${u.text.iast}`),
+      devanagari: par.units.map((u) => `${label(u).split(":")[0]}. ${u.text.devanagari}`),
+      label: "Maheśvarānanda’s Parimala",
+    },
     apparatus: NO_APPARATUS,
     study: { any: false },
     ...c,

@@ -508,3 +508,10 @@
 .wit-table th, .wit-table td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-top: 1px solid var(--rule); }
 .wit-table th { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
 @media (max-width: 700px) { .wit-table, .wit-table tbody, .wit-table tr, .wit-table td { display: block; } .wit-table thead { display: none; } .wit-table tr { border-top: 1px solid var(--rule); padding: 8px 0; } .wit-table td { border: 0; padding: 2px 0; } }
+.prakrit { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+.prakrit .eye { margin: 0 0 6px; }
+.deva--prakrit { font-size: 22px; line-height: 1.55; margin: 0 0 4px; }
+.prakrit .iast { font-size: 17px; color: var(--ink-soft); margin: 0 0 4px; }
+.mm-unit { margin: 0 0 22px; }
+.mm-unit > .eye { margin: 0 0 4px; }
+.mm-note { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin: 4px 0 0; }

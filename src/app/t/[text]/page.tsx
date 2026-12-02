@@ -85,7 +85,7 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
                 : t.slug === "spandanirnaya"
                 ? "Sanskrit: KSTS 42 (1925), from the Muktabodha e-text M00163 (CC BY-NC 4.0, not cleared for commercial use), checked by the editors against the print · Translation and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "maharthamanjari"
-                ? "Sanskrit: Muktabodha e-text M00035 after TSS 66 (1919), CC BY-NC 4.0 · No English translation yet"
+                ? "Sanskrit: TSS 66 (1919) from the Muktabodha e-text M00035, CC BY-NC 4.0; Prakrit: KSTS 11 (1918) · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : "Sanskrit as printed in the Madhusūdanī–Bālakrīḍā edition · Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0"}
               {" · "}<Link href="/method">Our method</Link>
             </p>

@@ -11,7 +11,7 @@ import { plain } from "../import/manuscript";
 import { publicLoci, publicNotes } from "./public-text";
 import { sutras } from "./heart";
 import { rasaSections } from "./rasa";
-import { mmGathas, text as mt } from "./mahartha";
+import { MM, mmParimala, mmVerses } from "./mahartha";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -94,10 +94,14 @@ function build(): Doc[] {
     add("abhinavabharati", k, "translation", s.translation.join(" "));
     add("abhinavabharati", k, "notes", publicNotes(s.notes, s.noteAfter).map((n) => n.text).join(" "));
   }
-  for (const g of mmGathas()) {
-    const k = String(g.n);
-    add("maharthamanjari", k, "sanskrit", mt(g.verse));
-    add("maharthamanjari", k, "commentary-sanskrit", `${mt(g.introduction)} ${mt(g.commentary)}`);
+  for (const v of mmVerses()) {
+    const k = String(v.n);
+    const par = mmParimala(v.n).units;
+    add(MM, k, "sanskrit", `${v.sanskrit.iast} ${v.prakrit?.iast ?? ""}`);
+    add(MM, k, "translation", plain(v.translation));
+    add(MM, k, "notes", v.notes.map(plain).join(" "));
+    add(MM, k, "commentary", par.map((u) => `${plain(u.translation)} ${u.notes.map(plain).join(" ")}`).join(" "));
+    add(MM, k, "commentary-sanskrit", par.map((u) => u.text.iast).join(" "));
   }
   const root = sdRoot();
   add("spandasamdoha", "front/root", "sanskrit", root.iast);

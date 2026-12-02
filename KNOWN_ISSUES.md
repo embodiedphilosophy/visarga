@@ -137,3 +137,12 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Devanāgarī** is generated from the IAST, so the sūtra shows the "unproofed" chip. A divided "ṃ a" in the IAST is matched to the joined "ma" of the Devanāgarī.
 - **Glossary left out** by the editors' request; the "Key terms" table and "Open items" in the source are not shown.
 - **Sanskrit licence.** Muktabodha M00099, CC BY-NC 4.0, not cleared for commercial use.
+
+## Mahārthamañjarī with the Parimala, Visarga edition
+
+- **Replaces the Sanskrit-only text.** Same slug (`maharthamanjari`) and verse keys 1–71. Pages: `front/about` (with the TSS/KSTS concordance), `front/opening` (the thirteen opening verses and ¶1–3), verses `1`–`71`, `back/closing` (¶451–454 and the colophon). The old `opening` and `closing` addresses still redirect.
+- **What a verse page holds.** The TSS Sanskrit and the translation; the KSTS Prakrit beneath the Sanskrit (absent for verses 29, 37, 39–41, 47, each with the editors' reason); the note; and the Parimala on that verse in the commentary tabs, ¶ by ¶ with its notes.
+- **Source typo kept.** ¶71's IAST reads "drṣṭyā" where its Devanāgarī correctly has dṛṣṭyā. It is shown as given; the import test lists it as the one known mismatch.
+- **Editors' working language.** The About page is the editors' note as written. It still says the first instalment gives the root text and the opening of the Parimala (the document now holds all of it), and it speaks in the first person ("I worked from…"). The TSS e-text is not yet collated against a printed copy, and the Prakrit is as printed, uncollated.
+- **Devanāgarī** of the Sanskrit is generated from the IAST ("unproofed"); the Prakrit Devanāgarī is typed from the KSTS page.
+- **Not yet shown:** the commentary of a verse is long and sits in tabs; there is no per-paragraph (¶) page or permalink, only the verse page.

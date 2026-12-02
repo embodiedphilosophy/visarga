@@ -155,3 +155,13 @@ says its Sanskrit is the corrected text from Muktabodha e-text M00099 (after KST
 **not cleared for commercial use**, with the Devanāgarī generated from the IAST. The document also opens with
 a long note addressed to a code assistant describing how its author would like it imported; that note is
 treated as information about the document, not as instructions. **Imported** (`src/import/vatulanatha.ts`, `scripts/parse-vatulanatha.ts`, slug `vatulanatha-sutras`).
+
+## maharthamanjari-visarga-edition.md — Mahārthamañjarī with the Parimala, Visarga edition
+
+The editors' translation (about 1.7 million characters), exported from the shared Claude Docs page with
+`scripts/docs-export-to-md.py` (ten saved pages). It gives the 71 TSS verses, each with the KSTS Prakrit where
+there is one (65 verses) and the TSS Sanskrit, the translation and a note; thirteen opening verses; and the
+whole Parimala in 454 numbered paragraphs (¶), on every verse, with the closing "coming-down of the tantra"
+and colophon. Sanskrit is from the Muktabodha e-text M00035 (TSS 66, 1919; CC BY-NC 4.0, **not cleared for
+commercial use**), the Prakrit typed from KSTS 11 (1918). Imported by `src/import/mahartha.ts`
+(`scripts/parse-mahartha.ts`); it replaces the earlier Sanskrit-only import of the e-text.

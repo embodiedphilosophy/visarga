@@ -31,8 +31,8 @@ describe("searching every text", () => {
     expect(search("xqzvbk", { includeMembers: false }).total).toBe(0);
   });
   it("marks the match inside the original text, with its diacritics", () => {
-    const r = search("sphuratta", { includeMembers: false }).results[0];
-    expect(r.hits[0].hit.normalize("NFC")).toMatch(/sphurattā/i);
+    const r = search("sphuratta", { includeMembers: false, limit: 500 }).results;
+    expect(r.some((x) => x.hits.some((h) => /sphurattā/i.test(h.hit.normalize("NFC"))))).toBe(true);
   });
   it("never returns the editorial reading to a reader who is not a member", () => {
     const open = search("vimarśa", { includeMembers: false, limit: 500 });

@@ -164,6 +164,14 @@ function Source({ p }: { p: SegmentModel }) {
         </p>
       ))}
       {iast.map((l, i) => <p key={i} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+      {p.source.prakrit && (
+        <div className="prakrit">
+          <p className="eye">{p.source.prakrit.label}</p>
+          {p.source.prakrit.devanagari && <p className="deva deva--prakrit" lang="pra">{p.source.prakrit.devanagari}</p>}
+          {p.source.prakrit.iast && <p className="iast" lang="pra-Latn">{p.source.prakrit.iast}</p>}
+          {p.source.prakrit.note && <p className="meta">{p.source.prakrit.note}</p>}
+        </div>
+      )}
     </section>
   );
 }

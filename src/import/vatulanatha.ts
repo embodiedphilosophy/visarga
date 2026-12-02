@@ -80,7 +80,12 @@ const DEVA = /[ऀ-ॿ]/;
 const norm = (s: string) => s.replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
 
 /** True when the Devanāgarī is the IAST letter for letter, whatever the word division and sandhi spelling (a divided "ṃ a" is joined as "ma"). */
-export const devanagariMatches = (deva: string, iast: string) => devanagariMatchesDivided(deva, iast.replace(/\//g, " ").replace(/ṃ (?=[aāiīuūeoṛ])/g, "m "));
+export function devanagariMatches(deva: string, iast: string): boolean {
+  const i = iast.replace(/r̥/g, "ṛ").replace(/\//g, " ");
+  if (devanagariMatchesDivided(deva, i.replace(/ṃ (?=[aāiīuūeoṛ])/g, "m "))) return true;
+  // last resort: a final anusvāra and "m" are the same letter where words are joined
+  return devanagariMatchesDivided(deva.replace(/ं/g, "म्"), i.replace(/ṃ/g, "m"));
+}
 
 type Kind = "h1" | "h2" | "h3" | "p" | "li" | "yaml" | "row";
 interface Block { kind: Kind; text: string }

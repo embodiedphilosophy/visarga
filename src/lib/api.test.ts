@@ -9,13 +9,18 @@ describe("the public API", () => {
     expect(all).toHaveLength(178);
     expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras"]);
   });
-  it("serves Mahārthamañjarī as Sanskrit only", () => {
-    const d = segmentDocFor("maharthamanjari", "1") as { verse: string[]; commentarySanskrit: string; translation: null };
-    expect(d.verse.length).toBeGreaterThan(1);
-    expect(d.commentarySanskrit.length).toBeGreaterThan(50);
-    expect(d.translation).toBeNull();
+  it("serves the Mahārthamañjarī, translated, with the Prakrit and the Parimala", () => {
+    const d = segmentDocFor("maharthamanjari", "1") as { prakrit: { iast: string } | null; sanskrit: { iast: string }; translation: string; parimala: { label: string }[]; citation: string };
+    expect(d.prakrit!.iast).toMatch(/^ṇāmi/);
+    expect(d.sanskrit.iast).toMatch(/^natvā/);
+    expect(d.translation).toMatch(/Maheśvarānanda/);
+    expect(d.parimala.length).toBeGreaterThan(1);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\., Mahārthamañjarī with the Parimala, v0\.1, verse 1\./);
+    expect((segmentDocFor("maharthamanjari", "47") as { prakrit: unknown }).prakrit).toBeNull();
     expect(segmentDocFor("maharthamanjari", "72")).toBeNull();
     expect(segmentDocFor("maharthamanjari", "closing")).not.toBeNull();
+    expect(segmentDocFor("maharthamanjari", "front/about")).not.toBeNull();
+    expect(segmentMarkdownFor("maharthamanjari", "1")).toContain("## Parimala");
   });
   it("serves the Spandakārikā with the Nirṇaya, translated, with its commentary", () => {
     const d = segmentDocFor("spandanirnaya", "1.1") as { sanskrit: { iast: string }; translation: string[]; commentary: { paragraphs: { translation: string[] }[] }; citation: string };

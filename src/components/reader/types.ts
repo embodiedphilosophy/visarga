@@ -73,7 +73,7 @@ export interface SegmentModel {
   heading?: string;
   division?: DivisionHead;
   firstInDivision: boolean;
-  source: { devanagari: string[]; iast: string[]; unproofed: boolean };
+  source: { devanagari: string[]; iast: string[]; unproofed: boolean; prakrit?: { label: string; devanagari: string | null; iast: string | null; note?: string } };
   translation: ReactNode[] | null;
   /** Shown in place of the translation when it is given with another verse of the group. */
   translationNote?: string;

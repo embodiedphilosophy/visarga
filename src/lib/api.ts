@@ -6,7 +6,8 @@
 import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
 import { HEART, closingVerses, glossary, opening, sanskritSource, sutra, sutras, variantsOf, type SutraView } from "./heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
-import { MM, MM_LICENCE, mmCitation, mmClosing, mmGatha, mmGathas, mmOverview, mmOpening, text as mmText, verseLines } from "./mahartha";
+import { MM, MM_LICENCE, MM_TITLE, mmAbout, mmClosing, mmConcordance, mmOpening, mmParimala, mmRootIntro, mmUnitLabel, mmVerse, mmVerses } from "./mahartha";
+import type { MmUnit } from "../import/mahartha";
 import { nnAbout, nnClosing, nnOpening, nnVerses } from "./nirnaya";
 import type { NnExtra, NnUnit } from "../import/nirnaya";
 import { SN, SN_LICENCE, snCitation, snColophon, snEnd, snEpilogue, snFront, snIntro, snKarika, snKarikas, snMangala, snSegmentKeys, text as snText, verseLines as snVerse } from "./spanda";
@@ -119,31 +120,54 @@ export function rasaMarkdown(segment: string): string | null {
   ].join("\n");
 }
 
+const mmUnitDoc = (u: MmUnit) => ({ label: mmUnitLabel(u), number: u.n, kind: u.kind, title: u.title, devanagari: u.text.devanagari, iast: u.text.iast, translation: plain(u.translation), notes: u.notes.map(plain) });
+
 export function mmSegmentList() {
-  const row = (key: string, title: string) => ({ key, title, url: absolute(`/t/${MM}/${key}`), api: absolute(`/api/v1/texts/${MM}/segments/${key}`) });
-  return [row("front/opening", "Opening verses and overview"), ...mmGathas().map((g) => row(String(g.n), `Gāthā ${g.n}`)), row("back/closing", "Closing verses and colophon")];
+  const title: Record<string, string> = { "front/about": "About this translation", "front/opening": "The Parimala begins", "back/closing": "The coming-down of the tantra, and colophon" };
+  return pageKeys(MM).map((key) => {
+    const v = /^\d+$/.test(key) ? mmVerse(Number(key)) : null;
+    return { key, title: v ? `Verse ${v.n}` : title[key] ?? key, url: absolute(`/t/${MM}/${key}`), api: absolute(`/api/v1/texts/${MM}/segments/${key}`) };
+  });
 }
 
 export function mmDoc(segment: string) {
-  const base = { text: MM, segment, version: "Sanskrit only, working draft", url: absolute(`/t/${MM}/${segment}`), licences: { sanskrit: MM_LICENCE() } };
-  if (segment === "opening") return { ...base, verses: mmOpening().filter((s) => s.kind === "mangala").map((s) => ({ key: s.key, lines: verseLines(s.verse) })), overview: mmText(mmOverview()?.verse) };
-  if (segment === "closing") return { ...base, paragraphs: mmClosing().map((s) => mmText(s.verse)) };
+  segment = canonicalKey(MM, segment) ?? segment;
+  const l = MM_LICENCE();
+  const base = { text: MM, segment, version: SITE.version, status: "working draft", url: absolute(`/t/${MM}/${segment}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, name: l.licence, url: l.licenceUrl, commercialUse: l.commercialUse } } };
+  if (segment === "front/about") return { ...base, items: mmAbout().map((a) => (a.kind === "table" ? { table: a.rows } : { list: a.kind === "li", text: plain(a.runs) })), concordance: { introduction: mmConcordance().intro.map(plain), rows: mmConcordance().rows }, rootText: mmRootIntro().map(plain) };
+  if (segment === "front/opening") return { ...base, introduction: mmOpening().intro.map(plain), units: mmOpening().units.map(mmUnitDoc) };
+  if (segment === "back/closing") return { ...base, introduction: mmClosing().intro.map(plain), units: mmClosing().units.map(mmUnitDoc) };
   const n = Number(segment);
-  const g = Number.isInteger(n) ? mmGatha(n) : undefined;
-  if (!g) return null;
+  const v = Number.isInteger(n) && /^\d+$/.test(segment) ? mmVerse(n) : undefined;
+  if (!v) return null;
   return {
-    ...base, number: g.n, citation: mmCitation(String(g.n)),
-    introduction: mmText(g.introduction), verse: verseLines(g.verse), commentarySanskrit: mmText(g.commentary),
-    translation: null, note: "No English translation yet. Verses are as in the Sanskrit e-text (Prakrit given with Sanskrit chāyā).",
+    ...base, number: v.n,
+    citation: `The Visarga editors, trans., ${MM_TITLE}, ${SITE.version}, verse ${v.n}. Visarga, ${SITE.year}. ${absolute(`/t/${MM}/${v.n}`)}`,
+    kstsGatha: v.gatha, kstsPages: v.pages,
+    prakrit: v.prakrit ? { devanagari: v.prakrit.devanagari, iast: v.prakrit.iast } : null, prakritNote: v.prakritNote,
+    sanskrit: { devanagari: v.sanskrit.devanagari, iast: v.sanskrit.iast }, translation: plain(v.translation), notes: v.notes.map(plain),
+    parimala: mmParimala(v.n).units.map(mmUnitDoc),
+    navigation: { previous: absolute(`/api/v1/texts/${MM}/segments/${v.n === 1 ? "front/opening" : v.n - 1}`), next: absolute(`/api/v1/texts/${MM}/segments/${v.n < 71 ? v.n + 1 : "back/closing"}`) },
   };
 }
 
 export function mmMarkdown(segment: string): string | null {
-  const d = mmDoc(segment) as Record<string, unknown> | null;
+  segment = canonicalKey(MM, segment) ?? segment;
+  const d = mmDoc(segment) as Record<string, any> | null;
   if (!d) return null;
-  if (segment === "opening") return `# Mahārthamañjarī · Opening verses\n\n${(d.verses as { lines: string[] }[]).map((v) => v.lines.join("\n")).join("\n\n")}\n\n## Overview\n\n${d.overview}\n`;
-  if (segment === "closing") return `# Mahārthamañjarī · Closing verses\n\n${(d.paragraphs as string[]).join("\n\n")}\n`;
-  return `# Mahārthamañjarī · Gāthā ${d.number}\n\n${d.introduction}\n\n${(d.verse as string[]).join("\n")}\n\n## Parimala commentary\n\n${d.commentarySanskrit}\n\n## Cite\n\n${d.citation}\n\nSanskrit: ${MM_LICENCE().source}. ${MM_LICENCE().name}; not cleared for commercial use.\n`;
+  const unit = (u: { label: string; devanagari: string; iast: string; translation: string; notes: string[] }) => [`### ${u.label}`, "", u.devanagari, "", u.iast, "", u.translation, "", ...u.notes.flatMap((n) => [`Note. ${n}`, ""])];
+  if (/^\d+$/.test(segment)) {
+    return [
+      `# ${MM_TITLE} · Verse ${d.number}`, "",
+      ...(d.prakrit ? ["## KSTS Prakrit", "", d.prakrit.devanagari, "", d.prakrit.iast, ""] : d.prakritNote ? [`*${d.prakritNote}*`, ""] : []),
+      "## Sanskrit", "", d.sanskrit.devanagari, "", d.sanskrit.iast, "", "## Translation", "", d.translation, "",
+      ...d.notes.flatMap((n: string) => [`Note. ${n}`, ""]),
+      "## Parimala", "", ...d.parimala.flatMap(unit),
+      "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.name}; not cleared for commercial use.`, "",
+    ].join("\n");
+  }
+  if (segment === "front/about") return `# ${MM_TITLE} · About this translation\n\n${d.items.filter((i: { text?: string }) => i.text).map((i: { list: boolean; text: string }) => (i.list ? `- ${i.text}` : i.text)).join("\n\n")}\n`;
+  return `# ${MM_TITLE} · ${segment === "front/opening" ? "The Parimala begins" : "The coming-down of the tantra, and colophon"}\n\n${(d.units as Parameters<typeof unit>[0][]).flatMap(unit).join("\n")}\n`;
 }
 
 const sdNotes = (n: NoteItem[][]) => n.map((items) => items.map((i) => ({ list: i.list, text: plain(i.runs) })));
@@ -302,7 +326,7 @@ export function textDoc(slug: string) {
   if (slug === SN) return { ...base, licences: { sanskrit: SN_LICENCE() }, segments: snSegmentList() };
   if (slug === SD) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SD_LICENCE() }, segments: sdSegmentList() };
   if (slug === VN) return { ...base, licences: { translation: LICENCES.translation, sanskrit: VN_LICENCE() }, segments: vnSegmentList() };
-  if (slug === MM) return { ...base, licences: { sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
+  if (slug === MM) return { ...base, licences: { translation: LICENCES.translation, sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
   return {
@@ -463,12 +487,14 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
-  for (const g of mmGathas()) {
-    for (const [field, t] of [["verse", mmText(g.verse)], ["commentarySanskrit", mmText(g.commentary)]] as const) {
+  for (const v of mmVerses()) {
+    const par = mmParimala(v.n).units;
+    const fields: [string, string][] = [["translation", plain(v.translation)], ["transliteration", v.sanskrit.iast], ["commentary", par.map((u) => plain(u.translation)).join("\n")], ["commentarySanskrit", par.map((u) => u.text.iast).join("\n")], ["notes", v.notes.map(plain).join("\n")]];
+    for (const [field, t] of fields) {
       const i = fold(t).indexOf(needle);
       if (i < 0) continue;
       const a = Math.max(0, i - 60);
-      hits.push({ segment: `${MM}/${g.n}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${MM}/${g.n}`) });
+      hits.push({ segment: `${MM}/${v.n}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${MM}/${v.n}`) });
       if (hits.length >= limit) return hits;
     }
   }
@@ -538,7 +564,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya/markdown/1 : the same sūtra as Markdown
 - ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "front/introduction"
 - ${base}/api/v1/search?q=consciousness : search the open text
-- ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "front/opening", "back/closing")
+- ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī with the Parimala, translated (verses 1 to 71; "front/about", "front/opening", "back/closing")
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
 - ${base}/api/v1/texts/spandasamdoha/segments/1 : the Spandasaṃdoha (paragraphs 1 to 42; "front/about", "front/root", "front/opening", "back/closing")
 - ${base}/api/v1/texts/vatulanatha-sutras/segments/1 : the Vātūlanātha-sūtras with Anantaśakti’s Vṛtti (sūtras 1 to 13; "front/about", "front/opening", "back/colophon"); each sūtra carries its apparatus of variant readings and renderings
