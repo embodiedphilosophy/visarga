@@ -2,9 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { collectionBySlug, collections, sections, textsIn } from "../../../lib/corpus";
+import { liveItems } from "../../../lib/shelf";
+import { StatusFilter } from "../../../components/StatusFilter";
 import { StatusTag, DoorTag } from "../../../components/Tags";
 
 export const dynamicParams = false;
+export const revalidate = 60;
 export const generateStaticParams = () => collections().map((c) => ({ collection: c.slug }));
 
 export async function generateMetadata({ params }: { params: Promise<{ collection: string }> }): Promise<Metadata> {
@@ -17,6 +20,8 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
   if (!c) notFound();
   const texts = textsIn(c.number);
   const secs = sections(c.number);
+  const live = new Map((await liveItems()).map((x) => [x.t.slug, x]));
+  const doneN = texts.filter((t) => live.has(t.slug)).length;
 
   return (
     <>
@@ -30,6 +35,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
       </section>
 
       <div className="wrap section">
+        <StatusFilter done={doneN} todo={texts.length - doneN} />
         {secs.map((s) => {
           const rows = texts.filter((t) => t.sectionSlug === s.slug).sort((a, b) => a.sort - b.sort);
           return (
@@ -41,7 +47,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
               )}
               <ul className="text-rows">
                 {rows.map((t) => (
-                  <li key={t.slug} className="text-row">
+                  <li key={t.slug} className="text-row" data-status={live.has(t.slug) ? "done" : "todo"}>
                     <div className="text-row__main">
                       <h3 className="text-row__title">
                         <Link href={`/t/${t.slug}`}>{t.englishTitle ?? t.titleIast}</Link>
@@ -54,7 +60,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ col
                       <p className="text-row__desc">{t.description}</p>
                     </div>
                     <div className="text-row__tags">
-                      <StatusTag t={t} />
+                      {live.get(t.slug)?.fromUpload ? <span className="tag tag-open">Live · {live.get(t.slug)!.version}</span> : <StatusTag t={t} />}
                       <DoorTag t={t} />
                     </div>
                   </li>

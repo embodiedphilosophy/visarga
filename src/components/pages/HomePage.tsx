@@ -1,22 +1,25 @@
 import Link from "next/link";
 import { SITE } from "../../lib/site";
 import { isConfigured } from "../../lib/waitlist";
-import { PUBLISHED, collections, textBySlug } from "../../lib/corpus";
+import { collections, statusOf, textBySlug } from "../../lib/corpus";
+import { liveItems, todoGroups } from "../../lib/shelf";
 import { sutra } from "../../lib/heart";
 import { Cover } from "../Cover";
 import { Rich } from "../RichText";
 import { WaitlistForm } from "../WaitlistForm";
 
-const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-const LIVE_COUNT_WORD = WORDS[Object.keys(PUBLISHED).length] ?? String(Object.keys(PUBLISHED).length);
-const NEXT = ["isvarapratyabhijnakarika", "spandakarika", "paramarthasara"];
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-export function HomePage() {
+export async function HomePage() {
   const heart = textBySlug("pratyabhijnahrdaya")!;
   const c = collections()[0];
   const s1 = sutra(1)!;
   const s2 = sutra(2)!;
   const open = isConfigured();
+  const live = await liveItems();
+  const groups = await todoGroups();
+  const next = groups.flatMap((g) => g.texts).slice(0, 4);
+  const todoCount = groups.reduce((n, g) => n + g.texts.length, 0);
   return (
     <>
       <section className="hero ht on-indigo">
@@ -38,13 +41,29 @@ export function HomePage() {
       </section>
 
       <section className="wrap section">
-        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">{LIVE_COUNT_WORD} texts live, the rest planned</h2></div><Link href="/shelf">All texts →</Link></div>
-        <ul className="shelf-now">
-          <li><span className="tag tag-open">Live · {SITE.version}</span> <strong><Link href="/t/pratyabhijnahrdaya">The Heart of Recognition</Link></strong> <span className="meta">Kṣemarāja · 20 sūtras</span></li>
-          {NEXT.map((slug) => { const t = textBySlug(slug); return t ? (
-            <li key={slug}><span className="tag tag-plain">Planned</span> <strong><Link href={`/t/${slug}`}>{t.englishTitle ?? t.titleIast}</Link></strong> <span className="meta">{t.author}</span></li>
-          ) : null; })}
-        </ul>
+        <div className="section__head"><div><p className="eye">The shelf</p><h2 className="h2">Recently added</h2></div><Link href="/shelf/completed">All {live.length} completed →</Link></div>
+        <div className="home-shelf">
+          <div>
+            <ul className="recent">
+              {live.slice(0, 4).map(({ t, version, date, kind }) => (
+                <li key={t.slug}>
+                  <strong className="recent__title"><Link href={`/t/${t.slug}`}>{t.englishTitle ?? t.titleIast}</Link></strong>
+                  <span className="tag tag-open">{kind === "Translation" ? `Live · ${version}` : "Sanskrit only"}</span>
+                  <span className="meta recent__meta">{t.author} · {kind === "Translation" ? "Sanskrit with translation" : "Sanskrit, translation in preparation"} · Added {fmtDate(date)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eye">Still to do · {todoCount}</p>
+            <ul className="shelf-now">
+              {next.map((t) => (
+                <li key={t.slug}><span className="tag tag-plain">{statusOf(t)?.label ?? "Planned"}</span> <strong><Link href={`/t/${t.slug}`}>{t.englishTitle ?? t.titleIast}</Link></strong> <span className="meta">{t.author}</span></li>
+              ))}
+            </ul>
+            <p><Link href="/shelf/to-do">See everything still to do →</Link></p>
+          </div>
+        </div>
       </section>
 
       <section className="band">

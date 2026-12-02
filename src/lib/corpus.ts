@@ -18,6 +18,18 @@ const SHORT: Record<number, string> = {
  */
 export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit", spandanirnaya: "v0.1", spandasamdoha: "v0.1" };
 
+/**
+ * What each live text offers and when it joined the library, newest first. A text published from an
+ * upload on the Desk carries its own date and is listed ahead of these (see lib/shelf.ts).
+ */
+export const ADDED: { slug: string; date: string; kind: "Translation" | "Sanskrit only" }[] = [
+  { slug: "spandanirnaya", date: "2026-12-01", kind: "Translation" },
+  { slug: "spandasamdoha", date: "2026-12-01", kind: "Translation" },
+  { slug: "maharthamanjari", date: "2026-12-01", kind: "Sanskrit only" },
+  { slug: "abhinavabharati", date: "2026-12-01", kind: "Translation" },
+  { slug: "pratyabhijnahrdaya", date: "2026-12-01", kind: "Translation" },
+];
+
 /** Where each live text's reader begins, and its front matter, if any. */
 export const READER: Record<string, { first: string; label: string; front?: { slug: string; label: string } }> = {
   pratyabhijnahrdaya: { first: "1", label: "Start reading · sūtra 1", front: { slug: "front/opening", label: "Opening verses" } },
