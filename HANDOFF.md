@@ -223,11 +223,11 @@ A university-press edition and a reading room in one: book cloth, covers on a sh
 
 | Role | Font | Notes |
 |---|---|---|
-| Headlines, body, translations, wordmark | **Newsreader** (400, 500; italic 400; optical sizes) | Sentence case. An italic phrase in indigo for emphasis ("people kept *copying it.*"). |
+| Headlines, body, translations, wordmark | **Source Serif 4** (variable, 400, 500; italic 400; optical sizes) — replaced Newsreader, which lacks the dot-below IAST letters | Sentence case. An italic phrase in indigo for emphasis ("people kept *copying it.*"). |
 | UI, nav, buttons, labels, tables, metadata, all of the Desk's controls | **IBM Plex Sans** (400, 500, 600) | Eyebrows: 12px, 600, capitals, letter-spacing 3px, rust (gold on indigo). Nav: 14px capitals, letter-spaced. |
 | All Devanāgarī | **Noto Serif Devanagari** (500, 700) | Indigo in the reader; gold on covers |
 
-Approximate sizes from the mockups: hero 56px; text-page title 64px; section heading 30–44px; lead 22px; body 19px; reader translation 28px; Plex UI 13–14px. The footer colophon reads: *Set in Newsreader, IBM Plex Sans & Noto Serif Devanagari*.
+Approximate sizes from the mockups: hero 56px; text-page title 64px; section heading 30–44px; lead 22px; body 19px; reader translation 28px; Plex UI 13–14px. The footer colophon reads: *Set in Source Serif 4, IBM Plex Sans & Noto Serif Devanagari*.
 
 ### 5.5 Textures and surfaces
 

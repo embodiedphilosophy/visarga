@@ -5,7 +5,9 @@
   This is the chosen direction (confirmed by Jake, 1 Dec 2026).
 
   Load fonts from Google Fonts (or self-host via @fontsource):
-    Newsreader: ital, opsz 6..72, wght 400, 500; italic 400
+    Source Serif 4 (variable): opsz 8..60, wght 200..900; italic
+    (Replaced Newsreader in Dec 2026: Newsreader lacks the dot-below IAST
+    letters ṛ ṝ ḷ ṃ ḥ ṅ ṭ ḍ ṇ ṣ, so they fell back to another font and looked bold.)
     IBM Plex Sans: 400, 500, 600
     Noto Serif Devanagari: 500, 700
 */
@@ -47,7 +49,7 @@
   --cloth-05-rasa-kashmir: #A97B2C; /* ochre */
 
   /* ── Type ────────────────────────────────────────────────── */
-  --font-serif: 'Newsreader', Georgia, serif;          /* body, headings, translations, wordmark */
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;          /* body, headings, translations, wordmark */
   --font-sans:  'IBM Plex Sans', system-ui, sans-serif; /* UI, nav, labels, buttons, tables, Desk */
   --font-deva:  'Noto Serif Devanagari', serif;         /* all Devanāgarī */
 

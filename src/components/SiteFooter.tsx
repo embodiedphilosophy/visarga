@@ -4,7 +4,7 @@ export function SiteFooter({ licence }: { licence: string }) {
       <div className="wrap site-footer__row">
         <span>Visarga · edited with Tarka · texts free to read, always</span>
         <span>
-          Set in Newsreader, IBM Plex Sans &amp; Noto Serif Devanagari · {licence}
+          Set in Source Serif 4, IBM Plex Sans &amp; Noto Serif Devanagari · {licence}
         </span>
       </div>
     </footer>
