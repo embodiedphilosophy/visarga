@@ -11,13 +11,16 @@ import {
 import { FRONT_BACK, pageKeys } from "../../lib/keys";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
+import { VN, VN_LICENCE, VN_TITLE, vnAbout, vnConclusion, vnCorrections, vnGroupOf, vnGroups, vnOpening, vnSiglaLine, vnSutra, vnSutras } from "../../lib/vatulanatha";
+import type { VnUnit } from "../../import/vatulanatha";
+import { ApparatusEntries } from "./ApparatusEntries";
 import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
 import type { NnExtra, NnQuote, NnSection, NnUnit } from "../../import/nirnaya";
 import { publicDescription, publicLoci, publicNotes } from "../../lib/public-text";
 import { bibtex, citation, pathOf } from "../../lib/cite";
 import { SITE } from "../../lib/site";
 import { Blocks, Rich } from "../RichText";
-import { isVerse, plain, type Para } from "../../import/manuscript";
+import { isVerse, plain, runs, type Para } from "../../import/manuscript";
 import type { Block } from "../../import/sanskrit";
 import type { Apparatus, MarginNote, MatterModel, Meta, PageModel, SegmentModel, Toc, TocGroup, TocItem } from "./types";
 
@@ -103,6 +106,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
       licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+$/.test(k) ? `Paragraph ${k} of ${sdParas().length}` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === VN) {
+    const l = VN_LICENCE();
+    const groups: TocGroup[] = vnGroups().map((g) => ({
+      id: `g${g.first}`, label: g.title, range: undefined,
+      items: vnSutras().filter((x) => x.n >= g.first && x.n <= g.last).map((x) => ({ key: String(x.n), label: x.title.replace(/ \(.*\)$/, ""), n: String(x.n) })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this edition", opening: "Opening verses and introduction" }), groups, back: tocItems(slug, "back", { colophon: "Conclusion and colophons" }) };
+    return {
+      ...base, title: VN_TITLE, unit: "Sūtra", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
+      licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Sūtra ${k} of 13` : keyLabel(toc, k)),
     };
   }
   const l = SN_LICENCE();
@@ -575,6 +592,132 @@ function sdPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Vātūlanātha-sūtras (Visarga Edition) ───────────────────────────── */
+
+const vnNotes = (items: NoteItem[]): MarginNote[] =>
+  items.map((it, i) => ({ n: i + 1, text: it.runs.map((r) => r.t).join(""), items: [{ list: false, runs: it.runs }], wide: it.runs.map((r) => r.t).join("").length > 380 }));
+
+function VnUnitBlock({ u, label }: { u: VnUnit; label?: string }) {
+  return (
+    <section className="sd-unit">
+      {label && <h2 className="h3">{label}</h2>}
+      <p className="deva" lang="sa">{u.devanagari}</p>
+      <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
+      <p className="tr tr--long"><Rich p={u.english} /></p>
+    </section>
+  );
+}
+
+const VnNoteList = ({ items }: { items: NoteItem[] }) => (
+  <>
+    <h2 className="h3">Notes</h2>
+    <ul className="tnote__list">{items.map((n, i) => <li key={i}><Rich p={n.runs} /></li>)}</ul>
+  </>
+);
+
+function vnPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = about_nodes();
+    const corr = vnCorrections();
+    return {
+      kind: "matter", meta, key, eyebrow: "Anantaśakti · Vātūlanātha-sūtras", title: "About this edition", citation: matterCite(meta, key, "About this edition"),
+      body: (
+        <>
+          {nodes}
+          <details className="more">
+            <summary>Corrections to the e-text ({corr.items.length})</summary>
+            <p className="meta">Departures from the Muktabodha e-text that need no editorial decision. Each typo was checked against the printed volume.</p>
+            <ul className="plain-list" lang="sa-Latn">
+              {corr.items.map((c, i) => <li key={i}><span className="sigla">{c.segment.replace("vns.", "")}</span> <em>{c.from}</em> → <em>{c.to}</em>{c.note ? <span className="meta"> · {c.note}</span> : null}</li>)}
+            </ul>
+          </details>
+        </>
+      ),
+    };
+  }
+  if (key === "front/opening") {
+    const o = vnOpening();
+    const [invocation, titleLine, ...verses] = o.units;
+    return {
+      kind: "matter", meta, key, eyebrow: "Anantaśakti · Maṅgala", title: "Opening verses and introduction", citation: matterCite(meta, key, "Opening verses and introduction"),
+      body: (
+        <>
+          <p className="divhead__desc"><Rich p={o.intro} /></p>
+          <VnUnitBlock u={invocation} />
+          <VnUnitBlock u={titleLine} />
+          {verses.map((u, i) => <VnUnitBlock key={i} u={u} label={`Verse ${i + 1}`} />)}
+          <h2 className="h2">Introduction to the sūtras</h2>
+          <VnUnitBlock u={o.introduction} />
+          <VnNoteList items={o.notes} />
+          <h2 className="h3">Apparatus</h2>
+          <ApparatusEntries entries={o.apparatus} />
+          <p className="meta">Sigla. {vnSiglaLine()}</p>
+        </>
+      ),
+    };
+  }
+  if (key === "back/colophon") {
+    const c = vnConclusion();
+    return {
+      kind: "matter", meta, key, eyebrow: "Anantaśakti · Vātūlanātha-sūtras", title: "Conclusion and colophons", citation: matterCite(meta, key, "Conclusion and colophons"),
+      body: (
+        <>
+          <p className="divhead__desc"><Rich p={c.intro} /></p>
+          {c.units.map((u, i) => <VnUnitBlock key={i} u={u} />)}
+          <VnNoteList items={c.notes} />
+        </>
+      ),
+    };
+  }
+  const n = Number(key);
+  const s = Number.isInteger(n) ? vnSutra(n) : undefined;
+  if (!s) return null;
+  const g = vnGroupOf(s.n);
+  const notes = vnNotes(s.notes);
+  const c = mk(meta, key, "sūtra");
+  const title = s.title;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${s.n}`, referenceMore: [g.title, "KSTS 39 (1923)", meta.version],
+    heading: title,
+    division: { id: `g${g.first}`, eyebrow: `Group ${vnGroups().indexOf(g) + 1} of ${vnGroups().length}`, title: g.title, description: <Rich p={g.intro} /> },
+    firstInDivision: s.n === g.first,
+    source: { devanagari: [s.sutra.devanagari], iast: [s.sutra.iast], unproofed: true },
+    translation: [<Rich key="t" p={s.sutra.english} />],
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: {
+      english: [
+        ...(s.lead ? [<p key="lead"><span className="eye">Lead-in </span><Rich p={s.lead.english} /></p>] : []),
+        ...s.vrtti.map((u, i) => <p key={i}><Rich p={u.english} /></p>),
+      ],
+      sanskrit: [...(s.lead ? [s.lead.iast] : []), ...s.vrtti.map((u) => u.iast)],
+      devanagari: [...(s.lead ? [s.lead.devanagari] : []), ...s.vrtti.map((u) => u.devanagari)],
+      label: "Anantaśakti’s Vṛtti",
+    },
+    apparatus: s.apparatus.length ? { variants: [], parallels: null, notes: [], sigla: vnSiglaLine(), entries: s.apparatus } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
+function about_nodes(): React.ReactNode[] {
+  return vnAbout().map((a, i) =>
+    a.kind === "p" ? (
+      // The editors' working paragraph on the YAML format is replaced here by a plain statement of what the apparatus holds.
+      plain(a.runs).startsWith("Apparatus.") ? (
+        <p key={i} className="commentary-p"><strong>Apparatus.</strong> Wherever a reading or construal is uncertain, the notes are followed by an apparatus: every Sanskrit reading with its sigla, and every English rendering on record (the one used here, earlier translators’, and withdrawn ones). Each question is marked open or settled.</p>
+      ) : (
+        <p key={i} className="commentary-p"><Rich p={a.runs} /></p>
+      )
+    ) : (
+      <table key={i} className="wit-table">
+        <thead><tr>{a.rows[0].map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
+        <tbody>{a.rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Rich p={runs(c)} /></td>)}</tr>)}</tbody>
+      </table>
+    ),
+  );
+}
+
 export function getPage(slug: string, key: string): PageModel | null {
   const meta = metaOf(slug);
   if (!meta || !pageKeys(slug).includes(key)) return null;
@@ -582,5 +725,6 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === RASA) return rasaPage(key, meta);
   if (slug === MM) return mmPage(key, meta);
   if (slug === SD) return sdPage(key, meta);
+  if (slug === VN) return vnPage(key, meta);
   return snPage(key, meta);
 }

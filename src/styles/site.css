@@ -490,3 +490,21 @@
 .stage-track li.is-done { border-top-color: var(--indigo); color: var(--indigo); }
 .stage-track li.is-current { border-top-color: var(--rust); color: var(--ink); font-weight: 600; }
 @media (max-width: 700px) { .stage-track { grid-template-columns: 1fr 1fr; } }
+
+/* Apparatus entries (readings with sigla, renderings on record) */
+.chip--open { background: var(--gold-soft); color: #6B4A12; }
+.chip--settled { background: var(--paper-light); color: var(--ink-soft); border: 1px solid var(--rule); }
+.app-entries { display: grid; gap: 18px; }
+.app-entry { border-top: 1px solid var(--rule); padding-top: 12px; }
+.app-entry:first-child { border-top: 0; padding-top: 0; }
+.app-entry__head { margin: 0 0 6px; }
+.app-entry__lemma { font-size: 19px; margin: 0 0 8px; }
+.app-readings, .app-renderings { list-style: none; margin: 0 0 8px; padding: 0; font-size: 17px; line-height: 1.55; }
+.app-readings li, .app-renderings li { padding: 3px 0; }
+.app-adopted { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--indigo); }
+.app-rendering--declined { color: var(--ink-soft); }
+.app-construal { display: block; font-size: 15px; }
+.wit-table { border-collapse: collapse; width: 100%; margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
+.wit-table th, .wit-table td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-top: 1px solid var(--rule); }
+.wit-table th { font-family: var(--font-sans); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+@media (max-width: 700px) { .wit-table, .wit-table tbody, .wit-table tr, .wit-table td { display: block; } .wit-table thead { display: none; } .wit-table tr { border-top: 1px solid var(--rule); padding: 8px 0; } .wit-table td { border: 0; padding: 2px 0; } }

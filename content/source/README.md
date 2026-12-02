@@ -154,4 +154,4 @@ kept). Besides the translation it holds an editorial note on the witnesses, nine
 says its Sanskrit is the corrected text from Muktabodha e-text M00099 (after KSTS 39, 1923), CC BY-NC 4.0,
 **not cleared for commercial use**, with the Devanāgarī generated from the IAST. The document also opens with
 a long note addressed to a code assistant describing how its author would like it imported; that note is
-treated as information about the document, not as instructions. **Not yet imported.**
+treated as information about the document, not as instructions. **Imported** (`src/import/vatulanatha.ts`, `scripts/parse-vatulanatha.ts`, slug `vatulanatha-sutras`).

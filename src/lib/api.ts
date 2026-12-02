@@ -13,6 +13,8 @@ import { SN, SN_LICENCE, snCitation, snColophon, snEnd, snEpilogue, snFront, snI
 import { canonicalKey, legacyKey, pageKeys } from "./keys";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "./samdoha";
 import type { NoteItem, SdUnit } from "../import/samdoha";
+import { VN, VN_LICENCE, VN_TITLE, vnAbout, vnApparatus, vnConclusion, vnCorrections, vnGroupOf, vnOpening, vnSigla, vnSutra, vnSutras } from "./vatulanatha";
+import type { VnUnit } from "../import/vatulanatha";
 import { SITE, absolute } from "./site";
 import { isVerse, plain, type Block } from "../import/manuscript";
 
@@ -185,6 +187,55 @@ export function sdMarkdown(key: string): string | null {
   return `# ${SD_TITLE} · ${key === "front/opening" ? "Opening verses" : "Closing verses and colophon"}\n\n${units.map((u) => `## ${u.label}\n\n${u.devanagari}\n\n${u.iast}\n\n${u.translation.join("\n\n")}`).join("\n\n")}\n`;
 }
 
+const vnUnitDoc = (u: VnUnit) => ({ devanagari: u.devanagari, iast: u.iast, translation: plain(u.english) });
+const vnNoteDoc = (n: { runs: NoteItem["runs"] }[]) => n.map((x) => plain(x.runs));
+
+export function vnSegmentList() {
+  const title: Record<string, string> = { "front/about": "About this edition", "front/opening": "Opening verses and introduction", "back/colophon": "Conclusion and colophons" };
+  return pageKeys(VN).map((key) => {
+    const s = /^\d+$/.test(key) ? vnSutra(Number(key)) : null;
+    return { key, title: s ? `Sūtra ${s.n} · ${s.title}` : title[key] ?? key, url: absolute(`/t/${VN}/${key}`), api: absolute(`/api/v1/texts/${VN}/segments/${key}`) };
+  });
+}
+
+export function vnDoc(key: string) {
+  const l = VN_LICENCE();
+  const base = { text: VN, segment: key, version: SITE.version, status: "working draft", url: absolute(`/t/${VN}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, name: l.licence, url: l.licenceUrl, commercialUse: l.commercialUse } } };
+  if (key === "front/about") return { ...base, items: vnAbout().map((a) => (a.kind === "p" ? { text: plain(a.runs) } : { table: a.rows })), sigla: vnSigla().map(([siglum, witness]) => ({ siglum, witness })), corrections: vnCorrections().items };
+  if (key === "front/opening") { const o = vnOpening(); return { ...base, introductionNote: plain(o.intro), units: o.units.map(vnUnitDoc), introduction: vnUnitDoc(o.introduction), notes: vnNoteDoc(o.notes), apparatus: o.apparatus }; }
+  if (key === "back/colophon") { const c = vnConclusion(); return { ...base, introductionNote: plain(c.intro), units: c.units.map(vnUnitDoc), notes: vnNoteDoc(c.notes) }; }
+  const s = /^\d+$/.test(key) ? vnSutra(Number(key)) : undefined;
+  if (!s) return null;
+  return {
+    ...base, number: s.n, title: s.title, group: vnGroupOf(s.n).title,
+    citation: `The Visarga editors, trans., ${VN_TITLE}, ${SITE.version}, sūtra ${s.n}. Visarga, ${SITE.year}. ${absolute(`/t/${VN}/${s.n}`)}`,
+    sanskrit: { devanagari: s.sutra.devanagari, iast: s.sutra.iast }, translation: plain(s.sutra.english),
+    leadIn: s.lead ? vnUnitDoc(s.lead) : null, vrtti: s.vrtti.map(vnUnitDoc), notes: vnNoteDoc(s.notes),
+    apparatus: s.apparatus,
+    navigation: { previous: absolute(`/api/v1/texts/${VN}/segments/${s.n === 1 ? "front/opening" : s.n - 1}`), next: absolute(`/api/v1/texts/${VN}/segments/${s.n < 13 ? s.n + 1 : "back/colophon"}`) },
+  };
+}
+
+export function vnMarkdown(key: string): string | null {
+  const d = vnDoc(key) as Record<string, any> | null;
+  if (!d) return null;
+  const unit = (u: { devanagari: string; iast: string; translation: string }) => [u.devanagari, "", u.iast, "", u.translation, ""];
+  if (/^\d+$/.test(key)) {
+    const app = (d.apparatus as ReturnType<typeof vnApparatus>).flatMap((a) => [`### ${a.id} · ${a.kind}, ${a.status}`, "", `Lemma: ${a.lemma}`, "", ...a.readings.map((r) => `- ${r.text} [${r.sigla.join(", ")}]${r.adopted ? " (adopted)" : ""}`), ...a.renderings.map((r) => `- ${r.status}: “${r.en}”${r.credit ? ` (${r.credit})` : ""}`), ""]);
+    return [
+      `# ${VN_TITLE} · Sūtra ${d.number}: ${d.title}`, "", ...(d.leadIn ? ["## Lead-in", "", ...unit(d.leadIn)] : []),
+      "## Sūtra", "", d.sanskrit.devanagari, "", d.sanskrit.iast, "", d.translation, "",
+      "## Vṛtti", "", ...d.vrtti.flatMap(unit),
+      ...(d.notes.length ? ["## Notes", "", ...d.notes.map((n: string) => `- ${n}`), ""] : []),
+      ...(app.length ? ["## Apparatus", "", ...app] : []),
+      "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.name}; not cleared for commercial use.`, "",
+    ].join("\n");
+  }
+  if (key === "front/about") return `# ${VN_TITLE} · About this edition\n\n${d.items.filter((i: { text?: string }) => i.text).map((i: { text: string }) => i.text).join("\n\n")}\n`;
+  const units: { devanagari: string; iast: string; translation: string }[] = d.units;
+  return `# ${VN_TITLE} · ${key === "front/opening" ? "Opening verses and introduction" : "Conclusion and colophons"}\n\n${units.map((u) => unit(u).join("\n")).join("\n")}${key === "front/opening" ? `\n## Introduction\n\n${unit(d.introduction).join("\n")}` : ""}\n## Notes\n\n${d.notes.map((n: string) => `- ${n}`).join("\n")}\n`;
+}
+
 export function snSegmentList() {
   return pageKeys(SN).map((key) => ({ key, title: key === "front/opening" ? "Opening verses" : key === "back/epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
 }
@@ -250,6 +301,7 @@ export function textDoc(slug: string) {
   const base = { ...textSummary(t), approxUnits: t.approxUnits, kind: t.kind };
   if (slug === SN) return { ...base, licences: { sanskrit: SN_LICENCE() }, segments: snSegmentList() };
   if (slug === SD) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SD_LICENCE() }, segments: sdSegmentList() };
+  if (slug === VN) return { ...base, licences: { translation: LICENCES.translation, sanskrit: VN_LICENCE() }, segments: vnSegmentList() };
   if (slug === MM) return { ...base, licences: { sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
@@ -319,7 +371,7 @@ export function segmentDocFor(slug: string, key: string) {
   const canon = canonicalKey(slug, key);
   if (!canon) return null;
   const k = slug === SN ? canon : legacyKey(slug, canon);
-  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : null;
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : null;
   return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
 }
 
@@ -333,7 +385,7 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
-  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : null;
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -430,6 +482,16 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const s of vnSutras()) {
+    const fields: [string, string][] = [["translation", plain(s.sutra.english)], ["transliteration", `${s.sutra.iast} ${s.vrtti.map((u) => u.iast).join(" ")}`], ["commentary", s.vrtti.map((u) => plain(u.english)).join("\n")], ["notes", s.notes.map((n) => plain(n.runs)).join("\n")]];
+    for (const [field, t] of fields) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${VN}/${s.n}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${VN}/${s.n}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   for (const sec of nnSectionsForSearch()) {
     for (const u of sec.units) {
       const fields: [string, string][] = [["translation", u.translation.map(plain).join("\n")], ["transliteration", u.iast]];
@@ -479,6 +541,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī, Sanskrit only (gāthās 1 to 71, "front/opening", "back/closing")
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
 - ${base}/api/v1/texts/spandasamdoha/segments/1 : the Spandasaṃdoha (paragraphs 1 to 42; "front/about", "front/root", "front/opening", "back/closing")
+- ${base}/api/v1/texts/vatulanatha-sutras/segments/1 : the Vātūlanātha-sūtras with Anantaśakti’s Vṛtti (sūtras 1 to 13; "front/about", "front/opening", "back/colophon"); each sūtra carries its apparatus of variant readings and renderings
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

@@ -16,13 +16,14 @@ const SHORT: Record<number, string> = {
  * Texts that have a published version on the site. Placeholder until the database holds releases;
  * the Pratyabhijñāhṛdaya is v0.1, the editors' draft.
  */
-export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit", spandanirnaya: "v0.1", spandasamdoha: "v0.1" };
+export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "Sanskrit", spandanirnaya: "v0.1", spandasamdoha: "v0.1", "vatulanatha-sutras": "v0.1" };
 
 /**
  * What each live text offers and when it joined the library, newest first. A text published from an
  * upload on the Desk carries its own date and is listed ahead of these (see lib/shelf.ts).
  */
 export const ADDED: { slug: string; date: string; kind: "Translation" | "Sanskrit only" }[] = [
+  { slug: "vatulanatha-sutras", date: "2026-12-02", kind: "Translation" },
   { slug: "spandanirnaya", date: "2026-12-01", kind: "Translation" },
   { slug: "spandasamdoha", date: "2026-12-01", kind: "Translation" },
   { slug: "maharthamanjari", date: "2026-12-01", kind: "Sanskrit only" },
@@ -36,6 +37,7 @@ export const READER: Record<string, { first: string; label: string; front?: { sl
   abhinavabharati: { first: "1", label: "Start reading · §1", front: { slug: "front/introduction", label: "Note and introduction" } },
   maharthamanjari: { first: "1", label: "Start reading · gāthā 1", front: { slug: "front/opening", label: "Opening verses" } },
   spandasamdoha: { first: "1", label: "Start reading · paragraph 1", front: { slug: "front/about", label: "About this translation" } },
+  "vatulanatha-sutras": { first: "1", label: "Start reading · sūtra 1", front: { slug: "front/about", label: "About this edition" } },
   spandanirnaya: { first: "1.1", label: "Start reading · kārikā 1.1", front: { slug: "front/about", label: "About this translation" } },
 };
 

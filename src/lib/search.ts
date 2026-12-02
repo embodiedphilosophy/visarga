@@ -13,6 +13,7 @@ import { sutras } from "./heart";
 import { rasaSections } from "./rasa";
 import { mmGathas, text as mt } from "./mahartha";
 import { sdParas, sdRoot } from "./samdoha";
+import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
 import { LIVE_SLUGS, pageKeys } from "./keys";
 import { absolute } from "./site";
@@ -106,6 +107,14 @@ function build(): Doc[] {
     add("spandasamdoha", k, "sanskrit", u.iast);
     add("spandasamdoha", k, "translation", u.translation.map(plain).join(" "));
     add("spandasamdoha", k, "notes", u.notes.flat().map((n) => plain(n.runs)).join(" "));
+  }
+  for (const x of vnSutras()) {
+    const k = String(x.n);
+    add(VN, k, "sanskrit", `${x.sutra.iast} ${x.title}`);
+    add(VN, k, "translation", plain(x.sutra.english));
+    add(VN, k, "commentary", [...(x.lead ? [x.lead] : []), ...x.vrtti].map((u) => plain(u.english)).join(" "));
+    add(VN, k, "commentary-sanskrit", [...(x.lead ? [x.lead] : []), ...x.vrtti].map((u) => u.iast).join(" "));
+    add(VN, k, "notes", x.notes.map((n) => plain(n.runs)).join(" "));
   }
   for (const [ref, v] of nnVerses()) {
     const e = snKarikas().find((x) => `${x.section}.${x.n}` === ref);

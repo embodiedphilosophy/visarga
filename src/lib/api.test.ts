@@ -4,10 +4,10 @@ import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the five live texts as having content", () => {
+  it("lists every text, and marks only the six live texts as having content", () => {
     const all = listTexts();
-    expect(all).toHaveLength(177);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha"]);
+    expect(all).toHaveLength(178);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras"]);
   });
   it("serves Mahārthamañjarī as Sanskrit only", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { verse: string[]; commentarySanskrit: string; translation: null };
@@ -37,6 +37,18 @@ describe("the public API", () => {
     expect(segmentDocFor("spandasamdoha", "43")).toBeNull();
     expect(segmentDocFor("spandasamdoha", "back/closing")).not.toBeNull();
     expect(segmentMarkdownFor("spandasamdoha", "6")).toContain("## Cite");
+  });
+  it("serves the Vātūlanātha-sūtras with their apparatus", () => {
+    const d = segmentDocFor("vatulanatha-sutras", "3") as { translation: string; sanskrit: { devanagari: string }; apparatus: { id: string; readings: { sigla: string[] }[] }[]; citation: string };
+    expect(d.sanskrit.devanagari).toMatch(/[\u0900-\u097F]/);
+    expect(d.apparatus.map((a) => a.id)).toEqual(["vns.3-a1"]);
+    expect(d.apparatus[0].readings.some((r) => r.sigla.includes("K"))).toBe(true);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\., Vātūlanātha-sūtras, v0\.1, sūtra 3\./);
+    expect((segmentDocFor("vatulanatha-sutras", "13") as { apparatus: unknown[] }).apparatus).toHaveLength(3);
+    expect(segmentDocFor("vatulanatha-sutras", "14")).toBeNull();
+    expect(segmentDocFor("vatulanatha-sutras", "back/colophon")).not.toBeNull();
+    expect(segmentMarkdownFor("vatulanatha-sutras", "3")).toContain("## Apparatus");
+    expect(JSON.stringify(segmentDocFor("vatulanatha-sutras", "front/about"))).not.toMatch(/\bTarka\b|\bJacob\b|\bKyle\b|Embodied Philosophy/);
   });
   it("serves the Rasa-sūtra sections, with citation and no names", () => {
     const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };

@@ -126,3 +126,14 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **What is searched:** the Sanskrit (transliteration), translations, commentary in English and Sanskrit, notes, and for members the editorial readings. The Devanāgarī is not indexed; a Devanāgarī query is transliterated.
 - **Gating.** Readers who are not members see the number of pages found and the first three; the rest, and the filters by text and by kind of text, are for members. The server sends only what the reader may see.
 - **Not yet in search:** texts published from an upload on the Desk, front and back matter pages, and the Mahārthamañjarī's translation (there is none yet).
+
+## Vātūlanātha-sūtras, Visarga edition
+
+- **Source is a shared document** (see `content/source/README.md`). Later edits are not picked up until it is exported and re-imported with `scripts/docs-export-to-md.py` and `npx tsx scripts/parse-vatulanatha.ts`.
+- **Slug and keys.** Slug `vatulanatha-sutras`, added to the corpus sheet as a new row (178 texts). Pages: `front/about`, `front/opening` (invocation, six verses, introduction, notes, apparatus), sūtras `1`–`13`, `back/colophon`. The document's own keys (`vns.1` and so on) are used only inside the apparatus blocks.
+- **Apparatus.** All 8 entries are shown in a "Readings" tab (kind, open or settled, every reading with its sigla and the adopted one marked, every rendering in the text, on record or declined, with credit). Eight of eight lemmas are found in their segment; a lemma that is not found fails the import. The lemma is listed but not yet highlighted in the Sanskrit. The apparatus is in the API and the Markdown of each sūtra.
+- **Corrections register.** The 16 corrections are listed under "Corrections to the e-text" on the About page and checked against the text at import. A correction whose stem ends in -a may run into a following vowel.
+- **Editors' working language.** The About page is the editors' note as written, except that the paragraph describing the YAML apparatus format is replaced by a plain sentence. The note still says "I have not checked" the manuscripts A, B, C, and calls the draft a first translation made with a language model; the editors may wish to reword that before the text is promoted past v0.1.
+- **Devanāgarī** is generated from the IAST, so the sūtra shows the "unproofed" chip. A divided "ṃ a" in the IAST is matched to the joined "ma" of the Devanāgarī.
+- **Glossary left out** by the editors' request; the "Key terms" table and "Open items" in the source are not shown.
+- **Sanskrit licence.** Muktabodha M00099, CC BY-NC 4.0, not cleared for commercial use.

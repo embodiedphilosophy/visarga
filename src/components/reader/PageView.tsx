@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ApparatusEntries } from "./ApparatusEntries";
 import { canAccess, currentViewer, preview } from "../../lib/access";
 import { isConfigured } from "../../lib/waitlist";
 import { SITE } from "../../lib/site";
@@ -270,7 +271,9 @@ function Commentary({ p }: { p: SegmentModel }) {
 
 function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   const nVar = a.variants.length;
+  const nEnt = a.entries?.length ?? 0;
   const tabs: TabSpec[] = [];
+  if (nEnt) tabs.push({ id: "ent", label: "Readings", count: nEnt, content: <ApparatusEntries entries={a.entries!} /> });
   if (nVar) {
     tabs.push({
       id: "var", label: "Variants", count: nVar,
@@ -293,7 +296,7 @@ function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   }
   if (a.parallels) tabs.push({ id: "par", label: "Parallels", content: <p className="parallels">{a.parallels}</p> });
   if (a.notes.length) tabs.push({ id: "notes", label: "Notes", count: a.notes.length, content: <ul className="plain-list">{a.notes.map((t, i) => <li key={i} lang="sa-Latn">{t}</li>)}</ul> });
-  if (nVar && a.sigla) tabs.push({ id: "sig", label: "Sigla", content: <p className="meta">{a.sigla}</p> });
+  if ((nVar || nEnt) && a.sigla) tabs.push({ id: "sig", label: "Sigla", content: <p className="meta">{a.sigla}</p> });
   if (!tabs.length) return null;
   return (
     <section className="slot slot--apparatus apparatus" aria-label="Apparatus">

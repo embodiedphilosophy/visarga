@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Para } from "../../import/manuscript";
+import type { VnApparatus } from "../../import/vatulanatha";
 
 /** The one standard layout for a text (see docs/text-layout). Each text supplies a model; one component renders it. */
 
@@ -26,6 +27,8 @@ export interface Apparatus {
   parallels: ReactNode | null;
   notes: string[];
   sigla: string | null;
+  /** Full apparatus entries (readings with sigla, renderings with status), for texts that have them. */
+  entries?: VnApparatus[];
 }
 
 /** A translator's note: plain text, or items (paragraphs and bullets) when it quotes verses. Wide notes sit under the paragraph. */
