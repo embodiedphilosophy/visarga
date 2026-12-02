@@ -167,3 +167,11 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Source spellings kept.** In Sambandhasiddhi §7 and §9 the IAST writes the sandhi (pramātur asya, gaur iti) where the Devanāgarī keeps the visarga. The import test lists these two as the only Devanāgarī/IAST differences.
 - **Editors' working language.** The About page is the editors' text, including its table of six instalments (not shown) and sentences about the layout.
 - **Not yet in the corpus sheet:** nothing to add, but the sheet lists no `approx_units` for these three.
+
+## Membership payments (Stripe)
+
+- **Built, not switched on.** Checkout, the webhook that writes `memberships`, and the billing portal are in (`src/lib/billing.ts`, `src/app/api/billing/*`). They need the Stripe products, prices, tax setting, webhook and six environment variables in `docs/payments-setup.md`. Until all are set the Join page shows the waiting list as before.
+- **Not tested against Stripe.** The plan and period logic is unit-tested; the live round trip (checkout, webhook, portal) has not been run, so do it in Stripe test mode first.
+- **Choices made:** Stripe with Stripe Tax (you file the returns), four plans (member year and month, reduced month, founding year), sign-in required before paying, access to the end of the paid period. Teacher and gift memberships stay on the waiting list.
+- **Reduced rate** is a plain plan on trust; there is no proof of eligibility.
+- The Join page FAQ now says Stripe takes payment and adds tax; it no longer mentions a merchant of record.

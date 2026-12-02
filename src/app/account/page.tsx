@@ -7,11 +7,13 @@ import { currentViewer } from "../../lib/access";
 import { placesFor } from "../../lib/progress";
 import { metaOf } from "../../components/reader/models";
 import { signOutAction } from "./actions";
+import { billingConfigured } from "../../lib/billing";
 
 export const metadata: Metadata = { title: "Your account" };
 export const dynamic = "force-dynamic";
 
-export default async function AccountPage() {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ joined?: string; billing?: string }> }) {
+  const sp = await searchParams;
   const viewer = await currentViewer();
   const row = viewer ? await membershipFor(viewer.email) : null;
   const places = viewer ? await placesFor(viewer.id) : [];
@@ -29,6 +31,8 @@ export default async function AccountPage() {
           <>
             <h1 className="h1">Your account</h1>
             <p className="lead">Signed in as {viewer.email}.</p>
+            {sp.joined && <p role="status" className="notice">Thank you. Your membership is being set up and will appear here within a minute; refresh if it has not.</p>}
+            {sp.billing === "none" && <p role="status" className="notice">There is no paid membership to manage on this account.</p>}
             <p>{viewer.isMember ? `You have the study layer${row ? ` (${row.plan}${row.isFounding ? ", founding member" : ""})` : ""}.` : "You have a free account. The study layer is for members."}</p>
             {places.length > 0 && (
               <section aria-label="Pick up where you left off">
@@ -44,6 +48,7 @@ export default async function AccountPage() {
             <p className="joinband__actions">
               {viewer.isEditor && <Link href="/desk" className="btn btn-outline">Desk</Link>}
               {!viewer.isMember && <Link href="/join" className="btn btn-gold">Join · see plans</Link>}
+              {billingConfigured() && row && <form action="/api/billing/portal" method="post"><button className="btn btn-outline">Manage billing</button></form>}
               <form action={signOutAction}><button className="btn btn-outline">Sign out</button></form>
             </p>
           </>

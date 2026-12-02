@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SITE } from "../../lib/site";
 import { countOnList, isConfigured } from "../../lib/waitlist";
 import { WaitlistForm } from "../../components/WaitlistForm";
+import { billingConfigured } from "../../lib/billing";
 
 /** The sign-up counts on this page refresh every minute. */
 export const revalidate = 60;
@@ -28,7 +29,9 @@ const MEMBERS = [
   "Private notes and highlights; PDF and flashcard exports; the monthly Notebook",
 ];
 
-export default async function Join() {
+export default async function Join({ searchParams }: { searchParams: Promise<{ pay?: string }> }) {
+  const sp = await searchParams;
+  const pay = billingConfigured();
   const open = isConfigured();
   const claimed = await countOnList("founding");
   const left = claimed === null ? null : Math.max(0, SITE.foundingPlaces - claimed);
@@ -39,7 +42,13 @@ export default async function Join() {
         <p className="eye">Membership</p>
         <h1 className="h1">The text is free. Membership is the close reading.</h1>
         <p className="lead">One membership opens the study materials for every text on Visarga, now and as new texts arrive.</p>
-        <p className="notice">Membership opens {SITE.launchLabel.replace("Opening ", "in ")}. Until then you can reserve a founding place or join the weekly verse below.</p>
+        {pay ? (
+          <p className="notice">Membership is open. Sign in, then choose a plan below; payment is handled by Stripe.</p>
+        ) : (
+          <p className="notice">Membership opens {SITE.launchLabel.replace("Opening ", "in ")}. Until then you can reserve a founding place or join the weekly verse below.</p>
+        )}
+        {sp.pay === "full" && <p role="alert" className="notice">The founding places have all been taken. The member and reduced plans are open.</p>}
+        {sp.pay === "plan" && <p role="alert" className="notice">That plan is not available. Please choose one below.</p>}
       </section>
 
       <section className="wrap section">
@@ -50,6 +59,18 @@ export default async function Join() {
           <div className="plan plan--founding"><p className="eye">Founding member</p><p className="plan__price">${p.foundingYear} <span>a year, kept for life{left === null ? "" : ` · ${left} of ${SITE.foundingPlaces} left`}</span></p><p>Everything members get, at the founding price for as long as you stay. <Link href="/founding">Reserve a place →</Link></p></div>
           <div className="plan"><p className="eye">Gift</p><p className="plan__price">${p.giftYear}</p><p>One year of membership for someone else. Teachers often buy these for a class.</p></div>
         </div>
+        {pay && (
+          <form method="post" action="/api/billing/checkout" className="joinbox" id="buy">
+            <p className="eye">Join</p>
+            <p className="joinband__actions">
+              <button name="plan" value="member-year" className="btn btn-gold">Member · ${p.memberYear} a year</button>
+              <button name="plan" value="member-month" className="btn btn-outline">Member · ${p.memberMonth} a month</button>
+              <button name="plan" value="reduced" className="btn btn-outline">Reduced · ${p.reducedMonth} a month</button>
+              {(left === null || left > 0) && <button name="plan" value="founding" className="btn btn-indigo">Founding · ${p.foundingYear} a year</button>}
+            </p>
+            <p className="meta">You will be asked to sign in first. Tax is added where it applies. Cancel any time from your account.</p>
+          </form>
+        )}
         <div className="joinbox">
           <p className="eye">Reserve a founding place</p>
           <WaitlistForm list="founding" button="Reserve my founding place" open={open} note="Founding places open soon. Check back shortly." />
@@ -78,7 +99,7 @@ export default async function Join() {
         </div>
         <div className="faq-stack">
           <details open><summary>Can I cancel?</summary><p>Any time, from your account. You keep access to the end of the period you paid for.</p></details>
-          <details open><summary>Who handles payment?</summary><p>A merchant of record sells memberships on Visarga’s behalf and handles VAT and sales tax. Its name appears on your statement.</p></details>
+          <details open><summary>Who handles payment?</summary><p>Stripe takes the payment and adds sales tax or VAT where it applies. Your card details go to Stripe, never to this site.</p></details>
           <details open><summary>What happens to the money?</summary><p>It pays for hosting, Sanskrit proofreading and the next text. See <Link href="/coming">what is coming</Link>.</p></details>
         </div>
       </section>
