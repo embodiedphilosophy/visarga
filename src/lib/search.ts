@@ -13,6 +13,7 @@ import { sutras } from "./heart";
 import { rasaSections } from "./rasa";
 import { MM, mmParimala, mmVerses } from "./mahartha";
 import { secondSutra } from "./heart2";
+import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -112,6 +113,15 @@ function build(): Doc[] {
     add("spandasamdoha", k, "sanskrit", u.iast);
     add("spandasamdoha", k, "translation", u.translation.map(plain).join(" "));
     add("spandasamdoha", k, "notes", u.notes.flat().map((n) => plain(n.runs)).join(" "));
+  }
+  for (const slug of SIDDHI) {
+    for (const it of siddhiItems(slug)) {
+      const k = String(it.key);
+      add(slug, k, "sanskrit", [...it.verses.map((v) => v.iast.join(" ")), ...it.prose.map((x) => x.iast), ...it.vrtti.map((x) => x.iast)].join(" "));
+      add(slug, k, "translation", [...it.verses.map((v) => plain(v.en)), ...it.prose.flatMap((x) => x.en.map(plain))].join(" "));
+      add(slug, k, "commentary", it.vrtti.flatMap((x) => x.en.map(plain)).join(" "));
+      add(slug, k, "notes", `${siddhiHeading(it)} ${it.notes.join(" ")}`);
+    }
   }
   for (const x of vnSutras()) {
     const k = String(x.n);

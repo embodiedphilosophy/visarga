@@ -4,6 +4,7 @@ import { MM, mmVerses } from "./mahartha";
 import { SN, snKarikas } from "./spanda";
 import { SD, sdParas } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
+import { SIDDHI, isSiddhi, siddhiItems } from "./siddhi";
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
@@ -16,9 +17,10 @@ export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [SN]: { front: ["about", "opening"], back: ["epilogue"] },
   [SD]: { front: ["about", "root", "opening"], back: ["closing"] },
   [VN]: { front: ["about", "opening"], back: ["colophon"] },
+  ...Object.fromEntries(SIDDHI.map((slug) => [slug, { front: ["about", "opening"], back: ["closing"] }])),
 };
 
-export const LIVE_SLUGS = [HEART, RASA, MM, SN, SD, VN];
+export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI];
 
 function segmentKeys(slug: string): string[] {
   if (slug === HEART) return range(1, 20).map(String);
@@ -27,6 +29,7 @@ function segmentKeys(slug: string): string[] {
   if (slug === SN) return snKarikas().map((s) => `${s.section}.${s.n}`);
   if (slug === SD) return sdParas().map((u) => String(u.n));
   if (slug === VN) return vnSutras().map((s) => String(s.n));
+  if (isSiddhi(slug)) return siddhiItems(slug).map((i) => String(i.key));
   return [];
 }
 

@@ -34,6 +34,8 @@ export const LICENCES = {
 };
 
 import { itemsDoc, second, secondSutra } from "./heart2";
+import { SIDDHI, SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiItem, siddhiItems, siddhiText, siddhiTitle } from "./siddhi";
+import type { SMatter, SPassage, SVerse, SiddhiSlug } from "../import/siddhi";
 const paras = (bs: Block[]) => bs.map((b) => (isVerse(b) ? b.verse.map(plain).join("\n") : plain(b)));
 
 export function textSummary(t: TextRow) {
@@ -261,6 +263,59 @@ export function vnMarkdown(key: string): string | null {
   return `# ${VN_TITLE} · ${key === "front/opening" ? "Opening verses and introduction" : "Conclusion and colophons"}\n\n${units.map((u) => unit(u).join("\n")).join("\n")}${key === "front/opening" ? `\n## Introduction\n\n${unit(d.introduction).join("\n")}` : ""}\n## Notes\n\n${d.notes.map((n: string) => `- ${n}`).join("\n")}\n`;
 }
 
+const sdVerse = (v: SVerse) => ({ devanagari: v.devanagari, iast: v.iast, translation: plain(v.en) });
+const sdPassage = (x: SPassage) => ({ devanagari: x.devanagari, iast: x.iast, translation: x.en.map(plain) });
+const sdMatter = (m: SMatter) => ({ label: m.label, pages: m.pages, verses: m.verses.map(sdVerse), passages: m.prose.map(sdPassage), notes: m.notes });
+
+export function siddhiSegmentList(slug: SiddhiSlug) {
+  const title: Record<string, string> = { "front/about": "About this translation", "front/opening": "Title", "back/closing": "Colophon" };
+  return pageKeys(slug).map((key) => {
+    const it = /^\d+$/.test(key) ? siddhiItem(slug, Number(key)) : null;
+    return { key, title: it ? siddhiHeading(it) : title[key] ?? key, url: absolute(`/t/${slug}/${key}`), api: absolute(`/api/v1/texts/${slug}/segments/${key}`) };
+  });
+}
+
+export function siddhiDoc(slug: SiddhiSlug, key: string) {
+  const l = SIDDHI_LICENCE();
+  const t = siddhiText(slug);
+  const base = { text: slug, segment: key, version: SITE.version, status: "working draft", url: absolute(`/t/${slug}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, name: l.licence, url: l.licenceUrl, commercialUse: l.commercialUse } } };
+  if (key === "front/about") return { ...base, items: siddhiAbout().map((a) => ({ list: a.kind === "li", text: plain(a.runs) })) };
+  if (key === "front/opening") return { ...base, ...(t.front ? sdMatter(t.front) : {}) };
+  if (key === "back/closing") return { ...base, units: t.back.map(sdMatter) };
+  const it = /^\d+$/.test(key) ? siddhiItem(slug, Number(key)) : undefined;
+  if (!it) return null;
+  const last = siddhiItems(slug).length;
+  return {
+    ...base, number: it.key, label: it.label, title: it.title, printedPages: it.pages ? `KSTS 34, ${it.pages}` : null,
+    citation: `The Visarga editors, trans., ${siddhiTitle(slug)}, ${SITE.version}, part ${it.key}. Visarga, ${SITE.year}. ${absolute(`/t/${slug}/${it.key}`)}`,
+    introduction: it.lead ? { title: it.lead.title, pages: it.lead.pages, paragraphs: it.lead.paras.map(plain) } : null,
+    verses: it.verses.map(sdVerse), passages: it.prose.map(sdPassage),
+    commentary: it.vrtti.length ? { by: t.vrttiBy, label: it.vrttiLabel, passages: it.vrtti.map(sdPassage) } : null,
+    notes: it.notes,
+    navigation: { previous: absolute(`/api/v1/texts/${slug}/segments/${it.key === 1 ? "front/opening" : it.key - 1}`), next: absolute(`/api/v1/texts/${slug}/segments/${it.key < last ? it.key + 1 : "back/closing"}`) },
+  };
+}
+
+export function siddhiMarkdown(slug: SiddhiSlug, key: string): string | null {
+  const d = siddhiDoc(slug, key) as Record<string, any> | null;
+  if (!d) return null;
+  const title = siddhiTitle(slug);
+  const passage = (x: { devanagari: string; iast: string; translation: string[] }) => [x.devanagari, "", x.iast, "", ...x.translation.flatMap((e) => [e, ""])];
+  const verse = (v: { devanagari: string[]; iast: string[]; translation: string }) => [...v.devanagari, "", ...v.iast, "", v.translation, ""];
+  if (/^\d+$/.test(key)) {
+    return [
+      `# ${title} · ${d.label}${d.title ? `: ${d.title}` : ""}`, "",
+      ...d.verses.flatMap(verse), ...d.passages.flatMap(passage),
+      ...(d.commentary ? [`## ${d.commentary.by}`, "", ...d.commentary.passages.flatMap(passage)] : []),
+      ...d.notes.flatMap((n: string) => [`Note. ${n}`, ""]),
+      "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.name}; not cleared for commercial use.`, "",
+    ].join("\n");
+  }
+  if (key === "front/about") return `# ${title} · About this translation\n\n${d.items.map((i: { list: boolean; text: string }) => (i.list ? `- ${i.text}` : i.text)).join("\n\n")}\n`;
+  const units: Record<string, any>[] = key === "back/closing" ? d.units : [d];
+  return `# ${title} · ${key === "front/opening" ? "Title" : "Colophon"}\n\n${units.map((u) => [`## ${u.label}`, "", ...u.verses.flatMap(verse), ...u.passages.flatMap(passage), ...u.notes.flatMap((n: string) => [`Note. ${n}`, ""])].join("\n")).join("\n")}\n`;
+}
+
 export function snSegmentList() {
   return pageKeys(SN).map((key) => ({ key, title: key === "front/opening" ? "Opening verses" : key === "back/epilogue" ? "Closing niḥṣyanda and colophon" : `Kārikā ${key}`, url: absolute(`/t/${SN}/${key}`), api: absolute(`/api/v1/texts/${SN}/segments/${key}`) }));
 }
@@ -330,6 +385,7 @@ export function textDoc(slug: string) {
   if (slug === SN) return { ...base, licences: { sanskrit: SN_LICENCE() }, segments: snSegmentList() };
   if (slug === SD) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SD_LICENCE() }, segments: sdSegmentList() };
   if (slug === VN) return { ...base, licences: { translation: LICENCES.translation, sanskrit: VN_LICENCE() }, segments: vnSegmentList() };
+  if (isSiddhi(slug)) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SIDDHI_LICENCE() }, segments: siddhiSegmentList(slug) };
   if (slug === MM) return { ...base, licences: { translation: LICENCES.translation, sanskrit: MM_LICENCE() }, segments: mmSegmentList() };
   if (slug === RASA) return { ...base, licences: RASA_LICENCES(), segments: rasaSegmentList() };
   if (slug !== HEART) return { ...base, segments: [], note: "This text is planned. It has no content yet." };
@@ -406,7 +462,7 @@ export function segmentDocFor(slug: string, key: string) {
   const canon = canonicalKey(slug, key);
   if (!canon) return null;
   const k = slug === SN ? canon : legacyKey(slug, canon);
-  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : null;
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : isSiddhi(slug) ? siddhiDoc(slug, k) : null;
   return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
 }
 
@@ -423,7 +479,7 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
-  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : null;
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : isSiddhi(slug) ? siddhiMarkdown(slug, k) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -539,6 +595,23 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const slug of SIDDHI) {
+    for (const it of siddhiItems(slug)) {
+      const fields: [string, string][] = [
+        ["translation", [...it.verses.map((v) => plain(v.en)), ...it.prose.flatMap((x) => x.en.map(plain))].join("\n")],
+        ["transliteration", [...it.verses.map((v) => v.iast.join(" ")), ...it.prose.map((x) => x.iast)].join("\n")],
+        ["commentary", it.vrtti.flatMap((x) => x.en.map(plain)).join("\n")],
+        ["notes", it.notes.join("\n")],
+      ];
+      for (const [field, t] of fields) {
+        const i = fold(t).indexOf(needle);
+        if (i < 0) continue;
+        const a = Math.max(0, i - 60);
+        hits.push({ segment: `${slug}/${it.key}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${slug}/${it.key}`) });
+        if (hits.length >= limit) return hits;
+      }
+    }
+  }
   for (const s of vnSutras()) {
     const fields: [string, string][] = [["translation", plain(s.sutra.english)], ["transliteration", `${s.sutra.iast} ${s.vrtti.map((u) => u.iast).join(" ")}`], ["commentary", s.vrtti.map((u) => plain(u.english)).join("\n")], ["notes", s.notes.map((n) => plain(n.runs)).join("\n")]];
     for (const [field, t] of fields) {
@@ -599,6 +672,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
 - ${base}/api/v1/texts/spandasamdoha/segments/1 : the Spandasaṃdoha (paragraphs 1 to 42; "front/about", "front/root", "front/opening", "back/closing")
 - ${base}/api/v1/texts/vatulanatha-sutras/segments/1 : the Vātūlanātha-sūtras with Anantaśakti’s Vṛtti (sūtras 1 to 13; "front/about", "front/opening", "back/colophon"); each sūtra carries its apparatus of variant readings and renderings
+- ${base}/api/v1/texts/ajadapramatrsiddhi/segments/1 : Utpaladeva’s Siddhitrayī, as three texts (ajadapramatrsiddhi, isvarasiddhi, sambandhasiddhi), each in numbered parts with "front/about", "front/opening", "back/closing"
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

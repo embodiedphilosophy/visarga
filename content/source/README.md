@@ -141,9 +141,9 @@ It translates the Ajaḍapramātṛsiddhi (27 kārikās with the modern vṛtti 
 Īśvarasiddhi (56 kārikās with Utpaladeva's own prose, from a damaged manuscript, gaps shown as […]) and the
 Sambandhasiddhi (prose first, then summary kārikās and colophon), in six instalments, after KSTS no. 34 (ed.
 Madhusūdan Kaul Shāstrī, Srinagar, 1921; each of the three texts restarts its page numbers at 1). Each unit has
-Devanāgarī, IAST and translation, with notes. **Not yet imported.** In the document as exported, the vṛtti of
-Ajaḍapramātṛsiddhi kārikās 10–25 sits after the closing "Status" section, out of order; the importer will
-have to place it by its headings.
+Devanāgarī, IAST and translation, with notes. **Imported as three separate texts** (`src/import/siddhi.ts`,
+`scripts/parse-siddhi.ts`; slugs `ajadapramatrsiddhi`, `isvarasiddhi`, `sambandhasiddhi`). In the document as exported,
+the vṛtti of Ajaḍapramātṛsiddhi kārikās 10–27 sits after the closing "Status" section; the importer puts it back in order.
 
 ## vatulanatha-visarga-edition.md — Vātūlanātha-sūtras with Anantaśakti's Vṛtti, Visarga edition
 

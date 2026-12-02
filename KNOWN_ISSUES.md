@@ -158,3 +158,12 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Editors' working language.** The About page is the editors' text as printed: it calls the book the "second edition" and refers to the "first printing", and the revision notes compare with it. Readers of the site never saw that printing; the editors may want a web version of those notes.
 - **Rights.** The PDF's copyright page says all rights reserved; the site states CC BY-SA 4.0 for the translation. That page is not published. Confirm which applies to the new material before the text leaves v0.1.
 - **Not done:** the KSTS 3 scan was not collated against the book's Sanskrit.
+
+## Siddhitrayī, Visarga translation (three texts)
+
+- **Three texts, one document.** `ajadapramatrsiddhi` (27 parts, with Harabhaṭṭa's vṛtti), `isvarasiddhi` (31 parts) and `sambandhasiddhi` (14 parts), each with its own About, Title and Colophon pages. They share one source file and one About page. The corpus sheet already had a row for each.
+- **Pages.** A page is a verse unit ("Kārikā 2", "Kārikās 4–5") or a prose section ("§3 · …"), in the order of the print, numbered 1, 2, 3… The citation says "part n". Each instalment's introduction sits above its first page. Ajaḍapramātṛsiddhi kārikā 22 has no vṛtti of its own: it is shared with 23, and 22 says so.
+- **Lacunae** in the Īśvarasiddhi are shown as […], as in the source; nothing is filled in.
+- **Source spellings kept.** In Sambandhasiddhi §7 and §9 the IAST writes the sandhi (pramātur asya, gaur iti) where the Devanāgarī keeps the visarga. The import test lists these two as the only Devanāgarī/IAST differences.
+- **Editors' working language.** The About page is the editors' text, including its table of six instalments (not shown) and sentences about the layout.
+- **Not yet in the corpus sheet:** nothing to add, but the sheet lists no `approx_units` for these three.

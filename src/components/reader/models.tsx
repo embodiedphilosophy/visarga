@@ -11,6 +11,9 @@ import {
 } from "../../lib/spanda";
 import { FRONT_BACK, pageKeys } from "../../lib/keys";
 import { sanskritOf, second, secondSutra } from "../../lib/heart2";
+import { SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiItem, siddhiItems, siddhiText, siddhiTitle } from "../../lib/siddhi";
+import type { SMatter, SPassage } from "../../import/siddhi";
+import type { SiddhiSlug } from "../../import/siddhi";
 import type { VrttiItem } from "../../import/heart2";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
@@ -92,6 +95,21 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
       licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+$/.test(k) ? `Verse ${k} of 71` : keyLabel(toc, k)),
+    };
+  }
+  if (isSiddhi(slug)) {
+    const l = SIDDHI_LICENCE();
+    const items = siddhiItems(slug);
+    const toc: Toc = {
+      front: tocItems(slug, "front", { about: "About this translation", opening: "Title" }),
+      groups: [{ id: "all", label: "", items: items.map((i) => ({ key: String(i.key), label: siddhiHeading(i), n: String(i.key) })) }],
+      back: tocItems(slug, "back", { closing: slug === "sambandhasiddhi" ? "Colophon and editor’s verse" : "Colophon" }),
+    };
+    return {
+      ...base, title: siddhiTitle(slug), unit: "Part", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+$/.test(k) ? `Part ${k} of ${items.length}` : keyLabel(toc, k)),
     };
   }
   if (slug === SD) {
@@ -489,6 +507,86 @@ function mmPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Utpaladeva's Siddhitrayī (Visarga translation) ────────────────── */
+
+function SiddhiMatter({ m }: { m: SMatter }) {
+  const passage = (x: SPassage, i: number) => (
+    <div key={i}>
+      <p className="deva" lang="sa">{x.devanagari}</p>
+      <p className="iast iast--lg" lang="sa-Latn">{x.iast}</p>
+      {x.en.map((e, j) => <p key={j} className="tr tr--long"><Rich p={e} /></p>)}
+    </div>
+  );
+  return (
+    <section className="sd-unit">
+      <h2 className="h3">{m.label}{m.pages ? ` · ${m.pages}` : ""}</h2>
+      {m.verses.map((v, i) => (
+        <div key={`v${i}`}>
+          {v.devanagari.map((l, j) => <p key={j} className="deva" lang="sa">{l}</p>)}
+          {v.iast.map((l, j) => <p key={j} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+          <p className="tr tr--long"><Rich p={v.en} /></p>
+        </div>
+      ))}
+      {m.prose.map(passage)}
+      {m.notes.map((n, i) => <p key={i} className="tnote tnote--rich"><span className="eye">Note </span>{n}</p>)}
+    </section>
+  );
+}
+
+function siddhiPage(slug: SiddhiSlug, key: string, meta: Meta): PageModel | null {
+  const text = siddhiText(slug);
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    siddhiAbout().forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Utpaladeva · Siddhitrayī", title: "About this translation", body: <>{nodes}</>, citation: matterCite(meta, key, "About this translation") };
+  }
+  if (key === "front/opening") {
+    return { kind: "matter", meta, key, eyebrow: `Utpaladeva · ${text.title}`, title: "Title", body: text.front ? <SiddhiMatter m={text.front} /> : <></>, citation: matterCite(meta, key, "Title") };
+  }
+  if (key === "back/closing") {
+    return { kind: "matter", meta, key, eyebrow: `Utpaladeva · ${text.title}`, title: slug === "sambandhasiddhi" ? "Colophon and editor’s verse" : "Colophon", body: <>{text.back.map((m, i) => <SiddhiMatter key={i} m={m} />)}</>, citation: matterCite(meta, key, "Colophon") };
+  }
+  const n = Number(key);
+  const it = Number.isInteger(n) ? siddhiItem(slug, n) : undefined;
+  if (!it) return null;
+  const next = siddhiItem(slug, it.key + 1);
+  const verse = it.verses.length > 0;
+  const passages = it.prose;
+  const notes: MarginNote[] = it.notes.map((t, i) => ({ n: i + 1, text: t, items: [{ list: false, runs: [{ t }] }], wide: t.length > 380 }));
+  const c = mk(meta, key, "part");
+  const vrttiBy = text.vrttiBy;
+  const sharedNote = verse && !it.vrtti.length && next?.vrttiLabel ? `${vrttiBy.replace("’s vṛtti", "")}’s vṛtti on these kārikās is given with the next part.` : undefined;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Part ${it.key}`, heading: siddhiHeading(it),
+    referenceMore: [...(it.pages ? [`KSTS 34, ${it.pages}`] : []), meta.version],
+    firstInDivision: false,
+    lead: it.lead ? { title: it.lead.title, pages: it.lead.pages, body: <>{it.lead.paras.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: verse
+      ? { devanagari: it.verses.flatMap((v) => v.devanagari), iast: it.verses.flatMap((v) => v.iast), unproofed: true }
+      : { devanagari: passages.map((x) => x.devanagari), iast: passages.map((x) => x.iast), unproofed: true },
+    translation: verse ? it.verses.map((v, i) => <Rich key={i} p={v.en} />) : passages.flatMap((x, i) => x.en.map((e, j) => <Rich key={`${i}-${j}`} p={e} />)),
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: it.vrtti.length
+      ? {
+          english: it.vrtti.flatMap((x, i) => x.en.map((e, j) => <p key={`${i}-${j}`}><Rich p={e} /></p>)),
+          sanskrit: it.vrtti.map((x) => x.iast),
+          devanagari: it.vrtti.map((x) => x.devanagari),
+          label: it.vrttiLabel ? it.vrttiLabel.replace(/\*\*/g, "").replace(/^Vṛtti/, vrttiBy) : vrttiBy,
+        }
+      : { english: null, sanskrit: null, label: "", note: sharedNote },
+    apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Spandakārikā with the Nirṇaya (Visarga translation) ────────────── */
 
 function NnQuoteView({ q }: { q: NnQuote }) {
@@ -876,5 +974,6 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === MM) return mmPage(key, meta);
   if (slug === SD) return sdPage(key, meta);
   if (slug === VN) return vnPage(key, meta);
+  if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   return snPage(key, meta);
 }
