@@ -35,9 +35,9 @@ describe("searching every text", () => {
     expect(r.some((x) => x.hits.some((h) => /sphurattā/i.test(h.hit.normalize("NFC"))))).toBe(true);
   });
   it("never returns the editorial reading to a reader who is not a member", () => {
-    const open = search("vimarśa", { includeMembers: false, limit: 500 });
+    const open = search("load-bearing", { includeMembers: false, limit: 500 });
     expect(open.results.some((r) => r.fields.includes("reading"))).toBe(false);
-    const full = search("vimarśa", { includeMembers: true, limit: 500 });
+    const full = search("load-bearing", { includeMembers: true, limit: 500 });
     expect(full.results.some((r) => r.fields.includes("reading"))).toBe(true);
   });
   it("limits a search to one text or one kind of text", () => {

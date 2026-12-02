@@ -165,3 +165,14 @@ whole Parimala in 454 numbered paragraphs (¶), on every verse, with the closing
 and colophon. Sanskrit is from the Muktabodha e-text M00035 (TSS 66, 1919; CC BY-NC 4.0, **not cleared for
 commercial use**), the Prakrit typed from KSTS 11 (1918). Imported by `src/import/mahartha.ts`
 (`scripts/parse-mahartha.ts`); it replaces the earlier Sanskrit-only import of the e-text.
+
+## heart-second-edition.pdf, heart-second-edition.md — The Heart of Recognition, Second Edition (December 2026)
+
+The editors' typeset book (138 pages) of Kṣemarāja's Pratyabhijñāhṛdaya: the twenty sūtras with the whole vṛtti,
+passage by passage in Sanskrit and English, boxes ("In plainer terms", "Revision note"), notes on the terms, an
+unfolding and, for seven sūtras, a pointing for contemplation. The first edition abridged the vṛtti. The PDF has a
+text layer; `scripts/heart-pdf-to-md.py` (needs `pdftohtml`) reads it by font and position into the tagged Markdown
+`heart-second-edition.md` (one paragraph per line; the seven tables are typed from the pages), and
+`src/import/heart2.ts` (`scripts/parse-heart2.ts`) imports that. It replaces the first edition's translation,
+commentary, notes and study text on the site; the Sanskrit of the sūtras, the variant readings and the parallels
+still come from the Muktabodha e-text M00350. The scan of KSTS 3 that came with it (86 pages, 22 MB) is not stored here.

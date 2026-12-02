@@ -33,6 +33,7 @@ export const LICENCES = {
   },
 };
 
+import { itemsDoc, second, secondSutra } from "./heart2";
 const paras = (bs: Block[]) => bs.map((b) => (isVerse(b) ? b.verse.map(plain).join("\n") : plain(b)));
 
 export function textSummary(t: TextRow) {
@@ -305,7 +306,8 @@ export function snMarkdown(segment: string): string | null {
 
 export function segmentList() {
   return [
-    { key: "front/opening", title: "Opening verses", url: absolute(`/t/${HEART}/front/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/front/opening`) },
+    { key: "front/about", title: "About this edition", url: absolute(`/t/${HEART}/front/about`), api: absolute(`/api/v1/texts/${HEART}/segments/front/about`) },
+    { key: "front/opening", title: "Mangala and author’s preface", url: absolute(`/t/${HEART}/front/opening`), api: absolute(`/api/v1/texts/${HEART}/segments/front/opening`) },
     ...sutras().map((s) => ({
       key: String(s.n),
       segmentKey: s.key,
@@ -314,7 +316,9 @@ export function segmentList() {
       url: absolute(`/t/${HEART}/${s.n}`),
       api: absolute(`/api/v1/texts/${HEART}/segments/${s.n}`),
     })),
-    { key: "back/closing", title: "Closing verses", url: absolute(`/t/${HEART}/back/closing`), api: absolute(`/api/v1/texts/${HEART}/segments/back/closing`) },
+    { key: "back/closing", title: "Closing verses and colophon", url: absolute(`/t/${HEART}/back/closing`), api: absolute(`/api/v1/texts/${HEART}/segments/back/closing`) },
+    { key: "back/afterword", title: "Editor’s afterword", url: absolute(`/t/${HEART}/back/afterword`), api: absolute(`/api/v1/texts/${HEART}/segments/back/afterword`) },
+    { key: "back/revisions", title: "Revisions in this edition", url: absolute(`/t/${HEART}/back/revisions`), api: absolute(`/api/v1/texts/${HEART}/segments/back/revisions`) },
     { key: "back/glossary", title: "Glossary", url: absolute(`/t/${HEART}/back/glossary`), api: absolute(`/api/v1/texts/${HEART}/segments/back/glossary`) },
   ];
 }
@@ -358,13 +362,18 @@ export function sutraDoc(n: number) {
       printedPages: s.pages ? { from: s.pages[0], to: s.pages[1], edition: "KSTS vol. 3 (1911)" } : null,
     },
     translation: plain(s.rendering),
-    commentary: { language: "en", paragraphs: paras(s.commentary), parallels: plain(s.loci) },
+    title: secondSutra(n)?.title,
+    sutraGloss: secondSutra(n) ? plain(secondSutra(n)!.mula.gloss) : null,
+    leadIn: secondSutra(n)?.lead ? { sanskrit: secondSutra(n)!.lead!.sa, english: plain(secondSutra(n)!.lead!.en) } : null,
+    commentary: { language: "en", paragraphs: paras(s.commentary), items: secondSutra(n) ? itemsDoc(secondSutra(n)!.vrtti) : [], parallels: plain(s.loci) },
+    notes: (secondSutra(n)?.notes ?? []).map((x) => ({ term: plain(x.term), text: plain(x.text) })),
+    revisionNote: (secondSutra(n)?.revision ?? []).map(plain),
     commentarySanskrit: s.commentarySanskrit
       ? { text: s.commentarySanskrit, note: "One block, not yet aligned with the English. Gaps in the transcription are marked […]." }
       : null,
     variantReadings: s.variants.map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla })),
     siglaKey: "k, kh, g, ṅ: the manuscripts collated in the 1911 KSTS edition",
-    members: { editorialReading: "members only", wordByWord: "members only", renderingReasons: "members only" },
+    members: { unfolding: "members only", forContemplation: "members only", wordByWord: "members only", renderingReasons: "members only" },
     licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
     navigation: {
       previous: n > 1 ? absolute(`/api/v1/texts/${HEART}/segments/${n - 1}`) : absolute(`/api/v1/texts/${HEART}/segments/front/opening`),
@@ -385,6 +394,8 @@ export function openingDoc() {
       { key: "ph.mangala.2", devanagari: o.verse2.devanagari.join(" ").replace(/ /g, " "), iastDivided: o.verse2.iast.join(" / "), translation: o.verse2.english.map(plain).join(" / ") },
     ],
     introduction: { translation: plain(o.intro.english) },
+    mangala: itemsDoc(second().preface.mangala),
+    preface: itemsDoc(second().preface.preface.items),
     devanagariStatus: "unproofed",
     licences: { translation: LICENCES.translation, sanskrit: LICENCES.sanskrit() },
   };
@@ -405,7 +416,10 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
   if (!canon) return null;
   const k = slug === SN ? canon : legacyKey(slug, canon);
   const heartMatter = (): string | null => {
-    if (k === "back/closing") return `# The Heart of Recognition · Closing verses\n\n${closingVerses().map((v) => v.map(plain).join("\n")).join("\n\n")}\n`;
+    if (k === "front/about") return `# The Heart of Recognition · About this edition\n\n${second().about.map((a) => `## ${a.heading}\n\n${a.paras.map(plain).join("\n\n")}`).join("\n\n")}\n`;
+    if (k === "back/closing") return `# The Heart of Recognition · Closing verses and colophon\n\n${closingVerses().map((v) => v.map(plain).join("\n")).join("\n\n")}\n`;
+    if (k === "back/afterword") return `# The Heart of Recognition · Editor’s afterword\n\n${second().afterword.map(plain).join("\n\n")}\n`;
+    if (k === "back/revisions") return `# The Heart of Recognition · Revisions in this edition\n\n${second().revisions.intro.map(plain).join("\n\n")}\n\n${second().revisions.sections.map((x) => `## ${x.heading}\n\n${x.items.map((i) => `- ${plain(i)}`).join("\n")}`).join("\n\n")}\n`;
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
@@ -415,7 +429,10 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
 export function segmentDoc(segment: string) {
   const base = { text: HEART, segment, version: SITE.version, url: absolute(`/t/${HEART}/${segment}`), licences: { translation: LICENCES.translation } };
   if (segment === "opening") return openingDoc();
-  if (segment === "back/closing") return { ...base, verses: closingVerses().map((v) => v.map(plain)) };
+  if (segment === "front/about") return { ...base, sections: second().about.map((a) => ({ heading: a.heading, paragraphs: a.paras.map(plain) })) };
+  if (segment === "back/closing") return { ...base, verses: closingVerses().map((v) => v.map(plain)), closingVerses: itemsDoc(second().closing.items), colophon: itemsDoc(second().colophon.items) };
+  if (segment === "back/afterword") return { ...base, paragraphs: second().afterword.map(plain) };
+  if (segment === "back/revisions") return { ...base, introduction: second().revisions.intro.map(plain), sections: second().revisions.sections.map((x) => ({ heading: x.heading, items: x.items.map(plain) })) };
   if (segment === "back/glossary") return { ...base, entries: glossary().map((g) => ({ term: g.term, definition: plain(g.definition) })) };
   return sutraDoc(Number(segment));
 }
@@ -434,9 +451,23 @@ export function sutraMarkdown(n: number): string | null {
     "",
     `**Translation:** ${d.translation}`,
     "",
+    ...(d.leadIn ? ["## Lead-in", "", d.leadIn.sanskrit, "", d.leadIn.english, ""] : []),
     "## Kṣemarāja's commentary",
     "",
-    ...d.commentary.paragraphs.flatMap((p) => [p, ""]),
+    ...((d.commentary.items as Record<string, any>[]).length ? (d.commentary.items as Record<string, any>[]).flatMap((it) => {
+      switch (it.type) {
+        case "heading": return [`### ${it.text}`, ""];
+        case "sanskrit": return [it.text, ""];
+        case "english": return [it.text, ""];
+        case "verse": return [...it.lines, ""];
+        case "verseTranslation": return [`> ${it.text}`, ""];
+        case "source": return [`(${String(it.text).replace(/^\(|\)$/g, "")})`, ""];
+        case "plainerTerms": return [`**In plainer terms.** ${it.paragraphs.join(" ")}`, ""];
+        case "table": return [`| ${it.head.join(" | ")} |`, `|${it.head.map(() => "---").join("|")}|`, ...it.rows.map((r: string[]) => `| ${r.join(" | ")} |`), ""];
+        default: return [];
+      }
+    }) : d.commentary.paragraphs.flatMap((p) => [p, ""])),
+    ...(d.notes.length ? ["## Notes on the terms", "", ...d.notes.map((n) => `- *${n.term}* — ${n.text}`), ""] : []),
     `Parallels: ${d.commentary.parallels}`,
     "",
     "## Variant readings",

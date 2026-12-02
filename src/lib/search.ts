@@ -12,6 +12,7 @@ import { publicLoci, publicNotes } from "./public-text";
 import { sutras } from "./heart";
 import { rasaSections } from "./rasa";
 import { MM, mmParimala, mmVerses } from "./mahartha";
+import { secondSutra } from "./heart2";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -85,7 +86,7 @@ function build(): Doc[] {
     add("pratyabhijnahrdaya", k, "translation", plain(s.rendering));
     add("pratyabhijnahrdaya", k, "commentary", s.commentary.map((b) => (Array.isArray(b) ? plain(b) : b.verse.map(plain).join(" "))).join(" "));
     add("pratyabhijnahrdaya", k, "commentary-sanskrit", s.commentarySanskrit ?? "");
-    add("pratyabhijnahrdaya", k, "notes", plain(publicLoci(s.loci)));
+    add("pratyabhijnahrdaya", k, "notes", [plain(publicLoci(s.loci)), ...(secondSutra(s.n)?.notes.map((n) => `${plain(n.term)} ${plain(n.text)}`) ?? [])].join(" "));
     add("pratyabhijnahrdaya", k, "reading", s.reading.map(plain).join(" "));
   }
   for (const s of rasaSections()) {

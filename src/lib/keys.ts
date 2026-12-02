@@ -10,7 +10,7 @@ const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i)
 /* ── Keys ───────────────────────────────────────────────────────────── */
 
 export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
-  [HEART]: { front: ["opening"], back: ["closing", "glossary"] },
+  [HEART]: { front: ["about", "opening"], back: ["closing", "afterword", "revisions", "glossary"] },
   [RASA]: { front: ["introduction"], back: [] },
   [MM]: { front: ["about", "opening"], back: ["closing"] },
   [SN]: { front: ["about", "opening"], back: ["epilogue"] },

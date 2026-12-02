@@ -29,6 +29,10 @@ export interface Apparatus {
   sigla: string | null;
   /** Full apparatus entries (readings with sigla, renderings with status), for texts that have them. */
   entries?: VnApparatus[];
+  /** Notes on the terms a passage turns on (term, then its gloss). */
+  terms?: { term: Para; text: Para }[];
+  /** What this edition changed from the first printing, for this passage. */
+  revisions?: Para[];
 }
 
 /** A translator's note: plain text, or items (paragraphs and bullets) when it quotes verses. Wide notes sit under the paragraph. */
@@ -41,6 +45,9 @@ export interface Study {
   any: boolean;
   wordByWord?: WordRows | null;
   reading?: Para[] | null;
+  /** The unfolding of the doctrine, and a pointing for contemplation (members). */
+  unfolding?: Para[] | null;
+  contemplation?: Para[] | null;
 }
 
 export interface Neighbour { key: string; label: string }
@@ -73,7 +80,7 @@ export interface SegmentModel {
   heading?: string;
   division?: DivisionHead;
   firstInDivision: boolean;
-  source: { devanagari: string[]; iast: string[]; unproofed: boolean; prakrit?: { label: string; devanagari: string | null; iast: string | null; note?: string } };
+  source: { devanagari: string[]; iast: string[]; unproofed: boolean; prakrit?: { label: string; devanagari: string | null; iast: string | null; note?: string }; gloss?: Para };
   translation: ReactNode[] | null;
   /** Shown in place of the translation when it is given with another verse of the group. */
   translationNote?: string;

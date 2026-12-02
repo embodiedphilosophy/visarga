@@ -164,6 +164,7 @@ function Source({ p }: { p: SegmentModel }) {
         </p>
       ))}
       {iast.map((l, i) => <p key={i} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+      {p.source.gloss && <p className="gloss"><Rich p={p.source.gloss} /></p>}
       {p.source.prakrit && (
         <div className="prakrit">
           <p className="eye">{p.source.prakrit.label}</p>
@@ -281,6 +282,12 @@ function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   const nVar = a.variants.length;
   const nEnt = a.entries?.length ?? 0;
   const tabs: TabSpec[] = [];
+  if (a.terms?.length) {
+    tabs.push({
+      id: "terms", label: "Terms", count: a.terms.length,
+      content: <dl className="terms">{a.terms.map((t, i) => <div key={i} className="terms__row"><dt lang="sa-Latn"><Rich p={t.term} /></dt><dd><Rich p={t.text} /></dd></div>)}</dl>,
+    });
+  }
   if (nEnt) tabs.push({ id: "ent", label: "Readings", count: nEnt, content: <ApparatusEntries entries={a.entries!} /> });
   if (nVar) {
     tabs.push({
@@ -305,6 +312,7 @@ function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   if (a.parallels) tabs.push({ id: "par", label: "Parallels", content: <p className="parallels">{a.parallels}</p> });
   if (a.notes.length) tabs.push({ id: "notes", label: "Notes", count: a.notes.length, content: <ul className="plain-list">{a.notes.map((t, i) => <li key={i} lang="sa-Latn">{t}</li>)}</ul> });
   if ((nVar || nEnt) && a.sigla) tabs.push({ id: "sig", label: "Sigla", content: <p className="meta">{a.sigla}</p> });
+  if (a.revisions?.length) tabs.push({ id: "rev", label: "Revision", content: <div className="revision"><p className="eye">Changes from the first printing</p>{a.revisions.map((r, i) => <p key={i}><Rich p={r} /></p>)}</div> });
   if (!tabs.length) return null;
   return (
     <section className="slot slot--apparatus apparatus" aria-label="Apparatus">
@@ -360,6 +368,16 @@ async function Study({ p }: { p: SegmentModel }) {
           {member ? s.reading.map((para, i) => <p key={i}><Rich p={para} /></p>) : <p>{preview(plain(s.reading[0]), 230)}</p>}
         </MembersPanel>
       )}
+      {s.unfolding && s.unfolding.length > 0 && (
+        <MembersPanel title="Unfolding">
+          {member ? s.unfolding.map((para, i) => <p key={i}><Rich p={para} /></p>) : <p>{preview(plain(s.unfolding[0]), 230)}</p>}
+        </MembersPanel>
+      )}
+      {s.contemplation && s.contemplation.length > 0 && (
+        <MembersPanel title="For contemplation">
+          {member ? s.contemplation.map((para, i) => <p key={i}><Rich p={para} /></p>) : <p>{preview(plain(s.contemplation[0]), 230)}</p>}
+        </MembersPanel>
+      )}
       {!wbw && <p className="meta inprep">Word by word and the reasons behind each rendering are in preparation for this {p.meta.unit.toLowerCase()}. Members will find them here as they arrive.</p>}
       {join}
     </section>
@@ -380,7 +398,7 @@ export async function PageView({ page }: { page: PageModel }) {
           {showDivision}
           {page.lead && (
             <aside className="lead-box" aria-label={page.lead.title}>
-              <p className="eye">{page.lead.title} · {page.lead.pages}</p>
+              <p className="eye">{page.lead.title}{page.lead.pages ? ` · ${page.lead.pages}` : ""}</p>
               <div className="lead-box__body">{page.lead.body}</div>
             </aside>
           )}

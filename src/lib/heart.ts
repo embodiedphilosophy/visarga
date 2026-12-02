@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import Sanscript from "@indic-transliteration/sanscript";
 import type { Block as SaBlock, Note, Segment as SaSegment } from "../import/sanskrit";
 import type { Block, ParsedManuscript, Para, Sutra } from "../import/manuscript";
+import { runs } from "../import/manuscript";
+import { englishBlocks, sanskritOf, second, secondParts, secondSutra } from "./heart2";
 
 /** The Heart of Recognition (Pratyabhijñāhṛdaya): the English from the manuscript, the Sanskrit from the e-text. */
 export const HEART = "pratyabhijnahrdaya";
@@ -97,8 +99,12 @@ function pageRange(...blocks: (SaBlock | undefined)[]): [number, number] | null 
 
 const saSeg = (key: string) => sanskrit().segments.find((s) => s.key === key);
 
+/** The part a sūtra falls in, in the Second Edition (four parts: 1–4, 5–8, 9–14, 15–20). */
+const partOf = (n: number) => secondParts().find((p) => n >= p.first && n <= p.last)?.n ?? 1;
+
 function build(s: Sutra): SutraView {
   const seg = saSeg(`ph.${s.n}`);
+  const two = secondSutra(s.n);
   const text = seg?.verse?.text ?? "";
   // Non-breaking spaces keep the verse number together on one line.
   const sutraLine = `${toDevanagari(text)}\u00A0॥\u00A0${deva(s.n)}\u00A0॥`;
@@ -106,14 +112,15 @@ function build(s: Sutra): SutraView {
   return {
     n: s.n,
     key: `ph.${s.n}`,
-    movement: s.movement,
+    movement: partOf(s.n),
     iast: s.transliteration,
     devanagari: sutraLine,
-    rendering: s.rendering,
-    reading: s.reading,
+    // The Second Edition gives the translation, the whole vṛtti (English and Sanskrit) and the study layer.
+    rendering: two ? two.mula.en : s.rendering,
+    reading: two ? [...two.unfolding, ...two.contemplation] : s.reading,
     loci: s.loci,
-    commentary: s.commentary,
-    commentarySanskrit: seg?.commentary ? [seg.introduction?.text, seg.commentary.text].filter(Boolean).join("\n\n") : null,
+    commentary: two ? englishBlocks([...(two.lead ? [{ kind: "en" as const, runs: two.lead.en }] : []), ...two.vrtti]) : s.commentary,
+    commentarySanskrit: two ? [...(two.lead ? [two.lead.sa] : []), ...sanskritOf(two.vrtti)].join("\n\n") : seg?.commentary ? [seg.introduction?.text, seg.commentary.text].filter(Boolean).join("\n\n") : null,
     variants: [...sutraVariants, ...variantsOf(seg?.commentary), ...variantsOf(seg?.introduction)],
     pages: pageRange(seg?.introduction, seg?.verse, seg?.commentary),
   };
@@ -121,7 +128,15 @@ function build(s: Sutra): SutraView {
 
 export const sutras = (): SutraView[] => english().sutras.map(build);
 export const sutra = (n: number) => sutras().find((s) => s.n === n);
-export const movements = () => english().movements;
+/** The four parts of the Second Edition, each with its sentence from "A Brief Word on the Text". */
+export function movements(): { n: number; title: string; sutras: [number, number]; description: Para }[] {
+  const brief = second().about.find((a) => a.heading === "A Brief Word on the Text")?.paras.map((p) => p.map((r) => r.t).join("")).find((t) => t.startsWith("The twenty sūtras divide into four movements")) ?? "";
+  const sentence = (a: number, b: number) => {
+    const m = new RegExp(`Sūtras ${a}[–-]${b}[^.]*\\.[^.]*?(?=\\s+Sūtras \\d|$)`).exec(brief.replace(/\s+/g, " "));
+    return m ? runs(m[0]) : [];
+  };
+  return secondParts().map((p) => ({ n: p.n, title: p.title, sutras: [p.first, p.last] as [number, number], description: sentence(p.first, p.last) }));
+}
 export const glossary = () => english().glossary;
 export const closingVerses = () => english().closing.verses;
 

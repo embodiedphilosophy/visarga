@@ -10,6 +10,8 @@ import {
   SECTION_NAMES, SN, SN_LICENCE, SN_TITLE, snColophon, snEnd, snEpilogue, snIntro, snKarika, snKarikas, snMangala, text as st, verseLines as svl,
 } from "../../lib/spanda";
 import { FRONT_BACK, pageKeys } from "../../lib/keys";
+import { sanskritOf, second, secondSutra } from "../../lib/heart2";
+import type { VrttiItem } from "../../import/heart2";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
 import { VN, VN_LICENCE, VN_TITLE, vnAbout, vnConclusion, vnCorrections, vnGroupOf, vnGroups, vnOpening, vnSiglaLine, vnSutra, vnSutras } from "../../lib/vatulanatha";
@@ -56,7 +58,7 @@ function buildMeta(slug: string): Meta {
       id: `m${m.n}`, label: `${ORD[m.n]} movement`, range: `${m.sutras[0]}–${m.sutras[1]}`,
       items: ss.filter((s) => s.movement === m.n).map((s) => ({ key: String(s.n), label: renderingLine(s), n: String(s.n) })),
     }));
-    const toc: Toc = { front: tocItems(slug, "front", { opening: "Opening verses" }), groups, back: tocItems(slug, "back", { closing: "Closing verses", glossary: "Glossary" }) };
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this edition", opening: "Mangala and author’s preface" }), groups, back: tocItems(slug, "back", { closing: "Closing verses and colophon", afterword: "Editor’s afterword", revisions: "Revisions in this edition", glossary: "Glossary" }) };
     const src = sanskritSource();
     return {
       ...base, title: "The Heart of Recognition", unit: "Sūtra", hasTranslation: true, toc,
@@ -174,25 +176,113 @@ const devNum = (n: number | string) => [...String(n)].map((c) => (/\d/.test(c) ?
 const matterCite = (meta: Meta, key: string, title: string) =>
   citation({ title: meta.title, version: meta.version, unit: title, key, translated: meta.hasTranslation, slug: meta.slug, path: pathOf(meta.slug, key) });
 
-/* ── The Heart of Recognition ───────────────────────────────────────── */
+/* ── The Heart of Recognition (Second Edition) ─────────────────────── */
+
+/** Kṣemarāja's vṛtti (or any passage list of the book) as the reader sees it: each Sanskrit passage folded above its English. */
+function VrttiView({ items }: { items: VrttiItem[] }) {
+  const out: React.ReactNode[] = [];
+  let sa: VrttiItem[] = [];
+  const flush = (k: number) => {
+    if (!sa.length) return;
+    out.push(
+      <details key={`sa${k}`} className="pass-sa">
+        <summary>Sanskrit</summary>
+        {sa.map((x, j) => (x.kind === "sa" ? <p key={j} lang="sa-Latn">{x.text}</p> : x.kind === "verse" ? <p key={j} lang="sa-Latn">{x.lines.join("\n")}</p> : null))}
+      </details>,
+    );
+    sa = [];
+  };
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    if (it.kind === "sa" || it.kind === "verse") { sa.push(it); continue; }
+    flush(i);
+    if (it.kind === "heading") out.push(<h3 key={i} className="h3">{it.text}</h3>);
+    else if (it.kind === "en") out.push(<p key={i} className="commentary-p"><Rich p={it.runs} /></p>);
+    else if (it.kind === "verseEn") {
+      const nx = items[i + 1];
+      out.push(<blockquote key={i} className="vquote"><Rich p={it.runs} />{nx?.kind === "source" && <cite>{nx.text}</cite>}</blockquote>);
+      if (nx?.kind === "source") i++;
+    } else if (it.kind === "source") out.push(<p key={i} className="meta">{it.text}</p>);
+    else if (it.kind === "plain") out.push(<aside key={i} className="plainer"><p className="eye">In plainer terms</p>{it.paras.map((p, j) => <p key={j}><Rich p={p} /></p>)}</aside>);
+    else if (it.kind === "table") {
+      out.push(
+        <table key={i} className="wit-table">
+          <thead><tr>{it.head.map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
+          <tbody>{it.rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}>{c}</td>)}</tr>)}</tbody>
+        </table>,
+      );
+    }
+  }
+  flush(items.length);
+  return <>{out}</>;
+}
+
+const h2Para = (p: Para, i: number) => <p key={i} className="commentary-p"><Rich p={p} /></p>;
 
 function heartPage(key: string, meta: Meta): PageModel | null {
+  const book = second();
+  if (key === "front/about") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Kṣemarāja · Pratyabhijñāhṛdaya", title: "About this edition", citation: matterCite(meta, key, "About this edition"),
+      body: (
+        <>
+          {book.about.map((a) => (
+            <section key={a.heading}>
+              <h2 className="h2">{a.heading}</h2>
+              {a.paras.map(h2Para)}
+            </section>
+          ))}
+        </>
+      ),
+    };
+  }
   if (key === "front/opening") {
     const o = opening();
     return {
-      kind: "matter", meta, key, eyebrow: "Pratyabhijñāhṛdaya · opening verses", title: "Opening verses", citation: matterCite(meta, key, "Opening verses"),
+      kind: "matter", meta, key, eyebrow: "Pratyabhijñāhṛdaya · mangala", title: "Mangala and author’s preface", citation: matterCite(meta, key, "Mangala and author’s preface"),
       body: (
         <>
           <p className="sutra-deva sutra-deva--verse" lang="sa">{o.invocation.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
-          <p className="iast iast--lg" lang="sa-Latn">{o.invocation.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
-          <p className="rendering"><Rich p={o.invocation.translation} /></p>
-          <hr />
           <p className="sutra-deva sutra-deva--verse" lang="sa">{o.verse2.devanagari.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
-          <p className="iast iast--lg" lang="sa-Latn">{o.verse2.iast.map((l, i) => <span key={i} className="verse__line">{l}</span>)}</p>
-          <p className="rendering">{o.verse2.english.map((l, i) => <span key={i} className="verse__line"><Rich p={l} /></span>)}</p>
-          <hr />
-          <p className="eye">The author introduces his purpose</p>
-          <p className="commentary"><Rich p={o.intro.english} /></p>
+          <VrttiView items={book.preface.mangala} />
+          {book.preface.mangalaRevision.length > 0 && <details className="more"><summary>Revision note</summary>{book.preface.mangalaRevision.map(h2Para)}</details>}
+          <h2 className="h2">Author’s preface</h2>
+          <VrttiView items={book.preface.preface.items} />
+          {book.preface.preface.revision.length > 0 && <details className="more"><summary>Revision note</summary>{book.preface.preface.revision.map(h2Para)}</details>}
+        </>
+      ),
+    };
+  }
+  if (key === "back/closing") {
+    return {
+      kind: "matter", meta, key, eyebrow: "After the text", title: "Closing verses and colophon", citation: matterCite(meta, key, "Closing verses and colophon"),
+      body: (
+        <>
+          <h2 className="h2">Closing verses</h2>
+          <VrttiView items={book.closing.items} />
+          {book.closing.revision.length > 0 && <details className="more"><summary>Revision note</summary>{book.closing.revision.map(h2Para)}</details>}
+          <h2 className="h2">Author’s colophon</h2>
+          <VrttiView items={book.colophon.items} />
+          {book.colophon.revision.length > 0 && <details className="more"><summary>Revision note</summary>{book.colophon.revision.map(h2Para)}</details>}
+        </>
+      ),
+    };
+  }
+  if (key === "back/afterword") {
+    return { kind: "matter", meta, key, eyebrow: "Editor", title: "Editor’s afterword", citation: matterCite(meta, key, "Editor’s afterword"), body: <>{book.afterword.map(h2Para)}</> };
+  }
+  if (key === "back/revisions") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Editor", title: "Revisions in this edition", citation: matterCite(meta, key, "Revisions in this edition"),
+      body: (
+        <>
+          {book.revisions.intro.map(h2Para)}
+          {book.revisions.sections.map((sec) => (
+            <section key={sec.heading}>
+              <h2 className="h3">{sec.heading}</h2>
+              <ul className="hr-list">{sec.items.map((p, i) => <li key={i}><Rich p={p} /></li>)}</ul>
+            </section>
+          ))}
         </>
       ),
     };
@@ -209,31 +299,24 @@ function heartPage(key: string, meta: Meta): PageModel | null {
       ),
     };
   }
-  if (key === "back/closing") {
-    const closing = closingVerses();
-    return {
-      kind: "matter", meta, key, eyebrow: "After the text", title: "Kṣemarāja’s closing verses", citation: matterCite(meta, key, "Closing verses"),
-      body: <>{closing.map((v, i) => <p key={i} className="rendering">{v.map((line, j) => <span key={j} className="verse__line"><Rich p={line} /></span>)}</p>)}</>,
-    };
-  }
   const n = Number(key);
   const s = Number.isInteger(n) ? sutra(n) : undefined;
-  if (!s) return null;
+  const two = Number.isInteger(n) ? secondSutra(n) : undefined;
+  if (!s || !two) return null;
   const mv = movements()[s.movement - 1];
   const c = mk(meta, key, "sūtra");
   const loci = publicLoci(s.loci);
-  const toPara = (b: Block | (typeof s.commentary)[number]): ReactNode => <Blocks blocks={[b as never]} />;
-  void toPara;
   return {
-    kind: "segment", meta, key, referenceLabel: `Sūtra ${s.n}`,
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${s.n}`, heading: two.title || undefined,
     referenceMore: [`${ORD[s.movement]} movement`, ...(s.pages ? [`KSTS 3, pp. ${s.pages[0]}–${s.pages[1]}`] : []), meta.version],
     division: { id: `m${s.movement}`, eyebrow: `${ORD[s.movement]} movement · sūtras ${mv.sutras[0]}–${mv.sutras[1]}`, title: mv.title, description: <Rich p={mv.description} /> },
     firstInDivision: s.n === mv.sutras[0],
-    source: { devanagari: [s.devanagari], iast: [s.iast], unproofed: true },
+    source: { devanagari: [s.devanagari], iast: [s.iast], unproofed: true, gloss: two.mula.gloss },
     translation: [<Rich key="r" p={s.rendering} />], notesByParagraph: {}, notes: [],
+    lead: two.lead ? { title: "Kṣemarāja’s lead-in", pages: "", body: <><p lang="sa-Latn" className="sa-block">{two.lead.sa}</p><p><Rich p={two.lead.en} /></p></> } : undefined,
     commentary: {
-      english: s.commentary.map((b, i) => (isVerse(b) ? <Blocks key={i} blocks={[b]} /> : <p key={i}><Rich p={b} /></p>)),
-      sanskrit: s.commentarySanskrit ? displayParas(s.commentarySanskrit.split(/\n\n/)) : null,
+      english: [<VrttiView key="v" items={two.vrtti} />],
+      sanskrit: displayParas([...sanskritOf(two.vrtti)]),
       label: "Kṣemarāja’s commentary",
     },
     apparatus: {
@@ -241,8 +324,10 @@ function heartPage(key: string, meta: Meta): PageModel | null {
       parallels: plain(loci).trim() ? <Rich p={loci} /> : null,
       notes: [],
       sigla: "k, kh, g, ṅ are the manuscripts collated in the Kashmir Series edition (1911).",
+      terms: two.notes,
+      revisions: two.revision,
     },
-    study: { any: true, wordByWord: wordByWord(s.n), reading: s.reading },
+    study: { any: true, wordByWord: wordByWord(s.n), reading: null, unfolding: two.unfolding, contemplation: two.contemplation },
     ...c,
   } satisfies SegmentModel;
 }

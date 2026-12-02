@@ -515,3 +515,22 @@
 .mm-unit { margin: 0 0 22px; }
 .mm-unit > .eye { margin: 0 0 4px; }
 .mm-note { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin: 4px 0 0; }
+
+/* The Heart of Recognition, Second Edition: passages, boxes, quoted verse, terms */
+.sa-block { white-space: pre-line; }
+.pass-sa { margin: 18px 0 6px; font-size: 16px; color: var(--ink-soft); }
+.pass-sa > summary { cursor: pointer; font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); min-height: 32px; }
+.pass-sa p { margin: 6px 0; font-style: italic; line-height: 1.55; white-space: pre-line; }
+.plainer { background: var(--paper-light); border-left: 3px solid var(--gold); padding: 12px 18px; margin: 14px 0 18px; }
+.plainer .eye { margin: 0 0 6px; }
+.plainer p { margin: 0 0 8px; font-size: 17px; line-height: 1.55; }
+.vquote { margin: 12px 0 14px 22px; font-style: italic; line-height: 1.55; }
+.vquote cite { display: block; font-style: normal; font-family: var(--font-sans); font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+.gloss { font-family: var(--font-sans); font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin: 6px 0 0; }
+.terms { margin: 0; }
+.terms__row { padding: 8px 0; border-top: 1px solid var(--rule); }
+.terms__row:first-child { border-top: 0; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 2px 0 0; font-size: 17px; line-height: 1.55; }
+.revision p { font-size: 16px; line-height: 1.55; }
+.hr-list { padding-left: 22px; }

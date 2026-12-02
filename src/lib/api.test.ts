@@ -64,16 +64,16 @@ describe("the public API", () => {
     expect(rasaMarkdown("60")).toContain("## Translation");
     expect(JSON.stringify(rasaDoc("1"))).not.toMatch(/\bTarka\b|\bJacob\b|\bKyle\b|Embodied Philosophy/);
   });
-  it("lists the live text's segments: the opening verses and twenty sūtras", () => {
+  it("lists the live text's segments: front matter, twenty sūtras and back matter", () => {
     const d = textDoc("pratyabhijnahrdaya") as { segments: { key: string }[] };
-    expect(d.segments.map((s) => s.key)).toEqual(["front/opening", ...Array.from({ length: 20 }, (_, i) => String(i + 1)), "back/closing", "back/glossary"]);
+    expect(d.segments.map((s) => s.key)).toEqual(["front/about", "front/opening", ...Array.from({ length: 20 }, (_, i) => String(i + 1)), "back/closing", "back/afterword", "back/revisions", "back/glossary"]);
     expect((textDoc("tarkasamgraha") as { segments: unknown[] }).segments).toEqual([]);
   });
   it("gives a sūtra with Sanskrit, translation, commentary, variants, citation and licences", () => {
     const d = sutraDoc(1)!;
     expect(d.sanskrit.devanagari).toBe("चितिः स्वतन्त्रा विश्वसिद्धिहेतुः ॥ १ ॥");
     expect(d.sanskrit.devanagariStatus).toBe("unproofed");
-    expect(d.translation).toBe("Consciousness (citi), autonomous, is the cause of the accomplishment of the universe.");
+    expect(d.translation).toBe("Awareness, sovereign, is the cause of the manifestation of the universe.");
     expect(d.commentary.paragraphs.length).toBeGreaterThan(5);
     expect(d.variantReadings.length).toBeGreaterThan(5);
     expect(d.citation).toMatch(/^The Visarga editors, trans\., The Heart of Recognition, v0\.1, sūtra 1\./);
@@ -98,7 +98,7 @@ describe("the public API", () => {
   it("renders Markdown and searches the open text", () => {
     expect(sutraMarkdown(2)).toMatch(/^# The Heart of Recognition · Sūtra 2/);
     expect(sutraMarkdown(21)).toBeNull();
-    const hits = search("autonomous");
+    const hits = search("sovereign");
     expect(hits.length).toBeGreaterThan(0);
     expect(hits[0].segment).toBe("ph.1");
     expect(search("x")).toEqual([]);
