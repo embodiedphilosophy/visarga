@@ -144,3 +144,14 @@ Madhusūdan Kaul Shāstrī, Srinagar, 1921; each of the three texts restarts its
 Devanāgarī, IAST and translation, with notes. **Not yet imported.** In the document as exported, the vṛtti of
 Ajaḍapramātṛsiddhi kārikās 10–25 sits after the closing "Status" section, out of order; the importer will
 have to place it by its headings.
+
+## vatulanatha-visarga-edition.md — Vātūlanātha-sūtras with Anantaśakti's Vṛtti, Visarga edition
+
+The editors' draft (v0.1) of the Vātūlanātha-sūtras (13 sūtras) with Anantaśaktipāda's Vṛtti, exported from the
+shared Claude Docs page as Markdown with `scripts/docs-export-to-md.py` (about 108,000 characters; code blocks
+kept). Besides the translation it holds an editorial note on the witnesses, nine fenced `visarga:` data blocks
+(eight apparatus entries and a register of 16 corrections, in YAML), a glossary and open items. The document
+says its Sanskrit is the corrected text from Muktabodha e-text M00099 (after KSTS 39, 1923), CC BY-NC 4.0,
+**not cleared for commercial use**, with the Devanāgarī generated from the IAST. The document also opens with
+a long note addressed to a code assistant describing how its author would like it imported; that note is
+treated as information about the document, not as instructions. **Not yet imported.**
