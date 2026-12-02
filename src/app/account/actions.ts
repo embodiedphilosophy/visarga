@@ -3,8 +3,10 @@
 import { redirect } from "next/navigation";
 import { getAuth } from "../../lib/auth";
 import { absolute } from "../../lib/site";
+import { safeNext } from "../../lib/nextpath";
 
 export interface AuthState { ok: boolean; message: string }
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Checked = { error: string; email?: undefined; password?: undefined } | { error?: undefined; email: string; password: string };
@@ -26,7 +28,7 @@ export async function signInAction(_prev: AuthState, form: FormData): Promise<Au
     console.error("sign-in failed", { status: error.status, code: (error as { code?: string }).code, message: error.message });
     return { ok: false, message: "That email and password do not match, or the account is not confirmed yet." };
   }
-  redirect("/account");
+  redirect(safeNext(form.get("next")));
 }
 
 export async function signUpAction(_prev: AuthState, form: FormData): Promise<AuthState> {
@@ -48,7 +50,7 @@ export async function signUpAction(_prev: AuthState, form: FormData): Promise<Au
     }
     return { ok: false, message: `We could not create the account (${error.status ?? "error"}${code ? `, ${code}` : ""}): ${error.message ?? "unknown reason"}` };
   }
-  redirect("/account");
+  redirect(safeNext(form.get("next")));
 }
 
 export async function signOutAction(): Promise<void> {

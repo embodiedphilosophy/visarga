@@ -53,24 +53,46 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ p
 
       <section className="wrap section">
         <div className="plans">
-          <div className="plan"><p className="eye">Reader</p><p className="plan__price">Free</p><p>Every text, a free account to save your place and keep notes, and the weekly verse.</p></div>
-          <div className="plan"><p className="eye">Member</p><p className="plan__price">${p.memberYear} <span>a year or ${p.memberMonth} a month</span></p><p>All study materials for every text, the monthly Notebook, private notes and exports.</p></div>
-          <div className="plan" id="reduced"><p className="eye">Reduced rate</p><p className="plan__price">${p.reducedMonth} <span>a month</span></p><p>Everything members get. For students and anyone on a low income. We don’t ask for proof.</p></div>
-          <div className="plan plan--founding"><p className="eye">Founding member</p><p className="plan__price">${p.foundingYear} <span>a year, kept for life{left === null ? "" : ` · ${left} of ${SITE.foundingPlaces} left`}</span></p><p>Everything members get, at the founding price for as long as you stay. <Link href="/founding">Reserve a place →</Link></p></div>
-          <div className="plan"><p className="eye">Gift</p><p className="plan__price">${p.giftYear}</p><p>One year of membership for someone else. Teachers often buy these for a class.</p></div>
+          <div className="plan">
+            <p className="eye">Reader</p><p className="plan__price">Free</p>
+            <p>Every text, a free account to save your place and keep notes, and the weekly verse.</p>
+            <div className="plan__cta"><Link href="/account" className="btn btn-outline">Create a free account</Link></div>
+          </div>
+          <div className="plan">
+            <p className="eye">Member</p><p className="plan__price">${p.memberYear} <span>a year or ${p.memberMonth} a month</span></p>
+            <p>All study materials for every text, the monthly Notebook, private notes and exports.</p>
+            <div className="plan__cta">
+              {pay ? (
+                <form method="post" action="/api/billing/checkout">
+                  <button name="plan" value="member-year" className="btn btn-gold">Join · ${p.memberYear} a year</button>
+                  <button name="plan" value="member-month" className="btn btn-outline">Join · ${p.memberMonth} a month</button>
+                </form>
+              ) : <span className="meta">Opens at launch</span>}
+            </div>
+          </div>
+          <div className="plan" id="reduced">
+            <p className="eye">Reduced rate</p><p className="plan__price">${p.reducedMonth} <span>a month</span></p>
+            <p>Everything members get. For students and anyone on a low income. We don’t ask for proof.</p>
+            <div className="plan__cta">
+              {pay ? <form method="post" action="/api/billing/checkout"><button name="plan" value="reduced" className="btn btn-outline">Join · ${p.reducedMonth} a month</button></form> : <span className="meta">Opens at launch</span>}
+            </div>
+          </div>
+          <div className="plan plan--founding">
+            <p className="eye">Founding member</p><p className="plan__price">${p.foundingYear} <span>a year, kept for life{left === null ? "" : ` · ${left} of ${SITE.foundingPlaces} left`}</span></p>
+            <p>Everything members get, at the founding price for as long as you stay.</p>
+            <div className="plan__cta">
+              {pay && (left === null || left > 0)
+                ? <form method="post" action="/api/billing/checkout"><button name="plan" value="founding" className="btn btn-gold">Join · ${p.foundingYear} a year</button></form>
+                : <Link href="/founding" className="btn btn-outline">Reserve a place →</Link>}
+            </div>
+          </div>
+          <div className="plan">
+            <p className="eye">Gift</p><p className="plan__price">${p.giftYear}<span>one year</span></p>
+            <p>One year of membership for someone else. Teachers often buy these for a class.</p>
+            <div className="plan__cta"><a href="#gift" className="btn btn-outline">Ask about gifts</a></div>
+          </div>
         </div>
-        {pay && (
-          <form method="post" action="/api/billing/checkout" className="joinbox" id="buy">
-            <p className="eye">Join</p>
-            <p className="joinband__actions">
-              <button name="plan" value="member-year" className="btn btn-gold">Member · ${p.memberYear} a year</button>
-              <button name="plan" value="member-month" className="btn btn-outline">Member · ${p.memberMonth} a month</button>
-              <button name="plan" value="reduced" className="btn btn-outline">Reduced · ${p.reducedMonth} a month</button>
-              {(left === null || left > 0) && <button name="plan" value="founding" className="btn btn-indigo">Founding · ${p.foundingYear} a year</button>}
-            </p>
-            <p className="meta">You will be asked to sign in first. Tax is added where it applies. Cancel any time from your account.</p>
-          </form>
-        )}
+        {pay && <p className="meta plans__note">You will be asked to sign in or create a free account first, then taken to Stripe to pay. Tax is added where it applies. Cancel any time from your account.</p>}
         <div className="joinbox">
           <p className="eye">Reserve a founding place</p>
           <WaitlistForm list="founding" button="Reserve my founding place" open={open} note="Founding places open soon. Check back shortly." />

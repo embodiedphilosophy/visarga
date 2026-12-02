@@ -5,7 +5,7 @@ import { requestResetAction, signInAction, signUpAction, type AuthState } from "
 
 const initial: AuthState = { ok: false, message: "" };
 
-export function AuthForms() {
+export function AuthForms({ next }: { next?: string }) {
   const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
   const [fState, fAct, fPending] = useActionState(requestResetAction, initial);
   const [inState, inAct, inPending] = useActionState(signInAction, initial);
@@ -27,6 +27,8 @@ export function AuthForms() {
   return (
     <form action={up ? upAct : inAct} className="authform">
       <h2 className="h2">{up ? "Create a free account" : "Sign in"}</h2>
+      {next && <input type="hidden" name="next" value={next} />}
+      {next && <p className="meta">Sign in or create a free account, then you will go on to payment.</p>}
       {up && (
         <label>Name<input name="name" type="text" autoComplete="name" /></label>
       )}

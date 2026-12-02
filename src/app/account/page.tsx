@@ -7,12 +7,13 @@ import { currentViewer } from "../../lib/access";
 import { placesFor } from "../../lib/progress";
 import { metaOf } from "../../components/reader/models";
 import { signOutAction } from "./actions";
+import { safeNext } from "../../lib/nextpath";
 import { billingConfigured } from "../../lib/billing";
 
 export const metadata: Metadata = { title: "Your account" };
 export const dynamic = "force-dynamic";
 
-export default async function AccountPage({ searchParams }: { searchParams: Promise<{ joined?: string; billing?: string }> }) {
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ joined?: string; billing?: string; next?: string }> }) {
   const sp = await searchParams;
   const viewer = await currentViewer();
   const row = viewer ? await membershipFor(viewer.email) : null;
@@ -53,7 +54,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </p>
           </>
         ) : (
-          <AuthForms />
+          <AuthForms next={sp.next ? safeNext(sp.next) : undefined} />
         )}
       </div>
     </>
