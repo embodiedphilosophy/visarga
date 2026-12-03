@@ -553,3 +553,7 @@
 .src-fold { margin: 0 0 6px; }
 .src-fold > summary { cursor: pointer; font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); min-height: 44px; display: flex; align-items: center; }
 .src-fold[open] > summary { margin-bottom: 10px; }
+.src-fold .deva { font-size: 21px; line-height: 1.6; }
+.seg .src-fold .iast--lg { font-size: 17px; line-height: 1.6; }
+.src-fold__hint { text-transform: none; letter-spacing: 0; margin-left: 8px; opacity: 0.7; }
+@media (max-width: 600px) { .src-fold .deva { font-size: 19px; } .seg .src-fold .iast--lg { font-size: 16px; } }

@@ -171,8 +171,8 @@ function Source({ p }: { p: SegmentModel }) {
   return (
     <section className="slot slot--source" aria-label="Source text">
       {prose ? (
-        <details className="src-fold">
-          <summary>Sanskrit · Devanāgarī and transliteration</summary>
+        <details className="src-fold" open>
+          <summary>Sanskrit · Devanāgarī and transliteration <span className="src-fold__hint">(click to fold)</span></summary>
           {body}
         </details>
       ) : body}
