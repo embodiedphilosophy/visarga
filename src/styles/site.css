@@ -574,3 +574,6 @@
 .joining .lead { max-width: 34em; }
 .joining .authform { margin: 18px 0; }
 .joining { padding-top: 28px; }
+
+.toc li { min-width: 0; }
+.toc li a { overflow-wrap: anywhere; min-width: 0; }

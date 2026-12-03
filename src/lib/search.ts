@@ -14,6 +14,7 @@ import { rasaSections } from "./rasa";
 import { MM, mmParimala, mmVerses } from "./mahartha";
 import { secondSutra } from "./heart2";
 import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
+import { NB, nbSutras } from "./nyayabindu";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -113,6 +114,14 @@ function build(): Doc[] {
     add("spandasamdoha", k, "sanskrit", u.iast);
     add("spandasamdoha", k, "translation", u.translation.map(plain).join(" "));
     add("spandasamdoha", k, "notes", u.notes.flat().map((n) => plain(n.runs)).join(" "));
+  }
+  for (const u of nbSutras()) {
+    const k = u.key!;
+    add(NB, k, "sanskrit", u.verses.map((v) => v.iast.join(" ")).join(" "));
+    add(NB, k, "translation", u.verses.map((v) => plain(v.en)).join(" "));
+    add(NB, k, "commentary", u.passages.flatMap((p) => p.en.map(plain)).join(" "));
+    add(NB, k, "commentary-sanskrit", u.passages.map((p) => p.iast.join(" ")).join(" "));
+    add(NB, k, "notes", [...u.notes.map(plain), ...u.passages.flatMap((p) => p.notes.map(plain))].join(" "));
   }
   for (const slug of SIDDHI) {
     for (const it of siddhiItems(slug)) {

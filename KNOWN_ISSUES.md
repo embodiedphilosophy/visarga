@@ -175,3 +175,14 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Choices made:** Stripe with Stripe Tax (you file the returns), four plans (member year and month, reduced month, founding year), sign-in required before paying, access to the end of the paid period. Teacher and gift memberships stay on the waiting list.
 - **Reduced rate** is a plain plan on trust; there is no proof of eligibility.
 - The Join page FAQ now says Stripe takes payment and adds tax; it no longer mentions a merchant of record.
+
+## Nyāyabindu with Dharmottara's Ṭīkā, Visarga translation
+
+- **One text for two rows.** The corpus sheet lists the Nyāyabindu (`nyayabindu`) and the Ṭīkā (`nyayabindutika`) separately. The translation holds both, sūtra by sūtra, so it is live as `nyayabindu` only; the `nyayabindutika` row still shows under "still to do". Decide whether to merge the two rows.
+- **Pages.** A page is a sūtra (`1.1` … `3.163`), with the sūtra, its translation and note, and Dharmottara's passages in the commentary tabs (English, transliteration, Devanāgarī). Dharmottara's opening verse (with the first introduction) and his closing verses have their own pages. The chapter and instalment introductions sit above the first sūtra they open.
+- **Numbering.** The edition does not number the sūtras; the editors' numbers (chapter.sūtra) should be checked against Malvania's edition (1971), as the document says.
+- **Variant readings.** The editor's "Variants:" lines (readings of ka and kha against the print) are shown in the apparatus: those of the form "ka *x* for *y*" as variants, the rest as remarks. Gathered for a sūtra from all its passages, not placed against the passage.
+- **Passages that follow an instalment heading.** In the document, some "Introducing sūtra …" passages come right after an instalment heading; they are the end of the previous sūtra's commentary and are placed there.
+- **Source spelling kept.** In §16 of 1.20 the IAST has "vyāvṛttyasārūpyaṃ" where the Devanāgarī has "vyāvṛttyāsārūpyaṃ"; it is the one Devanāgarī/IAST difference.
+- **Sanskrit licence.** Not yet confirmed (the document says the lines are transcribed from page images of the Banaras edition).
+- **Facing mode** does not align passages with the sūtra.

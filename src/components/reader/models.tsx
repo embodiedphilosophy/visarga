@@ -14,6 +14,8 @@ import { sanskritOf, second, secondSutra } from "../../lib/heart2";
 import { SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiItem, siddhiItems, siddhiText, siddhiTitle } from "../../lib/siddhi";
 import type { SMatter, SPassage } from "../../import/siddhi";
 import type { SiddhiSlug } from "../../import/siddhi";
+import { NB, NB_CHAPTERS, NB_LICENCE, NB_SIGLA, NB_TITLE, chapterOf, nbAbout, nbClosing, nbOpening, nbSutra, nbSutras, parseVariants, passageTitle } from "../../lib/nyayabindu";
+import type { NbPassage, NbUnit } from "../../import/nyayabindu";
 import type { VrttiItem } from "../../import/heart2";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
@@ -95,6 +97,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
       licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+$/.test(k) ? `Verse ${k} of 71` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === NB) {
+    const l = NB_LICENCE();
+    const groups: TocGroup[] = NB_CHAPTERS.map((c) => ({
+      id: `c${c.n}`, label: `Chapter ${["", "I", "II", "III"][c.n]} · ${c.title}`, range: undefined,
+      items: nbSutras().filter((u) => chapterOf(u.key!) === c.n).map((u) => ({ key: u.key!, label: firstWords(u.verses[0]?.iast.join(" ").replace(/ \|\|\s*$/, "") ?? "", 3), n: u.key! })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation", opening: "Dharmottara’s opening verse" }), groups, back: tocItems(slug, "back", { closing: "Closing verses" }) };
+    return {
+      ...base, title: NB_TITLE, unit: "Sūtra", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}; the edition’s terms are not yet confirmed.</>,
+      licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d+\.\d+$/.test(k) ? `Sūtra ${k} of 233` : keyLabel(toc, k)),
     };
   }
   if (isSiddhi(slug)) {
@@ -502,6 +518,92 @@ function mmPage(key: string, meta: Meta): PageModel | null {
       label: "Maheśvarānanda’s Parimala",
     },
     apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
+/* ── Dharmakīrti's Nyāyabindu with Dharmottara's Ṭīkā (Visarga translation) ── */
+
+function NbPassageView({ p }: { p: NbPassage }) {
+  return (
+    <section className="nb-pass">
+      <h3 className="h3">{passageTitle(p)}</h3>
+      <details className="pass-sa" open>
+        <summary>Sanskrit</summary>
+        <p lang="sa-Latn">{p.iast.join("\n")}</p>
+      </details>
+      {p.en.map((e, i) => <p key={i} className="commentary-p"><Rich p={e} /></p>)}
+      {p.notes.map((n, i) => <p key={`n${i}`} className="mm-note"><span className="eye">Note </span><Rich p={n} /></p>)}
+    </section>
+  );
+}
+
+function NbUnitMatter({ u }: { u: NbUnit }) {
+  return (
+    <section className="sd-unit">
+      <h2 className="h3">{u.label}{u.pages ? ` · ${u.pages}` : ""}</h2>
+      {u.verses.map((v, i) => (
+        <div key={i}>
+          {v.devanagari.map((l, j) => <p key={j} className="deva src-line" lang="sa">{l}</p>)}
+          {v.iast.map((l, j) => <p key={j} className="iast iast--lg src-line" lang="sa-Latn">{l}</p>)}
+          <p className="tr tr--long"><Rich p={v.en} /></p>
+        </div>
+      ))}
+      {u.notes.map((n, i) => <p key={i} className="mm-note"><span className="eye">Note </span><Rich p={n} /></p>)}
+      {u.passages.map((p, i) => <NbPassageView key={i} p={p} />)}
+    </section>
+  );
+}
+
+function nbPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    nbAbout().forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Dharmakīrti · Nyāyabindu", title: "About this translation", body: <>{nodes}</>, citation: matterCite(meta, key, "About this translation") };
+  }
+  if (key === "front/opening") {
+    const u = nbOpening();
+    return {
+      kind: "matter", meta, key, eyebrow: "Dharmottara · Ṭīkā", title: "Dharmottara’s opening verse", citation: matterCite(meta, key, "Dharmottara’s opening verse"),
+      body: <>{u.lead && u.lead.paras.map((p, i) => <p key={i} className="divhead__desc"><Rich p={p} /></p>)}<NbUnitMatter u={u} /></>,
+    };
+  }
+  if (key === "back/closing") {
+    return { kind: "matter", meta, key, eyebrow: "Dharmottara · Ṭīkā", title: "Closing verses", citation: matterCite(meta, key, "Closing verses"), body: <>{nbClosing().map((u, i) => <NbUnitMatter key={i} u={u} />)}</> };
+  }
+  const u = nbSutra(key);
+  if (!u) return null;
+  const ch = NB_CHAPTERS[chapterOf(key) - 1];
+  const notes: MarginNote[] = u.notes.map((n, i) => ({ n: i + 1, text: plain(n), items: [{ list: false, runs: n }], wide: plain(n).length > 380 }));
+  const pv = parseVariants([...u.variants, ...u.passages.flatMap((p) => p.variants)]);
+  const c = mk(meta, key, "sūtra");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${key}`, referenceMore: [`Chapter ${["", "I", "II", "III"][ch.n]}`, ...(u.pages ? [`KSS 22, ${u.pages}`] : []), meta.version],
+    division: { id: `c${ch.n}`, eyebrow: `Chapter ${["", "I", "II", "III"][ch.n]} · ${ch.sanskrit}`, title: ch.title },
+    firstInDivision: key.endsWith(".1") && key.split(".")[1] === "1",
+    lead: u.lead ? { title: u.lead.title, pages: "", body: <>{u.lead.paras.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: { devanagari: u.verses.flatMap((v) => v.devanagari), iast: u.verses.flatMap((v) => v.iast), unproofed: true },
+    translation: u.verses.map((v, i) => <Rich key={i} p={v.en} />),
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: u.passages.length
+      ? {
+          english: u.passages.map((p, i) => <NbPassageView key={i} p={p} />),
+          sanskrit: u.passages.map((p) => `${p.label}${p.pages ? ` · ${p.pages}` : ""}\n${p.iast.join("\n")}`),
+          devanagari: u.passages.map((p) => `${p.label}\n${p.devanagari}`),
+          label: "Dharmottara’s Ṭīkā",
+        }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: pv.variants.length || pv.remarks.length
+      ? { variants: pv.variants.map((v) => ({ lemma: v.lemma, reading: v.reading, sigla: v.sigla })), parallels: null, notes: pv.remarks, sigla: NB_SIGLA }
+      : NO_APPARATUS,
     study: { any: false },
     ...c,
   };
@@ -975,5 +1077,6 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === SD) return sdPage(key, meta);
   if (slug === VN) return vnPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
+  if (slug === NB) return nbPage(key, meta);
   return snPage(key, meta);
 }

@@ -176,3 +176,12 @@ text layer; `scripts/heart-pdf-to-md.py` (needs `pdftohtml`) reads it by font an
 `src/import/heart2.ts` (`scripts/parse-heart2.ts`) imports that. It replaces the first edition's translation,
 commentary, notes and study text on the site; the Sanskrit of the sūtras, the variant readings and the parallels
 still come from the Muktabodha e-text M00350. The scan of KSTS 3 that came with it (86 pages, 22 MB) is not stored here.
+
+## nyayabindu-visarga-edition.md — Dharmakīrti's Nyāyabindu with Dharmottara's Ṭīkā, Visarga translation
+
+The editors' translation (about 950,000 characters, 16 instalments), exported from the shared Claude Docs page with
+`scripts/docs-export-to-md.py` (six saved pages). It translates all 233 sūtras (I.1–III.163; the numbers are the
+editors', not the edition's) and Dharmottara's commentary on each in numbered sections (§1 …), with
+Devanāgarī, IAST, translation, notes and the editor's variant readings from two manuscripts (ka, kha). Sanskrit is
+transcribed from the scan of Kashi Sanskrit Series 22 (Banaras, 2nd ed. 1954); its terms are not yet confirmed.
+Imported by `src/import/nyayabindu.ts` (`scripts/parse-nyayabindu.ts`) as one text, slug `nyayabindu`.

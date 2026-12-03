@@ -76,6 +76,8 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
             <p className="meta">
               {fromDb
                 ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "nyayabindu"
+                ? "Sanskrit: Kashi Sanskrit Series 22 (Banaras, 1954), transcribed by the editors from the printed pages · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "ajadapramatrsiddhi" || t.slug === "isvarasiddhi" || t.slug === "sambandhasiddhi"
                 ? "Sanskrit: KSTS 34 (1921), checked against the print, with the Muktabodha e-texts as a working base (CC BY-NC 4.0, not cleared for commercial use) · Translation and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "vatulanatha-sutras"
