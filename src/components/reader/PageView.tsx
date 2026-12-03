@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { SourceToggle } from "./SourceToggle";
 import { canAccess, currentViewer, preview } from "../../lib/access";
 import { isConfigured } from "../../lib/waitlist";
 import { SITE } from "../../lib/site";
@@ -155,9 +156,9 @@ function DivisionLine({ d }: { d: DivisionHead }) {
 
 function Source({ p }: { p: SegmentModel }) {
   const { devanagari, iast, unproofed } = p.source;
-  // A passage of prose is long: fold its Sanskrit so the translation is not pushed down the page. A verse stays open.
+  // A passage of prose is long, so its Sanskrit is set smaller than a verse's.
   const prose = [...devanagari, ...iast].some((l) => l.length > 220);
-  const body = (
+  const deva = (
     <>
       {devanagari.map((l, i) => (
         <p key={i} className={`deva ${p.heading ? "deva--under" : ""} ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa">
@@ -165,17 +166,12 @@ function Source({ p }: { p: SegmentModel }) {
           {unproofed && i === devanagari.length - 1 && <span className="chip chip--unproofed">unproofed</span>}
         </p>
       ))}
-      {iast.map((l, i) => <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">{l}</p>)}
     </>
   );
+  const roman = <>{iast.map((l, i) => <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">{l}</p>)}</>;
   return (
-    <section className="slot slot--source" aria-label="Source text">
-      {prose ? (
-        <details className="src-fold" open>
-          <summary>Sanskrit · Devanāgarī and transliteration <span className="src-fold__hint">(click to fold)</span></summary>
-          {body}
-        </details>
-      ) : body}
+    <section className={`slot slot--source ${prose ? "src-fold" : ""}`} aria-label="Source text">
+      <SourceToggle deva={deva} iast={roman} />
       {p.source.gloss && <p className="gloss"><Rich p={p.source.gloss} /></p>}
       {p.source.prakrit && (
         <div className="prakrit">
