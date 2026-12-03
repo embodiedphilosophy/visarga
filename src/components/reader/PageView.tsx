@@ -155,15 +155,27 @@ function DivisionLine({ d }: { d: DivisionHead }) {
 
 function Source({ p }: { p: SegmentModel }) {
   const { devanagari, iast, unproofed } = p.source;
-  return (
-    <section className="slot slot--source" aria-label="Source text">
+  // A passage of prose is long: fold its Sanskrit so the translation is not pushed down the page. A verse stays open.
+  const prose = [...devanagari, ...iast].some((l) => l.length > 220);
+  const body = (
+    <>
       {devanagari.map((l, i) => (
-        <p key={i} className={`deva ${p.heading ? "deva--under" : ""}`} lang="sa">
+        <p key={i} className={`deva ${p.heading ? "deva--under" : ""} ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa">
           {l}
           {unproofed && i === devanagari.length - 1 && <span className="chip chip--unproofed">unproofed</span>}
         </p>
       ))}
-      {iast.map((l, i) => <p key={i} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+      {iast.map((l, i) => <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">{l}</p>)}
+    </>
+  );
+  return (
+    <section className="slot slot--source" aria-label="Source text">
+      {prose ? (
+        <details className="src-fold">
+          <summary>Sanskrit · Devanāgarī and transliteration</summary>
+          {body}
+        </details>
+      ) : body}
       {p.source.gloss && <p className="gloss"><Rich p={p.source.gloss} /></p>}
       {p.source.prakrit && (
         <div className="prakrit">
@@ -188,6 +200,20 @@ function groupItems(items: { list: boolean; runs: import("../../import/manuscrip
   return out;
 }
 
+/** How many characters of text a node holds, so a long translation is not set at the size of a short one. */
+function textLen(n: React.ReactNode): number {
+  if (n == null || typeof n === "boolean") return 0;
+  if (typeof n === "string" || typeof n === "number") return String(n).length;
+  if (Array.isArray(n)) return n.reduce((a: number, x) => a + textLen(x), 0);
+  const props = (n as { props?: { p?: { t: string }[]; children?: React.ReactNode } }).props;
+  if (props?.p) return props.p.reduce((a, r) => a + r.t.length, 0);
+  return textLen(props?.children);
+}
+const trClass = (t: React.ReactNode, i: number) => {
+  const n = textLen(t);
+  return n > 260 ? "tr--long" : i === 0 ? (n > 150 ? "tr--run" : "tr--lead") : "tr--run";
+};
+
 function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
   if (!p.translation && p.translationNote) {
     return <section className="slot slot--tr" aria-label="Translation"><p className="meta">{p.translationNote}</p></section>;
@@ -210,7 +236,7 @@ function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
         const wide = ns.some((n) => n.wide);
         return (
           <div key={i} className={`tr-row ${ns.length && !wide ? "tr-row--noted" : ""}`}>
-            <p className={`tr ${typeof t === "string" && t.length > 320 ? "tr--long" : i === 0 ? "tr--lead" : "tr--run"}`}>
+            <p className={`tr ${trClass(t, i)}`}>
               {t}
               {ns.map((n) => <sup key={n.n} className="tn">{n.n}</sup>)}
             </p>

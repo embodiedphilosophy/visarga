@@ -541,3 +541,15 @@
 .plan__cta form { display: grid; gap: 8px; }
 .plan__cta .btn, .plan__cta button { width: 100%; justify-content: center; text-align: center; min-height: 44px; }
 .plans__note { margin-top: 14px; }
+
+/* Source text: lines of a verse sit close; a paragraph of prose is spaced */
+.slot--source .src-line { margin-bottom: 0; line-height: 1.45; }
+.slot--source .deva.src-line { margin-bottom: 0; }
+.slot--source .iast.src-line { margin-bottom: 0; line-height: 1.5; }
+.slot--source .src-para { margin-bottom: 14px; }
+.slot--source .deva + .iast { margin-top: 12px; }
+.citebox p { overflow-wrap: anywhere; word-break: break-word; }
+.citebox { min-width: 0; max-width: 100%; }
+.src-fold { margin: 0 0 6px; }
+.src-fold > summary { cursor: pointer; font-family: var(--font-sans); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); min-height: 44px; display: flex; align-items: center; }
+.src-fold[open] > summary { margin-bottom: 10px; }
