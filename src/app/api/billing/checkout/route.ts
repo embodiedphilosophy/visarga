@@ -32,6 +32,17 @@ async function start(req: Request, plan: unknown) {
     metadata: { plan, email: viewer.email },
     success_url: `${origin}/account?joined=1`,
     cancel_url: `${origin}/join`,
+    // Dress Stripe's hosted page in Visarga's edition style (per session, so the account's other checkouts keep their own
+    // look): indigo-deep panel, gold button, square corners, a serif face, and the visarga mark as the icon.
+    branding_settings: {
+      display_name: SITE.name,
+      background_color: "#1F2C5C",
+      button_color: "#D9A441",
+      border_style: "rectangular",
+      font_family: "noto_serif",
+      // Stripe fetches the icon itself, so only send it from a public https address (not from local development).
+      ...(origin.startsWith("https://") ? { icon: { type: "url" as const, url: `${origin}/brand/visarga-icon.png` } } : {}),
+    },
   });
   return NextResponse.redirect(session.url!, 303);
 }
