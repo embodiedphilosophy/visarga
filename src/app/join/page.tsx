@@ -43,7 +43,7 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ p
         <h1 className="h1">The text is free. Membership is the close reading.</h1>
         <p className="lead">One membership opens the study materials for every text on Visarga, now and as new texts arrive.</p>
         {pay ? (
-          <p className="notice">Membership is open. Sign in, then choose a plan below; payment is handled by Stripe.</p>
+          <p className="notice">Membership is open. Choose a plan below. You will create a free account first (it takes a minute), then pay on Stripe.</p>
         ) : (
           <p className="notice">Membership opens {SITE.launchLabel.replace("Opening ", "in ")}. Until then you can reserve a founding place or join the weekly verse below.</p>
         )}
@@ -92,7 +92,7 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ p
             <div className="plan__cta"><a href="#gift" className="btn btn-outline">Ask about gifts</a></div>
           </div>
         </div>
-        {pay && <p className="meta plans__note">You will be asked to sign in or create a free account first, then taken to Stripe to pay. Tax is added where it applies. Cancel any time from your account.</p>}
+        {pay && <p className="meta plans__note">Next you create your account (or sign in), then pay on Stripe. Tax is added where it applies. Cancel any time from your account.</p>}
         <div className="joinbox">
           <p className="eye">Reserve a founding place</p>
           <WaitlistForm list="founding" button="Reserve my founding place" open={open} note="Founding places open soon. Check back shortly." />

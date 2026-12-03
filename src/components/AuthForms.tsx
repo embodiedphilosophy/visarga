@@ -5,8 +5,8 @@ import { requestResetAction, signInAction, signUpAction, type AuthState } from "
 
 const initial: AuthState = { ok: false, message: "" };
 
-export function AuthForms({ next }: { next?: string }) {
-  const [mode, setMode] = useState<"in" | "up" | "forgot">("in");
+export function AuthForms({ next, initialMode = "in", toPayment = false }: { next?: string; initialMode?: "in" | "up"; toPayment?: boolean }) {
+  const [mode, setMode] = useState<"in" | "up" | "forgot">(initialMode);
   const [fState, fAct, fPending] = useActionState(requestResetAction, initial);
   const [inState, inAct, inPending] = useActionState(signInAction, initial);
   const [upState, upAct, upPending] = useActionState(signUpAction, initial);
@@ -26,20 +26,19 @@ export function AuthForms({ next }: { next?: string }) {
   const state = up ? upState : inState;
   return (
     <form action={up ? upAct : inAct} className="authform">
-      <h2 className="h2">{up ? "Create a free account" : "Sign in"}</h2>
+      <h2 className="h2">{toPayment ? (up ? "Your details" : "Sign in") : up ? "Create a free account" : "Sign in"}</h2>
       {next && <input type="hidden" name="next" value={next} />}
-      {next && <p className="meta">Sign in or create a free account, then you will go on to payment.</p>}
       {up && (
         <label>Name<input name="name" type="text" autoComplete="name" /></label>
       )}
       <label>Email<input name="email" type="email" required autoComplete="email" /></label>
       <label>Password<input name="password" type="password" required minLength={8} autoComplete={up ? "new-password" : "current-password"} /></label>
-      <button className="btn btn-indigo" disabled={inPending || upPending}>{up ? "Create account" : "Sign in"}</button>
+      <button className="btn btn-indigo" disabled={inPending || upPending}>{toPayment ? (up ? "Create account and continue to payment →" : "Sign in and continue to payment →") : up ? "Create account" : "Sign in"}</button>
       {state.message && <p role="status" className="meta">{state.message}</p>}
       {!up && <p className="meta"><button type="button" className="linklike" onClick={() => setMode("forgot")}>Forgot your password?</button></p>}
       <p className="meta">
-        {up ? "Already have an account? " : "New here? "}
-        <button type="button" className="linklike" onClick={() => setMode(up ? "in" : "up")}>{up ? "Sign in" : "Create a free account"}</button>
+        {up ? "Already have an account? " : toPayment ? "No account yet? " : "New here? "}
+        <button type="button" className="linklike" onClick={() => setMode(up ? "in" : "up")}>{up ? "Sign in" : toPayment ? "Create one" : "Create a free account"}</button>
       </p>
     </form>
   );

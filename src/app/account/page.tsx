@@ -8,7 +8,7 @@ import { placesFor } from "../../lib/progress";
 import { metaOf } from "../../components/reader/models";
 import { signOutAction } from "./actions";
 import { safeNext } from "../../lib/nextpath";
-import { billingConfigured } from "../../lib/billing";
+import { billingConfigured, planInNext, planSummary } from "../../lib/billing";
 
 export const metadata: Metadata = { title: "Your account" };
 export const dynamic = "force-dynamic";
@@ -18,6 +18,30 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const viewer = await currentViewer();
   const row = viewer ? await membershipFor(viewer.email) : null;
   const places = viewer ? await placesFor(viewer.id) : [];
+  const next = sp.next ? safeNext(sp.next) : undefined;
+  const joining = !viewer && authConfigured() ? planInNext(next) : null;
+  if (joining) {
+    const plan = planSummary(joining);
+    return (
+      <div className="wrap page joining">
+        <p className="eye">Join Visarga</p>
+        <h1 className="h1">First, create your account</h1>
+        <ol className="steps" aria-label="Steps to join">
+          <li className="steps__now"><span>1</span> Your account</li>
+          <li><span>2</span> Payment, on Stripe</li>
+          <li><span>3</span> Start reading</li>
+        </ol>
+        <div className="joining__plan">
+          <p className="eye">You chose</p>
+          <p className="joining__name">{plan.name} · {plan.price}</p>
+          <p className="meta"><Link href="/join">Change plan</Link></p>
+        </div>
+        <p className="lead">Membership belongs to your email address, so you need an account before you pay. It takes a minute, and you will go straight on to payment.</p>
+        <AuthForms next={next} initialMode="up" toPayment />
+        <p className="meta">Your card details go to Stripe, never to this site. You can cancel any time from your account.</p>
+      </div>
+    );
+  }
   return (
     <>
       <div className="wrap page">
@@ -54,7 +78,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </p>
           </>
         ) : (
-          <AuthForms next={sp.next ? safeNext(sp.next) : undefined} />
+          <AuthForms next={next} />
         )}
       </div>
     </>

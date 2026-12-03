@@ -63,3 +63,20 @@ export function membershipFromSubscription(sub: SubscriptionLike, now = new Date
 
 /** Founding places left, given how many have been taken. */
 export const foundingLeft = (taken: number) => Math.max(0, SITE.foundingPlaces - taken);
+
+/** What a plan is called and costs, for the screen a reader sees before paying. */
+export function planSummary(k: PlanKey): { name: string; price: string } {
+  const p = SITE.prices;
+  return {
+    "member-year": { name: "Member", price: `$${p.memberYear} a year` },
+    "member-month": { name: "Member", price: `$${p.memberMonth} a month` },
+    reduced: { name: "Reduced rate", price: `$${p.reducedMonth} a month` },
+    founding: { name: "Founding member", price: `$${p.foundingYear} a year, kept for life` },
+  }[k];
+}
+
+/** The plan named in a "next" address that leads to checkout, if any. */
+export function planInNext(next: string | undefined): PlanKey | null {
+  const m = /^\/api\/billing\/checkout\?plan=([a-z-]+)$/.exec(next ?? "");
+  return m && isPlanKey(m[1]) ? m[1] : null;
+}
