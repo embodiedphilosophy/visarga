@@ -76,6 +76,8 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
             <p className="meta">
               {fromDb
                 ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "nyayasutra"
+                ? "Sanskrit: Gautamīyanyāyadarśana with Bhāṣya of Vātsyāyana, ed. Anantalal Thakur (ICPR, New Delhi, 1997), read by the editors from the printed pages · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "nyayabindu"
                 ? "Sanskrit: Kashi Sanskrit Series 22 (Banaras, 1954), transcribed by the editors from the printed pages · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "ajadapramatrsiddhi" || t.slug === "isvarasiddhi" || t.slug === "sambandhasiddhi"

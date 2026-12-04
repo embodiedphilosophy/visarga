@@ -4,10 +4,10 @@ import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the ten live texts as having content", () => {
+  it("lists every text, and marks only the eleven live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu"].sort());
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra"].sort());
   });
   it("serves the Mahārthamañjarī, translated, with the Prakrit and the Parimala", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { prakrit: { iast: string } | null; sanskrit: { iast: string }; translation: string; parimala: { label: string }[]; citation: string };
@@ -88,6 +88,16 @@ describe("the public API", () => {
     expect(segmentDocFor("abhinavabharati", "2.18")).toBeNull();
     expect(segmentDocFor("abhinavabharati", "front/note")).not.toBeNull();
     expect(segmentMarkdownFor("abhinavabharati", "2.1")).toContain("## Cite");
+  });
+  it("serves the Nyāyasūtra with Vātsyāyana's Bhāṣya", () => {
+    const d = segmentDocFor("nyayasutra", "1.1.1") as { translation: string[]; commentary: { before: unknown[]; passages: unknown[] }; citation: string };
+    expect(d.translation[0]).toMatch(/knowing the reality/);
+    expect(d.commentary.before.length).toBeGreaterThan(0);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\., Nyāyasūtra with Vātsyāyana’s Bhāṣya, v0\.1, sūtra 1\.1\.1\./);
+    expect(segmentDocFor("nyayasutra", "5.2.24")).not.toBeNull();
+    expect(segmentDocFor("nyayasutra", "5.2.25")).toBeNull();
+    expect(segmentDocFor("nyayasutra", "front/instalments")).not.toBeNull();
+    expect(segmentMarkdownFor("nyayasutra", "2.1.1")).toContain("## Cite");
   });
   it("serves the Rasa-sūtra sections, with citation and no names", () => {
     const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };

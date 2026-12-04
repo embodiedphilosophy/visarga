@@ -42,7 +42,16 @@ def main(out, pages):
     elems, seen = [], set()
     for p in pages:
         for e in load(p):
-            if e.tag == "gap" or e.get("id") in seen:
+            if e.tag == "gap":
+                continue
+            if e.get("id") in seen:
+                # a quote cut by a page break comes again with its remaining paragraphs
+                if e.tag == "blockquote":
+                    prior = next(x for x in elems if x.get("id") == e.get("id"))
+                    have = {c.get("id") for c in prior}
+                    for c in e:
+                        if c.tag != "gap" and c.get("id") not in have:
+                            prior.append(c)
                 continue
             seen.add(e.get("id")); elems.append(e)
     lines = []

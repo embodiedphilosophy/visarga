@@ -18,6 +18,8 @@ import type { SMatter, SPassage } from "../../import/siddhi";
 import type { SiddhiSlug } from "../../import/siddhi";
 import { NB, NB_CHAPTERS, NB_LICENCE, NB_SIGLA, NB_TITLE, chapterOf, nbAbout, nbClosing, nbOpening, nbSutra, nbSutras, parseVariants, passageTitle } from "../../lib/nyayabindu";
 import type { NbPassage, NbUnit } from "../../import/nyayabindu";
+import { NS, NS_ADHYAYA, NS_LICENCE, NS_SIGLA, NS_TITLE, adhyayaOf, nsAbout, nsAllPassages, nsDivisions, nsInstalments, nsPlan, nsRemarks, nsSutra, nsSutras, passageTitle as nsPassageTitle } from "../../lib/nyayasutra";
+import type { NsGroup, NsPassage } from "../../import/nyayasutra";
 import type { VrttiItem } from "../../import/heart2";
 import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits, sdPara, sdParas, sdRoot, sdSections } from "../../lib/samdoha";
 import type { NoteItem, SdUnit } from "../../import/samdoha";
@@ -117,6 +119,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}; the edition’s terms are not yet confirmed.</>,
       licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+\.\d+$/.test(k) ? `Sūtra ${k} of 233` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === NS) {
+    const l = NS_LICENCE();
+    const groups: TocGroup[] = nsDivisions().map((d) => ({
+      id: d.id, label: `Adhyāya ${NS_ADHYAYA[d.adhyaya]} · Āhnika ${d.ahnika}`, range: undefined,
+      items: d.keys.map((k) => ({ key: k, label: firstWords(nsSutra(k)!.verse.iast.join(" ").replace(/ \|\|[\d.]*\|\|\s*$/, ""), 3), n: k })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation", instalments: "The thirty instalments" }), groups, back: [] };
+    return {
+      ...base, title: NS_TITLE, unit: "Sūtra", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}; the edition’s terms are not yet confirmed.</>,
+      licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
+      position: (k) => (/^\d\.\d\.\d+$/.test(k) ? `Sūtra ${k} of ${nsSutras().length}` : keyLabel(toc, k)),
     };
   }
   if (isSiddhi(slug)) {
@@ -689,6 +705,91 @@ function nbPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Nyāyasūtra with Vātsyāyana's Bhāṣya (Visarga translation) ──────── */
+
+function NsPassageView({ p }: { p: NsPassage }) {
+  return (
+    <section className="nb-pass">
+      <h3 className="h3">{nsPassageTitle(p)}</h3>
+      {p.chunks.flatMap((c, i) => c.en.map((e, j) => <p key={`${i}.${j}`} className="commentary-p"><Rich p={e} /></p>))}
+      {p.notes.map((n, i) => <p key={`n${i}`} className="mm-note">{i === 0 && <span className="eye">Note </span>}<Rich p={n} /></p>)}
+      {p.closing.map((c, i) => <p key={`c${i}`} className="commentary-p"><Rich p={c} /></p>)}
+    </section>
+  );
+}
+
+function NsGroupView({ g }: { g: NsGroup }) {
+  return (
+    <section>
+      <h2 className="h3">{g.title}{g.pages ? ` · ${g.pages}` : ""}</h2>
+      {g.lines.map((l, i) => <p key={i} className="commentary-p"><Rich p={l} /></p>)}
+      {g.later.map((l, i) => <p key={`l${i}`} className="meta">Later commentaries: {l}</p>)}
+      {g.passages.map((p, i) => <NsPassageView key={i} p={p} />)}
+    </section>
+  );
+}
+
+function nsPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/about") {
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    nsAbout().forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Nyāyasūtra · Nyāyabhāṣya", title: "About this translation", body: <>{nodes}</>, citation: matterCite(meta, key, "About this translation") };
+  }
+  if (key === "front/instalments") {
+    return {
+      kind: "matter", meta, key, eyebrow: "Nyāyasūtra · Nyāyabhāṣya", title: "The thirty instalments", citation: matterCite(meta, key, "The thirty instalments"),
+      body: (
+        <>
+          {nsPlan().map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+          <ol className="parts-list">
+            {nsInstalments().map((x) => {
+              const first = nsSutras().find((u) => u.instalment === x.n);
+              return <li key={x.n}>{first ? <Link href={`/t/${NS}/${first.key}`}>{x.title}</Link> : x.title} <span className="meta">Adhyāya {x.adhyaya}, āhnika {x.ahnika} · {x.covers} · pp. {x.pages}</span></li>;
+            })}
+          </ol>
+        </>
+      ),
+    };
+  }
+  const u = nsSutra(key);
+  if (!u) return null;
+  const a = adhyayaOf(key);
+  const div = nsDivisions().find((d) => d.keys.includes(key))!;
+  const notes: MarginNote[] = u.notes.map((n, i) => ({ n: i + 1, text: plain(n), items: [{ list: false, runs: n }], wide: plain(n).length > 380 }));
+  const c = mk(meta, key, "sūtra");
+  const passages = nsAllPassages(u);
+  const remarks = nsRemarks(u);
+  const sutraTitle = u.tag ? `${u.tag}` : undefined;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${key}`, referenceMore: [`Adhyāya ${NS_ADHYAYA[a]}`, `Āhnika ${div.ahnika}`, ...(u.pages ? [`Thakur, ${u.pages}`] : []), meta.version],
+    heading: sutraTitle,
+    division: { id: div.id, eyebrow: `Adhyāya ${NS_ADHYAYA[a]} · Āhnika ${div.ahnika}`, title: `Adhyāya ${a}, āhnika ${div.ahnika}` },
+    firstInDivision: div.keys[0] === key,
+    lead: u.lead ? { title: u.lead.title, pages: "", body: <>{u.lead.paras.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: { devanagari: [u.verse.devanagari], iast: u.verse.iast, unproofed: true },
+    translation: [<Rich key={0} p={u.verse.en} />],
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: passages.length || u.before.length
+      ? {
+          english: [...u.before.map((g, i) => <NsGroupView key={`g${i}`} g={g} />), ...u.passages.map((p, i) => <NsPassageView key={i} p={p} />)],
+          sanskrit: passages.map((p) => `${nsPassageTitle(p)}\n${p.chunks.flatMap((x) => x.iast).join("\n")}`),
+          devanagari: passages.map((p) => `${p.label}\n${p.chunks.map((x) => x.devanagari).join("\n")}`),
+          label: "Vātsyāyana’s Bhāṣya",
+        }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: remarks.length ? { variants: [], parallels: null, notes: remarks, sigla: NS_SIGLA } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Utpaladeva's Siddhitrayī (Visarga translation) ────────────────── */
 
 function SiddhiMatter({ m }: { m: SMatter }) {
@@ -1158,5 +1259,6 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === VN) return vnPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
+  if (slug === NS) return nsPage(key, meta);
   return snPage(key, meta);
 }

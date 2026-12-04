@@ -16,6 +16,7 @@ import { MM, mmParimala, mmVerses } from "./mahartha";
 import { secondSutra } from "./heart2";
 import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
 import { NB, nbSutras } from "./nyayabindu";
+import { NS, nsAllPassages, nsSutras } from "./nyayasutra";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -120,6 +121,15 @@ function build(): Doc[] {
     add("spandasamdoha", k, "sanskrit", u.iast);
     add("spandasamdoha", k, "translation", u.translation.map(plain).join(" "));
     add("spandasamdoha", k, "notes", u.notes.flat().map((n) => plain(n.runs)).join(" "));
+  }
+  for (const u of nsSutras()) {
+    const k = u.key;
+    const ps = nsAllPassages(u);
+    add(NS, k, "sanskrit", u.verse.iast.join(" "));
+    add(NS, k, "translation", plain(u.verse.en));
+    add(NS, k, "commentary", ps.flatMap((p) => p.chunks.flatMap((c) => c.en.map(plain))).join(" "));
+    add(NS, k, "commentary-sanskrit", ps.flatMap((p) => p.chunks.flatMap((c) => c.iast)).join(" "));
+    add(NS, k, "notes", [...u.notes.map(plain), ...ps.flatMap((p) => p.notes.map(plain))].join(" "));
   }
   for (const u of nbSutras()) {
     const k = u.key!;
