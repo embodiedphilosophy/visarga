@@ -6,6 +6,7 @@ import { SD, sdParas } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { SIDDHI, isSiddhi, siddhiItems } from "./siddhi";
 import { NB, nbSutras } from "./nyayabindu";
+import { abSectionKeys } from "./abhinava";
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
@@ -13,7 +14,7 @@ const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i)
 
 export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [HEART]: { front: ["about", "opening"], back: ["closing", "afterword", "revisions", "glossary"] },
-  [RASA]: { front: ["introduction"], back: [] },
+  [RASA]: { front: ["note", "introduction"], back: [] },
   [MM]: { front: ["about", "opening"], back: ["closing"] },
   [SN]: { front: ["about", "opening"], back: ["epilogue"] },
   [SD]: { front: ["about", "root", "opening"], back: ["closing"] },
@@ -26,7 +27,7 @@ export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI, NB]
 
 function segmentKeys(slug: string): string[] {
   if (slug === HEART) return range(1, 20).map(String);
-  if (slug === RASA) return rasaSections().map((s) => String(s.n));
+  if (slug === RASA) return [...abSectionKeys(), ...rasaSections().map((s) => String(s.n))];
   if (slug === MM) return mmVerses().map((v) => String(v.n));
   if (slug === SN) return snKarikas().map((s) => `${s.section}.${s.n}`);
   if (slug === SD) return sdParas().map((u) => String(u.n));

@@ -11,6 +11,7 @@ import { plain } from "../import/manuscript";
 import { publicLoci, publicNotes } from "./public-text";
 import { sutras } from "./heart";
 import { rasaSections } from "./rasa";
+import { abSections } from "./abhinava";
 import { MM, mmParimala, mmVerses } from "./mahartha";
 import { secondSutra } from "./heart2";
 import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
@@ -90,6 +91,11 @@ function build(): Doc[] {
     add("pratyabhijnahrdaya", k, "commentary-sanskrit", s.commentarySanskrit ?? "");
     add("pratyabhijnahrdaya", k, "notes", [plain(publicLoci(s.loci)), ...(secondSutra(s.n)?.notes.map((n) => `${plain(n.term)} ${plain(n.text)}`) ?? [])].join(" "));
     add("pratyabhijnahrdaya", k, "reading", s.reading.map(plain).join(" "));
+  }
+  for (const s of abSections()) {
+    add("abhinavabharati", s.key, "sanskrit", `${s.title} ${[...s.bharata.flatMap((b) => b.iast), ...s.items.flatMap((x) => x.iast)].join(" ")}`);
+    add("abhinavabharati", s.key, "translation", [...s.intro.map(plain), ...s.bharata.flatMap((b) => b.en.map(plain)), ...s.items.flatMap((x) => x.en.map(plain))].join(" "));
+    add("abhinavabharati", s.key, "notes", [...s.bharata.flatMap((b) => b.notes.map(plain)), ...s.items.flatMap((x) => x.notes.map(plain))].join(" "));
   }
   for (const s of rasaSections()) {
     const k = String(s.n);

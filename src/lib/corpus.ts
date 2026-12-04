@@ -38,7 +38,7 @@ export const ADDED: { slug: string; date: string; kind: "Translation" | "Sanskri
 /** Where each live text's reader begins, and its front matter, if any. */
 export const READER: Record<string, { first: string; label: string; front?: { slug: string; label: string } }> = {
   pratyabhijnahrdaya: { first: "1", label: "Start reading · sūtra 1", front: { slug: "front/opening", label: "Opening verses" } },
-  abhinavabharati: { first: "1", label: "Start reading · §1", front: { slug: "front/introduction", label: "Note and introduction" } },
+  abhinavabharati: { first: "1.1", label: "Start reading · chapter 1", front: { slug: "front/note", label: "A note on the translation" } },
   maharthamanjari: { first: "1", label: "Start reading · verse 1", front: { slug: "front/about", label: "About this translation" } },
   spandasamdoha: { first: "1", label: "Start reading · paragraph 1", front: { slug: "front/about", label: "About this translation" } },
   "vatulanatha-sutras": { first: "1", label: "Start reading · sūtra 1", front: { slug: "front/about", label: "About this edition" } },

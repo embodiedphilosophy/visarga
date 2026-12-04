@@ -1,0 +1,19 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { parseAbhinava, type ParsedAb } from "../src/import/abhinava";
+
+/** One source file for each chapter of volume 1 translated so far. */
+const FILES = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md"];
+const parsed = FILES.map((f) => parseAbhinava(readFileSync(f, "utf8")));
+const merged: ParsedAb = {
+  chapters: parsed.flatMap((p) => p.chapters),
+  report: {
+    chapters: parsed.length,
+    sections: parsed.reduce((a, p) => a + p.report.sections, 0),
+    items: parsed.reduce((a, p) => a + p.report.items, 0),
+    bharataBlocks: parsed.reduce((a, p) => a + p.report.bharataBlocks, 0),
+    devanagariUnmatched: parsed.flatMap((p) => p.report.devanagariUnmatched),
+  },
+};
+writeFileSync("content/generated/abhinava.json", JSON.stringify(merged, null, 1) + "\n");
+console.log(JSON.stringify({ ...merged.report, devanagariUnmatched: merged.report.devanagariUnmatched.length }));
+console.log(merged.report.devanagariUnmatched.slice(0, 40).join("\n"));

@@ -4,6 +4,8 @@ import {
   HEART, closingVerses, editionNotesOf, glossary, movements, opening, renderingLine, sanskritSource, sutra, sutras, toDevanagari, variantsOf, wordByWord,
 } from "../../lib/heart";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaFront, rasaParts, rasaSection, rasaSections, rasaUnverified } from "../../lib/rasa";
+import { abChapter, abChapters, abHeading, abIsKey, abSection, abSections, AB_CHAPTER_TITLES } from "../../lib/abhinava";
+import type { AbItem } from "../../import/abhinava";
 import { MM, MM_LICENCE, MM_TITLE, mmAbout, mmClosing, mmConcordance, mmOpening, mmParimala, mmRootIntro, mmUnitLabel, mmVerse, mmVerses } from "../../lib/mahartha";
 import type { MmUnit } from "../../import/mahartha";
 import {
@@ -77,12 +79,16 @@ function buildMeta(slug: string): Meta {
       id: `p${p.n}`, label: `Part ${p.n}`, range: `${p.sections[0]}–${p.sections[1]}`,
       items: rasaSections().filter((s) => s.part === p.n).map((s) => ({ key: String(s.n), label: s.title, n: String(s.n) })),
     }));
-    const toc: Toc = { front: tocItems(slug, "front", { introduction: "Note and introduction" }), groups, back: [] };
+    const chapterGroups: TocGroup[] = abChapters().map((c) => ({
+      id: `c${c.n}`, label: `Chapter ${c.n}`, range: AB_CHAPTER_TITLES[c.n]?.title ?? "",
+      items: c.sections.map((s) => ({ key: s.key, label: abHeading(s).title, n: abHeading(s).reference })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { note: "A note on the translation", introduction: "Introduction to the rasa-sūtra section (chapter 6)" }), groups: [...chapterGroups, ...groups.map((g) => ({ ...g, label: `Chapter 6 · ${g.label}` }))], back: [] };
     return {
       ...base, title: RASA_TITLE, unit: "Section", hasTranslation: true, toc,
       sourceLines: <>Sanskrit: as printed in the {RASA_SOURCE}. Rights in that edition have not yet been confirmed.</>,
       licenceLines: <>Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0.</>,
-      position: (k) => (/^\d+$/.test(k) ? `Section ${k} of 60` : keyLabel(toc, k)),
+      position: (k) => (/^\d+$/.test(k) ? `Chapter 6, section ${k} of 60` : abIsKey(k) ? `Chapter ${k.split(".")[0]}, part ${k.split(".")[1]} of ${abChapter(Number(k.split(".")[0]))?.sections.length}` : keyLabel(toc, k)),
     };
   }
   if (slug === MM) {
@@ -369,7 +375,81 @@ function heartPage(key: string, meta: Meta): PageModel | null {
 
 /* ── The Rasa-sūtra ─────────────────────────────────────────────────── */
 
+function AbItemView({ x }: { x: AbItem }) {
+  return (
+    <section className="nb-pass">
+      <h3 className="h3">{x.label}{x.pages ? ` · ${x.pages}` : ""}</h3>
+      {x.en.map((e, i) => <p key={i} className="commentary-p"><Rich p={e} /></p>)}
+      {x.notes.map((n, i) => <p key={`n${i}`} className="mm-note"><span className="eye">Note </span><Rich p={n} /></p>)}
+    </section>
+  );
+}
+
+function abPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/note") {
+    const c = abChapter(1)!;
+    const nodes: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    const flush = () => { if (list.length) nodes.push(<ul key={`u${nodes.length}`} className="plain-list">{list}</ul>); list = []; };
+    c.about.forEach((a, i) => {
+      if (a.kind === "li") list.push(<li key={i}><Rich p={a.runs} /></li>);
+      else { flush(); nodes.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>); }
+    });
+    flush();
+    return { kind: "matter", meta, key, eyebrow: "Nāṭyaśāstra · Abhinavabhāratī", title: "A note on the translation", body: <>{nodes}<p className="meta">Chapters translated so far: {abChapters().map((c, i) => <span key={c.n}>{i ? "; " : ""}<Link href={`/t/${RASA}/${c.sections[0].key}`}>chapter {c.n}, {AB_CHAPTER_TITLES[c.n]?.title}</Link></span>)}.</p></>, citation: matterCite(meta, key, "A note on the translation") };
+  }
+  const sec = abSection(key);
+  if (!sec) return null;
+  const ch = abChapter(sec.chapter)!;
+  const h = abHeading(sec);
+  const c = mk(meta, key, "part");
+  const notes: MarginNote[] = [];
+  const byPara: Record<number, MarginNote[]> = {};
+  const addNote = (para: number, n: Para) => {
+    const note: MarginNote = { n: notes.length + 1, text: plain(n), items: [{ list: false, runs: n }], wide: plain(n).length > 380 };
+    notes.push(note);
+    (byPara[para] ??= []).push(note);
+  };
+  const source = sec.versesOnly
+    ? { devanagari: sec.items.flatMap((x) => x.devanagari), iast: sec.items.flatMap((x) => x.iast) }
+    : { devanagari: sec.bharata.flatMap((b) => b.devanagari), iast: sec.bharata.flatMap((b) => b.iast) };
+  const translation: ReactNode[] = [];
+  if (sec.versesOnly) {
+    sec.items.forEach((x) => {
+      x.en.forEach((e) => translation.push(<><span className="eye">{x.label}{x.pages ? ` · ${x.pages}` : ""}</span> <Rich p={e} /></>));
+      x.notes.forEach((n) => addNote(translation.length - 1, n));
+    });
+  } else {
+    sec.bharata.forEach((b) => {
+      b.en.forEach((e, j) => translation.push(<>{j === 0 && <span className="eye">{b.label.replace(/^Bharata · /, "")} </span>}<Rich p={e} /></>));
+      b.notes.forEach((n) => addNote(translation.length - 1, n));
+    });
+  }
+  const comm = !sec.versesOnly && sec.items.length > 0;
+  return {
+    kind: "segment", meta, key, referenceLabel: `Section ${key}`, referenceMore: [h.reference, `Chapter ${ch.n}`, ...(sec.pages ? [`GOS vol. 1, ${sec.pages}`] : []), meta.version],
+    heading: h.title,
+    division: { id: `c${ch.n}`, eyebrow: `Chapter ${ch.n} · ${AB_CHAPTER_TITLES[ch.n]?.sanskrit ?? ""}`, title: AB_CHAPTER_TITLES[ch.n]?.title ?? "" },
+    firstInDivision: ch.sections[0].key === key,
+    lead: sec.intro.length ? { title: sec.versesOnly ? "Abhinavagupta’s opening verses" : "Introduction", pages: "", body: <>{sec.intro.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: { ...source, unproofed: true },
+    translation, notesByParagraph: byPara, notes,
+    commentary: comm
+      ? {
+          english: sec.items.map((x, i) => <AbItemView key={i} x={x} />),
+          sanskrit: sec.items.map((x) => `${x.label}${x.pages ? ` · ${x.pages}` : ""}\n${x.iast.join("\n")}`),
+          devanagari: sec.items.map((x) => `${x.label}\n${x.devanagari.join("\n")}`),
+          label: "Abhinavagupta’s Abhinavabhāratī",
+        }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 function rasaPage(key: string, meta: Meta): PageModel | null {
+  if (key === "front/note" || abIsKey(key)) return abPage(key, meta);
   if (key === "front/introduction") {
     return {
       kind: "matter", meta, key, eyebrow: "Abhinavabhāratī · Nāṭyaśāstra 6", title: "Note and introduction", citation: matterCite(meta, key, "Note and introduction"),

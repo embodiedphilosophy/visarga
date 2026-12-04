@@ -79,6 +79,16 @@ describe("the public API", () => {
     expect(segmentDocFor("nyayabindu", "back/closing")).not.toBeNull();
     expect(segmentMarkdownFor("nyayabindu", "2.1")).toContain("## Cite");
   });
+  it("serves chapters 1 and 2 of the Nāṭyaśāstra with the Abhinavabhāratī", () => {
+    const d = segmentDocFor("abhinavabharati", "1.3") as { bharata: { devanagari: string[] }[]; commentary: { paragraphs: unknown[] }; citation: string; navigation: { previous: string } };
+    expect(d.bharata.length).toBeGreaterThan(0);
+    expect(d.commentary.paragraphs.length).toBeGreaterThan(0);
+    expect(d.citation).toMatch(/^The Visarga editors, trans\., Nāṭyaśāstra with the Abhinavabhāratī, v0\.1, chapter 1/);
+    expect(segmentDocFor("abhinavabharati", "2.17")).not.toBeNull();
+    expect(segmentDocFor("abhinavabharati", "2.18")).toBeNull();
+    expect(segmentDocFor("abhinavabharati", "front/note")).not.toBeNull();
+    expect(segmentMarkdownFor("abhinavabharati", "2.1")).toContain("## Cite");
+  });
   it("serves the Rasa-sūtra sections, with citation and no names", () => {
     const d = segmentDocFor("abhinavabharati", "1") as { translation: string[]; citation: string; sanskrit: { iast: string[] } };
     expect(d.translation.length).toBeGreaterThan(0);

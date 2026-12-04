@@ -5,6 +5,7 @@
  */
 import { PUBLISHED, allTexts, collections, textBySlug, statusOf, type TextRow } from "./corpus";
 import { HEART, closingVerses, glossary, opening, sanskritSource, sutra, sutras, variantsOf, type SutraView } from "./heart";
+import { abChapter, abHeading, abIsKey, abSection, abSections, AB_CHAPTER_TITLES, AB_SOURCE } from "./abhinava";
 import { RASA, RASA_SOURCE, RASA_TITLE, rasaCitation, rasaFront, rasaPart, rasaSection, rasaSections, rasaUnverified } from "./rasa";
 import { MM, MM_LICENCE, MM_TITLE, mmAbout, mmClosing, mmConcordance, mmOpening, mmParimala, mmRootIntro, mmUnitLabel, mmVerse, mmVerses } from "./mahartha";
 import type { MmUnit } from "../import/mahartha";
@@ -68,8 +69,55 @@ const RASA_LICENCES = () => ({
   sanskrit: { source: RASA_SOURCE, note: "Sanskrit as printed in that edition; rights in the edition have not yet been confirmed. Devanāgarī is generated from the transliteration and not yet proofed." },
 });
 
+const AB_TITLE = "Nāṭyaśāstra with the Abhinavabhāratī";
+const abPara = (p: Parameters<typeof plain>[0]) => plain(p);
+const abItemDoc = (x: { label: string; pages: string | null; devanagari: string[]; iast: string[]; en: Parameters<typeof plain>[0][]; notes: Parameters<typeof plain>[0][] }) => ({ label: x.label, pages: x.pages, devanagari: x.devanagari, iast: x.iast, translation: x.en.map(abPara), notes: x.notes.map(abPara) });
+
+function abDoc(key: string) {
+  if (key === "front/note") {
+    const c = abChapter(1)!;
+    return { text: RASA, segment: key, version: SITE.version, title: `${AB_TITLE} · A note on the translation`, items: c.about.map((a) => ({ list: a.kind === "li", text: abPara(a.runs) })), licences: RASA_LICENCES() };
+  }
+  const sec = abSection(key);
+  if (!sec) return null;
+  const h = abHeading(sec);
+  const keys = abSections().map((x) => x.key);
+  const i = keys.indexOf(key);
+  return {
+    text: RASA, segment: key, chapter: sec.chapter, chapterTitle: AB_CHAPTER_TITLES[sec.chapter]?.title, title: h.title, reference: h.reference,
+    version: SITE.version, status: "working draft", printedPages: sec.pages ? `GOS vol. 1, ${sec.pages}` : null,
+    url: absolute(`/t/${RASA}/${key}`),
+    citation: `The Visarga editors, trans., ${AB_TITLE}, ${SITE.version}, chapter ${sec.chapter}, ${h.reference}. Visarga, ${SITE.year}. ${absolute(`/t/${RASA}/${key}`)}`,
+    introduction: sec.intro.map(abPara),
+    bharata: sec.bharata.map((b) => ({ label: b.label, devanagari: b.devanagari, iast: b.iast, translation: b.en.map(abPara), notes: b.notes.map(abPara) })),
+    commentary: { by: "Abhinavagupta’s Abhinavabhāratī", pages: sec.commentaryPages, paragraphs: sec.items.map(abItemDoc) },
+    sanskrit: { source: AB_SOURCE, devanagariStatus: "unproofed" },
+    licences: RASA_LICENCES(),
+    navigation: {
+      previous: absolute(`/api/v1/texts/${RASA}/segments/${i === 0 ? "front/introduction" : keys[i - 1]}`),
+      next: absolute(`/api/v1/texts/${RASA}/segments/${i < keys.length - 1 ? keys[i + 1] : "1"}`),
+    },
+  };
+}
+
+function abMarkdown(key: string): string | null {
+  const d = abDoc(key) as Record<string, any> | null;
+  if (!d) return null;
+  if (key === "front/note") return `# ${d.title}\n\n${d.items.map((i: { list: boolean; text: string }) => (i.list ? `- ${i.text}` : i.text)).join("\n\n")}\n`;
+  const item = (x: { label: string; pages: string | null; devanagari: string[]; iast: string[]; translation: string[]; notes: string[] }) => [`### ${x.label}${x.pages ? ` · ${x.pages}` : ""}`, "", ...x.devanagari.flatMap((l) => [l, ""]), ...x.iast.flatMap((l) => [l, ""]), ...x.translation.flatMap((l) => [l, ""]), ...x.notes.flatMap((n) => [`Note. ${n}`, ""])];
+  return [
+    `# ${AB_TITLE} · Chapter ${d.chapter}: ${d.reference}. ${d.title}`, "",
+    ...d.introduction.flatMap((p: string) => [p, ""]),
+    ...d.bharata.flatMap((b: any) => [`## ${b.label}`, "", ...b.devanagari.flatMap((l: string) => [l, ""]), ...b.iast.flatMap((l: string) => [l, ""]), ...b.translation.flatMap((l: string) => [l, ""]), ...b.notes.flatMap((n: string) => [`Note. ${n}`, ""])]),
+    ...(d.commentary.paragraphs.length ? ["## Abhinavabhāratī", "", ...d.commentary.paragraphs.flatMap(item)] : []),
+    "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${AB_SOURCE}.`, "",
+  ].join("\n");
+}
+
 export function rasaSegmentList() {
   return [
+    { key: "front/note", title: "A note on the translation", url: absolute(`/t/${RASA}/front/note`), api: absolute(`/api/v1/texts/${RASA}/segments/front/note`) },
+    ...abSections().map((x) => ({ key: x.key, title: x.title, chapter: x.chapter, pages: x.pages, url: absolute(`/t/${RASA}/${x.key}`), api: absolute(`/api/v1/texts/${RASA}/segments/${x.key}`) })),
     { key: "front/introduction", title: "Note and introduction", url: absolute(`/t/${RASA}/front/introduction`), api: absolute(`/api/v1/texts/${RASA}/segments/front/introduction`) },
     ...rasaSections().map((x) => ({
       key: String(x.n), title: x.title, part: x.part, pages: x.pages,
@@ -79,6 +127,7 @@ export function rasaSegmentList() {
 }
 
 export function rasaDoc(segment: string) {
+  if (segment === "front/note" || abIsKey(segment)) return abDoc(segment);
   if (segment === "introduction") {
     return {
       text: RASA, segment, version: SITE.version, title: RASA_TITLE, url: absolute(`/t/${RASA}/front/introduction`),
@@ -102,24 +151,25 @@ export function rasaDoc(segment: string) {
     partIntroduction: part.sections[0] === x.n ? { description: part.description, bharata: part.bharata } : null,
     licences: RASA_LICENCES(),
     navigation: {
-      previous: absolute(`/api/v1/texts/${RASA}/segments/${x.n === 1 ? "front/introduction" : x.n - 1}`),
+      previous: absolute(`/api/v1/texts/${RASA}/segments/${x.n === 1 ? abSections()[abSections().length - 1].key : x.n - 1}`),
       next: x.n < 60 ? absolute(`/api/v1/texts/${RASA}/segments/${x.n + 1}`) : null,
     },
   };
 }
 
 export function rasaMarkdown(segment: string): string | null {
-  const d = rasaDoc(segment);
+  if (segment === "front/note" || abIsKey(segment)) return abMarkdown(segment);
+  const d = rasaDoc(segment) as Record<string, any> | null;
   if (!d) return null;
   if ("sections" in d && d.sections) {
-    return [`# ${RASA_TITLE} · Note and introduction`, "", ...d.sections.flatMap((f) => [f.heading ? `## ${f.heading}` : "", ...f.paragraphs.flatMap((p) => [p, ""])]), ""].join("\n");
+    return [`# ${RASA_TITLE} · Note and introduction`, "", ...d.sections.flatMap((f: { heading: string; paragraphs: string[] }) => [f.heading ? `## ${f.heading}` : "", ...f.paragraphs.flatMap((p: string) => [p, ""])]), ""].join("\n");
   }
   return [
     `# ${RASA_TITLE} · §${d.number}. ${d.title}`, "",
     `**Part ${d.part.number}: ${d.part.title}** (${d.printedPages})`, "",
-    "## Sanskrit", "", ...d.sanskrit.devanagari.flatMap((l) => [l, ""]), ...d.sanskrit.iast.flatMap((l) => [l, ""]),
-    "## Translation", "", ...d.translation.flatMap((p) => [p, ""]),
-    ...(d.translatorNotes.length ? ["## Translator's notes", "", ...d.translatorNotes.flatMap((p) => [p, ""])] : []),
+    "## Sanskrit", "", ...d.sanskrit.devanagari.flatMap((l: string) => [l, ""]), ...d.sanskrit.iast.flatMap((l: string) => [l, ""]),
+    "## Translation", "", ...d.translation.flatMap((p: string) => [p, ""]),
+    ...(d.translatorNotes.length ? ["## Translator's notes", "", ...d.translatorNotes.flatMap((p: string) => [p, ""])] : []),
     "## Cite", "", d.citation, "",
     `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${RASA_SOURCE}.`, "",
   ].join("\n");
@@ -611,6 +661,20 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const x of abSections()) {
+    const fields: [string, string][] = [
+      ["translation", [...x.bharata.flatMap((b) => b.en.map(plain)), ...x.items.flatMap((it) => it.en.map(plain))].join("\n")],
+      ["transliteration", [...x.bharata.flatMap((b) => b.iast), ...x.items.flatMap((it) => it.iast)].join("\n")],
+      ["notes", [...x.bharata.flatMap((b) => b.notes.map(plain)), ...x.items.flatMap((it) => it.notes.map(plain))].join("\n")],
+    ];
+    for (const [field, text] of fields) {
+      const i = fold(text).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${RASA}/${x.key}`, field, snippet: `${a > 0 ? "…" : ""}${text.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${RASA}/${x.key}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   for (const x of rasaSections()) {
     const fields: [string, string][] = [
       ["translation", x.translation.join("\n")],
@@ -732,7 +796,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya : the live text, with its list of segments
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (1 to 20; "front/opening" for the opening verses; "back/glossary" for the glossary)
 - ${base}/api/v1/texts/pratyabhijnahrdaya/markdown/1 : the same sūtra as Markdown
-- ${base}/api/v1/texts/abhinavabharati/segments/1 : the Rasa-sūtra text, sections 1 to 60, or "front/introduction"
+- ${base}/api/v1/texts/abhinavabharati/segments/1.1 : the Nāṭyaśāstra with the Abhinavabhāratī, chapters 1 and 2 as keys "1.1" and following ("front/note"), then the Rasa-sūtra section of chapter 6 as sections "1" to "60" (and "front/introduction")
 - ${base}/api/v1/search?q=consciousness : search the open text
 - ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī with the Parimala, translated (verses 1 to 71; "front/about", "front/opening", "back/closing")
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")
