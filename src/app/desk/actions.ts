@@ -23,7 +23,7 @@ export async function uploadDraft(form: FormData): Promise<void> {
   const unit = String(form.get("unit") ?? "");
   const pasted = String(form.get("pasted") ?? "");
   const file = form.get("file");
-  const back = (msg: string): never => redirect(`/desk?error=${encodeURIComponent(msg)}`);
+  const back = (msg: string): never => redirect(`/desk/add?error=${encodeURIComponent(msg)}`);
   if (!process.env.DATABASE_URL) back("The database is not connected yet.");
   if (!allTexts().some((t) => t.slug === slug) || (LIVE_SLUGS as string[]).includes(slug)) back("Choose a text from the list that is not already live.");
   if (!UNITS.includes(unit)) back("Choose what a unit is called in this text.");
@@ -59,24 +59,50 @@ export async function publishAction(form: FormData): Promise<void> {
   const id = Number(form.get("id"));
   const version = String(form.get("version") ?? "").trim().slice(0, 20) || "v0.1";
   const d = await getDraft(id);
-  if (!d) redirect("/desk?error=That+draft+no+longer+exists.");
+  if (!d) redirect("/desk/add?error=That+draft+no+longer+exists.");
   const issues = checkManuscript(d.markdown, d.unit);
   if (issues.length) redirect(`/desk/drafts/${id}?error=${encodeURIComponent("Fix the problems in the report before publishing.")}`);
   const std = parseStandard(d.markdown, d.unit);
   await publishDraft({ slug: d.text_slug, title: std.title, unit: d.unit, version, std, draftId: id, by: v.email });
-  redirect(`/desk?published=${encodeURIComponent(d.text_slug)}`);
+  redirect(`/desk/add?published=${encodeURIComponent(d.text_slug)}`);
 }
 
 export async function unpublishAction(form: FormData): Promise<void> {
   await editor();
   const slug = String(form.get("slug") ?? "");
-  if ((LIVE_SLUGS as string[]).includes(slug)) redirect("/desk");
+  if ((LIVE_SLUGS as string[]).includes(slug)) redirect("/desk/add");
   await unpublish(slug);
-  redirect("/desk");
+  redirect("/desk/add");
 }
 
 export async function deleteDraftAction(form: FormData): Promise<void> {
   await editor();
   await deleteDraft(Number(form.get("id")));
-  redirect("/desk");
+  redirect("/desk/add");
+}
+
+async function admin() {
+  const v = await currentViewer();
+  if (!v?.isAdmin) redirect("/desk");
+  return v;
+}
+
+const GRANT_KINDS = ["teacher", "gift", "comp", "editor"];
+
+/** Give a membership by hand: a teacher's free year, a gift, a comp. Admin only. Stripe memberships are not touched here. */
+export async function grantMembershipAction(form: FormData): Promise<void> {
+  await admin();
+  const email = String(form.get("email") ?? "").trim().toLowerCase();
+  const kind = String(form.get("kind") ?? "");
+  const end = String(form.get("ends") ?? "");
+  const back = (msg: string): never => redirect(`/desk/members?error=${encodeURIComponent(msg)}`);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) back("Enter a valid email address.");
+  if (!GRANT_KINDS.includes(kind)) back("Choose the kind of membership.");
+  const endsAt = new Date(`${end}T23:59:59Z`);
+  if (!end || Number.isNaN(endsAt.getTime()) || endsAt.getTime() < Date.now()) back("Choose an end date in the future.");
+  if (!process.env.DATABASE_URL) back("The database is not connected yet.");
+  const { saveMembership, customerIdFor } = await import("../../lib/billing-db");
+  if (await customerIdFor(email)) back("That person pays through Stripe. Change it there, not here.");
+  await saveMembership(email, { plan: kind, isFounding: false, customerId: null as unknown as string, endsAt });
+  redirect("/desk/members?granted=1");
 }

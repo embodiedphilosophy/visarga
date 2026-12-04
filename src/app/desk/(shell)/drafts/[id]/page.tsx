@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { currentViewer } from "../../../../lib/access";
-import { getDraft } from "../../../../lib/drafts";
-import { parseStandard } from "../../../../import/standard";
-import { stdKeys } from "../../../../components/reader/standard";
-import { deleteDraftAction, publishAction } from "../../actions";
+import { currentViewer } from "../../../../../lib/access";
+import { getDraft } from "../../../../../lib/drafts";
+import { parseStandard } from "../../../../../import/standard";
+import { stdKeys } from "../../../../../components/reader/standard";
+import { deleteDraftAction, publishAction } from "../../../actions";
 
 export const metadata: Metadata = { title: "Draft", robots: { index: false } };
 export const dynamic = "force-dynamic";

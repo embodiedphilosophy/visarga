@@ -20,6 +20,8 @@ export interface Viewer {
   isMember: boolean;
   /** Editors are the emails granted by hand in MEMBER_EMAILS. They see the Desk. */
   isEditor: boolean;
+  /** Admins see everything in the Desk, including members and money (see lib/roles.ts). */
+  isAdmin: boolean;
 }
 
 /** The signed-in person, or null for anyone anonymous (and for everyone until sign-in is configured). */
@@ -34,7 +36,9 @@ export async function currentViewer(): Promise<Viewer | null> {
     if (!user?.email) return null;
     const row = await membershipFor(user.email);
     const granted = grantedEmails();
-    return { id: user.id, email: user.email, isMember: isMemberEmail(user.email, granted, row), isEditor: granted.includes(user.email.trim().toLowerCase()) };
+    const { adminEmails, deskRole } = await import("./roles");
+    const role = deskRole(user.email, granted, adminEmails());
+    return { id: user.id, email: user.email, isMember: isMemberEmail(user.email, granted, row) || role !== null, isEditor: role !== null, isAdmin: role === "admin" };
   } catch {
     return null;
   }
