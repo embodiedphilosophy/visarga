@@ -12,6 +12,7 @@ const data = (): ParsedAb => (cache ??= JSON.parse(readFileSync(path.join(proces
 export const AB_CHAPTER_TITLES: Record<number, { title: string; sanskrit: string }> = {
   1: { title: "The Origin of Drama", sanskrit: "nāṭyotpatti" },
   2: { title: "The Construction of the Hall", sanskrit: "maṇḍapavidhāna" },
+  3: { title: "The Worship of the Stage Deities", sanskrit: "raṅgadaivatapūjana" },
 };
 
 export const abChapters = (): AbChapter[] => data().chapters;

@@ -139,8 +139,18 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
       }
       const sp = splitPages(b.text);
       if (!/^Abhinavabhāratī/.test(sp.title)) throw new Error(`Nāṭyaśāstra ${where}: unexpected heading “${b.text}”`);
-      sec.commentaryPages = sp.pages ?? sp.title.replace(/^Abhinavabhāratī\s*·\s*/, "");
+      const rest = sp.title.replace(/^Abhinavabhāratī\s*·?\s*/, "");
+      if (rest && !/^pp?\./.test(rest)) {
+        // a passage that has no numbered heading of its own (a lone opening or closing verse): the heading names it;
+        // Bharata's verses may follow it
+        let j = i + 1;
+        while (j < body.length && !/^h[234]$/.test(body[j].kind) && !(body[j].kind === "q" && /^\*\*Bharata/.test(body[j].text))) j++;
+        sec.items.push(readItem(`${rest[0].toUpperCase()}${rest.slice(1)}${sp.pages ? ` (${sp.pages})` : ""}`, body.slice(i + 1, j), where));
+        i = j;
+        continue;
+      }
       mode = "comm";
+      sec.commentaryPages ??= sp.pages ?? rest;
       i++;
       continue;
     }
@@ -195,7 +205,7 @@ export function parseAbhinava(md: string): ParsedAb {
   const sub = all[1];
   let i = 1;
   if (sub?.kind === "p" && /^\*[^*]+\*$/.test(sub.text)) { ch.subtitle = sub.text.slice(1, -1); i = 2; }
-  if (all[i]?.kind !== "h2" || all[i].text !== "A Note on the Translation") throw new Error("Nāṭyaśāstra: expected “## A Note on the Translation”");
+  if (all[i]?.kind !== "h2" || !/^(A )?Note on the Translation$/.test(all[i].text)) throw new Error("Nāṭyaśāstra: expected “## A Note on the Translation”");
   i++;
   while (i < all.length && all[i].kind !== "h2") {
     const b = all[i];

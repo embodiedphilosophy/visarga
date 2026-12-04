@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -18,6 +18,10 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     expect(c2.sections).toHaveLength(17);
     expect(c2.sections[16].title).toMatch(/^Verses 102–105/);
     expect(c1.sections[c1.sections.length - 1].items.at(-1)!.label).toMatch(/^Closing verse and colophon/);
+  });
+  it("reads chapter 3's eight sections", () => {
+    expect(parsed[2].chapters[0].n).toBe(3);
+    expect(parsed[2].chapters[0].sections).toHaveLength(8);
   });
   it("gives every commentary paragraph Devanāgarī, IAST and English", () => {
     for (const p of parsed) for (const s of p.chapters[0].sections) {
