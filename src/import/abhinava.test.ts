@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -49,6 +49,13 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     expect(parsed[3].chapters[0].n).toBe(4);
     expect(parsed[3].chapters[0].sections).toHaveLength(51);
     expect(parsed[3].chapters[0].sections.reduce((a, s) => a + s.items.filter((x) => /^§/.test(x.label)).length, 0)).toBe(193);
+  });
+  it("reads chapter 5's sixteen sections, the last an appendix with no IAST", () => {
+    const c5 = parsed[4].chapters[0];
+    expect(c5.n).toBe(5);
+    expect(c5.sections).toHaveLength(16);
+    expect(c5.sections.reduce((a, s) => a + s.items.filter((x) => /^§/.test(x.label)).length, 0)).toBe(42);
+    expect(c5.sections[15].bharata[0].iast).toHaveLength(0);
   });
   it("throws on a section with nothing in it", () => {
     expect(() => parseAbhinava("# Nāṭyaśāstra 3 with the Abhinavabhāratī\n\n## A Note on the Translation\n\nHi.\n\n## Verse 1: Empty (GOS p. 1)\n")).toThrow(/nothing in it/);

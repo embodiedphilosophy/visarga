@@ -169,9 +169,21 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
       i++;
       continue;
     }
+    if (b.kind === "q" && !bh && /^Appendix\b/.test(title)) {
+      // an added passage Abhinava does not comment on: no label, no IAST, given as printed
+      bh = { label: `Bharata · Nāṭyaśāstra ${chapter} · added passage${pages ? ` · ${pages}` : ""}`, devanagari: [], iast: [], en: [], notes: [] };
+      sec.bharata.push(bh);
+      mode = "bharata";
+    }
     if (b.kind === "q") {
       if (!bh) throw new Error(`Nāṭyaśāstra ${where}: a quoted block before Bharata's label`);
       fill(bh, b, where);
+      i++;
+      continue;
+    }
+    if (b.kind === "p" && bh && /^Appendix\b/.test(title)) {
+      bh.notes.push(runs(b.text));
+      mode = "after";
       i++;
       continue;
     }
@@ -189,7 +201,7 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
     throw new Error(`Nāṭyaśāstra ${where}: unexpected ${b.kind} “${b.text.slice(0, 40)}”`);
   }
   for (const x of sec.bharata) {
-    if (!x.devanagari.length || !x.iast.length || !x.en.length) throw new Error(`Nāṭyaśāstra ${where}: Bharata block “${x.label}” needs Devanāgarī, IAST and English`);
+    if (!x.devanagari.length || (!x.iast.length && !/^Appendix\b/.test(title)) || !x.en.length) throw new Error(`Nāṭyaśāstra ${where}: Bharata block “${x.label}” needs Devanāgarī, IAST and English`);
   }
   if (!sec.bharata.length && !sec.items.length) throw new Error(`Nāṭyaśāstra ${where}: nothing in it`);
   return sec;
@@ -205,7 +217,7 @@ export function parseAbhinava(md: string): ParsedAb {
   const sub = all[1];
   let i = 1;
   if (sub?.kind === "p" && /^\*[^*]+\*$/.test(sub.text)) { ch.subtitle = sub.text.slice(1, -1); i = 2; }
-  if (all[i]?.kind !== "h2" || !/^(A )?Note on the Translation$/.test(all[i].text)) throw new Error("Nāṭyaśāstra: expected “## A Note on the Translation”");
+  if (all[i]?.kind !== "h2" || !/^((A )?Note on the Translation|Introduction)$/.test(all[i].text)) throw new Error("Nāṭyaśāstra: expected “## A Note on the Translation”");
   i++;
   while (i < all.length && all[i].kind !== "h2") {
     const b = all[i];

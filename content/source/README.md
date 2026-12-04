@@ -186,11 +186,11 @@ Devanāgarī, IAST, translation, notes and the editor's variant readings from tw
 transcribed from the scan of Kashi Sanskrit Series 22 (Banaras, 2nd ed. 1954); its terms are not yet confirmed.
 Imported by `src/import/nyayabindu.ts` (`scripts/parse-nyayabindu.ts`) as one text, slug `nyayabindu`.
 
-## abhinavabharati-ch1…ch4-visarga-edition.md — Nāṭyaśāstra 1 to 4 with the Abhinavabhāratī (GOS vol. 1)
+## abhinavabharati-ch1…ch5-visarga-edition.md — Nāṭyaśāstra 1 to 5 with the Abhinavabhāratī (GOS vol. 1)
 
 One document per chapter of volume 1 (chapters 1–7), worked in instalments: "# Nāṭyaśāstra N with the Abhinavabhāratī", "## A Note on the Translation", then one "## Verses a–b: Title (GOS pp. …)" section per stretch of Bharata's text. A section has optional introduction paragraphs, Bharata's verses as quoted blocks (a bold label, Devanāgarī, IAST, English) each with an italic "*Note: …*", then "### Abhinavabhāratī · pp. …" with "#### §n · Title (p. x)" paragraphs (Devanāgarī, quoted IAST, English, note). Chapter 1 opens with "## Abhinavagupta's Opening Verses", whose "### §1 · Title (p. 1)" units are quoted verses. Add the next chapter by saving it in the same shape and listing it in `scripts/parse-abhinava.ts`.
 
-Imported by `src/import/abhinava.ts` (`scripts/parse-abhinava.ts`) into `content/generated/abhinava.json`, as pages `1.1`, `1.2` … `4.51` of the existing text `abhinavabharati`, ahead of the Rasa-sūtra sections of chapter 6 (keys `1`–`60`).
+Imported by `src/import/abhinava.ts` (`scripts/parse-abhinava.ts`) into `content/generated/abhinava.json`, as pages `1.1`, `1.2` … `5.16` of the existing text `abhinavabharati`, ahead of the Rasa-sūtra sections of chapter 6 (keys `1`–`60`).
 
 ## nyayasutra-bhasya-visarga-edition.md — Nyāyasūtra with Vātsyāyana's Bhāṣya, Visarga translation
 

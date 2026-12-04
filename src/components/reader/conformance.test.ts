@@ -41,7 +41,8 @@ describe("every live text meets the standard layout", () => {
         for (const k of keys.filter((x) => /^\d/.test(x))) {
           const p = getPage(slug, k)!;
           if (p.kind !== "segment") throw new Error(k);
-          expect(p.source.iast.length, k).toBeGreaterThan(0);
+          // the one passage printed without a transliteration: the Abhinavabhāratī 5 appendix (5.16)
+          if (!(slug === "abhinavabharati" && k === "5.16")) expect(p.source.iast.length, k).toBeGreaterThan(0);
           expect(p.source.devanagari.length, k).toBeGreaterThan(0);
           expect(p.referenceLabel, k).toMatch(new RegExp(`^${meta.unit} `));
           // a translation exists exactly when the text has one
