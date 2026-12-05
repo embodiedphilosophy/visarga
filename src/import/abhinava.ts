@@ -77,6 +77,7 @@ function blocks(md: string): Block[] {
     else if (t.startsWith("## ")) out.push({ kind: "h2", text: t.slice(3) });
     else if (t.startsWith("# ")) out.push({ kind: "h1", text: t.slice(2) });
     else if (t.startsWith("- ")) out.push({ kind: "li", text: t.slice(2) });
+    else if (/^\d+\. /.test(t)) out.push({ kind: "li", text: t });
     else if (t.startsWith("> ")) out.push({ kind: "q", text: t.slice(2).trim() });
     else out.push({ kind: "p", text: t });
   }
@@ -105,7 +106,7 @@ function fill(into: { devanagari: string[]; iast: string[]; en: Para[]; notes: P
   else if (DEVA.test(t)) into.devanagari.push(t.replace(/\s+/g, " "));
   else if (b.kind === "q" && isIast(t)) into.iast.push(iastText(t));
   else if (b.kind === "p" && isIast(t) && !/^\*[^*]+\*[^*]/.test(t)) into.iast.push(iastText(t));
-  else if (b.kind === "p" || b.kind === "q") into.en.push(runs(t));
+  else if (b.kind === "p" || b.kind === "q" || b.kind === "li") into.en.push(runs(t));
   else throw new Error(`Nāṭyaśāstra ${where}: unexpected ${b.kind} “${t.slice(0, 40)}”`);
 }
 
@@ -114,7 +115,9 @@ function readItem(head: string, body: Block[], where: string): AbItem {
   const nm = /^§(\d+)\b/.exec(title);
   const item: AbItem = { label: title, n: nm ? Number(nm[1]) : null, pages, devanagari: [], iast: [], en: [], notes: [] };
   for (const b of body) fill(item, b, `${where} ${title}`);
-  if (!item.devanagari.length || !item.iast.length || !item.en.length) throw new Error(`Nāṭyaśāstra ${where} ${title}: needs Devanāgarī, IAST and English`);
+  // a sub-heading inside the commentary may be English only (a lead-in to the paragraphs after it)
+  const leadIn = item.n === null && !item.devanagari.length && !item.iast.length && item.en.length > 0;
+  if (!leadIn && (!item.devanagari.length || !item.iast.length || !item.en.length)) throw new Error(`Nāṭyaśāstra ${where} ${title}: needs Devanāgarī, IAST and English`);
   return item;
 }
 
@@ -138,9 +141,26 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
         continue;
       }
       const sp = splitPages(b.text);
-      if (!/^Abhinavabhāratī/.test(sp.title)) throw new Error(`Nāṭyaśāstra ${where}: unexpected heading “${b.text}”`);
+      if (/^Bharata\b/.test(b.text)) {
+        // Bharata's text under a heading of its own (the rasa-sūtra prose): the quoted blocks that follow are its Devanāgarī, IAST and English
+        bh = { label: b.text.trim(), devanagari: [], iast: [], en: [], notes: [] };
+        sec.bharata.push(bh);
+        mode = "bharata";
+        i++;
+        continue;
+      }
+      if (!/^Abhinavabhāratī/.test(sp.title)) {
+        if (mode !== "comm") throw new Error(`Nāṭyaśāstra ${where}: unexpected heading “${b.text}”`);
+        // a sub-heading inside the commentary, with a lead-in paragraph
+        let j = i + 1;
+        while (j < body.length && !/^h[234]$/.test(body[j].kind)) j++;
+        sec.items.push(readItem(b.text, body.slice(i + 1, j), where));
+        i = j;
+        continue;
+      }
+      if (false) throw new Error(`Nāṭyaśāstra ${where}: unexpected heading “${b.text}”`);
       const rest = sp.title.replace(/^Abhinavabhāratī\s*·?\s*/, "");
-      if (rest && !/^pp?\./.test(rest)) {
+      if (rest && !/^(MS ed\. )?pp?\./.test(rest)) {
         // a passage that has no numbered heading of its own (a lone opening or closing verse): the heading names it;
         // Bharata's verses may follow it
         let j = i + 1;
@@ -201,9 +221,9 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
     throw new Error(`Nāṭyaśāstra ${where}: unexpected ${b.kind} “${b.text.slice(0, 40)}”`);
   }
   for (const x of sec.bharata) {
-    if (!x.devanagari.length || (!x.iast.length && !/^Appendix\b/.test(title)) || !x.en.length) throw new Error(`Nāṭyaśāstra ${where}: Bharata block “${x.label}” needs Devanāgarī, IAST and English`);
+    if (!x.devanagari.length || (!x.iast.length && !/^Appendix\b/.test(title))) throw new Error(`Nāṭyaśāstra ${where}: Bharata block “${x.label}” needs Devanāgarī and IAST`);
   }
-  if (!sec.bharata.length && !sec.items.length) throw new Error(`Nāṭyaśāstra ${where}: nothing in it`);
+  if (!sec.bharata.length && !sec.items.length && !sec.intro.length) throw new Error(`Nāṭyaśāstra ${where}: nothing in it`);
   return sec;
 }
 

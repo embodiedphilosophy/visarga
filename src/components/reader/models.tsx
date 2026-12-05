@@ -87,12 +87,12 @@ function buildMeta(slug: string): Meta {
       id: `c${c.n}`, label: `Chapter ${c.n}`, range: AB_CHAPTER_TITLES[c.n]?.title ?? "",
       items: c.sections.map((s) => ({ key: s.key, label: abHeading(s).title, n: abHeading(s).reference })),
     }));
-    const toc: Toc = { front: tocItems(slug, "front", { note: "A note on the translation", introduction: "Introduction to the rasa-sūtra section (chapter 6)" }), groups: [...chapterGroups, ...groups.map((g) => ({ ...g, label: `Chapter 6 · ${g.label}` }))], back: [] };
+    const toc: Toc = { front: tocItems(slug, "front", { note: "A note on the translation", introduction: "Introduction to the rasa-sūtra section (chapter 6)" }), groups: [...chapterGroups, ...groups.map((g) => ({ ...g, label: `Earlier translation of the rasa-sūtra · ${g.label}` }))], back: [] };
     return {
       ...base, title: RASA_TITLE, unit: "Section", hasTranslation: true, toc,
       sourceLines: <>Sanskrit: as printed in the {RASA_SOURCE}. Rights in that edition have not yet been confirmed.</>,
       licenceLines: <>Translation, notes and introduction: the Visarga editors, CC BY-SA 4.0.</>,
-      position: (k) => (/^\d+$/.test(k) ? `Chapter 6, section ${k} of 60` : abIsKey(k) ? `Chapter ${k.split(".")[0]}, part ${k.split(".")[1]} of ${abChapter(Number(k.split(".")[0]))?.sections.length}` : keyLabel(toc, k)),
+      position: (k) => (/^\d+$/.test(k) ? `Earlier translation of the rasa-sūtra, section ${k} of 60` : abIsKey(k) ? `Chapter ${k.split(".")[0]}, part ${k.split(".")[1]} of ${abChapter(Number(k.split(".")[0]))?.sections.length}` : keyLabel(toc, k)),
     };
   }
   if (slug === MM) {
@@ -442,7 +442,9 @@ function abPage(key: string, meta: Meta): PageModel | null {
     notes.push(note);
     (byPara[para] ??= []).push(note);
   };
-  const source = sec.versesOnly
+  // a section with no verse of Bharata's (the rasa-sūtra debate) has Abhinava's own Sanskrit as its source
+  const commentaryIsSource = !sec.versesOnly && sec.bharata.length === 0 && sec.items.length > 0;
+  const source = sec.versesOnly || commentaryIsSource
     ? { devanagari: sec.items.flatMap((x) => x.devanagari), iast: sec.items.flatMap((x) => x.iast) }
     : { devanagari: sec.bharata.flatMap((b) => b.devanagari), iast: sec.bharata.flatMap((b) => b.iast) };
   const translation: ReactNode[] = [];
@@ -454,6 +456,7 @@ function abPage(key: string, meta: Meta): PageModel | null {
   } else {
     sec.bharata.forEach((b) => {
       b.en.forEach((e, j) => translation.push(<>{j === 0 && <span className="eye">{b.label.replace(/^Bharata · /, "")} </span>}<Rich p={e} /></>));
+      if (!b.en.length) translation.push(<><span className="eye">{b.label.replace(/^Bharata · /, "")} </span><em>The English for this passage has not yet been supplied.</em></>);
       b.notes.forEach((n) => addNote(translation.length - 1, n));
     });
   }
@@ -469,8 +472,8 @@ function abPage(key: string, meta: Meta): PageModel | null {
     commentary: comm
       ? {
           english: sec.items.map((x, i) => <AbItemView key={i} x={x} />),
-          sanskrit: sec.items.map((x) => `${x.label}${x.pages ? ` · ${x.pages}` : ""}\n${x.iast.join("\n")}`),
-          devanagari: sec.items.map((x) => `${x.label}\n${x.devanagari.join("\n")}`),
+          sanskrit: commentaryIsSource ? null : sec.items.map((x) => `${x.label}${x.pages ? ` · ${x.pages}` : ""}\n${x.iast.join("\n")}`),
+          devanagari: commentaryIsSource ? null : sec.items.map((x) => `${x.label}\n${x.devanagari.join("\n")}`),
           label: "Abhinavagupta’s Abhinavabhāratī",
         }
       : { english: null, sanskrit: null, label: "" },

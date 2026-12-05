@@ -62,10 +62,14 @@ def main(out, pages):
             p = para(e)
             if p and p != "·": lines.append(p)
         elif e.tag == "list":
+            ordered = e.get("kind") == "ordered"
+            num = int(e.get("start") or 1)
             for li in e:
                 for p in li:
                     t = para(p)
-                    if t: lines.append("- " + t)
+                    if t:
+                        lines.append(f"{num}. {t}" if ordered else "- " + t)
+                        num += 1
         elif e.tag == "blockquote":
             for p in e:
                 t = para(p)

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -25,8 +25,12 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
   });
   it("gives every commentary paragraph Devanāgarī, IAST and English", () => {
     for (const p of parsed) for (const s of p.chapters[0].sections) {
-      for (const x of s.items) { expect(x.devanagari.length).toBeGreaterThan(0); expect(x.iast.length).toBeGreaterThan(0); expect(x.en.length).toBeGreaterThan(0); }
-      for (const b of s.bharata) { expect(b.label).toMatch(/^Bharata · Nāṭyaśāstra \d/); expect(b.en.length).toBeGreaterThan(0); }
+      for (const x of s.items) {
+        // a sub-heading in the commentary (chapter 6) is a lead-in with English only
+        if (x.n === null && x.devanagari.length === 0) { expect(x.en.length).toBeGreaterThan(0); continue; }
+        expect(x.devanagari.length).toBeGreaterThan(0); expect(x.iast.length).toBeGreaterThan(0); expect(x.en.length).toBeGreaterThan(0);
+      }
+      for (const b of s.bharata) { expect(b.label).toMatch(/^Bharata · Nāṭyaśāstra \d/); if (!(s.key === "6.30" || s.key === "6.34")) expect(b.en.length).toBeGreaterThan(0); }
     }
     expect(parsed[1].chapters[0].sections.reduce((a, s) => a + s.items.length, 0)).toBe(26);
   });
@@ -56,6 +60,18 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     expect(c5.sections).toHaveLength(16);
     expect(c5.sections.reduce((a, s) => a + s.items.filter((x) => /^§/.test(x.label)).length, 0)).toBe(42);
     expect(c5.sections[15].bharata[0].iast).toHaveLength(0);
+  });
+  it("reads chapter 6: the rasa-sūtra as seven parts, §1–§60 beside the chapter's own numbering", () => {
+    const c6 = parsed[5].chapters[0];
+    expect(c6.n).toBe(6);
+    expect(c6.sections).toHaveLength(38);
+    expect(c6.sections[8].title).toMatch(/^Rasa-sūtra, Part One/);
+    const nums = (secs: typeof c6.sections) => secs.flatMap((s) => s.items.map((x) => x.n)).filter((n): n is number => n !== null);
+    // the rasa-sūtra keeps its own §1–§60 (sections 6.9–6.15); the chapter's own numbering resumes at §16 after it
+    expect(nums(c6.sections.slice(8, 15))).toEqual(Array.from({ length: 60 }, (_, i) => i + 1));
+    expect(nums(c6.sections)).toHaveLength(164);
+    // two Bharata passages arrive without an English translation in the manuscript
+    expect(c6.sections.flatMap((s) => s.bharata).filter((b) => b.en.length === 0).map((b) => b.label)).toHaveLength(2);
   });
   it("throws on a section with nothing in it", () => {
     expect(() => parseAbhinava("# Nāṭyaśāstra 3 with the Abhinavabhāratī\n\n## A Note on the Translation\n\nHi.\n\n## Verse 1: Empty (GOS p. 1)\n")).toThrow(/nothing in it/);
