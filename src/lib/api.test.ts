@@ -4,10 +4,10 @@ import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the eleven live texts as having content", () => {
+  it("lists every text, and marks only the twelve live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra"].sort());
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya"].sort());
   });
   it("serves the Mahārthamañjarī, translated, with the Prakrit and the Parimala", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { prakrit: { iast: string } | null; sanskrit: { iast: string }; translation: string; parimala: { label: string }[]; citation: string };
@@ -152,5 +152,15 @@ describe("the public API", () => {
     expect(t).toMatch(/^# Visarga/);
     expect(t).toMatch(/\/api\/v1\/texts\/pratyabhijnahrdaya\/segments\/1/);
     expect(t).toMatch(/CC BY-NC 4\.0/);
+  });
+  it("serves the Vākyapadīya, Kāṇḍa I", () => {
+    const d = segmentDocFor("vakyapadiya", "1.1") as unknown as { sanskrit: { iast: string[] }; translation: string; citation: string };
+    expect(d.sanskrit.iast).toHaveLength(2);
+    expect(d.translation).toMatch(/^The brahman that is without beginning/);
+    expect(d.citation).toContain("kārikā 1.1");
+    expect(segmentDocFor("vakyapadiya", "1.156")).not.toBeNull();
+    expect(segmentDocFor("vakyapadiya", "1.157")).toBeNull();
+    expect(segmentDocFor("vakyapadiya", "back/colophon")).not.toBeNull();
+    expect(segmentMarkdownFor("vakyapadiya", "1.44")).toContain("## Cite");
   });
 });

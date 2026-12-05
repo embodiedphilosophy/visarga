@@ -22,7 +22,9 @@ def load(path):
 def inline(e):
     out = ""
     for c in e:
-        if c.tag == "text":
+        if c.tag == "hardBreak" or (c.tag in ("italic", "bold") and c.find("hardBreak") is not None and not "".join(c.itertext()).strip()):
+            out += "\n"
+        elif c.tag == "text":
             s = c.text or ""
             for m in c:
                 inner = "".join(m.itertext())

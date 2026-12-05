@@ -17,6 +17,7 @@ import { secondSutra } from "./heart2";
 import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
 import { NB, nbSutras } from "./nyayabindu";
 import { NS, nsAllPassages, nsSutras } from "./nyayasutra";
+import { VK, vkVerses } from "./vakyapadiya";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -130,6 +131,12 @@ function build(): Doc[] {
     add(NS, k, "commentary", ps.flatMap((p) => p.chunks.flatMap((c) => c.en.map(plain))).join(" "));
     add(NS, k, "commentary-sanskrit", ps.flatMap((p) => p.chunks.flatMap((c) => c.iast)).join(" "));
     add(NS, k, "notes", [...u.notes.map(plain), ...ps.flatMap((p) => p.notes.map(plain))].join(" "));
+  }
+  for (const v of vkVerses()) {
+    const k = `1.${v.n}`;
+    add(VK, k, "sanskrit", v.iast.join(" "));
+    add(VK, k, "translation", plain(v.english));
+    add(VK, k, "notes", v.rest.map((r) => (r.lines ? r.lines.join(" ") : plain(r.runs!))).join(" "));
   }
   for (const u of nbSutras()) {
     const k = u.key!;
