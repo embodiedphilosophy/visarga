@@ -200,4 +200,8 @@ Imported by `src/import/nyayasutra.ts` (`scripts/parse-nyayasutra.ts`) into `con
 
 ## vakyapadiya-1-visarga-edition.md — Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa)
 
-Exported from the editors' Claude Doc with `scripts/docs-export-to-md.py` (which now keeps verse line breaks). Layout: "## Edition, sigla and format", then groups "## 1.1–1.9 · Title" holding verses "### 1.1": Devanāgarī, IAST, English, then variants, notes and any verses some witnesses add, in order; "### Colophon". Imported by `src/import/vakyapadiya.ts` (`scripts/parse-vakyapadiya.ts`) into `content/generated/vakyapadiya.json`, as pages `1.1` … `1.156` (kāṇḍa, then verse), `front/about` and `back/colophon` of the text `vakyapadiya`. Kāṇḍas II and III will be `2.n` and `3.n`.
+Exported from the editors' Claude Doc with `scripts/docs-export-to-md.py` (which now keeps verse line breaks). Layout: "## Edition, sigla and format", then groups "## 1.1–1.9 · Title" holding verses "### 1.1": Devanāgarī, IAST, English, then variants, notes and any verses some witnesses add, in order; "### Colophon". Imported by `src/import/vakyapadiya.ts` (`scripts/parse-vakyapadiya.ts`) into `content/generated/vakyapadiya-1.json`, as pages `1.1` … `1.156` (kāṇḍa, then verse), `front/about` and `back/colophon` of the text `vakyapadiya`. Kāṇḍas II and III will be `2.n` and `3.n`.
+
+## vakyapadiya-2-visarga-edition.md — Vākyapadīya, Kāṇḍa II (Vākyakāṇḍa)
+
+Same layout as Kāṇḍa I, exported with the same script: groups "## 2.1–2.n · Title" (42 of them) holding verses "### 2.1" … "### 2.487", then "## Colophon". Under a group heading come an "Instalment N · text pp. …" line and sometimes notes on the group (such as "Note on 2.71–2.88"); the importer keeps these as the group's lead and notes. Imported by `scripts/parse-vakyapadiya.ts` into `content/generated/vakyapadiya-2.json` (Kāṇḍa I is now `vakyapadiya-1.json`); pages `2.1` … `2.487`, `front/about-ii`, `back/colophon-ii`. Kāṇḍa III will be `3.n`.

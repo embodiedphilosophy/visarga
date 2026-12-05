@@ -213,8 +213,8 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - Not built: revealing a full email with an access log; re-import and version history on the Shelf; study events; "Your reading" on the study home.
 - The Desk pages have not been viewed in a browser here (they need a signed-in editor); check them on the live site.
 
-## Vākyapadīya, Kāṇḍa I
-- **Kāṇḍa I only.** The corpus row `vakyapadiya` covers three kāṇḍas; only the Brahmakāṇḍa (kārikās 1.1–1.156) is live. The about page and the listing blurb say so.
+## Vākyapadīya, Kāṇḍas I and II
+- **Kāṇḍa III still to come.** The corpus row `vakyapadiya` covers three kāṇḍas; Kāṇḍa I (kārikās 1.1–1.156) and Kāṇḍa II (2.1–2.487) are live. The listing blurb says so.
 - **Rights.** The Sanskrit is typed from the scan of the Abhyankar–Limaye edition (Poona 1965). Rights in that edition are not confirmed, and the licence line says so.
 - **Variants and notes** are shown as the numbered margin notes of each kārikā, in the order the manuscript gives them. Added verses that some witnesses carry (after 1.44, 1.76, 1.86, 1.120, 1.127, 1.128, 1.132, 1.138, 1.143) appear in those notes, not as pages of their own; they are not counted among the 156.
 - **Three readings flagged by the editors** in the note on the eleven added verses at 1.143 (e.g. *praṇavāgninibandhinī* against *prāṇavṛttinibandhanī*) still need checking against another source.

@@ -160,6 +160,9 @@ describe("the public API", () => {
     expect(d.citation).toContain("kārikā 1.1");
     expect(segmentDocFor("vakyapadiya", "1.156")).not.toBeNull();
     expect(segmentDocFor("vakyapadiya", "1.157")).toBeNull();
+    expect(segmentDocFor("vakyapadiya", "2.487")).not.toBeNull();
+    expect(segmentDocFor("vakyapadiya", "2.488")).toBeNull();
+    expect(segmentDocFor("vakyapadiya", "back/colophon-ii")).not.toBeNull();
     expect(segmentDocFor("vakyapadiya", "back/colophon")).not.toBeNull();
     expect(segmentMarkdownFor("vakyapadiya", "1.44")).toContain("## Cite");
   });

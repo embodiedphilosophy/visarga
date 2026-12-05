@@ -133,7 +133,7 @@ function build(): Doc[] {
     add(NS, k, "notes", [...u.notes.map(plain), ...ps.flatMap((p) => p.notes.map(plain))].join(" "));
   }
   for (const v of vkVerses()) {
-    const k = `1.${v.n}`;
+    const k = v.key;
     add(VK, k, "sanskrit", v.iast.join(" "));
     add(VK, k, "translation", plain(v.english));
     add(VK, k, "notes", v.rest.map((r) => (r.lines ? r.lines.join(" ") : plain(r.runs!))).join(" "));

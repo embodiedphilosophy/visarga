@@ -28,13 +28,18 @@ export interface VkVerse extends VkItem {
   n: number;
 }
 export interface VkGroup {
+  /** The first and last verse of the group, numbered within the kāṇḍa. */
   first: number;
   last: number;
   title: string;
   /** A line printed under the heading, such as “Instalment 2 · text pp. 5–6 (PDF pp. 35–36).” */
   lead: string | null;
+  /** Notes printed under the heading, before the first verse (for example “Note on 2.71–2.88.”). */
+  notes: Para[];
 }
 export interface ParsedVk {
+  /** The kāṇḍa: 1, 2 or 3. */
+  kanda: number;
   title: string;
   about: { kind: "p" | "li"; runs: Para }[];
   groups: VkGroup[];
@@ -79,10 +84,10 @@ function readItem(where: string, body: Block[]): VkItem {
   return item;
 }
 
-export function parseVakyapadiya(md: string): ParsedVk {
+export function parseVakyapadiya(md: string, kanda = 1): ParsedVk {
   const all = blocks(md);
   if (all[0]?.kind !== "h1") throw new Error("Vākyapadīya: expected a title");
-  const out: ParsedVk = { title: all[0].text, about: [], groups: [], verses: [], colophon: null as unknown as VkItem };
+  const out: ParsedVk = { kanda, title: all[0].text, about: [], groups: [], verses: [], colophon: null as unknown as VkItem };
   let i = 1;
   while (all[i]?.kind === "p") i++; // the one-line summary under the title
   if (all[i]?.kind !== "h2" || !/^Edition, sigla and format$/.test(all[i].text)) throw new Error("Vākyapadīya: expected “## Edition, sigla and format”");
@@ -93,12 +98,23 @@ export function parseVakyapadiya(md: string): ParsedVk {
   }
   while (i < all.length) {
     const g = all[i];
-    const m = g.kind === "h2" ? /^1\.(\d+)–1\.(\d+) · (.+)$/.exec(g.text) : null;
+    if (g.kind === "h2" && g.text === "Colophon") {
+      let j = i + 1;
+      while (j < all.length && all[j].kind !== "h2" && all[j].kind !== "h3") j++;
+      out.colophon = readItem("Colophon", all.slice(i + 1, j));
+      i = j;
+      continue;
+    }
+    const m = g.kind === "h2" ? new RegExp(`^${kanda}\\.(\\d+)–${kanda}\\.(\\d+) · (.+)$`).exec(g.text) : null;
     if (!m) throw new Error(`Vākyapadīya: expected a group heading, got “${g.text.slice(0, 50)}”`);
-    const grp: VkGroup = { first: Number(m[1]), last: Number(m[2]), title: m[3].trim(), lead: null };
+    const grp: VkGroup = { first: Number(m[1]), last: Number(m[2]), title: m[3].trim(), lead: null, notes: [] };
     out.groups.push(grp);
     i++;
-    if (all[i]?.kind === "p") grp.lead = all[i++].text;
+    while (all[i]?.kind === "p") {
+      if (grp.lead === null && /^Instalment\b/.test(all[i].text)) grp.lead = all[i].text;
+      else grp.notes.push(runs(all[i].text));
+      i++;
+    }
     while (all[i] && all[i].kind === "h3") {
       const head = all[i].text;
       let j = i + 1;
@@ -106,7 +122,7 @@ export function parseVakyapadiya(md: string): ParsedVk {
       const body = all.slice(i + 1, j);
       if (head === "Colophon") out.colophon = readItem("Colophon", body);
       else {
-        const n = /^1\.(\d+)$/.exec(head);
+        const n = new RegExp(`^${kanda}\\.(\\d+)$`).exec(head);
         if (!n) throw new Error(`Vākyapadīya: unexpected heading “${head}”`);
         out.verses.push({ n: Number(n[1]), ...readItem(head, body) });
       }
