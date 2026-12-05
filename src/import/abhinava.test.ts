@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -43,6 +43,7 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
         const t = raw.trim().replace(/^> /, "").replace(/^- /, "");
         if (!t || /^#{1,4} /.test(t)) continue;
         if (/^\*[^*]+\*$/.test(t) && k === 0 && t.includes("Origin of Drama")) continue;
+        if (/^\*End of chapter \d+\.\*$/.test(t)) continue;
         const f = flat(t.replace(/^\*Note:\s*/, "Note:").replace(/^\*\*Bharata/, "Bharata").replace(/^Note:/, ""));
         const ok = held.has(f);
         expect(ok || heads.has(f), `not held: ${t.slice(0, 60)}`).toBe(true);
@@ -72,6 +73,16 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     expect(nums(c6.sections)).toHaveLength(164);
     // two Bharata passages arrive without an English translation in the manuscript
     expect(c6.sections.flatMap((s) => s.bharata).filter((b) => b.en.length === 0).map((b) => b.label)).toHaveLength(2);
+  });
+  it("reads chapter 7: eleven sections, thirty-seven paragraphs, most pages without a surviving commentary", () => {
+    const c7 = parsed[6].chapters[0];
+    expect(c7.n).toBe(7);
+    expect(c7.sections).toHaveLength(11);
+    expect(c7.sections.reduce((a, s) => a + s.items.filter((x) => /^§/.test(x.label)).length, 0)).toBe(37);
+    // pages 342–350 and 375–378 have no commentary
+    expect(c7.sections.filter((s) => s.items.length === 0).map((s) => s.key)).toEqual(["7.3", "7.4", "7.11"]);
+    // the variants given as a list stay as separate notes
+    expect(c7.sections[2].bharata[0].notes.length).toBeGreaterThan(3);
   });
   it("throws on a section with nothing in it", () => {
     expect(() => parseAbhinava("# Nāṭyaśāstra 3 with the Abhinavabhāratī\n\n## A Note on the Translation\n\nHi.\n\n## Verse 1: Empty (GOS p. 1)\n")).toThrow(/nothing in it/);

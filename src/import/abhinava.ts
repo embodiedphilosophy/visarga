@@ -95,7 +95,9 @@ const isIast = (t: string) => !DEVA.test(t) && t.startsWith("*") && t.endsWith("
 const iastText = (t: string) => t.replace(/\*/g, "").replace(/\s+/g, " ").trim();
 const noteOf = (t: string): Para | null => {
   const m = /^\*Note:\s*([\s\S]*)\*$/.exec(t);
-  return m ? runs(m[1].trim()) : null;
+  if (m) return runs(m[1].trim());
+  // a variants paragraph without the "Note:" lead-in
+  return /^\*Variants\b[\s\S]*\*$/.test(t) ? runs(t) : null;
 };
 
 /** Sort the paragraphs of an item or a Bharata block into Devanāgarī, IAST, English and notes. */
@@ -181,6 +183,12 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
       i = j;
       continue;
     }
+    if (mode === "comm" && b.kind === "q" && /^\*\*Editor's note/.test(b.text) && sec.bharata.length) {
+      // the editor's remark on the commentary, kept with the section's Bharata notes
+      sec.bharata[sec.bharata.length - 1].notes.push(runs(b.text));
+      i++;
+      continue;
+    }
     if (mode === "comm") throw new Error(`Nāṭyaśāstra ${where}: stray ${b.kind} in the commentary “${b.text.slice(0, 40)}”`);
     if (b.kind === "q" && /^\*\*Bharata/.test(b.text)) {
       bh = { label: b.text.replace(/\*+/g, "").trim(), devanagari: [], iast: [], en: [], notes: [] };
@@ -204,6 +212,16 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
     if (b.kind === "p" && bh && /^Appendix\b/.test(title)) {
       bh.notes.push(runs(b.text));
       mode = "after";
+      i++;
+      continue;
+    }
+    if (b.kind === "li" && bh && mode === "after") {
+      // the variants given as a list under a note: each item is a note of its own
+      bh.notes.push(runs(b.text));
+      i++;
+      continue;
+    }
+    if (b.kind === "p" && /^\*End of chapter \d+\.\*$/.test(b.text)) {
       i++;
       continue;
     }

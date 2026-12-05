@@ -16,6 +16,7 @@ export const AB_CHAPTER_TITLES: Record<number, { title: string; sanskrit: string
   4: { title: "The Dance of Śiva", sanskrit: "tāṇḍavalakṣaṇa" },
   5: { title: "The Preliminaries", sanskrit: "pūrvaraṅgavidhāna" },
   6: { title: "The Rasas", sanskrit: "rasādhyāya" },
+  7: { title: "The Bhāvas", sanskrit: "bhāvādhyāya" },
 };
 
 export const abChapters = (): AbChapter[] => data().chapters;
