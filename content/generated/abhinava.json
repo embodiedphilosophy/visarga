@@ -33516,13 +33516,742 @@
      "versesOnly": false
     }
    ]
+  },
+  {
+   "n": 8,
+   "title": "",
+   "subtitle": null,
+   "about": [
+    {
+     "kind": "p",
+     "runs": [
+      {
+       "t": "This is chapter 8 of Bharata's "
+      },
+      {
+       "t": "Nāṭyaśāstra",
+       "em": true
+      },
+      {
+       "t": " in the Gaekwad's Oriental Series edition, vol. 2 (GOS 68), and it continues the translation of volume 1 (chapters 1–7). I follow the revised edition by V. M. Kulkarni and Tapasvi Nandi (Oriental Institute, Vadodara, 2001), whose Sanskrit page numbers are those of Ramakrishna Kavi's first edition (1934). The Muktabodha e-text (M00361) reproduces Kavi's text, so I used it for transcription and checked every reading against the printed pages. Where they differ, the revised edition's reading is given; its apparatus cites Kavi's text as \"Kavi\". Verse numbers also follow the revised edition. They can differ from Kavi's by one or two, because the revised edition does not count the prose passage after v. 5."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "runs": [
+      {
+       "t": "The layout follows chapters 1–7. Each group of Bharata's verses is given in Devanagari, in IAST (selected verses), and in English, followed by selected variants from the editor's apparatus. Sigla are transliterated (da, na, ṭha, ḍa, pa, ca, ma, ba, cha, dha, ga, N). Square brackets in the Sanskrit are the editor's: they mark verses found only in some manuscripts. Doubtful renderings are marked (?)."
+      }
+     ]
+    },
+    {
+     "kind": "p",
+     "runs": [
+      {
+       "t": "The edition prints no commentary for this chapter: Abhinavagupta's commentary on chapter 8 has not survived. It resumes with chapter 9. The chapter's subject is the first part of bodily acting (āṅgika abhinaya): the four kinds of abhinaya, then the head, the glances and the parts of the face (upāṅgas)."
+      }
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "8.1",
+     "chapter": 8,
+     "title": "Verses 1–31: The Four Kinds of Abhinaya; the Thirteen Movements of the Head",
+     "pages": "pp. 1–5",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.1–31 · pp. 1–5",
+       "devanagari": [
+        "ऋषय ऊचुः — भावानां च रसानां च समुत्थानं यथाक्रमम् । त्वत्प्रसादाच्छ्रुतं सर्वमिच्छामो वेदितुं पुनः ॥ १ ॥ नाट्ये कतिविधः कार्यस्तज्ज्ञैरभिनयक्रमः । कथं वाभिनयो ह्येष कतिभेदश्च कीर्तितः ॥ २ ॥ सर्वमेतद्यथातत्त्वं कथयस्व महामुने । यो यथाभिनयो यस्मिन्योक्तव्यः सिद्धिमिच्छता ॥ ३ ॥ तेषां तद्वचनं श्रुत्वा मुनीनां भरतो मुनिः । प्रत्युवाच पुनर्वाक्यं चतुरोऽभिनयान्प्रति ॥ ४ ॥ अहं वः कथयिष्यामि निखिलेन तपोधनाः । यस्मादभिनयो ह्येष विधिवत्समुदाहृतः ॥ ५ ॥",
+        "यदुक्तं चत्वारोऽभिनया इति तान्वर्णयिष्यामः । अत्राह — अभिनय इति कस्मात् । अत्रोच्यते — अभीत्युपसर्गः । णीञित्ययं धातुः प्रापणार्थः । अस्याभिनीत्येवं व्यवस्थितस्य एरजित्यच्प्रत्ययान्तस्याभिनय इति रूपं सिद्धम् । एतच्च धात्वर्थवचनेनावधार्यम् । अत्र श्लोकौ —",
+        "अभिपूर्वस्तु णीञ्धातुराभिमुख्यार्थनिर्णये । यस्मात्प्रयोगं नयति तस्मादभिनयः स्मृतः ॥ ६ ॥ विभावयति यस्माच्च नानार्थान्हि प्रयोगतः । शाखाङ्गोपाङ्गसंयुक्तस्तस्मादभिनयः स्मृतः ॥ ७ ॥ चतुर्विधश्चैष भवेन्नाट्यस्याभिनयो द्विजाः । अनेकभेदबहुलं नाट्यमस्मिन्प्रतिष्ठितम् ॥ ८ ॥ आङ्गिको वाचिकश्चैव ह्याहार्यः सात्त्विकस्तथा । ज्ञेयस्त्वभिनयो विप्राश्चतुर्धा परिकल्पितः ॥ ९ ॥ सात्त्विकः पूर्वमुक्तस्तु भावैश्च सहितो मया । अङ्गाभिनयमेवादौ गदतो मे निबोधत ॥ १० ॥ त्रिविधस्त्वाङ्गिको ज्ञेयः शारीरो मुखजस्तथा । तथा चेष्टाकृतश्चैव शाखाङ्गोपाङ्गसंयुतः ॥ ११ ॥ शिरोहस्तकटीवक्षःपार्श्वपादसमन्वितः । अङ्गप्रत्यङ्गसंयुक्तः षडङ्गो नाट्यसंग्रहः ॥ १२ ॥ तस्य शिरोहस्तोरः पार्श्वकटीपादतः षडङ्गानि । नेत्रभ्रूनासाधरकपोलचिबुकान्युपाङ्गानि ॥ १३ ॥ अस्य शाखा च नृत्तं च तथैवाङ्कुर एव च । वस्तून्यभिनयस्येह विज्ञेयानि प्रयोक्तृभिः ॥ १४ ॥ आङ्गिकस्तु भवेच्छाखा ह्यङ्कुरः सूचना भवेत् । अङ्गहारविनिष्पन्नं नृत्तं तु करणाश्रयम् ॥ १५ ॥ मुखजेऽभिनये विप्रा नानाभावरसाश्रये । शिरसः प्रथमं कर्म गदतो मे निबोधत ॥ १६ ॥ आकम्पितं कम्पितं च धुतं विधुतमेव च । परिवाहितमाधूतमवधूतं तथाञ्चितम् ॥ १७ ॥ निहञ्चितं परावृत्तमुत्क्षिप्तं चाप्यधोगतम् । लोलितं चेति विज्ञेयं त्रयोदशविधं शिरः ॥ १८ ॥ शनैराकम्पनादूर्ध्वमधश्चाकम्पितं भवेत् । द्रुतं तदेव बहुशः कम्पितं कम्पितं शिरः ॥ १९ ॥ [ऋजुस्थितस्य चोर्ध्वाधः क्षेपादाकम्पितं भवेत् । बहुशश्चलितं यच्च तत्कम्पितमिहोच्यते ॥] २० ॥ संज्ञोपदेशपृच्छासु स्वाभावाभाषणे तथा । निर्देशावाहने चैव भवेदाकम्पितं शिरः ॥ २१ ॥ रोषे वितर्के विज्ञाने प्रतिज्ञानेऽथ तर्जने । व्याध्यमर्षणयोश्चैव शिरः कम्पितमिष्यते ॥ २२ ॥ शिरसो रेचनं सम्यक्छनैस्तद्धुतमिष्यते । द्रुतमारेचनादेतद्विधुतं तु भवेच्छिरः ॥ २३ ॥ अनीप्सिते विषादे च विस्मये प्रत्यये तथा । पार्श्वावलोकने शून्ये प्रतिषेधे धुतं शिरः ॥ २४ ॥ शीतग्रस्ते भयार्ते च त्रासिते ज्वरिते तथा । पीतमात्रे तथा मद्ये विधुतं तु भवेच्छिरः ॥ २५ ॥ पर्यायशः पार्श्वगतं शिरः स्यात्परिवाहितम् । आधूतमुच्यते तिर्यक्सकृदुद्वाहितं तु यत् ॥ २६ ॥ साधने विस्मये हर्षे स्मृते चामर्षिते तथा । विचारे विहृते चैव लीलायां परिवाहितम् ॥ २७ ॥ गर्वेच्छादर्शने चैव पार्श्वस्थोर्ध्वनिरीक्षणे । आधूतं तु शिरो ज्ञेयमात्मसंभावनादिषु ॥ २८ ॥ यदधः सकृदाक्षिप्तमवधूतं तु तच्छिरः । संदेशावाहनालापसंज्ञादिषु तदिष्यते ॥ २९ ॥ किञ्चित्पार्श्वनतग्रीवं शिरो विज्ञेयमञ्चितम् । व्याधिते मूर्छिते मत्ते चिन्तायां हनुधारणे ॥ ३० ॥ उत्क्षिप्तांसावसक्तं यत्कुञ्चितभ्रूलतं मनाक् । निहञ्चितं तु विज्ञेयं स्त्रीणामेतत्प्रयोजयेत् ॥ ३१ ॥"
+       ],
+       "iast": [
+        "(selected verses) abhipūrvas tu ṇīñ-dhātur ābhimukhyārtha-nirṇaye | yasmāt prayogaṃ nayati tasmād abhinayaḥ smṛtaḥ ||6|| … āṅgiko vācikaś caiva hy āhāryaḥ sāttvikas tathā | jñeyas tv abhinayo viprāś caturdhā parikalpitaḥ ||9|| … trividhas tv āṅgiko jñeyaḥ śārīro mukhajas tathā | tathā ceṣṭākṛtaś caiva śākhāṅgopāṅga-saṃyutaḥ ||11|| … tasya śiro-hastoraḥ-pārśva-kaṭī-pādataḥ ṣaḍaṅgāni | netra-bhrū-nāsādhara-kapola-cibukāny upāṅgāni ||13|| … ākampitaṃ kampitaṃ ca dhutaṃ vidhutam eva ca | parivāhitam ādhūtam avadhūtaṃ tathāñcitam ||17|| nihañcitaṃ parāvṛttam utkṣiptaṃ cāpy adhogatam | lolitaṃ ceti vijñeyaṃ trayodaśa-vidhaṃ śiraḥ ||18||"
+       ],
+       "en": [
+        [
+         {
+          "t": "The sages said:"
+         }
+        ],
+        [
+         {
+          "t": "We shall now describe the four abhinayas that were mentioned. Here someone asks: why \"abhinaya\"? We answer: "
+         },
+         {
+          "t": "abhi",
+          "em": true
+         },
+         {
+          "t": " is a prefix, and "
+         },
+         {
+          "t": "ṇīñ",
+          "em": true
+         },
+         {
+          "t": " is a root meaning \"to convey\". When it stands as "
+         },
+         {
+          "t": "abhi-nī",
+          "em": true
+         },
+         {
+          "t": " and takes the suffix "
+         },
+         {
+          "t": "ac",
+          "em": true
+         },
+         {
+          "t": " by the rule \"erac\" (Pāṇini 3.3.56), the form "
+         },
+         {
+          "t": "abhinaya",
+          "em": true
+         },
+         {
+          "t": " results. This is to be understood from the stated meaning of the root. On this there are two ślokas:"
+         }
+        ],
+        [
+         {
+          "t": "17–18. Nodding ("
+         },
+         {
+          "t": "ākampita",
+          "em": true
+         },
+         {
+          "t": "), shaking ("
+         },
+         {
+          "t": "kampita",
+          "em": true
+         },
+         {
+          "t": "), turning ("
+         },
+         {
+          "t": "dhuta",
+          "em": true
+         },
+         {
+          "t": "), quick turning ("
+         },
+         {
+          "t": "vidhuta",
+          "em": true
+         },
+         {
+          "t": "), side-to-side ("
+         },
+         {
+          "t": "parivāhita",
+          "em": true
+         },
+         {
+          "t": "), tossed up ("
+         },
+         {
+          "t": "ādhūta",
+          "em": true
+         },
+         {
+          "t": "), tossed down ("
+         },
+         {
+          "t": "avadhūta",
+          "em": true
+         },
+         {
+          "t": "), inclined ("
+         },
+         {
+          "t": "añcita",
+          "em": true
+         },
+         {
+          "t": "), drawn in ("
+         },
+         {
+          "t": "nihañcita",
+          "em": true
+         },
+         {
+          "t": "), turned away ("
+         },
+         {
+          "t": "parāvṛtta",
+          "em": true
+         },
+         {
+          "t": "), raised ("
+         },
+         {
+          "t": "utkṣipta",
+          "em": true
+         },
+         {
+          "t": "), lowered ("
+         },
+         {
+          "t": "adhogata",
+          "em": true
+         },
+         {
+          "t": ") and rolling ("
+         },
+         {
+          "t": "lolita",
+          "em": true
+         },
+         {
+          "t": "): the head is to be known as of thirteen kinds."
+         }
+        ]
+       ],
+       "notes": [
+        [
+         {
+          "t": "the prose after v. 5 is Bharata's own gloss, in the style of the prose passages of chapter 6. It derives abhinaya from abhi + nī (\"to lead towards\"): acting carries the performance to the spectator. V. 13 is in āryā metre, not śloka. Śākhā and aṅkura (vv. 14–15) are terms of art that the chapter does not define further. Later tradition takes śākhā as expressive movement of the arms and hands, and aṅkura as indication by gesture of something not spoken. The two manuscripts da and N add a fourteenth head, the natural (prākṛta), in v. 18 (\"prākṛtaṃ caiva caturdaśa-vidhaṃ śiraḥ\"). Kavi's text gives it as a bracketed verse after the list of usages (see the next section)."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 1–5: ṛṣaya ūcuḥ is lacking in ṭha and ḍha; tarkaiḥ (ka) for taj-jñaiḥ; katibhedāś ca kīrtitāḥ (pa); bhagavan vaktum arhasi (ḍa), kathaya tvaṃ mahāmate (da) in 3b; niścayena (da) for nikhilena; vividhaḥ (da) for vidhivat; vartayiṣyāmaḥ (Kavi) for varṇayiṣyāmaḥ in the prose. Vv. 6–10: v. 7 is absent from da's exemplar; vibhāvayanti (pa); vitataṃ nāṭyaṃ yasmin (na) in 8d; saṃprakīrtitaḥ (ma), parikīrtitaḥ (Kavi) for parikalpitaḥ in 9d; bhāvais tu (ma, N) in 10b. Vv. 11–18: trividhaś cāṅgiko (na); saṃbhavaḥ (da) in 11d; nṛtya-saṃbhavaḥ (da) in 12d; nāsauṣṭha (da, N) in 13; nṛtyañ ca (da, N); sūcanāt (na); śākhā aṅkuraḥ (da, N) in 15. Vv. 19–31: saṃjñopalambha-praśneṣu (Kavi) in 21a; praśnātiśaya-vākyeṣu (Kavi) for vyādhy-amarṣaṇayoś caiva in 22c; recanaṃ yat tu (ḍa), bhramaṇaṃ yat tu (ṭha, N) in 23a; maṇḍala-bhramaṇāc cāpi parivāhitam iṣyate (cha) in 26; smite (pa), sthite (da) for smṛte in 27b; nihnute (ca), vivṛtte (cha), vikṛte (da) for vihṛte in 27c; sacinte duḥkhite bhavet (pa) in 30d; utkṣipta-bāhu-śirasas tathā kuñcita-śirodharam (ḍa) in 31a.",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    },
+    {
+     "key": "8.2",
+     "chapter": 8,
+     "title": "Verses 32–56: The Head (end); the Thirty-Six Glances; the Glances of the Rasas",
+     "pages": "pp. 5–8",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.32–56 · pp. 5–8",
+       "devanagari": [
+        "गर्वे माने विलासे च बिब्बोके किलिकिञ्चिते । मोट्टायिते कुट्टमिते स्तम्भे माने निहञ्चितम् ॥ ३२ ॥ परावृत्तानुकरणात्परावृत्तमिहोच्यते । तत्स्यान्मुखापहरणे पृष्ठतः प्रेक्षणादिषु ॥ ३३ ॥ उत्क्षिप्तं चापि विज्ञेयमुन्मुखावस्थितं शिरः । प्रांशुदिव्यास्त्रयोगेषु स्यादुत्क्षिप्तं प्रयोगतः ॥ ३४ ॥ अवाङ्मुखस्थितञ्चापि बुधाः प्राहुरधोगतम् । लज्जायां च प्रणामे च दुःखे चाधोगतं शिरः ॥ ३५ ॥ सर्वतो लोलनाश्चैव शिरः स्यात् परिलोलितम् । मूर्छाव्याधिमदावेशग्रहनिद्रादिषु स्मृतम् ॥ ३६ ॥ [ऋजुस्वभावसंस्थानं प्राकृतं तु स्वभावजम् । मङ्गल्याध्ययनध्यानस्वभावजयकर्मसु ॥] ३७ ॥ एभ्योऽन्ये बहवो भेदा लोकाभिनयसंश्रयाः । ते च लोकस्वभावेन प्रयोक्तव्याः प्रयोक्तृभिः ॥ ३८ ॥ त्रयोदशविधं ह्येतच्छिरः कर्म मयोदितम् । अतः परं प्रवक्ष्यामि दृष्टीनामपि लक्षणम् ॥ ३९ ॥ कान्ता भयानका हास्या करुणा चाद्भुता तथा । रौद्री वीरा च बीभत्सा विज्ञेया रसदृष्टयः ॥ ४० ॥ स्निग्धा हृष्टा च दीना च क्रुद्धा दृप्ता भयान्विता । जुगुप्सिता विस्मिता च स्थायिभावेषु दृष्टयः ॥ ४१ ॥ शून्या च मलिना चैव श्रान्ता लज्जान्विता तथा । ग्लाना च शङ्किता चैव विषण्णा मुकुला तथा ॥ ४२ ॥ कुञ्चिता चाभितप्ता च जिह्मा सललिता तथा । वितर्कितार्धमुकुला विभ्रान्ता विप्लुता तथा ॥ ४३ ॥ आकेकरा विकोशा च त्रस्ता च मदिरा तथा । षट्त्रिंशद्दृष्टयो ह्येतानामतोऽभिहिता मया ॥ ४४ ॥ अस्य दृष्टिविधानस्य नानाभावरसाश्रयम् । लक्षणं संप्रवक्ष्यामि यथाकर्म प्रयोगतः ॥ ४५ ॥ हर्षप्रसादजनिता कान्तात्यर्थं समन्मथा । सभ्रूक्षेपकटाक्षा च शृङ्गारे दृष्टिरिष्यते ॥ ४६ ॥ प्रोद्वृत्तनिष्टब्धपुटा स्फुरदुद्वृत्ततारका । दृष्टिर्भयानकात्यर्थं भीता ज्ञेया भयानके ॥ ४७ ॥ क्रमादाकुञ्चितपुटा सविभ्रान्ताल्पतारका । हास्या दृष्टिस्तु कर्तव्या कुहकाभिनयं प्रति ॥ ४८ ॥ पतितोर्ध्वपुटा सास्रा मन्युमन्थरतारका । नासाग्रानुगता दृष्टिः करुणा करुणे रसे ॥ ४९ ॥ या त्वाकुञ्चितपक्ष्माग्रा साश्चर्योद्वृत्ततारका । सौम्या विकसितान्ता च साद्भुता दृष्टिरद्भुते ॥ ५० ॥ क्रूरा रूक्षारुणोद्वृत्ता निष्टब्धपुटतारका । भ्रुकुटीकुटिला दृष्टी रौद्री रौद्ररसे स्मृता ॥ ५१ ॥ दीप्ता विकसिता क्षुब्धा गम्भीरा समतारका । उत्फुल्लमध्या दृष्टिस्तु वीरा वीररसाश्रया ॥ ५२ ॥ निकुञ्चितपुटापाङ्गा घूर्णोपप्लुततारका । संश्लिष्टस्थिरपक्ष्मा च बीभत्सा दृष्टिरिष्यते ॥ ५३ ॥ [नासाग्रसक्तानिमिषा तथाधोभागचारिणी । आकेकरपुटा चैव शान्ता दृष्टिर्भवेदसौ ॥] ५४ ॥ रसजा दृष्टयो ह्येता विज्ञेया लक्षणान्विताः । अतः परं लक्षयिष्ये स्थायिभावसमाश्रयाः ॥ ५५ ॥ व्याकोशमध्या मधुरा स्थितताराभिलाषिणी । सानन्दभ्रूलता दृष्टिः स्निग्धेयं रतिभावजा ॥ ५६ ॥"
+       ],
+       "iast": [
+        "(selected verses) kāntā bhayānakā hāsyā karuṇā cādbhutā tathā | raudrī vīrā ca bībhatsā vijñeyā rasa-dṛṣṭayaḥ ||40|| snigdhā hṛṣṭā ca dīnā ca kruddhā dṛptā bhayānvitā | jugupsitā vismitā ca sthāyibhāveṣu dṛṣṭayaḥ ||41|| … ākekarā vikośā ca trastā ca madirā tathā | ṣaṭtriṃśad dṛṣṭayo hy etā nāmato 'bhihitā mayā ||44|| … harṣa-prasāda-janitā kāntātyarthaṃ sa-manmathā | sa-bhrūkṣepa-kaṭākṣā ca śṛṅgāre dṛṣṭir iṣyate ||46|| … [nāsāgra-saktānimiṣā tathādhobhāga-cāriṇī | ākekara-puṭā caiva śāntā dṛṣṭir bhaved asau ||54||]"
+       ],
+       "en": [
+        [
+         {
+          "t": "42–44. Vacant, soiled, weary, bashful, drained, apprehensive, dejected, budding ("
+         },
+         {
+          "t": "mukulā",
+          "em": true
+         },
+         {
+          "t": "), contracted, tormented, crooked, playful, reflective, half-closed, bewildered, flooded, squinting ("
+         },
+         {
+          "t": "ākekarā",
+          "em": true
+         },
+         {
+          "t": "), wide open ("
+         },
+         {
+          "t": "vikośā",
+          "em": true
+         },
+         {
+          "t": "), frightened and drunken: these thirty-six glances I have now named."
+         }
+        ]
+       ],
+       "notes": [
+        [
+         {
+          "t": "the women's graces named in v. 32 (vilāsa, bibboka, kilikiñcita, moṭṭāyita, kuṭṭamita) are among the natural ornaments of women (svabhāvaja alaṅkāra) defined later in the Nāṭyaśāstra. Māna appears twice in the verse as printed. The thirty-six glances fall into three sets that follow chapters 6–7: eight for the rasas (v. 40), eight for the stable bhāvas (v. 41), and twenty for the transient states (vv. 42–44). V. 37 (the natural head) and v. 54 (the śānta glance) are bracketed because only some manuscripts have them. Both make a set one larger than the count Bharata gives: thirteen heads, eight rasa-glances. This matches the status of the śānta rasa in chapter 6, which the GOS editors treat as an addition. On v. 37 N reads svabhāva-japa-karmasu, \"in natural [states] and muttered prayer\", which may be the better text. Kavi's text reads the head-name in v. 36 as lolita (\"bhramaṇāc caiva śiro lolitam ucyate\"), matching the list in v. 18."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 32–39: tathā kuṭṭimite caiva nihañcitam iti smṛtam (na); tasyonmukhāvaharaṇe (pa) in 33c; divyāstra- (pa), divyārtha-yogeṣu syād ākṣiptam (da, Kavi) in 34cd; adhomukhaṃ sthitaṃ cāpi śiraḥ (pa) in 35a; bhramaṇāc caiva śiro lolitam ucyate (Kavi), lolanāc cāpi śiraḥ syāt parilokitam (ḍa, N) in 36ab; svabhāva-japa-karmasu (N) in 37d; caturdaśa- (da, N) for trayodaśa- in 39a. Vv. 40–47: karālā (da) for karuṇā; ",
+          "em": true
+         },
+         {
+          "t": "vīrā 'tha (da) for bībhatsā",
+          "em": true
+         },
+         {
+          "t": "; kṛṣṇā (da) for hṛṣṭā; bhayātmikā (da) for bhayānvitā; vikrāntā (da), vīpsitā (na) for vibhrāntā; viśaṅkā (ca), viśokā (da) for vikośā; tāsu nāṭyaṃ pratiṣṭhitam (Kavi) in 44d; kopāmarṣa (ka) in 46b; bhayānake 'tyarthaṃ hīnā (pa) in 47c. Vv. 48–56: cakitordhva- (ma), pratītordhva- (pa) in 49a; kiñcid udvṛtta- (dha) in 50b; samā vikasitāntā (N) in 50c; udvṛtta-niṣṭabdha (ḍa) in 51b; ghūrṇā-viplutā (pa) in 53b; saṃśliṣṭa-sthita (ḍa) in 53c; vyākośa-madhya-madhurā smera- (na), vyākośā sneha-madhurā (N) in 56a; sānandāśru-kṛtā (ḍa, N) in 56c.",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    },
+    {
+     "key": "8.3",
+     "chapter": 8,
+     "title": "Verses 57–96: The Glances of the Stable and Transient Bhāvas, and Their Uses",
+     "pages": "pp. 9–13",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.57–96 · pp. 9–13",
+       "devanagari": [
+        "चला हसितगर्भा च विशत्तारानिमेषिणी । किञ्चिदाकुञ्चिता हृष्टा दृष्टिर्हासे प्रकीर्तिता ॥ ५७ ॥ ईषत्स्रस्तोत्तरपुटा रुद्धतारा जलाविला । मन्दसञ्चारिणी दीना सा शोके दृष्टिरुच्यते (?रिष्यते) ॥ ५८ ॥ रूक्षा स्थिरोद्वृत्तपुटा निष्टब्धोद्वृत्ततारका । कुटिलभ्रुकुटी दृष्टिः क्रुद्धा क्रोधे विधीयते ॥ ५९ ॥ संस्थिते तारके यस्याः स्थिता विकसिता तथा । सत्त्वमुद्गिरती दृप्ता दृष्टिरुत्साहसंभवा ॥ ६० ॥ विस्फारितोभयपुटा भयकम्पिततारका । निष्क्रान्तमध्या दृष्टिस्तु भयभावे भयान्विता ॥ ६१ ॥ संकोचितपुटाक्षामा दृष्टिर्मीलिततारका । पक्ष्मोद्देशात्समुद्विग्ना जुगुप्सायां जुगुप्सिता ॥ ६२ ॥ भृशमुद्वृत्ततारा च हृष्टोभयपुटाञ्चिता (?पुटान्विता) (श्रमण्डम्) । समा विकसिता दृष्टिर्विस्मिता विस्मये स्मृता ॥ ६३ ॥ स्थायिभावाश्रया ह्येता विज्ञेया दृष्टयो बुधैः । सञ्चारिणीनां दृष्टीनां संप्रवक्ष्यामि लक्षणम् ॥ ६४ ॥ समतारा समपुटा निष्कम्पा शून्यदर्शना । बाह्यार्थाग्राहिणी क्षामा शून्या दृष्टिः प्रकीर्तिता ॥ ६५ ॥ प्रस्पन्दमानपक्ष्माग्रा नात्यर्थमुकुलैः पुटैः । मलिनान्ता च मलिना दृष्टिर्विस्मिततारका ॥ ६६ ॥ श्रमात्प्रम्लापितपुटा क्षामान्ताञ्चितलोचना । सन्ना पतिततारा च श्रान्ता दृष्टिः प्रकीर्तिता ॥ ६७ ॥ किञ्चिदञ्चितपक्ष्माग्रा पतितोर्ध्वपुटा ह्रिया । त्रपाधोगततारा च दृष्टिर्लज्जान्विता तु सा ॥ ६८ ॥ ग्लानभ्रूपुटपक्ष्मा या शिथिला मन्दचारिणी । क्लमप्रविष्टतारा च ग्लाना दृष्टिस्तु सा स्मृता ॥ ६९ ॥ किञ्चिच्चला स्थिरा किञ्चिदुद्गता तिर्यगायता । गूढा चकिततारा च शङ्किता दृष्टिरिष्यते ॥ ७० ॥ विषादविस्तीर्णपुटा पर्यस्तान्ता निमेषिणी । किञ्चिन्निष्टब्धतारा च कार्या दृष्टिर्विषादिनी ॥ ७१ ॥ स्फुरिताश्लिष्टपक्ष्मार्धा मुकुलोर्ध्वपुटाञ्चिता । सुखोन्मीलिततारा च मुकुला दृष्टिरिष्यते ॥ ७२ ॥ आनिकुञ्चितपक्ष्माग्रा पुटैराकुञ्चितैस्तथा । सन्ना कुञ्चिततारा च कुञ्चिता दृष्टिरिष्यते ॥ ७३ ॥ मन्दायमानतारा या पुटैः प्रचलितैस्तथा । सन्तापोपप्लुता दृष्टिरभितप्ता तु सव्यथा ॥ ७४ ॥ लम्बिता कुञ्चितपुटा शनैस्तिर्यङ्निरीक्षणा (?क्षिणी) । निगूढा गूढतारा च जिह्मा दृष्टिरुदाहृता ॥ ७५ ॥ मधुरा कुञ्चितान्ता च सभ्रूक्षेपा च सस्मिता । समन्मथविकारा च दृष्टिः सा ललिता स्मृता ॥ ७६ ॥ वितर्कोद्वर्तितपुटा तथैवोत्फुल्लतारका । अधोगतविचारा च दृष्टिरिष्टा वितर्किता ॥ ७७ ॥ अर्धव्याकोशपक्ष्मा च ह्लादार्धमुकुलैः पुटैः । स्मितार्धमुकुला दृष्टिः किञ्चिल्लुलिततारका ॥ ७८ ॥ अनवस्थिततारा च विभ्रान्ताकुलदर्शना । विस्तीर्णोत्फुल्लमध्या च विभ्रान्ता दृष्टिरिष्यते ॥ ७९ ॥ पुटौ प्रस्फुरितौ यस्य निष्टब्धौ पतितौ पुनः । विप्लुतोद्वृत्ततारा च दृष्टिरेषा तु विप्लुता ॥ ८० ॥ आकुञ्चितपुटापाङ्गा सङ्गतार्धनिमेषिणी । मुहुर्व्यावृत्ततारा च दृष्टिराकेकरा स्मृता ॥ ८१ ॥ विकोशितोभयपुटा प्रोत्फुल्ला चानिमेषिणी । अनवस्थिततारा च विकोशा दृष्टिरिष्यते ॥ ८२ ॥ त्रासोद्वृत्तपुटा या तु तथोत्कम्पिततारका । संत्रासोत्फुल्लमध्या च त्रस्ता दृष्टिरुदाहृता ॥ ८३ ॥ व्याघूर्णमानमध्या या क्षामान्ताञ्चितलोचना । दृष्टिर्विकसितापाङ्गा मदिरा तरुणे मदे ॥ ८४ ॥ किञ्चिदाकुञ्चितपुटा ह्यनवस्थिततारका । तथा चलितपक्ष्मा च दृष्टिर्मध्यमदे भवेत् ॥ ८५ ॥ सनिमेषाऽनिमेषा च किञ्चिद्दर्शिततारका । अधोभागचरी दृष्टिरधमे तु मदे स्मृता ॥ ८६ ॥ इत्येवं लक्षिता ह्येषाः षट्त्रिंशद्दृष्टयो मया । सहजा (? रसजा) भावजाश्चासां विनियोगं निबोधत ॥ ८७ ॥ रसजास्तु रसेष्वेव स्थायिषु स्थायिदृष्टयः । शृणुत व्यभिचारिण्यः सञ्चारिषु यथाहि ताः ॥ ८८ ॥ शून्या दृष्टिस्तु चिन्तायां स्तम्भे चापि प्रकीर्तिता । निर्वेदे चापि मलिना वैवर्ण्ये च विधीयते ॥ ८९ ॥ श्रान्ता श्रमार्ते स्वेदे च लज्जायां लज्जिता तथा । अपस्मारे तथा व्याधौ ग्लान्यां ग्लाना विधीयते ॥ ९० ॥ शङ्कायां शङ्किता ज्ञेया विषादार्थे विषादिनी । निद्रास्वप्नसुखार्थेषु मुकुला दृष्टिरिष्यते ॥ ९१ ॥ कुञ्चितासूयितानिष्टदुष्प्रेक्षाक्षिव्यथासु च । अभितप्ता च निर्वेदे ह्यभिघाताभितापयोः ॥ ९२ ॥ जिह्मा दृष्टिरसूयायां जडतालस्ययोस्तथा । धृतौ हर्षे सललिता स्मृतौ तर्के वितर्किता ॥ ९३ ॥ आह्लादेष्वर्धमुकुला गन्धस्पर्शसुखादिषु । विभ्रान्ता दृष्टिरावेगे संभ्रमे विभ्रमे तथा ॥ ९४ ॥ विप्लुता चापलोन्माददुःखार्तिमरणादिषु । आकेकरा दुरालोके विच्छेदप्रेक्षितेषु च ॥ ९५ ॥ विबोधगर्वामर्षौग्र्यमतिषु स्याद्विकोशिता । त्रस्ता त्रासे भवेद्दृष्टिर्मदिरा च मदेष्विति ॥ ९६ ॥"
+       ],
+       "iast": [
+        "(selected verses) samatārā samapuṭā niṣkampā śūnya-darśanā | bāhyārthāgrāhiṇī kṣāmā śūnyā dṛṣṭiḥ prakīrtitā ||65|| … vyāghūrṇamāna-madhyā yā kṣāmāntāñcita-locanā | dṛṣṭir vikasitāpāṅgā madirā taruṇe made ||84|| … ity evaṃ lakṣitā hy eṣāḥ ṣaṭtriṃśad dṛṣṭayo mayā | sahajā (? rasajā) bhāvajāś cāsāṃ viniyogaṃ nibodhata ||87|| rasajās tu raseṣv eva sthāyiṣu sthāyi-dṛṣṭayaḥ | śṛṇuta vyabhicāriṇyaḥ sañcāriṣu yathā hi tāḥ ||88||"
+       ],
+       "en": [],
+       "notes": [
+        [
+         {
+          "t": "vv. 57–63 complete the eight glances of the stable bhāvas (snigdhā was v. 56), and vv. 65–86 define the twenty transient glances, with madirā split into three stages of drunkenness. Vv. 89–96 then assign the transient glances to transient states. The two lists do not match exactly. V. 90 names a lajjitā glance where the list had lajjānvitā. V. 93 uses salalitā for the glance defined as lalitā (v. 76). V. 96 uses vikośitā for vikośā (v. 82). V. 87's \"sahajā (? rasajā)\" is the editor's: printed sahajā, \"innate\", with rasajā suggested, which suits v. 88. In v. 63 the editor prints alternatives in brackets, \"(?puṭānvitā)\" and \"(śramaṇḍam)\"; the second is unexplained and I have not translated it. In v. 66 Kavi reads vibhrānta-tārakā, \"with wandering pupils\", which suits a soiled, dulled glance better than the edition's vismita-, \"astonished\". In v. 78 the edition's smitārdha- may be a misprint for Kavi's smṛtārdha-, \"known as ardhamukulā\". Ākekarā (vv. 81, 95) is the half-closed squint of one straining to see something far off or hidden; \"vicchedaprekṣiteṣu\" in v. 95 is unclear."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 57–64: dṛṣṭir hṛṣṭā hāse (pa) in 57d; avasrastottara-puṭā (Kavi) in 58a; uttara-puṭārdha-ruddhā yasyās tārā (N); sthitodvṛtta-puṭā (pa) in 59a; kuṭilābhrukuṭī (ḍa); sthirā (Kavi) for sthitā in 60b; vi",
+          "em": true
+         },
+         {
+          "t": "pph",
+          "em": true
+         },
+         {
+          "t": "āritottama-puṭā (na) in 61a; niṣkrānta-bhāve (N) in 61c; lakṣo- (Kavi), lakṣodde",
+          "em": true
+         },
+         {
+          "t": "śā (N) for pakṣmoddeśāt in 62c; lakṣitā dṛṣṭayo mayā (ḍa) in 64b. Vv. 65–76: niraśaṅkā (cha) for niṣkampā in 65a; śyāmā (cha), dhyāmā (Kavi) for kṣāmā in 65c; vibhrānta- (Kavi), vihata-tārakā (ca) in 66d; mlāna- (Kavi) for glāna- in 69a; krama- (Kavi) for klama- in 69c; mūḍhā (Kavi) for gūḍhā in 70c; sphurad-āśliṣṭa- (Kavi) in 72a; mānātārā (ma) in 74a; nirīkṣaṇaiḥ (Kavi), tiryag-ākṣepaṇī janaiḥ (N) in 75b; gūḍhā cakita-tārā ca (dha) in 75c. Vv. 77–88: adhomukha-vikārā (Kavi) in 77c; smṛtārdha- (Kavi) in 78c; vibhrānta-tārakā yā tu vibhrānta-puṭa-darśanā (ḍa, N) in 79ab; dṛṣṭir vai kekarā (na) in 81d; kiñcin niṣṭabdha-tārā (N) in 82c; viśokā (ḍa) for vikośā; āghūrṇa- (Kavi) in 84a; kiñcil lulita-tārakā (Kavi) in 85b; anavasthita-sañcārā (Kavi) in 85c; sahajā (ma) in 87c; rasajā svaraseṣv eva (ḍa, N) in 88a; sthitāḥ (Kavi) for tāḥ in 88d. Vv. 89–96: cintāyām abhitaptāpi kīrtitā (Kavi) in 89ab; malinā vihitā striyāḥ (N) in 89c; lalitā (Kavi) for lajjitā in 90b; for 90cd and 91 N reads a different text, assigning glānā to fatigue, śaṅkinī to apprehension and viṣaṇṇā to dejection; lalitā lalitārtheṣu (pa, N) in 93c; capalonmāda (Kavi) in 95a.",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    },
+    {
+     "key": "8.4",
+     "chapter": 8,
+     "title": "Verses 97–136: Pupils, Ways of Looking, Eyelids, Brows and Nose",
+     "pages": "pp. 14–18",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.97–136 · pp. 14–18",
+       "devanagari": [
+        "षट्त्रिंशद्दृष्टयो ह्येता यथावत्समुदाहृताः । रसजानां तु दृष्टीनां भावजानां तथैव च ॥ ९७ ॥ तारापुटभ्रुवां कर्म गदतो मे निबोधत । भ्रमणं वलनं पातश्चलनं संप्रवेशनम् ॥ ९८ ॥ विवर्तनं समुद्वृत्तं निष्क्रामः प्राकृतं तथा । पुटान्तर्मण्डलावृत्तिस्तारयोर्भ्रमणं स्मृतम् ॥ ९९ ॥ [एतानि नवकर्माणि ताराकर्म द्विजोत्तमाः ॥ शृणुध्वं लक्षणं तावत्सांप्रतं प्रीतितः स्फुटम्] वलनं गमनं त्र्यश्रं पातनं स्रस्तता तथा । चलनं कम्पनं ज्ञेयः प्रवेशोऽन्तः प्रवेशनम् ॥ १०० ॥ विवर्तनं कटाक्षस्तु समुद्वृत्तं समुन्नतिः । निष्क्रामो निर्गमः प्रोक्तः प्राकृतं तु स्वभावजम् ॥ १०१ ॥ अथैषां रसभावेषु विनियोगं निबोधत । भ्रमणं वलनोद्वृत्ते निष्क्रामो वीररौद्रयोः ॥ १०२ ॥ निष्क्रामणं सवलनं कर्तव्यं हि भयानके । हास्यबीभत्सयोश्चापि प्रवेशनमिहेष्यते ॥ १०३ ॥ पातनं करुणे कार्यं निष्क्रामणमथाद्भुते । प्राकृतं शेषभावेषु शृङ्गारे च विवर्तितम् ॥ १०४ ॥ स्वभावसिद्धमेवैतत्कर्म लोकक्रियाश्रयम् ॥ १०५ ॥ एवं रसेषु भावेषु ताराकर्माणि योजयेत् । अथात्रैव प्रवक्ष्यामि प्रकारान्दर्शनस्य तु ॥ १०६ ॥ समं साच्यनुवृत्ते च ह्यालोकितविलोकिते । प्रलोकितोल्लोकिते चाप्यवलोकितमेव च ॥ १०७ ॥ समतारञ्च सौम्यञ्च यद् दृष्टं तत्समं स्मृतम् । पक्ष्मान्तर्गततारं यत्त्र्यश्रं साचीकृतं तु तत् ॥ १०८ ॥ रूपनिर्वर्णनायुक्तमनुवृत्तमिति स्मृतम् । सहसा दर्शनं यत्स्यात्तदालोकितमुच्यते ॥ १०९ ॥ विलोकितं पृष्ठतस्तु पार्श्वाभ्यां तु प्रलोकितम् । ऊर्ध्वमुल्लोकितं ज्ञेयमवलोकितमप्यधः ॥ ११० ॥ इत्येष दर्शनविधिः सर्वभावरसाश्रयः । तारागतोऽस्यानुगतं पुटकर्म निबोधत ॥ १११ ॥ उन्मेषश्च निमेषश्च प्रसृतं कुञ्चितं समम् । विवर्तितं प्रस्फुरितं पिहितं सवितादितम् ॥ ११२ ॥ विश्लेषः पुटयोर्यस्तु स उन्मेषः प्रकीर्तितः । समागमो निमेषः स्यादायामः प्रसृतं भवेत् ॥ ११३ ॥ आकुञ्चितं कुञ्चितं स्यात्समं स्वाभाविकं स्मृतम् । विवर्तितं समुद्वृत्तं स्फुरितं स्पन्दितं तथा ॥ ११४ ॥ स्थगितं पिहितं प्रोक्तमाहतं तु विताडितम् । अथैषां रसभावेषु विनियोगं निबोधत ॥ ११५ ॥ क्रोधे विवर्तितं कार्यं निमेषोन्मेषणैः सह । विस्मयार्थे च हर्षे च वीरे च प्रसृतं स्मृतम् ॥ ११६ ॥ अनिष्टदर्शने गन्धे रसे स्पर्शे च कुञ्चितम् । शृङ्गारे च समं कार्यमीर्ष्यासु स्फुरितं भवेत् ॥ ११७ ॥ सुप्तमूर्छितवातोष्णधूमवर्षाञ्जनार्तिषु । नेत्ररोगे च पिहितमभिघाते विताडितम् ॥ ११८ ॥ इत्येषु रसभावेषु तारकापुटयोर्विधिः । कार्यानुगतमस्यैव भ्रुवोः कर्म निबोधत ॥ ११९ ॥ उत्क्षेपः पातनं चैव भ्रुकुटी चतुरं तथा । कुञ्चितं रेचितं चैव सहजं चेति सप्तधा ॥ १२० ॥ भ्रुवोरुन्नतिरुत्क्षेपः सममेकैकशोऽपि वा । अनेनैव क्रमेणैव पातनं स्यादधोमुखम् ॥ १२१ ॥ भ्रुवोर्मूलसमुत्क्षेपाद्भ्रुकुटी परिकीर्तिता । चतुरं किञ्चिदुच्छ्वासान्मधुरायतयोर्भ्रुवोः ॥ १२२ ॥ एकस्या उभयोर्वापि मृदुभङ्गस्तु कुञ्चितम् । एकस्या एव ललितादुत्क्षेपाद्रेचितं भ्रुवः ॥ १२३ ॥ सहजातं तु सहजं कर्म स्वाभाविकं स्मृतम् । अथैषां संप्रवक्ष्यामि रसभावप्रयोजनम् ॥ १२४ ॥ कोपे वितर्के हेलायां लीलादौ सहजे तथा । दर्शने श्रवणे चैव भ्रुवमेकां समुत्क्षिपेत् ॥ १२५ ॥ उत्क्षेपो विस्मये हर्षे रोषे चैव द्वयोरपि । असूयिते जुगुप्सायां हासे घ्राणे च पातनम् ॥ १२६ ॥ क्रोधस्थानेषु दीप्तेषु योजयेद्भ्रुकुटीं बुधः । शृङ्गारे ललिते सौम्ये सुखस्पर्शे प्रबोधने ॥ १२७ ॥ एवंविधेषु भावेषु चतुरं तु प्रयोजयेत् । [स्त्रीपुरुषयोश्च सल्लापे नानावस्थान्तरात्मके] ॥ १२८ ॥ मोट्टायिते कुट्टमिते तथा च किलिकिञ्चिते । निकुञ्चितं च कर्तव्यं नृत्ते योज्यं तु रेचितम् ॥ १२९ ॥ अनाविद्धेषु भावेषु विद्यात्स्वाभाविकं बुधः । इत्येवं तु भ्रुवोः प्रोक्तं नासाकर्म निबोधत ॥ १३० ॥ नता मन्दा विकृष्टा च सोच्छ्वासाथ विकूणिता । स्वाभाविका चेति बुधैः षड्विधा नासिका स्मृता ॥ १३१ ॥ नता मुहुःश्लिष्टपुटा मन्दा तु निभृता स्मृता । विकृष्टोत्फुल्लितपुटा सोच्छ्वासाकृष्टमारुता ॥ १३२ ॥ विकूणिता संकुचिता समा स्वाभाविकी स्मृता । नासिकालक्षणं ह्येतद्विनियोगं निबोधत ॥ १३३ ॥ मदोत्कम्पसमायुक्ते नारीणामनुरोधने । निःश्वासे च नता कार्या नासिका नाट्ययोक्तृभिः ॥ १३४ ॥ निर्वेदौत्सुक्यचिन्तासु मन्दा शोके च योजयेत् । तीव्रगन्धे विकृष्टां तां रौद्रे वीरे तथैव च ॥ १३५ ॥ इष्टघ्राणे तथोच्छ्वासे दीर्घोच्छ्वासां प्रयोजयेत् । विकूणिता च कर्तव्या जुगुप्सासूयितादिषु ॥ १३६ ॥"
+       ],
+       "iast": [
+        "(selected verses) bhramaṇaṃ valanaṃ pātaś calanaṃ saṃpraveśanam ||98|| vivartanaṃ samudvṛttaṃ niṣkrāmaḥ prākṛtaṃ tathā | … samaṃ sācy anuvṛtte ca hy ālokita-vilokite | pralokitollokite cāpy avalokitam eva ca ||107|| … utkṣepaḥ pātanaṃ caiva bhrukuṭī caturaṃ tathā | kuñcitaṃ recitaṃ caiva sahajaṃ ceti saptadhā ||120|| … natā mandā vikṛṣṭā ca socchvāsātha vikūṇitā | svābhāvikā ceti budhaiḥ ṣaḍvidhā nāsikā smṛtā ||131||"
+       ],
+       "en": [
+        [
+         {
+          "t": "98–99. Hear me as I describe the action of the pupils, the lids and the brows. [The pupils have nine actions:] circling ("
+         },
+         {
+          "t": "bhramaṇa",
+          "em": true
+         },
+         {
+          "t": "), turning ("
+         },
+         {
+          "t": "valana",
+          "em": true
+         },
+         {
+          "t": "), falling ("
+         },
+         {
+          "t": "pāta",
+          "em": true
+         },
+         {
+          "t": "), moving ("
+         },
+         {
+          "t": "calana",
+          "em": true
+         },
+         {
+          "t": "), entering ("
+         },
+         {
+          "t": "saṃpraveśana",
+          "em": true
+         },
+         {
+          "t": "), turning aside ("
+         },
+         {
+          "t": "vivartana",
+          "em": true
+         },
+         {
+          "t": "), rising ("
+         },
+         {
+          "t": "samudvṛtta",
+          "em": true
+         },
+         {
+          "t": "), going out ("
+         },
+         {
+          "t": "niṣkrāma",
+          "em": true
+         },
+         {
+          "t": ") and natural ("
+         },
+         {
+          "t": "prākṛta",
+          "em": true
+         },
+         {
+          "t": "). Circling is the rotation of the pupils in a ring within the lids."
+         }
+        ],
+        [
+         {
+          "t": "[These, best of brahmins, are the nine actions of the pupils. Hear their characteristics now, clearly and with pleasure.]"
+         }
+        ],
+        [
+         {
+          "t": "127–128. The wise should use the frown in blazing fits of anger. In the erotic, the playful, the gentle, pleasant touch and awakening, and in bhāvas of that sort, one should use catura. [Also in conversation between a woman and a man, made up of many changing states.]"
+         }
+        ]
+       ],
+       "notes": [
+        [
+         {
+          "t": "the nine actions of the pupil are listed in vv. 98–99 and defined in vv. 99–101. They are movements of the iris within the eye; the eight \"kinds of looking\" of vv. 107–110 are directions of the gaze. The bracketed half-verses after v. 99 are lacking in N; Kavi prints them as vv. 97cd–98ab. V. 105 is a half-verse. The brow catura (v. 122) is literally \"clever\"; I translate \"charming\". The women's graces in v. 129 were named in v. 32 above, and nikuñcita there is presumably the kuñcita brow of v. 123. The opening of v. 134 (\"madotkampa-samāyukte\") is obscure. The context of the other usages (sighing, coaxing) and ḍa's \"vicchinna-manda-rudite\" (\"in broken, quiet weeping\") suggest weeping; I mark it (?)."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 97–105: pratipāditāḥ (ḍa) for samudāhṛtāḥ in 97b; pātaṃ (na) for valanaṃ in 98d; paryasta-maṇḍalā-vṛtti (pa) in 99c; jñeyāt praveśāntaḥ (pa) in 100d; tathaiṣāṃ (pa), rasabhāvānāṃ (ḍa), śṛṅgāre ca vivardhanam (pa) in 102ab; valodvṛttaṃ kartavyaṃ (ḍa) in 102c; sacalanaṃ (ḍa), saṃvalanaṃ (ca), saṃcalanaṃ (Kavi) for savalanaṃ in 103a; vivartanam (dha) in 104d; nāṭya-kriyāśritam (pa) in 105. Vv. 106–118: tārākarma niyojayet (ca) in 106b; sācikṛtaṃ (ma) in 108d; ity aṣṭau (pa) in 111a; prakṛtaṃ (na) for prasṛtaṃ in 112a; sasphuritaṃ (Kavi) in 112c; savitālikam (pa), savitālitam (ḍa), savilāsitam (ca) in 112d; samunmeṣaḥ (pa) in 113b; āyāmas tu prasāritam (ḍa) in 113d; vilāsitam (ca) for vitālitam in 115b; vivartakaṃ (ma) in 116a; vismayārtheṣu harṣeṣu vīre caiva prasāritam (ḍa) in 116cd; varṣāśanārtiṣu (ḍa), dhūma-rūkṣāñjanārtiṣu (cha) in 118b; abhiyāte (ḍa), vilāsitaṃ (ca) in 118d. Vv. 119–130: bhruvor unnatiḥ (ca) in 120b; ekasya pārśvayoś cāpi pātanaṃ syād adhogatam (pa) in 121cd; parivartitā (na) in 122b; yatatā bhruvoḥ (Kavi) in 122d; ekasyā hi dvayor vāpi (Kavi) in 123a; valanāt (pa) in 123c; ekasya lalitotkṣepād bhramaṇaṃ recitaṃ smṛtam (ba) in 123cd; lope vitarke līlāyāṃ līlāsau (ma) in 125ab; hāsye (ḍa) in 126d; sparśe ca caturaṃ bhavet (ḍa) in 127d; vilāse (na), vilāpe (ta) in 129a; vikuñcitaṃ (ḍa) in 129c; kuryāt svābhāvikaṃ budhaḥ (Kavi) in 130b; sapta bhrukuṭyaḥ proktāḥ (cha) in 130c. Vv. 131–136: mandāvakṛṣṭā (na), vighūrṇitā (pa) in 131; vikṛṣṭā phullita-puṭā (Kavi) in 132c; vicchinna-manda-rudite socchvāse ca natā smṛtā (ḍa) for 134; viprak",
+          "em": true
+         },
+         {
+          "t": "ṛṣṭā tīvragandhe śvāsa-roṣa-bhayādiṣu (pa; similarly ḍa, N) in 135cd; for v. 136 N reads \"socchvāsā madhure dīrghocchvāsa-kṛteṣu ca | vighūrṇitoktā hāsye ca jugupsāyām asūyite\".",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    },
+    {
+     "key": "8.5",
+     "chapter": 8,
+     "title": "Verses 137–159: Cheeks, Lower Lip, Chin and Mouth",
+     "pages": "pp. 18–21",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.137–159 · pp. 18–21",
+       "devanagari": [
+        "कार्या शेषेषु भावेषु तज्ज्ञैः स्वाभाविका तथा । क्षामं फुल्लं च घूर्णं च कम्पितं कुञ्चितं समम् ॥ १३७ ॥ षड्विधं गण्डमुद्दिष्टमस्य लक्षणमुच्यते । क्षामं चावनतं ज्ञेयं फुल्लं विकसितं भवेत् ॥ १३८ ॥ विततं घूर्णमात्रोक्तं कम्पितं स्फुरितं भवेत् । स्यात्कुञ्चितं संकुचितं समं प्राकृतमुच्यते ॥ १३९ ॥ गण्डयोर्लक्षणं प्रोक्तं विनियोगं निबोधत । क्षामं दुःखेषु कर्तव्यं प्रहर्षे फुल्लमेव च ॥ १४० ॥ घूर्णमुत्साहगर्वेषु रोषहर्षेषु कम्पितम् । कुञ्चितं च सरोमाञ्चं स्पर्शे शीते भये ज्वरे ॥ १४१ ॥ प्राकृतं शेषभावेषु गण्डकर्म भवेदिति । विवर्तनं कम्पनं च विसर्गो विनिगूहनम् ॥ १४२ ॥ संदष्टकं समुद्गं च षट्कर्माण्यधरस्य तु । विकूणनं विवर्तस्तु वेपनं कम्पनं स्मृतम् ॥ १४३ ॥ विनिष्क्रामो विसर्गस्तु प्रवेशो विनिगूहनम् । संदष्टकं द्विजैर्दष्टं समुद्गः सहजोन्नतिः ॥ १४४ ॥ इत्योष्ठलक्षणं प्रोक्तं विनियोगं निबोधत । असूयावेदनावज्ञाहास्यादिषु विवर्तनम् ॥ १४५ ॥ कम्पनं वेदनाशीतभयरोषजवादिषु (? ज्वरादिषु) । स्त्रीणां विलासे बिब्बोके विसर्गो रञ्जने तथा ॥ १४६ ॥ विनिगूहनमायासे सन्दष्टं क्रोधकर्मसु । समुद्गस्त्वनुकम्पायां चुम्बने चाभिनन्दने ॥ १४७ ॥ इत्योष्ठकर्माण्युक्तानि चिबुकस्य निबोधत । कुट्टनं खण्डनं छिन्नं चुक्कितं लेहितं समम् ॥ १४८ ॥ दष्टञ्च दन्तक्रियया चिबुकं त्विह लक्ष्यते । कुट्टनं दन्तसंघर्षः संस्फोटः खण्डनं मुहुः ॥ १४९ ॥ छिन्नं तु गाढसंश्लेषश्चुक्कितं दूरविच्युतिः । लेहनं जिह्वया लेहः किञ्चित्श्लेषः समं भवेत् ॥ १५० ॥ दन्तैर्दष्टेऽधरे दष्टमित्येषां विनियोजनम् । भयशीतज्वरक्रोधग्रस्तानां कुट्टनं भवेत् ॥ १५१ ॥ जपाध्ययनसल्लापभक्ष्ययोगे च खण्डनम् । छिन्नं व्याधौ भये शीते व्यायामे रुदिते मृते ॥ १५२ ॥ जृम्भणे चुक्कितं कार्यं तथा लौल्ये च लेहनम् । समं स्वभावभावेषु सन्दष्टं क्रोधकर्मसु ॥ १५३ ॥ इति दन्तोष्ठजिह्वानां करणे चिबुकक्रिया । विनिवृत्तं च विधुतं निर्भुग्नं भुग्नमेव च ॥ १५४ ॥ विवृतञ्च तथोद्वाहि कर्माण्यत्रास्यजानि तु । व्यावृत्तं विनिवृत्तं स्याद्विधुतं तिर्यगायतम् ॥ १५५ ॥ अवाङ्मुखत्वं निर्भुग्नं व्याभुग्नं किञ्चिदायतम् । विश्लिष्टोष्ठं च विवृतमुद्वाह्याक्षिप्तमेव च ॥ १५६ ॥ विनिवृत्तमसूयायामीर्ष्याकोपकृतेषु च । अवज्ञाविहृतादौ च स्त्रीणां कार्यं प्रयोक्तृभिः ॥ १५७ ॥ विधुतं वारणे चैव नैवमित्येवमादिषु । निर्भुग्नं चापि विज्ञेयं गम्भीरालोकनादिषु ॥ १५८ ॥ भुग्नं लज्जान्विते योज्यं यतीनां तु स्वभावतः । निर्वेदौत्सुक्यचिन्तासु तथा च विनिमन्त्रणे ॥ १५९ ॥"
+       ],
+       "iast": [
+        "(selected verses) kṣāmaṃ phullaṃ ca ghūrṇaṃ ca kampitaṃ kuñcitaṃ samam ||137|| … vivartanaṃ kampanaṃ ca visargo vinigūhanam ||142|| saṃdaṣṭakaṃ samudgaṃ ca ṣaṭ karmāṇy adharasya tu | … kuṭṭanaṃ khaṇḍanaṃ chinnaṃ cukkitaṃ lehitaṃ samam ||148|| daṣṭañ ca danta-kriyayā cibukaṃ tv iha lakṣyate | … vinivṛttaṃ ca vidhutaṃ nirbhugnaṃ bhugnam eva ca ||154|| vivṛtañ ca tathodvāhi karmāṇy atrāsyajāni tu |"
+       ],
+       "en": [
+        [
+         {
+          "t": "154–155. Such is the action of the chin, worked by the teeth, lips and tongue. Turned away ("
+         },
+         {
+          "t": "vinivṛtta",
+          "em": true
+         },
+         {
+          "t": "), shaken ("
+         },
+         {
+          "t": "vidhuta",
+          "em": true
+         },
+         {
+          "t": "), bent down ("
+         },
+         {
+          "t": "nirbhugna",
+          "em": true
+         },
+         {
+          "t": "), bent ("
+         },
+         {
+          "t": "bhugna",
+          "em": true
+         },
+         {
+          "t": "), open ("
+         },
+         {
+          "t": "vivṛta",
+          "em": true
+         },
+         {
+          "t": ") and lifted ("
+         },
+         {
+          "t": "udvāhi",
+          "em": true
+         },
+         {
+          "t": "): these are the actions that belong to the mouth. Vinivṛtta is turned away; vidhuta is drawn out sideways."
+         }
+        ]
+       ],
+       "notes": [
+        [
+         {
+          "t": "v. 137 is split between two topics. Its first half closes the nose (the natural nose in the remaining states); its second half opens the cheeks. Several names here are uncertain. Ghūrṇa (cheek) is ḍa and N's pūrṇa, \"full\", which fits the definition \"distended\" better. Cukkita (chin) appears as cukṣita or tvakṣita in other manuscripts. The edition also queries javādiṣu (\"haste\") in v. 146, suggesting jvarādiṣu (\"fever\"). Vyābhugna in v. 156 is evidently the bhugna of the list. Ma gives a different, longer text of the passage on the cheeks (vv. 137–141). The edition notes that in ca, cha and ba eight ślokas from v. 154 onwards are missing. The lists of usages again repeat terms from the chapter's opening verses: vilāsa and bibboka (v. 32), \"invitation\" (vinimantraṇa)."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 137–147: pūrṇaṃ (ḍa, N) for ghūrṇaṃ in 137c; tathaiva ca vikampitam (ba) in 137d; pūrṇamātroktam (pa) in 139a; praharṣotphullam iṣyate (pa) in 140d; sa",
+          "em": true
+         },
+         {
+          "t": "ro",
+          "em": true
+         },
+         {
+          "t": "māñca (ma), sarom",
+          "em": true
+         },
+         {
+          "t": "āñce (ḍ",
+          "em": true
+         },
+         {
+          "t": "a) in 141c; saṃdaṣṭakaṃ dvijair daṣṭaṃ samudgaḥ saṃhitodgataḥ (N) in 143ab; saṃkrānta-vakrīkaraṇaṃ vivartanam iti smṛtam | vepanaṃ cāpi vijñeyam adharasya tu kampanam (ma) for 143cd; samudv",
+          "em": true
+         },
+         {
+          "t": "ṛ",
+          "em": true
+         },
+         {
+          "t": "ttaṃ samudrakaḥ (ca), samudraḥ sahitā gatiḥ (ḍa), samudraḥ sahitodgatiḥ (dha) in 144d; kopa-śītārti-bhaya-roga-japādiṣu (ca), vepanaṃ śīta-jvara-roṣa-javādiṣu (ḍa) in 146ab; visargaḥ surate smṛtaḥ (ca) in 146d; samudraḥ stana-kampāyāṃ cumbane (cha) in 147cd. Vv. 148–159: khañjanaṃ (pa) for khaṇḍanaṃ; tvakṣitaṃ (pa), cukṣitaṃ lehanaṃ (ḍa) in 148c; cukṣitaṃ dūra-vicyutiḥ (ḍa), tvakṣitaṃ dūra-viplutam (pa) in 150b; jarā-vyādhi (ḍa, N), jvara-vyādhi (na) in 151c; japyādhyayana (ḍa, N) in 152a; ruṣite kṣite (ḍa), ruṣite drume (pa) in 152d; laulye caivāvalehanam (N) in 153b; nibhugnaṃ (ḍa, pa) in 154d; īrṣyā-krodha-kṛtena ca (ḍa) in 157b; tathā vinaya-mantraṇe (Kavi) in 159d.",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    },
+    {
+     "key": "8.6",
+     "chapter": 8,
+     "title": "Verses 160–179: Mouth (end), Colour of the Face, Neck; Colophon",
+     "pages": "pp. 22–24",
+     "intro": [],
+     "bharata": [
+      {
+       "label": "Bharata · Nāṭyaśāstra 8.160–179 · pp. 22–24",
+       "devanagari": [
+        "विवृतं वापि विज्ञेयं हास्यशोकभयादिषु । स्त्रीणामुद्वाहि लीलायां गर्वे गच्छत्यनादरे ॥ १६० ॥ एवं नामेति कार्यञ्च कोपवाक्ये विचक्षणैः । समं साचीकृताद्युक्तं यच्च दृष्टिविकल्पनम् ॥ १६१ ॥ तज्ज्ञैस्तदनुसारेण कार्यं तदनुगं मुखम् । अथातो मुखरागस्तु चतुर्धा संप्रकीर्तितः ॥ १६२ ॥ स्वाभाविकः प्रसन्नश्च रक्तः श्यामोऽर्थसंश्रयः । स्वाभाविकस्तु कर्तव्यः स्वभावाभिनयाश्रयः ॥ १६३ ॥ मध्यस्थादिषु भावेषु मुखरागः प्रकीर्तितः । प्रसन्नस्त्वद्भुते कार्यो हास्यशृङ्गारयोस्तथा ॥ १६४ ॥ वीररौद्रमदाद्येषु रक्तः स्यात्करुणे तथा । भयानके सबीभत्से श्यामं संजायते मुखम् ॥ १६५ ॥ एवं भावरसार्थेषु मुखरागं प्रयोजयेत् । शाखाङ्गोपाङ्गसंयुक्तः कृतोऽप्यभिनयः शुभः ॥ १६६ ॥ मुखरागविहीनस्तु नैव शोभान्वितो भवेत् । शारीराभिनयोऽल्पोऽपि मुखरागसमन्वितः ॥ १६७ ॥ द्विगुणां लभते शोभां रात्राविव निशाकरः । नयनाभिनयोऽपि स्यान्नानाभावरसान्वितः ॥ १६८ ॥ मुखरागान्वितो यस्मान्नाट्यमत्र प्रतिष्ठितम् । यथा नेत्रं प्रसर्पेत मुखभ्रूदृष्टिसंयुतम् ॥ १६९ ॥ तथा भावरसोपेतं मुखरागं प्रयोजयेत् । इत्येष मुखरागस्तु प्रोक्तो भावरसाश्रयः ॥ १७० ॥ अतः परं प्रवक्ष्यामि ग्रीवाकर्माणि वै द्विजाः । समा नतोन्नता त्र्यश्रा रेचिता कुञ्चिताञ्चिता ॥ १७१ ॥ वलिता च विवृत्ता च ग्रीवा नवविधार्थतः । समा स्वाभाविकी ध्यानस्वभावजपकर्मसु ॥ १७२ ॥ नता नतास्याऽलङ्कारबन्धे कण्ठावलम्बने । उन्नताभ्युन्नतमुखी ग्रीवा चोर्ध्वादिदर्शने ॥ १७३ ॥ त्र्यश्रा पार्श्वगता ज्ञेया स्कन्धभारे च दुःखिते । रेचिता विधुता भ्रान्ता हावे मथननृत्तयोः ॥ १७४ ॥ कुञ्चिताऽकुञ्चिता मूर्ध्नि भारिते गलरक्षणे । अञ्चिताऽपसृतोद्बद्धकेशकर्षोर्ध्वदर्शने ॥ १७५ ॥ पार्श्वोन्मुखी स्याद्वलिता ग्रीवाभङ्गे च वीक्षिते । विवृत्ताभिमुखीभूता स्वस्थानाभिमुखादिषु ॥ १७६ ॥ इत्यादिलोकभावार्था ग्रीवा भेदैरनेकधा । ग्रीवाकर्माणि सर्वाणि शिरःकर्मानुगानि हि ॥ १७७ ॥ शिरसः कर्मणा कर्म ग्रीवायाः संप्रवर्तते । इत्येतल्लक्षणं प्रोक्तं शीर्षोपाङ्गसमाश्रयम् ॥ १७८ ॥ अङ्गकर्माणि शेषाणि गदतो मे निबोधत । १७९",
+        "इति भारतीये नाट्यशास्त्रे उत्तमाङ्गाभिनयो नामाष्टमोऽध्यायः ।"
+       ],
+       "iast": [
+        "(selected verses) svābhāvikaḥ prasannaś ca raktaḥ śyāmo 'rtha-saṃśrayaḥ | … śākhāṅgopāṅga-saṃyuktaḥ kṛto 'py abhinayaḥ śubhaḥ ||166|| mukharāga-vihīnas tu naiva śobhānvito bhavet | śārīrābhinayo 'lpo 'pi mukharāga-samanvitaḥ ||167|| dviguṇāṃ labhate śobhāṃ rātrāv iva niśākaraḥ | … samā natonnatā tryasrā recitā kuñcitāñcitā ||171|| valitā ca vivṛttā ca grīvā navavidhārthataḥ | … iti bhāratīye nāṭyaśāstre uttamāṅgābhinayo nāmāṣṭamo 'dhyāyaḥ |"
+       ],
+       "en": [
+        [
+         {
+          "t": "161–162. and in angry speech, [saying] \"so that's how it is!\", by those who know how. And whatever variations of the glance were taught, sama, sācīkṛta and the rest, those who know should shape the mouth to follow them. Next, the colouring of the face is declared to be fourfold."
+         }
+        ],
+        [
+         {
+          "t": "163–164. Natural ("
+         },
+         {
+          "t": "svābhāvika",
+          "em": true
+         },
+         {
+          "t": "), clear ("
+         },
+         {
+          "t": "prasanna",
+          "em": true
+         },
+         {
+          "t": "), red ("
+         },
+         {
+          "t": "rakta",
+          "em": true
+         },
+         {
+          "t": ") and dark ("
+         },
+         {
+          "t": "śyāma",
+          "em": true
+         },
+         {
+          "t": "): it depends on the matter in hand. The natural colouring is to be used where acting rests on the natural state; it is prescribed for neutral bhāvas and the like. The clear colouring is to be used in the marvellous, and likewise in the comic and the erotic."
+         }
+        ],
+        [
+         {
+          "t": "168–169. gains twice the beauty, like the moon at night. And acting with the eyes, too, endowed with the various bhāvas and rasas, [succeeds when] joined with the colouring of the face, for drama rests on this. As the eye moves out [towards its object], joined with face, brow and glance,"
+         }
+        ],
+        [
+         {
+          "t": "171–172. Next, brahmins, I shall describe the actions of the neck. Level ("
+         },
+         {
+          "t": "samā",
+          "em": true
+         },
+         {
+          "t": "), bent ("
+         },
+         {
+          "t": "natā",
+          "em": true
+         },
+         {
+          "t": "), raised ("
+         },
+         {
+          "t": "unnatā",
+          "em": true
+         },
+         {
+          "t": "), sideways ("
+         },
+         {
+          "t": "tryasrā",
+          "em": true
+         },
+         {
+          "t": "), shaken ("
+         },
+         {
+          "t": "recitā",
+          "em": true
+         },
+         {
+          "t": "), drawn in ("
+         },
+         {
+          "t": "kuñcitā",
+          "em": true
+         },
+         {
+          "t": "), thrown back ("
+         },
+         {
+          "t": "añcitā",
+          "em": true
+         },
+         {
+          "t": "), turned ("
+         },
+         {
+          "t": "valitā",
+          "em": true
+         },
+         {
+          "t": ") and turned back ("
+         },
+         {
+          "t": "vivṛttā",
+          "em": true
+         },
+         {
+          "t": "): by its uses the neck is ninefold. Samā is the natural [neck], for meditation, the natural state and the muttering of prayers."
+         }
+        ],
+        [
+         {
+          "t": "Here ends the eighth chapter, called \"Acting with the Head\" ("
+         },
+         {
+          "t": "Uttamāṅgābhinaya",
+          "em": true
+         },
+         {
+          "t": "), in Bharata's Nāṭyaśāstra."
+         }
+        ]
+       ],
+       "notes": [
+        [
+         {
+          "t": "the colouring of the face (mukharāga, vv. 162–170) is what turns the movements of the face into abhinaya proper. Bharata says that without it even well-executed gesture has no beauty. Its four colours follow the rasas: clear for the marvellous, comic and erotic; red for the heroic, furious and pathetic; dark for the terrible and odious; natural for neutral states. Hāva in v. 174 is one of the women's natural ornaments, like those named in v. 32. The colophon's title, \"Acting with the Head\" (uttamāṅga, literally \"the highest limb\"), covers the head and its minor limbs. Some manuscripts call the chapter \"Upāṅga-vidhāna\" or \"Upāṅga-lakṣaṇa\" instead. V. 179 is a half-verse that leads into chapter 9, on the rest of the body, where Abhinavagupta's commentary resumes."
+         }
+        ],
+        [
+         {
+          "t": "Variants (selected). Vv. 160–170: vivṛttaṃ cāpi (ḍa) in 160a; kṛtādyuktā (ḍa) in 161c; vikalpane (na), vikalpitam (ḍa) in 161d; taj-jñais tenānusāreṇa (ḍa) in 162a; mukharāgaś ca (pa, N) in 162c; parikīrtitaḥ (ḍa), sa ca kīrtitaḥ (ca) in 162d; arka-saṃśrayaḥ (pa) in 163b; rāgeṣu (pa) in 164a; prayoktṛbhiḥ (na) in 164b; bhayādyeṣu (ḍa) in 165a; rasāsteṣu (pa) in 166a; śarīrābhinayo (na) in 167c; dviguṇaṃ (ḍa) in 168a; nayanābhinayo 'lpo 'pi (na), nānābhāva-rasa-sphuṭaḥ (Kavi) in 168cd; yasmān netraṃ prasarpet tu (dha) in 169c; mukharāgas tu prokto bhāva-rasāśrayaḥ (pa) in 170cd. Vv. 171–179: dvija-karma dvijottamāḥ (dha) in 171b; nivṛttā (ḍa) in 172a; navavidhā smṛtā (pa) in 172b; sabhārañjana-karmasu (pa) in 172d; natāsyetalaṅkāre (na), natāsyo 'laṅkāre baddhe (Kavi) in 173a; unnatā hy unnata (na) in 173c; gr",
+          "em": true
+         },
+         {
+          "t": "a",
+          "em": true
+         },
+         {
+          "t": "iveye 'dhyādi-darśane (pa), cordhva-nidarśane (na), cordhva-niveśane (ḍa) in 173d; vicitā (pa) for recitā in 174c; bhāvonmathana-nṛttayoḥ (na), kathana-nṛttayoḥ (pa) in 174d; mūrdhno (ca) in 175a; dhārite (pa) for bhārite in 175b; nivṛttā (ḍa) in 176c; susthānābhi- (dha) in 176d; bhaṅgaiḥ (ḍa), bhāvaiḥ (pa) for bhedaiḥ in 177b. Colophon: upāṅga-vidhānaṃ (pa), upāṅgābhinaye (ḍa), upāṅga-lakṣaṇaṃ (N).",
+          "em": true
+         }
+        ]
+       ]
+      }
+     ],
+     "commentaryPages": null,
+     "items": [],
+     "versesOnly": false
+    }
+   ]
   }
  ],
  "report": {
-  "chapters": 7,
-  "sections": 172,
+  "chapters": 8,
+  "sections": 178,
   "items": 581,
-  "bharataBlocks": 165,
+  "bharataBlocks": 171,
   "devanagariUnmatched": [
    "1.2 §6 · What the verse does",
    "1.2 §7 · A reported view on \"the two gods\"",

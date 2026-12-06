@@ -918,7 +918,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/pratyabhijnahrdaya : the live text, with its list of segments
 - ${base}/api/v1/texts/pratyabhijnahrdaya/segments/1 : one sūtra (1 to 20; "front/opening" for the opening verses; "back/glossary" for the glossary)
 - ${base}/api/v1/texts/pratyabhijnahrdaya/markdown/1 : the same sūtra as Markdown
-- ${base}/api/v1/texts/abhinavabharati/segments/1.1 : the Nāṭyaśāstra with the Abhinavabhāratī, chapters 1 to 7 as keys "1.1" and following ("front/note"), chapter 6 including the Rasa-sūtra as sections 6.8 to 6.15; the earlier translation of the Rasa-sūtra stays as sections "1" to "60" (and "front/introduction")
+- ${base}/api/v1/texts/abhinavabharati/segments/1.1 : the Nāṭyaśāstra with the Abhinavabhāratī, chapters 1 to 8 as keys "1.1" and following ("front/note"), chapter 6 including the Rasa-sūtra as sections 6.8 to 6.15; the earlier translation of the Rasa-sūtra stays as sections "1" to "60" (and "front/introduction")
 - ${base}/api/v1/search?q=consciousness : search the open text
 - ${base}/api/v1/texts/maharthamanjari/segments/1 : Mahārthamañjarī with the Parimala, translated (verses 1 to 71; "front/about", "front/opening", "back/closing")
 - ${base}/api/v1/texts/spandanirnaya/segments/1.1 : Spandakārikā with the Nirṇaya, Sanskrit only (kārikās 1.1 to 3.19, "front/opening", "back/epilogue")

@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md", "content/source/abhinavabharati-ch8-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -30,7 +30,7 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
         if (x.n === null && x.devanagari.length === 0) { expect(x.en.length).toBeGreaterThan(0); continue; }
         expect(x.devanagari.length).toBeGreaterThan(0); expect(x.iast.length).toBeGreaterThan(0); expect(x.en.length).toBeGreaterThan(0);
       }
-      for (const b of s.bharata) { expect(b.label).toMatch(/^Bharata · Nāṭyaśāstra \d/); if (!(s.key === "6.30" || s.key === "6.34")) expect(b.en.length).toBeGreaterThan(0); }
+      for (const b of s.bharata) { expect(b.label).toMatch(/^Bharata · Nāṭyaśāstra \d/); if (!(s.key === "6.30" || s.key === "6.34" || s.key === "8.3")) expect(b.en.length).toBeGreaterThan(0); }
     }
     expect(parsed[1].chapters[0].sections.reduce((a, s) => a + s.items.length, 0)).toBe(26);
   });
@@ -83,6 +83,13 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     expect(c7.sections.filter((s) => s.items.length === 0).map((s) => s.key)).toEqual(["7.3", "7.4", "7.11"]);
     // the variants given as a list stay as separate notes
     expect(c7.sections[2].bharata[0].notes.length).toBeGreaterThan(3);
+  });
+  it("reads chapter 8: six sections of Bharata's verses, with no commentary (it has not survived)", () => {
+    const c8 = parsed[7].chapters[0];
+    expect(c8.n).toBe(8);
+    expect(c8.sections).toHaveLength(6);
+    expect(c8.sections.every((s) => s.items.length === 0 && s.bharata.length === 1)).toBe(true);
+    expect(c8.sections[0].bharata[0].notes.length).toBeGreaterThan(1);
   });
   it("throws on a section with nothing in it", () => {
     expect(() => parseAbhinava("# Nāṭyaśāstra 3 with the Abhinavabhāratī\n\n## A Note on the Translation\n\nHi.\n\n## Verse 1: Empty (GOS p. 1)\n")).toThrow(/nothing in it/);
