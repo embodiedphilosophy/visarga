@@ -20,18 +20,25 @@ def load(path):
     return ET.fromstring(json.loads(text.split("\n")[0])["data"]["xml"])
 
 def inline(e):
-    out = ""
+    """Text of a paragraph as Markdown. Adjacent runs of the same style are merged first, so two italic
+    text nodes in a row come out as one italic stretch rather than "*a**b*"."""
+    pieces = []  # [style, text]
+    def add(style, text):
+        if not text:
+            return
+        if pieces and pieces[-1][0] == style:
+            pieces[-1][1] += text
+        else:
+            pieces.append([style, text])
     for c in e:
         if c.tag == "hardBreak" or (c.tag in ("italic", "bold") and c.find("hardBreak") is not None and not "".join(c.itertext()).strip()):
-            out += "\n"
+            add("", "\n")
         elif c.tag == "text":
-            s = c.text or ""
+            add("", c.text or "")
             for m in c:
-                inner = "".join(m.itertext())
-                s += f"*{inner}*" if m.tag == "italic" else f"**{inner}**" if m.tag == "bold" else inner
-                s += m.tail or ""
-            out += s
-    return out
+                add("i" if m.tag == "italic" else "b" if m.tag == "bold" else "", "".join(m.itertext()))
+                add("", m.tail or "")
+    return "".join(f"*{t}*" if st == "i" else f"**{t}**" if st == "b" else t for st, t in pieces)
 
 def para(e):
     h = e.get("heading")

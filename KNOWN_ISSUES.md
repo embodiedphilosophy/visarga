@@ -227,3 +227,11 @@ Things the importer or build noticed and did **not** silently settle. Each needs
 - **Section 6.8** is a divider with an introduction only (no Sanskrit).
 - Ordered lists in the Docs export now keep their numbers (the notes refer to "point 7"). Earlier chapters were exported before this fix; any numbered list in them would show as bullets.
 - The chapter 6 numbering resumes at §16 after the rasa-sūtra, so §1–§15 occur twice in the chapter (once in each run).
+
+## Mālinīvijayavārttika, Kāṇḍa I
+- **Kāṇḍa I only** (1.1–1.1135); Kāṇḍa II (335 verses) is to follow. The listing blurb says so.
+- **1.594–1.596 do not exist in the print.** Both witnesses jump from 593 to 597, so there are 1,132 verse pages, not 1,135. The note at 1.597 and the corrections register explain it.
+- **A first-pass draft.** The Doc calls the translation a first-pass draft for editorial revision; 160 apparatus entries record the uncertain readings (60 still open; 2 are cruces and 8 are construals). The “Open questions” page publishes the editors' own checking list, as written.
+- **Sanskrit rights not confirmed.** The Sanskrit comes from the Muktabodha e-text M00158 (after KSTS 32) and Sagar's 1985 edition. Other Muktabodha e-texts on the site are CC BY-NC 4.0; confirm that for M00158 and for Sagar before the Sanskrit is used in anything sold.
+- **Import checks that flag, not fail:** five apparatus lemmas differ from the verse only by sandhi at their edge (1.159, 1.212, 1.609, 1.662, 1.808); the Devanāgarī of 1.351 (lacuna dots) and 1.620 does not match the IAST letter for letter. The importer test pins these lists, so a new one fails the build.
+

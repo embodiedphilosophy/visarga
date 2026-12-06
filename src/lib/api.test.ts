@@ -4,10 +4,10 @@ import { sutra } from "./heart";
 import { plain } from "../import/manuscript";
 
 describe("the public API", () => {
-  it("lists every text, and marks only the twelve live texts as having content", () => {
+  it("lists every text, and marks only the thirteen live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya"].sort());
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika"].sort());
   });
   it("serves the Mahārthamañjarī, translated, with the Prakrit and the Parimala", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { prakrit: { iast: string } | null; sanskrit: { iast: string }; translation: string; parimala: { label: string }[]; citation: string };
@@ -171,5 +171,21 @@ describe("the public API", () => {
     expect(segmentMarkdownFor("vakyapadiya", "3.1.1")).toContain("## Cite");
     expect(segmentDocFor("vakyapadiya", "back/colophon")).not.toBeNull();
     expect(segmentMarkdownFor("vakyapadiya", "1.44")).toContain("## Cite");
+  });
+});
+
+describe("Mālinīvijayavārttika, Kāṇḍa I", () => {
+  it("serves verses, matter pages and an apparatus", () => {
+    const d = segmentDocFor("malinivijayavarttika", "1.3") as unknown as { sanskrit: { iast: string }; translation: string; apparatus: { id: string; kind: string }[]; citation: string };
+    expect(d.sanskrit.iast).toMatch(/^sābhimarśa/);
+    expect(d.apparatus.map((a) => a.id)).toEqual(["mvv.1.3-a1"]);
+    expect(d.citation).toContain("verse 1.3");
+    expect(segmentDocFor("malinivijayavarttika", "1.1135")).not.toBeNull();
+    expect(segmentDocFor("malinivijayavarttika", "1.1136")).toBeNull();
+    // the printed text has no verses 1.594–1.596
+    expect(segmentDocFor("malinivijayavarttika", "1.594")).toBeNull();
+    for (const k of ["front/about", "back/colophon", "back/corrections", "back/questions"]) expect(segmentDocFor("malinivijayavarttika", k), k).not.toBeNull();
+    expect(segmentMarkdownFor("malinivijayavarttika", "1.3")).toContain("## Apparatus");
+    expect(segmentMarkdownFor("malinivijayavarttika", "1.593")).toContain("## Cite");
   });
 });

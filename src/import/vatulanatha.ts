@@ -24,8 +24,8 @@ export interface VnUnit {
 }
 
 export interface VnReading { text: string; sigla: string[]; adopted?: boolean; note?: string }
-export interface VnRendering { status: "in_text" | "on_record" | "declined"; en: string; construal?: string; credit?: string; note?: string }
-export type VnKind = "variant" | "emendation" | "division" | "construal";
+export interface VnRendering { status: "in_text" | "on_record" | "declined" | "alternative"; en: string; construal?: string; credit?: string; note?: string; /** The witnesses an alternative rendering rests on. */ basis?: string }
+export type VnKind = "variant" | "emendation" | "division" | "construal" | "crux" | "kfn-adopted";
 export interface VnApparatus {
   id: string;
   segment: string;
@@ -87,10 +87,10 @@ export function devanagariMatches(deva: string, iast: string): boolean {
   return devanagariMatchesDivided(deva.replace(/ं/g, "म्"), i.replace(/ṃ/g, "m"));
 }
 
-type Kind = "h1" | "h2" | "h3" | "p" | "li" | "yaml" | "row";
-interface Block { kind: Kind; text: string }
+export type Kind = "h1" | "h2" | "h3" | "p" | "li" | "yaml" | "row";
+export interface Block { kind: Kind; text: string }
 
-function blocks(md: string): Block[] {
+export function blocks(md: string): Block[] {
   const yamls: string[] = [];
   const stripped = md.replace(/\r/g, "").replace(/```yaml\n([\s\S]*?)```/g, (_, y: string) => `@@YAML${yamls.push(y) - 1}@@`);
   const out: Block[] = [];
@@ -109,7 +109,7 @@ function blocks(md: string): Block[] {
   return out;
 }
 
-const cells = (row: string) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+export const cells = (row: string) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 const isBold = (t: string) => /^\*\*[^*].*\*\*$/s.test(t);
 const isItalicOnly = (t: string) => /^\*[^*].*\*$/s.test(t);
 
@@ -125,13 +125,13 @@ function triplet(bs: Block[], at: number, where: string, bold = false): VnUnit {
   return { devanagari: dt, iast: plain(iastRuns), iastRuns, english: runs(bold ? e.text.replace(/^\*\*|\*\*$/g, "") : e.text) };
 }
 
-function readApparatus(label: string, y: string): VnApparatus {
+export function readApparatus(label: string, y: string): VnApparatus {
   const o = parseYaml(y) as Record<string, unknown>;
   if (o.visarga !== "apparatus/1") throw new Error(`Vātūlanātha: apparatus block is not apparatus/1 (${label})`);
-  const m = /^\*\*Apparatus\*\* · (\S+) · (\w+), (\w+)$/.exec(label);
+  const m = /^\*\*Apparatus\*\* · (\S+) · ([\w-]+), (\w+)$/.exec(label);
   if (!m) throw new Error(`Vātūlanātha: unrecognised apparatus label “${label}”`);
   if (m[1] !== o.id || m[2] !== o.kind || m[3] !== o.status) throw new Error(`Vātūlanātha: apparatus label and block disagree (${label})`);
-  const kinds = ["variant", "emendation", "division", "construal"];
+  const kinds = ["variant", "emendation", "division", "construal", "crux", "kfn-adopted"];
   if (!kinds.includes(String(o.kind))) throw new Error(`Vātūlanātha ${o.id}: unknown kind ${o.kind}`);
   if (o.status !== "open" && o.status !== "settled") throw new Error(`Vātūlanātha ${o.id}: unknown status ${o.status}`);
   const readings = ((o.readings as Record<string, unknown>[] | undefined) ?? []).map((r) => ({
@@ -141,12 +141,13 @@ function readApparatus(label: string, y: string): VnApparatus {
     ...(r.note ? { note: String(r.note) } : {}),
   }));
   const renderings = ((o.renderings as Record<string, unknown>[] | undefined) ?? []).map((r) => {
-    if (!["in_text", "on_record", "declined"].includes(String(r.status))) throw new Error(`Vātūlanātha ${o.id}: unknown rendering status ${r.status}`);
+    if (!["in_text", "on_record", "declined", "alternative"].includes(String(r.status))) throw new Error(`Vātūlanātha ${o.id}: unknown rendering status ${r.status}`);
     return {
       status: r.status as VnRendering["status"], en: String(r.en),
       ...(r.construal ? { construal: String(r.construal) } : {}),
       ...(r.credit ? { credit: String(r.credit) } : {}),
       ...(r.note ? { note: String(r.note) } : {}),
+      ...(r.basis ? { basis: String(r.basis) } : {}),
     };
   });
   return {
@@ -156,7 +157,7 @@ function readApparatus(label: string, y: string): VnApparatus {
   };
 }
 
-const items = (bs: Block[]): NoteItem[] => bs.map((b) => ({ list: b.kind === "li", runs: runs(b.text) }));
+export const items = (bs: Block[]): NoteItem[] => bs.map((b) => ({ list: b.kind === "li", runs: runs(b.text) }));
 
 /** Parse a run of blocks that follows an h3 sūtra heading. */
 function readSutra(n: number, title: string, bs: Block[]): VnSutra {

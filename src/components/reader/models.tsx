@@ -28,6 +28,7 @@ import type { VnUnit } from "../../import/vatulanatha";
 import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkMatterKanda, vkVerseByKey, vkVersesOf } from "../../lib/vakyapadiya";
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { MVV, MVV_LICENCE, MVV_TITLE, mvvAbout, mvvColophon, mvvCorrections, mvvDivisionParts, mvvQuestions, mvvSections, mvvSiglaLine, mvvVerse } from "../../lib/malinivijayavarttika";
 import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
 import type { NnExtra, NnQuote, NnSection, NnUnit } from "../../import/nirnaya";
 import { publicDescription, publicLoci, publicNotes } from "../../lib/public-text";
@@ -181,6 +182,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
       licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+$/.test(k) ? `Sūtra ${k} of 13` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === MVV) {
+    const l = MVV_LICENCE();
+    const groups: TocGroup[] = mvvSections().map((sec, gi) => ({
+      id: `s${gi + 1}`, label: sec.title.replace(/ \(1\.[^)]*\)$/, ""), range: sec.title.match(/\((1\.[^)]*)\)$/)?.[1],
+      items: sec.verses.map((v) => ({ key: `1.${v.n}`, label: firstWords(v.iast, 4), n: `1.${v.n}` })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation" }), groups, back: tocItems(slug, "back", { colophon: "Colophon of Kāṇḍa I", corrections: "Corrections to the e-text", questions: "Open questions" }) };
+    return {
+      ...base, title: MVV_TITLE, unit: "Verse", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. Rights in these sources have not yet been confirmed.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A first-pass draft for editorial revision. Kāṇḍa I (1.1–1.1135).</>,
+      position: (k) => (/^1\.\d+$/.test(k) ? `Verse ${k} of 1.1135` : keyLabel(toc, k)),
     };
   }
   if (slug === VK) {
@@ -1343,6 +1358,85 @@ function vkPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Mālinīvijayavārttika, Kāṇḍa I (Visarga Edition) ─────────────────── */
+
+const mvvNotes = (items: NoteItem[]): MarginNote[] =>
+  items.map((it, i) => ({ n: i + 1, text: plain(it.runs), items: [{ list: false, runs: it.runs }], wide: plain(it.runs).length > 380 }));
+
+function mvvPage(key: string, meta: Meta): PageModel | null {
+  const eyebrow = "Abhinavagupta · Mālinīvijayavārttika, Kāṇḍa I";
+  if (key === "front/about") {
+    return {
+      kind: "matter", meta, key, eyebrow, title: "About this translation", citation: matterCite(meta, key, "About this translation"),
+      body: (
+        <>
+          {mvvAbout().map((a, i) =>
+            a.kind === "p" ? (
+              // The editors' working paragraph on the YAML format is replaced here by a plain statement of what the apparatus holds.
+              plain(a.runs).includes("visarga: apparatus/1") ? (
+                <p key={i} className="commentary-p">Each verse is set out as Devanāgarī, IAST, translation, then notes. Wherever a reading or construal is uncertain, an apparatus follows: every Sanskrit reading with its sigla, and every English rendering on record (the one used here, alternatives, and withdrawn ones). Each question is marked open or settled. The corrections to the e-text that need no editorial decision are listed on their own page. The translation is a first-pass draft for editorial revision.</p>
+              ) : (
+                <p key={i} className="commentary-p"><Rich p={a.runs} /></p>
+              )
+            ) : (
+              <table key={i} className="wit-table">
+                <thead><tr>{a.rows[0].map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
+                <tbody>{a.rows.slice(1).map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Rich p={runs(c)} /></td>)}</tr>)}</tbody>
+              </table>
+            ),
+          )}
+        </>
+      ),
+    };
+  }
+  if (key === "back/colophon") {
+    return { kind: "matter", meta, key, eyebrow, title: "Colophon of Kāṇḍa I", citation: matterCite(meta, key, "Colophon of Kāṇḍa I"), body: <VnUnitBlock u={mvvColophon()} /> };
+  }
+  if (key === "back/corrections") {
+    const corr = mvvCorrections();
+    return {
+      kind: "matter", meta, key, eyebrow, title: "Corrections to the e-text", citation: matterCite(meta, key, "Corrections to the e-text"),
+      body: (
+        <>
+          {corr.intro && <p className="divhead__desc"><Rich p={corr.intro} /></p>}
+          <ul className="plain-list" lang="sa-Latn">
+            {corr.items.map((c, i) => <li key={i}><span className="sigla">{c.segment.replace("mvv.", "")}</span> <em>{c.from}</em> → <em>{c.to}</em>{c.note ? <span className="meta"> · {c.note}</span> : null}</li>)}
+          </ul>
+        </>
+      ),
+    };
+  }
+  if (key === "back/questions") {
+    return {
+      kind: "matter", meta, key, eyebrow, title: "Open questions", citation: matterCite(meta, key, "Open questions"),
+      body: (
+        <>
+          <p className="divhead__desc">Points in the Sanskrit or the translation that the editors have still to settle.</p>
+          <ul className="plain-list">{mvvQuestions().map((q, i) => <li key={i}><Rich p={q.runs} /></li>)}</ul>
+        </>
+      ),
+    };
+  }
+  const v = mvvVerse(key);
+  if (!v) return null;
+  const { range, topic } = mvvDivisionParts(v.division);
+  const notes = mvvNotes(v.notes);
+  const c = mk(meta, key, "verse");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Verse ${v.key}`, referenceMore: [v.section.title, "KSTS 32 (1921)", meta.version],
+    division: { id: `s${mvvSections().indexOf(v.section) + 1}`, eyebrow: `Kāṇḍa I · ${range} · ${topic}`, title: v.section.title },
+    firstInDivision: v.n === v.section.verses[0].n,
+    source: { devanagari: [v.devanagari], iast: [v.iast], unproofed: true },
+    translation: [<Rich key="t" p={v.english} />],
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: { english: null, sanskrit: null, label: "" },
+    apparatus: v.apparatus.length ? { variants: [], parallels: null, notes: [], sigla: mvvSiglaLine(), entries: v.apparatus } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 export function getPage(slug: string, key: string): PageModel | null {
   const meta = metaOf(slug);
   if (!meta || !pageKeys(slug).includes(key)) return null;
@@ -1351,6 +1445,7 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === MM) return mmPage(key, meta);
   if (slug === SD) return sdPage(key, meta);
   if (slug === VN) return vnPage(key, meta);
+  if (slug === MVV) return mvvPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
   if (slug === NS) return nsPage(key, meta);

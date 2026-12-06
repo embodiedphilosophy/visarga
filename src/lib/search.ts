@@ -18,6 +18,7 @@ import { SIDDHI, siddhiItems, siddhiHeading } from "./siddhi";
 import { NB, nbSutras } from "./nyayabindu";
 import { NS, nsAllPassages, nsSutras } from "./nyayasutra";
 import { VK, vkVerses } from "./vakyapadiya";
+import { MVV, mvvVerses } from "./malinivijayavarttika";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -137,6 +138,11 @@ function build(): Doc[] {
     add(VK, k, "sanskrit", v.iast.join(" "));
     add(VK, k, "translation", plain(v.english));
     add(VK, k, "notes", v.rest.map((r) => (r.lines ? r.lines.join(" ") : plain(r.runs!))).join(" "));
+  }
+  for (const v of mvvVerses()) {
+    add(MVV, v.key, "sanskrit", v.iast);
+    add(MVV, v.key, "translation", plain(v.english));
+    add(MVV, v.key, "notes", v.notes.map((n) => plain(n.runs)).join(" "));
   }
   for (const u of nbSutras()) {
     const k = u.key!;

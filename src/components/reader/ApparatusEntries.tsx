@@ -5,8 +5,10 @@ const KIND: Record<VnApparatus["kind"], string> = {
   emendation: "Emendation",
   division: "Word division",
   construal: "Construal",
+  crux: "Crux (corrupt text)",
+  "kfn-adopted": "Reading from the KSTS footnote, adopted",
 };
-const RENDERING: Record<string, string> = { in_text: "In the text", on_record: "On record", declined: "Declined" };
+const RENDERING: Record<string, string> = { in_text: "In the text", on_record: "On record", declined: "Declined", alternative: "Alternative" };
 
 /** The apparatus of a passage: where the Sanskrit is uncertain, every reading with its sigla and every English rendering on record. */
 export function ApparatusEntries({ entries }: { entries: VnApparatus[] }) {
@@ -36,6 +38,7 @@ export function ApparatusEntries({ entries }: { entries: VnApparatus[] }) {
                 <li key={i} className={`app-rendering app-rendering--${r.status}`}>
                   <span className="eye">{RENDERING[r.status]}</span> “{r.en}”
                   {r.credit && <span className="meta"> — {r.credit}</span>}
+                  {r.basis && <span className="meta"> · on {r.basis}</span>}
                   {r.construal && <span className="meta app-construal"> {r.construal}</span>}
                   {r.note && <span className="meta app-construal"> {r.note}</span>}
                 </li>
