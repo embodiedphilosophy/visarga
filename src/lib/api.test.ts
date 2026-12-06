@@ -163,6 +163,12 @@ describe("the public API", () => {
     expect(segmentDocFor("vakyapadiya", "2.487")).not.toBeNull();
     expect(segmentDocFor("vakyapadiya", "2.488")).toBeNull();
     expect(segmentDocFor("vakyapadiya", "back/colophon-ii")).not.toBeNull();
+    expect(segmentDocFor("vakyapadiya", "3.1.1")).not.toBeNull();
+    expect(segmentDocFor("vakyapadiya", "3.14.627")).not.toBeNull();
+    expect(segmentDocFor("vakyapadiya", "3.14.628")).toBeNull();
+    expect(segmentDocFor("vakyapadiya", "3.15.1")).toBeNull();
+    expect(segmentDocFor("vakyapadiya", "back/colophon-iii")).not.toBeNull();
+    expect(segmentMarkdownFor("vakyapadiya", "3.1.1")).toContain("## Cite");
     expect(segmentDocFor("vakyapadiya", "back/colophon")).not.toBeNull();
     expect(segmentMarkdownFor("vakyapadiya", "1.44")).toContain("## Cite");
   });

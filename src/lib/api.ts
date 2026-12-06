@@ -37,7 +37,7 @@ export const LICENCES = {
 import { itemsDoc, second, secondSutra } from "./heart2";
 import { SIDDHI, SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiItem, siddhiItems, siddhiText, siddhiTitle } from "./siddhi";
 import type { SMatter, SPassage, SVerse, SiddhiSlug } from "../import/siddhi";
-import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkVerseByKey, vkVerses } from "./vakyapadiya";
+import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkMatterKanda, vkVerseByKey, vkVerses } from "./vakyapadiya";
 import type { VkItem } from "../import/vakyapadiya";
 import { NS, NS_LICENCE, NS_SIGLA, NS_TITLE, adhyayaOf, nsAbout, nsAllPassages, nsInstalments, nsRemarks, nsSutra, nsSutras } from "./nyayasutra";
 import type { NsPassage } from "../import/nyayasutra";
@@ -472,18 +472,17 @@ const vkRestDoc = (x: VkItem) => x.rest.map((r) => (r.lines ? { kind: r.kind, li
 const vkItemDoc = (x: VkItem) => ({ sanskrit: { devanagari: x.devanagari, iast: x.iast }, translation: plain(x.english), variantsAndNotes: vkRestDoc(x) });
 
 export function vkSegmentList() {
-  const title: Record<string, string> = { "front/about": "About Kāṇḍa I", "front/about-ii": "About Kāṇḍa II", "back/colophon": "Colophon of Kāṇḍa I", "back/colophon-ii": "Colophon of Kāṇḍa II" };
+  const title: Record<string, string> = { "front/about": "About Kāṇḍa I", "front/about-ii": "About Kāṇḍa II", "front/about-iii": "About Kāṇḍa III", "back/colophon": "Colophon of Kāṇḍa I", "back/colophon-ii": "Colophon of Kāṇḍa II", "back/colophon-iii": "Colophon of Kāṇḍa III" };
   return pageKeys(VK).map((key) => ({ key, title: vkVerseByKey(key) ? `Kārikā ${key}` : title[key] ?? key, url: absolute(`/t/${VK}/${key}`), api: absolute(`/api/v1/texts/${VK}/segments/${key}`) }));
 }
 
 export function vkDoc(key: string) {
   const l = VK_LICENCE();
-  const kk = /^\d/.test(key) ? Number(key[0]) : key.endsWith("-ii") ? 2 : 1;
+  const mat = vkMatterKanda(key);
+  const kk = mat ? mat.k : /^\d/.test(key) ? Number(key[0]) : 1;
   const base = { text: VK, segment: key, part: VK_PARTS[kk], version: SITE.version, status: "working draft", url: absolute(`/t/${VK}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, note: l.licence, commercialUse: l.commercialUse } } };
-  const ab = /^front\/about(-ii)?$/.exec(key);
-  if (ab) return { ...base, part: VK_PARTS[ab[1] ? 2 : 1], items: vkAboutOf(ab[1] ? 2 : 1).map((a) => ({ list: a.kind === "li", text: plain(a.runs) })) };
-  const co = /^back\/colophon(-ii)?$/.exec(key);
-  if (co) return { ...base, part: VK_PARTS[co[1] ? 2 : 1], ...vkItemDoc(vkColophon(co[1] ? 2 : 1)) };
+  if (mat?.kind === "about") return { ...base, items: vkAboutOf(mat.k).map((a) => ({ list: a.kind === "li", text: plain(a.runs) })) };
+  if (mat?.kind === "colophon") return { ...base, ...vkItemDoc(vkColophon(mat.k)) };
   const v = vkVerseByKey(key);
   if (!v) return null;
   const keys = pageKeys(VK);
@@ -928,7 +927,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/ajadapramatrsiddhi/segments/1 : Utpaladeva’s Siddhitrayī, as three texts (ajadapramatrsiddhi, isvarasiddhi, sambandhasiddhi), each in numbered parts with "front/about", "front/opening", "back/closing"
 - ${base}/api/v1/texts/nyayabindu/segments/1.1 : Dharmakīrti’s Nyāyabindu with Dharmottara’s Ṭīkā (sūtras 1.1 to 3.163; "front/about", "front/opening", "back/closing"); each carries its variant readings
 - ${base}/api/v1/texts/nyayasutra/segments/1.1.1 : the Nyāyasūtra with Vātsyāyana’s Bhāṣya (sūtras 1.1.1 to 5.2.24; "front/about", "front/instalments")
-- ${base}/api/v1/texts/vakyapadiya/segments/1.1 : Bhartṛhari’s Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa) kārikās 1.1 to 1.156 and Kāṇḍa II (Vākyakāṇḍa) kārikās 2.1 to 2.487 ("front/about", "front/about-ii", "back/colophon", "back/colophon-ii"); kāṇḍa III to follow
+- ${base}/api/v1/texts/vakyapadiya/segments/1.1 : Bhartṛhari’s Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa) kārikās 1.1 to 1.156 and Kāṇḍa II (Vākyakāṇḍa) kārikās 2.1 to 2.487, and Kāṇḍa III (Padakāṇḍa) in fourteen samuddeśas as 3.1.1 to 3.14.627 (samuddeśa, then kārikā); also "front/about", "front/about-ii", "front/about-iii", "back/colophon", "back/colophon-ii", "back/colophon-iii"
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 
 Each segment returns the Sanskrit (Devanāgarī and divided transliteration), the English translation, Kṣemarāja's commentary in English and in Sanskrit, the variant readings with their manuscript sigla (k, kh, g, ṅ), a citation, and the licences.

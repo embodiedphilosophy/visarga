@@ -77,7 +77,7 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
               {fromDb
                 ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "vakyapadiya"
-                ? "Kāṇḍas I (Brahmakāṇḍa) and II (Vākyakāṇḍa) so far; III to follow · Sanskrit: Abhyankar and Limaye (Poona, 1965), typed by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0"
+                ? "All three kāṇḍas: I (Brahmakāṇḍa), II (Vākyakāṇḍa) and III (Padakāṇḍa) · Sanskrit: Abhyankar and Limaye (Poona, 1965), typed by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "nyayasutra"
                 ? "Sanskrit: Gautamīyanyāyadarśana with Bhāṣya of Vātsyāyana, ed. Anantalal Thakur (ICPR, New Delhi, 1997), read by the editors from the printed pages · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "nyayabindu"

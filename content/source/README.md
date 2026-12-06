@@ -205,3 +205,8 @@ Exported from the editors' Claude Doc with `scripts/docs-export-to-md.py` (which
 ## vakyapadiya-2-visarga-edition.md — Vākyapadīya, Kāṇḍa II (Vākyakāṇḍa)
 
 Same layout as Kāṇḍa I, exported with the same script: groups "## 2.1–2.n · Title" (42 of them) holding verses "### 2.1" … "### 2.487", then "## Colophon". Under a group heading come an "Instalment N · text pp. …" line and sometimes notes on the group (such as "Note on 2.71–2.88"); the importer keeps these as the group's lead and notes. Imported by `scripts/parse-vakyapadiya.ts` into `content/generated/vakyapadiya-2.json` (Kāṇḍa I is now `vakyapadiya-1.json`); pages `2.1` … `2.487`, `front/about-ii`, `back/colophon-ii`. Kāṇḍa III will be `3.n`.
+
+## vakyapadiya-3-visarga-edition.md — Vākyapadīya, Kāṇḍa III (Padakāṇḍa)
+
+Exported with the same script. Different layout from Kāṇḍa I and II: fourteen samuddeśas "## 3.1 Jātisamuddeśa · On universals" … "## 3.14 Vṛttisamuddeśa", each holding verses "### 3.1.1" … numbered within the samuddeśa (1,323 in all; the Vṛtti one has 627). Headings such as "### 3.1.1–3.1.11 (text p. 58)" only mark the printed page of the Poona edition and give each verse its page; a note under one (such as "Verses 3.1.51–74 take up …") is kept before the next verse. The kāṇḍa's colophon is printed after the last verse and is split off it by the importer. Imported (`scripts/parse-vakyapadiya.ts`) into `content/generated/vakyapadiya-3.json`; pages `3.s.n`, `front/about-iii`, `back/colophon-iii`. Translations are marked "Tentative" in the notes where they need checking against Helārāja's *Prakīrṇaprakāśa*.
+

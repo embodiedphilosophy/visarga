@@ -42,6 +42,38 @@ describe.each([
   });
 });
 
+describe("Vākyapadīya Kāṇḍa III, Visarga translation", () => {
+  const { md, parsed } = load(3);
+  it("reads 1,323 kārikās in fourteen samuddeśas, numbered within each, and a colophon", () => {
+    expect(parsed.verses).toHaveLength(1323);
+    expect(parsed.groups.map((g) => g.last)).toEqual([106, 18, 88, 3, 9, 28, 167, 64, 114, 9, 32, 27, 31, 627]);
+    expect(parsed.groups.map((g) => g.s)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
+    expect(parsed.colophon.devanagari[0]).toMatch(/^॥ इति/);
+    expect(parsed.colophon.english.length).toBeGreaterThan(0);
+    // the colophon does not stay with the last verse
+    expect(parsed.verses.at(-1)!.rest.some((r) => r.lines?.[0]?.startsWith("॥ इति"))).toBe(false);
+  });
+  it("records the printed page each verse stands on, and keeps notes under page markers", () => {
+    expect(parsed.verses[0]).toMatchObject({ s: 1, n: 1, pages: "p. 58" });
+    expect(parsed.verses.find((v) => v.s === 1 && v.n === 51)!.before!.length).toBeGreaterThan(0);
+  });
+  it("holds every paragraph of the document, unchanged, and nothing else", () => {
+    const held = new Set([
+      ...parsed.about.map((a) => flat(a.runs.map((r) => r.t).join(""))),
+      ...parsed.groups.flatMap((g) => g.notes.map((p) => flat(p.map((r) => r.t).join("")))),
+      ...parsed.verses.flatMap((v) => [...(v.before ?? []).map((p) => flat(p.map((r) => r.t).join(""))), ...vkItemText(v).map(flat)]),
+      // the colophon was printed as one paragraph: Devanāgarī, then its English
+      flat(vkItemText(parsed.colophon).slice(0, 3).join("")), ...vkItemText(parsed.colophon).slice(3).map(flat),
+    ]);
+    const heads = new Set([flat(parsed.title), ...parsed.groups.map((g) => flat(`3.${g.s} ${g.title}`))]);
+    for (const raw of md.split(/\n{2,}/)) {
+      const t = raw.trim().replace(/^- /, "");
+      if (!t || /^#{1,3} /.test(t)) continue;
+      expect(held.has(flat(t)) || heads.has(flat(t)), `not held: ${t.slice(0, 60)}`).toBe(true);
+    }
+  });
+});
+
 it("keeps the verses some witnesses add, after 1.44", () => {
   expect(load(1).parsed.verses[43].rest.some((r) => r.kind === "deva")).toBe(true);
 });

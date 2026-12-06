@@ -23,7 +23,7 @@ export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [VN]: { front: ["about", "opening"], back: ["colophon"] },
   [NB]: { front: ["about", "opening"], back: ["closing"] },
   [NS]: { front: ["about", "instalments"], back: [] },
-  [VK]: { front: ["about", "about-ii"], back: ["colophon", "colophon-ii"] },
+  [VK]: { front: ["about", "about-ii", "about-iii"], back: ["colophon", "colophon-ii", "colophon-iii"] },
   ...Object.fromEntries(SIDDHI.map((slug) => [slug, { front: ["about", "opening"], back: ["closing"] }])),
 };
 

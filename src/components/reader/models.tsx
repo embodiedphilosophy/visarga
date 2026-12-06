@@ -25,7 +25,7 @@ import { SD, SD_LICENCE, SD_PAGES, SD_TITLE, sdAbout, sdClosing, sdOpeningUnits,
 import type { NoteItem, SdUnit } from "../../import/samdoha";
 import { VN, VN_LICENCE, VN_TITLE, vnAbout, vnConclusion, vnCorrections, vnGroupOf, vnGroups, vnOpening, vnSiglaLine, vnSutra, vnSutras } from "../../lib/vatulanatha";
 import type { VnUnit } from "../../import/vatulanatha";
-import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkVerseByKey, vkVerses } from "../../lib/vakyapadiya";
+import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkMatterKanda, vkVerseByKey, vkVersesOf } from "../../lib/vakyapadiya";
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
 import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
@@ -185,17 +185,25 @@ function buildMeta(slug: string): Meta {
   }
   if (slug === VK) {
     const l = VK_LICENCE();
-    const romans: Record<number, string> = { 1: "I", 2: "II" };
+    const romans = VK_ROMAN;
     const groups: TocGroup[] = vkGroups().map((g) => ({
-      id: `g${g.k}-${g.first}`, label: `Kāṇḍa ${romans[g.k]} · ${g.title}`, range: `${g.k}.${g.first}–${g.k}.${g.last}`,
-      items: vkVerses().filter((v) => v.k === g.k && v.n >= g.first && v.n <= g.last).map((v) => ({ key: v.key, label: firstWords(v.iast[0] ?? "", 4), n: v.key })),
+      id: vkGroupId(g), label: `Kāṇḍa ${romans[g.k]} · ${g.s ? `${g.s} ` : ""}${g.title}`, range: vkRange(g),
+      items: vkVersesOf(g).map((v) => ({ key: v.key, label: firstWords(v.iast[0] ?? "", 4), n: v.key })),
     }));
-    const toc: Toc = { front: tocItems(slug, "front", { about: "About Kāṇḍa I", "about-ii": "About Kāṇḍa II" }), groups, back: tocItems(slug, "back", { colophon: "Colophon of Kāṇḍa I", "colophon-ii": "Colophon of Kāṇḍa II" }) };
+    const toc: Toc = {
+      front: tocItems(slug, "front", { about: "About Kāṇḍa I", "about-ii": "About Kāṇḍa II", "about-iii": "About Kāṇḍa III" }), groups,
+      back: tocItems(slug, "back", { colophon: "Colophon of Kāṇḍa I", "colophon-ii": "Colophon of Kāṇḍa II", "colophon-iii": "Colophon of Kāṇḍa III" }),
+    };
     return {
       ...base, title: VK_TITLE, unit: "Kārikā", hasTranslation: true, toc,
       sourceLines: <>Sanskrit: {l.source}. Rights in that edition have not yet been confirmed.</>,
-      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. Kāṇḍas I and II so far.</>,
-      position: (k) => { const v = vkVerseByKey(k); return v ? `Kāṇḍa ${romans[v.k]}, kārikā ${v.n} of ${vkCount(v.k)}` : keyLabel(toc, k); },
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. All three kāṇḍas.</>,
+      position: (k) => {
+        const v = vkVerseByKey(k);
+        if (!v) return keyLabel(toc, k);
+        const g = vkGroupOf(v);
+        return v.s ? `Kāṇḍa ${romans[v.k]}, samuddeśa ${v.s}, kārikā ${v.n} of ${g.last}` : `Kāṇḍa ${romans[v.k]}, kārikā ${v.n} of ${vkCount(v.k)}`;
+      },
     };
   }
   const l = SN_LICENCE();
@@ -1292,25 +1300,22 @@ function VkItemBlock({ u }: { u: VkItem }) {
   );
 }
 
+const vkGroupId = (g: { k: number; s?: number; first: number }) => (g.s ? `g${g.k}-${g.s}` : `g${g.k}-${g.first}`);
+const vkRange = (g: { k: number; s?: number; first: number; last: number }) => (g.s ? `${g.k}.${g.s}.${g.first}–${g.k}.${g.s}.${g.last}` : `${g.k}.${g.first}–${g.k}.${g.last}`);
+
 function vkPage(key: string, meta: Meta): PageModel | null {
-  const about = /^front\/about(-ii)?$/.exec(key);
-  if (about) {
-    const k = about[1] ? 2 : 1;
+  const mat = vkMatterKanda(key);
+  if (mat) {
+    const k = mat.k;
+    const name = VK_PARTS[k].split(" · ")[0];
+    if (mat.kind === "about") {
+      return {
+        kind: "matter", meta, key, eyebrow: `Bhartṛhari · ${VK_PARTS[k]}`, title: `About ${name}`, citation: matterCite(meta, key, `About ${name}`),
+        body: <>{vkAboutOf(k).map((a, i) => (a.kind === "li" ? <ul key={i} className="plain-list"><li><Rich p={a.runs} /></li></ul> : <p key={i} className="commentary-p"><Rich p={a.runs} /></p>))}</>,
+      };
+    }
     return {
-      kind: "matter", meta, key, eyebrow: `Bhartṛhari · ${VK_PARTS[k]}`, title: `About ${VK_PARTS[k].split(" · ")[0]}`, citation: matterCite(meta, key, `About ${VK_PARTS[k].split(" · ")[0]}`),
-      body: (
-        <>
-          {vkAboutOf(k).map((a, i) => (a.kind === "li" ? <ul key={i} className="plain-list"><li><Rich p={a.runs} /></li></ul> : <p key={i} className="commentary-p"><Rich p={a.runs} /></p>))}
-          {k === 1 && <p className="commentary-p">Kāṇḍa II (Vākyakāṇḍa) is in this text too. Kāṇḍa III is to follow.</p>}
-        </>
-      ),
-    };
-  }
-  const colo = /^back\/colophon(-ii)?$/.exec(key);
-  if (colo) {
-    const k = colo[1] ? 2 : 1;
-    return {
-      kind: "matter", meta, key, eyebrow: `Bhartṛhari · ${VK_PARTS[k]}`, title: `Colophon of ${VK_PARTS[k].split(" · ")[0]}`, citation: matterCite(meta, key, `Colophon of ${VK_PARTS[k].split(" · ")[0]}`),
+      kind: "matter", meta, key, eyebrow: `Bhartṛhari · ${VK_PARTS[k]}`, title: `Colophon of ${name}`, citation: matterCite(meta, key, `Colophon of ${name}`),
       body: <VkItemBlock u={vkColophon(k)} />,
     };
   }
@@ -1320,9 +1325,10 @@ function vkPage(key: string, meta: Meta): PageModel | null {
   const notes = vkNotes(v.rest);
   const c = mk(meta, key, "kārikā");
   return {
-    kind: "segment", meta, key, referenceLabel: `Kārikā ${v.key}`, referenceMore: [VK_PARTS[v.k], "Abhyankar–Limaye (Poona 1965)", meta.version],
+    kind: "segment", meta, key, referenceLabel: `Kārikā ${v.key}`,
+    referenceMore: [VK_PARTS[v.k], ...(v.pages ? [`Poona ed. ${v.pages}`] : []), "Abhyankar–Limaye (Poona 1965)", meta.version],
     division: {
-      id: `g${v.k}-${g.first}`, eyebrow: `${VK_PARTS[v.k].split(" · ")[0]} · ${v.k}.${g.first}–${v.k}.${g.last}`, title: g.title,
+      id: vkGroupId(g), eyebrow: `${VK_PARTS[v.k].split(" · ")[0]} · ${vkRange(g)}`, title: g.s ? `${g.s}. ${g.title}` : g.title,
       ...(g.notes.length ? { description: <>{g.notes.map((p, i) => <Rich key={i} p={p} />)}</> } : {}),
     },
     firstInDivision: v.n === g.first,
