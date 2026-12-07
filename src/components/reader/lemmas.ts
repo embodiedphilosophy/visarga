@@ -56,6 +56,8 @@ export function markLemmas(line: string, entries: LemmaEntry[]): Piece[] {
 export function resolveKey(input: string, keys: string[]): string | null {
   const q = input.toLowerCase().replace(/^(v\.?|verse|sutra|sūtra)\s*/, "").replace(/[–—]/g, "-").replace(/[\s]+/g, "").replace(/,/g, ".");
   if (!q) return null;
+  const mu = /^(?:mu|māṇḍūkya|mandukya|upaniṣad|upanisad)\.?(\d+)$/.exec(q);
+  if (mu && keys.includes(`mu.${mu[1]}`)) return `mu.${mu[1]}`;
   if (keys.includes(q)) return q;
   const tail = keys.filter((k) => k.endsWith(`.${q}`));
   return tail.length === 1 ? tail[0] : null;

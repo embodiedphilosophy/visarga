@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Para } from "../../import/manuscript";
 import type { VnApparatus } from "../../import/vatulanatha";
+import type { GkEntry } from "../../import/gaudapadiya";
 
 /** The one standard layout for a text (see docs/text-layout). Each text supplies a model; one component renders it. */
 
@@ -29,6 +30,8 @@ export interface Apparatus {
   sigla: string | null;
   /** Full apparatus entries (readings with sigla, renderings with status), for texts that have them. */
   entries?: VnApparatus[];
+  /** Notes on the text from the editors' apparatus (readings, construals, parallels), for texts that keep them in this form. */
+  interp?: GkEntry[];
   /** Notes on the terms a passage turns on (term, then its gloss). */
   terms?: { term: Para; text: Para }[];
   /** What this edition changed from the first printing, for this passage. */

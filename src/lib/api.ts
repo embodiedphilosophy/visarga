@@ -39,6 +39,7 @@ import { SIDDHI, SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiIte
 import type { SMatter, SPassage, SVerse, SiddhiSlug } from "../import/siddhi";
 import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkMatterKanda, vkVerseByKey, vkVerses } from "./vakyapadiya";
 import type { VkItem } from "../import/vakyapadiya";
+import { GK, GK_LICENCE, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "./gaudapadiya";
 import { MVV, MVV_LICENCE, MVV_PART, MVV_TITLE, mvvAbout, mvvColophon, mvvCorrections, mvvQuestions, mvvSigla, mvvVerse, mvvVerses } from "./malinivijayavarttika";
 import { NS, NS_LICENCE, NS_SIGLA, NS_TITLE, adhyayaOf, nsAbout, nsAllPassages, nsInstalments, nsRemarks, nsSutra, nsSutras } from "./nyayasutra";
 import type { NsPassage } from "../import/nyayasutra";
@@ -318,6 +319,54 @@ export function vnMarkdown(key: string): string | null {
   if (key === "front/about") return `# ${VN_TITLE} · About this edition\n\n${d.items.filter((i: { text?: string }) => i.text).map((i: { text: string }) => i.text).join("\n\n")}\n`;
   const units: { devanagari: string; iast: string; translation: string }[] = d.units;
   return `# ${VN_TITLE} · ${key === "front/opening" ? "Opening verses and introduction" : "Conclusion and colophons"}\n\n${units.map((u) => unit(u).join("\n")).join("\n")}${key === "front/opening" ? `\n## Introduction\n\n${unit(d.introduction).join("\n")}` : ""}\n## Notes\n\n${d.notes.map((n: string) => `- ${n}`).join("\n")}\n`;
+}
+
+/* ── Gauḍapādīya Kārikā with the Māṇḍūkya Upaniṣad ── */
+export function gkSegmentList() {
+  const title: Record<string, string> = { "front/about": "About this translation", "back/instalments": "The instalments", "back/questions": "Open questions", "back/decisions": "Decisions for the whole text" };
+  return pageKeys(GK).map((key) => ({ key, title: gkUnit(key) ? gkLabel(key) : title[key] ?? key, url: absolute(`/t/${GK}/${key}`), api: absolute(`/api/v1/texts/${GK}/segments/${key}`) }));
+}
+
+export function gkDoc(key: string) {
+  const l = GK_LICENCE();
+  const base = { text: GK, segment: key, version: SITE.version, status: "working draft", url: absolute(`/t/${GK}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, note: l.licence, commercialUse: l.commercialUse } } };
+  if (key === "front/about") return { ...base, items: gkAbout().map((a) => ({ text: plain(a.runs) })) };
+  if (key === "back/instalments") return { ...base, instalments: gkInstalments().map((x) => ({ n: x.n, title: x.title, introduction: x.intro.map(plain) })) };
+  if (key === "back/questions") return { ...base, questions: gkInstalments().map((x) => ({ instalment: x.n, items: x.questions.map((q) => plain(q.runs)) })) };
+  if (key === "back/decisions") return { ...base, introduction: gkDecisions().intro ? plain(gkDecisions().intro!) : null, decisions: gkDecisions().items.map(plain) };
+  const u = gkUnit(key);
+  if (!u) return null;
+  const keys = pageKeys(GK);
+  const i = keys.indexOf(key);
+  const line = (x: { devanagari: string; iast: string; english: import("../import/manuscript").Para }) => ({ devanagari: x.devanagari, iast: x.iast, translation: plain(x.english) });
+  return {
+    ...base, number: key, label: gkLabel(key), prakarana: u.prakarana,
+    citation: `The Visarga editors, trans., ${GK_TITLE}, ${SITE.version}, ${gkIsMu(key) ? "section" : "kārikā"} ${gkIsMu(key) ? key.slice(3) : key}. Visarga, ${SITE.year}. ${absolute(`/t/${GK}/${key}`)}`,
+    lead: u.lead ? line(u.lead) : null,
+    sanskrit: { devanagari: u.devanagari, iast: u.iast }, translation: plain(u.english),
+    colophon: u.colophon ? line(u.colophon) : null,
+    notes: u.notes.map((n) => plain(n.runs)), apparatus: u.apparatus,
+    navigation: { previous: i > 0 ? absolute(`/api/v1/texts/${GK}/segments/${keys[i - 1]}`) : null, next: i < keys.length - 1 ? absolute(`/api/v1/texts/${GK}/segments/${keys[i + 1]}`) : null },
+  };
+}
+
+export function gkMarkdown(key: string): string | null {
+  const d = gkDoc(key) as Record<string, any> | null;
+  if (!d) return null;
+  if (gkUnit(key)) {
+    const app = (d.apparatus as import("../import/gaudapadiya").GkEntry[]).flatMap((a) => [`### ${a.id} · ${a.kind}`, "", ...(a.lemma ? [`Lemma: ${a.lemma}`, ""] : []), ...a.readings.map((r) => `- ${r.source}: ${r.text}`), ...(a.adopted ? [`Adopted: ${a.adopted}`] : []), ...(a.note ? [a.note] : []), ""]);
+    const extra = (x: { devanagari: string; iast: string; translation: string } | null) => (x ? [x.devanagari, "", x.iast, "", x.translation, ""] : []);
+    return [
+      `# ${GK_TITLE} · ${d.label}`, "", ...extra(d.lead), d.sanskrit.devanagari, "", d.sanskrit.iast, "", d.translation, "", ...extra(d.colophon),
+      ...(d.notes.length ? ["## Notes", "", ...d.notes.map((n: string) => `- ${n}`), ""] : []),
+      ...(app.length ? ["## Apparatus", "", ...app] : []),
+      "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.note}; not cleared for commercial use.`, "",
+    ].join("\n");
+  }
+  if (key === "front/about") return `# ${GK_TITLE} · About this translation\n\n${d.items.map((i: { text: string }) => i.text).join("\n\n")}\n`;
+  if (key === "back/instalments") return `# ${GK_TITLE} · The instalments\n\n${(d.instalments as { n: number; title: string; introduction: string[] }[]).map((x) => `## Instalment ${x.n}: ${x.title}\n\n${x.introduction.join("\n\n")}`).join("\n\n")}\n`;
+  if (key === "back/questions") return `# ${GK_TITLE} · Open questions\n\n${(d.questions as { instalment: number; items: string[] }[]).map((x) => `## Instalment ${x.instalment}\n\n${x.items.map((q) => `- ${q}`).join("\n")}`).join("\n\n")}\n`;
+  return `# ${GK_TITLE} · Decisions for the whole text\n\n${d.introduction ? `${d.introduction}\n\n` : ""}${(d.decisions as string[]).map((q, i) => `${i + 1}. ${q}`).join("\n")}\n`;
 }
 
 /* ── Mālinīvijayavārttika, Kāṇḍa I ── */
@@ -620,6 +669,7 @@ export function textDoc(slug: string) {
   if (slug === SD) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SD_LICENCE() }, segments: sdSegmentList() };
   if (slug === VN) return { ...base, licences: { translation: LICENCES.translation, sanskrit: VN_LICENCE() }, segments: vnSegmentList() };
   if (slug === MVV) return { ...base, licences: { translation: LICENCES.translation, sanskrit: MVV_LICENCE() }, segments: mvvSegmentList() };
+  if (slug === GK) return { ...base, licences: { translation: LICENCES.translation, sanskrit: GK_LICENCE() }, segments: gkSegmentList() };
   if (isSiddhi(slug)) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SIDDHI_LICENCE() }, segments: siddhiSegmentList(slug) };
   if (slug === NB) return { ...base, licences: { translation: LICENCES.translation, sanskrit: NB_LICENCE() }, segments: nbSegmentList() };
   if (slug === NS) return { ...base, licences: { translation: LICENCES.translation, sanskrit: NS_LICENCE() }, segments: nsSegmentList() };
@@ -700,7 +750,7 @@ export function segmentDocFor(slug: string, key: string) {
   const canon = canonicalKey(slug, key);
   if (!canon) return null;
   const k = slug === SN ? canon : legacyKey(slug, canon);
-  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : isSiddhi(slug) ? siddhiDoc(slug, k) : slug === NB ? nbDoc(k) : slug === NS ? nsDoc(k) : slug === VK ? vkDoc(k) : slug === MVV ? mvvDoc(k) : null;
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : isSiddhi(slug) ? siddhiDoc(slug, k) : slug === NB ? nbDoc(k) : slug === NS ? nsDoc(k) : slug === VK ? vkDoc(k) : slug === MVV ? mvvDoc(k) : slug === GK ? gkDoc(k) : null;
   return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
 }
 
@@ -717,7 +767,7 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
-  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : isSiddhi(slug) ? siddhiMarkdown(slug, k) : slug === NB ? nbMarkdown(k) : slug === NS ? nsMarkdown(k) : slug === VK ? vkMarkdown(k) : slug === MVV ? mvvMarkdown(k) : null;
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : isSiddhi(slug) ? siddhiMarkdown(slug, k) : slug === NB ? nbMarkdown(k) : slug === NS ? nsMarkdown(k) : slug === VK ? vkMarkdown(k) : slug === MVV ? mvvMarkdown(k) : slug === GK ? gkMarkdown(k) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -863,6 +913,16 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const u of gkUnits()) {
+    const fields: [string, string][] = [["translation", plain(u.english)], ["transliteration", u.iast], ["notes", u.notes.map((n) => plain(n.runs)).join("\n")]];
+    for (const [field, t] of fields) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${GK}/${u.key}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${GK}/${u.key}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   for (const v of mvvVerses()) {
     const fields: [string, string][] = [["translation", plain(v.english)], ["transliteration", v.iast], ["notes", v.notes.map((n) => plain(n.runs)).join("\n")]];
     for (const [field, t] of fields) {
@@ -983,6 +1043,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/nyayabindu/segments/1.1 : Dharmakīrti’s Nyāyabindu with Dharmottara’s Ṭīkā (sūtras 1.1 to 3.163; "front/about", "front/opening", "back/closing"); each carries its variant readings
 - ${base}/api/v1/texts/nyayasutra/segments/1.1.1 : the Nyāyasūtra with Vātsyāyana’s Bhāṣya (sūtras 1.1.1 to 5.2.24; "front/about", "front/instalments")
 - ${base}/api/v1/texts/malinivijayavarttika/segments/1.1 : Abhinavagupta’s Mālinīvijayavārttika, Kāṇḍa I (verses 1.1 to 1.1135, with an apparatus where the text is uncertain; "front/about", "back/colophon", "back/corrections", "back/questions"); Kāṇḍa II to follow
+- ${base}/api/v1/texts/gaudapadakarika/segments/mu.1 : the Gauḍapādīya Kārikā (Āgamaśāstra) with the Māṇḍūkya Upaniṣad (Upaniṣad sections "mu.1" to "mu.12" and kārikās 1.1 to 4.100, in the order the edition prints them; "front/about", "back/instalments", "back/questions", "back/decisions"); notes and an apparatus of construals on the verses that need one
 - ${base}/api/v1/texts/vakyapadiya/segments/1.1 : Bhartṛhari’s Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa) kārikās 1.1 to 1.156 and Kāṇḍa II (Vākyakāṇḍa) kārikās 2.1 to 2.487, and Kāṇḍa III (Padakāṇḍa) in fourteen samuddeśas as 3.1.1 to 3.14.627 (samuddeśa, then kārikā); also "front/about", "front/about-ii", "front/about-iii", "back/colophon", "back/colophon-ii", "back/colophon-iii"
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 

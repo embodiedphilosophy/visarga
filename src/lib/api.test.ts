@@ -7,7 +7,20 @@ describe("the public API", () => {
   it("lists every text, and marks only the thirteen live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika"].sort());
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika", "gaudapadakarika"].sort());
+  });
+  it("serves the Gauḍapādīya Kārikā: the Upaniṣad and the kārikās in the printed order, with an apparatus of construals", () => {
+    const d = segmentDocFor("gaudapadakarika", "1.6") as unknown as { sanskrit: { iast: string }; translation: string; apparatus: { id: string; kind: string }[]; citation: string };
+    expect(d.sanskrit.iast).toMatch(/\|\| 6 \|\|$/);
+    expect(d.apparatus.map((a) => a.id)).toEqual(["GK-A002"]);
+    expect(d.citation).toContain("/t/gaudapadakarika/1.6");
+    expect(segmentDocFor("gaudapadakarika", "mu.12")).not.toBeNull();
+    expect(segmentDocFor("gaudapadakarika", "mu.13")).toBeNull();
+    expect(segmentDocFor("gaudapadakarika", "4.100")).not.toBeNull();
+    expect(segmentDocFor("gaudapadakarika", "4.101")).toBeNull();
+    for (const k of ["front/about", "back/instalments", "back/questions", "back/decisions"]) expect(segmentDocFor("gaudapadakarika", k), k).not.toBeNull();
+    expect(segmentMarkdownFor("gaudapadakarika", "1.6")).toContain("## Apparatus");
+    expect(segmentMarkdownFor("gaudapadakarika", "mu.1")).toContain("## Cite");
   });
   it("serves the Mahārthamañjarī, translated, with the Prakrit and the Parimala", () => {
     const d = segmentDocFor("maharthamanjari", "1") as { prakrit: { iast: string } | null; sanskrit: { iast: string }; translation: string; parimala: { label: string }[]; citation: string };

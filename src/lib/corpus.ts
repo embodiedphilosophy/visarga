@@ -16,13 +16,14 @@ const SHORT: Record<number, string> = {
  * Texts that have a published version on the site. Placeholder until the database holds releases;
  * the Pratyabhijñāhṛdaya is v0.1, the editors' draft.
  */
-export const PUBLISHED: Record<string, string> = { pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "v0.1", spandanirnaya: "v0.1", spandasamdoha: "v0.1", "vatulanatha-sutras": "v0.1", ajadapramatrsiddhi: "v0.1", isvarasiddhi: "v0.1", sambandhasiddhi: "v0.1", nyayabindu: "v0.1", nyayasutra: "v0.1", vakyapadiya: "v0.1", malinivijayavarttika: "v0.1" };
+export const PUBLISHED: Record<string, string> = { gaudapadakarika: "v0.1", pratyabhijnahrdaya: "v0.1", abhinavabharati: "v0.1", maharthamanjari: "v0.1", spandanirnaya: "v0.1", spandasamdoha: "v0.1", "vatulanatha-sutras": "v0.1", ajadapramatrsiddhi: "v0.1", isvarasiddhi: "v0.1", sambandhasiddhi: "v0.1", nyayabindu: "v0.1", nyayasutra: "v0.1", vakyapadiya: "v0.1", malinivijayavarttika: "v0.1" };
 
 /**
  * What each live text offers and when it joined the library, newest first. A text published from an
  * upload on the Desk carries its own date and is listed ahead of these (see lib/shelf.ts).
  */
 export const ADDED: { slug: string; date: string; kind: "Translation" | "Sanskrit only" }[] = [
+  { slug: "gaudapadakarika", date: "2026-12-07", kind: "Translation" },
   { slug: "malinivijayavarttika", date: "2026-12-06", kind: "Translation" },
   { slug: "vakyapadiya", date: "2026-12-05", kind: "Translation" },
   { slug: "nyayasutra", date: "2026-12-04", kind: "Translation" },
@@ -46,6 +47,7 @@ export const READER: Record<string, { first: string; label: string; front?: { sl
   spandasamdoha: { first: "1", label: "Start reading · paragraph 1", front: { slug: "front/about", label: "About this translation" } },
   "vatulanatha-sutras": { first: "1", label: "Start reading · sūtra 1", front: { slug: "front/about", label: "About this edition" } },
   vakyapadiya: { first: "1.1", label: "Start reading · kārikā 1.1", front: { slug: "front/about", label: "About this translation" } },
+  gaudapadakarika: { first: "mu.1", label: "Start reading · Māṇḍūkya Upaniṣad 1", front: { slug: "front/about", label: "About this translation" } },
   malinivijayavarttika: { first: "1.1", label: "Start reading · verse 1.1", front: { slug: "front/about", label: "About this translation" } },
   nyayasutra: { first: "1.1.1", label: "Start reading · sūtra 1.1.1", front: { slug: "front/about", label: "About this translation" } },
   nyayabindu: { first: "1.1", label: "Start reading · sūtra 1.1", front: { slug: "front/about", label: "About this translation" } },

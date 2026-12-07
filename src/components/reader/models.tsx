@@ -28,6 +28,7 @@ import type { VnUnit } from "../../import/vatulanatha";
 import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkMatterKanda, vkVerseByKey, vkVersesOf } from "../../lib/vakyapadiya";
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { GK, GK_KARIKAS, GK_LICENCE, GK_MU, GK_PRAKARANAS, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "../../lib/gaudapadiya";
 import { MVV, MVV_LICENCE, MVV_TITLE, mvvAbout, mvvColophon, mvvCorrections, mvvDivisionParts, mvvQuestions, mvvSections, mvvSiglaLine, mvvVerse } from "../../lib/malinivijayavarttika";
 import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
 import type { NnExtra, NnQuote, NnSection, NnUnit } from "../../import/nirnaya";
@@ -182,6 +183,23 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. <a href={l.licenceUrl}>{l.licence}</a>, not cleared for commercial use.</>,
       licenceLines: <>Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0.</>,
       position: (k) => (/^\d+$/.test(k) ? `Sūtra ${k} of 13` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === GK) {
+    const l = GK_LICENCE();
+    const groups: TocGroup[] = GK_PRAKARANAS.map((pr) => {
+      const us = gkUnits().filter((u) => u.prakarana === pr.n);
+      return {
+        id: `p${pr.n}`, label: `${pr.name} · ${pr.english}`, range: pr.n === 1 ? `MU 1–12 · 1.1–1.29` : `${pr.n}.1–${pr.n}.${pr.kariks}`,
+        items: us.map((u) => ({ key: u.key, label: firstWords(u.iast, 4), n: gkIsMu(u.key) ? `MU ${u.key.slice(3)}` : u.key })),
+      };
+    });
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation" }), groups, back: tocItems(slug, "back", { instalments: "The instalments", questions: "Open questions", decisions: "Decisions for the whole text" }) };
+    return {
+      ...base, title: GK_TITLE, unit: "Kārikā", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. Rights in this edition have not yet been confirmed.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation, open to correction by specialists. The Upaniṣad (12 sections) and all {GK_KARIKAS} kārikās.</>,
+      position: (k) => (/^mu\.\d+$/.test(k) ? `Upaniṣad section ${k.slice(3)} of ${GK_MU}` : /^\d\.\d+$/.test(k) ? `Kārikā ${k} of ${GK_KARIKAS}` : keyLabel(toc, k)),
     };
   }
   if (slug === MVV) {
@@ -1358,6 +1376,79 @@ function vkPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Gauḍapādīya Kārikā with the Māṇḍūkya Upaniṣad (Visarga translation) ── */
+
+function gkPage(key: string, meta: Meta): PageModel | null {
+  const eyebrow = "Gauḍapāda · Kārikā with the Māṇḍūkya Upaniṣad";
+  const matter = (title: string, body: React.ReactNode): PageModel => ({ kind: "matter", meta, key, eyebrow, title, citation: matterCite(meta, key, title), body });
+  if (key === "front/about") {
+    const out: React.ReactNode[] = [];
+    let list: React.ReactNode[] = [];
+    gkAbout().forEach((a, i) => {
+      if (a.kind === "li") { list.push(<li key={i}><Rich p={a.runs} /></li>); return; }
+      if (list.length) { out.push(<ul key={`l${i}`} className="plain-list">{list}</ul>); list = []; }
+      out.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>);
+    });
+    if (list.length) out.push(<ul key="l-end" className="plain-list">{list}</ul>);
+    return matter("About this translation", <>{out}</>);
+  }
+  if (key === "back/instalments") {
+    return matter("The instalments", (
+      <>
+        <p className="divhead__desc">The translation was made in seventeen instalments. Each is listed here with its place in the printed edition (page numbers are the edition’s).</p>
+        {gkInstalments().map((x) => (
+          <section key={x.n}>
+            <h2 className="h3">Instalment {x.n}: {x.title}</h2>
+            {x.intro.map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+          </section>
+        ))}
+      </>
+    ));
+  }
+  if (key === "back/questions") {
+    return matter("Open questions", (
+      <>
+        <p className="divhead__desc">Points in the Sanskrit or the translation that the editors have still to settle, by instalment.</p>
+        {gkInstalments().filter((x) => x.questions.length).map((x) => (
+          <section key={x.n}>
+            <h2 className="h3">Instalment {x.n}</h2>
+            <ul className="plain-list">{x.questions.map((q, i) => <li key={i}><Rich p={q.runs} /></li>)}</ul>
+          </section>
+        ))}
+      </>
+    ));
+  }
+  if (key === "back/decisions") {
+    const d = gkDecisions();
+    return matter("Decisions for the whole text", (
+      <>
+        {d.intro && <p className="commentary-p"><Rich p={d.intro} /></p>}
+        <ol className="plain-list">{d.items.map((q, i) => <li key={i}><Rich p={q} /></li>)}</ol>
+      </>
+    ));
+  }
+  const u = gkUnit(key);
+  if (!u) return null;
+  const pr = GK_PRAKARANAS[u.prakarana - 1];
+  const sibling = gkUnits().filter((x) => x.prakarana === u.prakarana);
+  const lines = <T,>(f: (x: { devanagari: string; iast: string; english: import("../../import/manuscript").Para }) => T) => [u.lead, { devanagari: u.devanagari, iast: u.iast, english: u.english }, u.colophon].filter((x): x is NonNullable<typeof x> => !!x).map(f);
+  const notes = u.notes.map((it, i) => ({ n: i + 1, text: plain(it.runs), items: [{ list: false, runs: it.runs }], wide: plain(it.runs).length > 380 }));
+  const c = mk(meta, key, gkIsMu(key) ? "section" : "kārikā");
+  return {
+    kind: "segment", meta, key, referenceLabel: gkIsMu(key) ? `Upaniṣad section ${key.slice(3)}` : `Kārikā ${key}`, referenceMore: [pr.name, "Karmarkar (1953)", meta.version],
+    division: { id: `p${pr.n}`, eyebrow: `${pr.name} · ${pr.english}`, title: pr.name },
+    firstInDivision: sibling[0].key === key,
+    source: { devanagari: lines((x) => x.devanagari), iast: lines((x) => x.iast), unproofed: true },
+    translation: lines((x) => <Rich key={x.iast} p={x.english} />),
+    notesByParagraph: notes.length ? { [u.lead ? 1 : 0]: notes } : {},
+    notes,
+    commentary: { english: null, sanskrit: null, label: "" },
+    apparatus: u.apparatus.length ? { variants: [], parallels: null, notes: [], sigla: null, interp: u.apparatus } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Mālinīvijayavārttika, Kāṇḍa I (Visarga Edition) ─────────────────── */
 
 const mvvNotes = (items: NoteItem[]): MarginNote[] =>
@@ -1446,6 +1537,7 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === SD) return sdPage(key, meta);
   if (slug === VN) return vnPage(key, meta);
   if (slug === MVV) return mvvPage(key, meta);
+  if (slug === GK) return gkPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
   if (slug === NS) return nsPage(key, meta);

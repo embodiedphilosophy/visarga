@@ -19,6 +19,7 @@ import { NB, nbSutras } from "./nyayabindu";
 import { NS, nsAllPassages, nsSutras } from "./nyayasutra";
 import { VK, vkVerses } from "./vakyapadiya";
 import { MVV, mvvVerses } from "./malinivijayavarttika";
+import { GK, gkUnits } from "./gaudapadiya";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -138,6 +139,11 @@ function build(): Doc[] {
     add(VK, k, "sanskrit", v.iast.join(" "));
     add(VK, k, "translation", plain(v.english));
     add(VK, k, "notes", v.rest.map((r) => (r.lines ? r.lines.join(" ") : plain(r.runs!))).join(" "));
+  }
+  for (const u of gkUnits()) {
+    add(GK, u.key, "sanskrit", [u.lead?.iast, u.iast, u.colophon?.iast].filter(Boolean).join(" "));
+    add(GK, u.key, "translation", [u.lead?.english, u.english, u.colophon?.english].filter(Boolean).map((e) => plain(e!)).join(" "));
+    add(GK, u.key, "notes", u.notes.map((n) => plain(n.runs)).join(" "));
   }
   for (const v of mvvVerses()) {
     add(MVV, v.key, "sanskrit", v.iast);

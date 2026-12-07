@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { GkEntries } from "./GkEntries";
 import { SourceToggle } from "./SourceToggle";
 import { canAccess, currentViewer, preview } from "../../lib/access";
 import { isConfigured } from "../../lib/waitlist";
@@ -142,18 +143,26 @@ export function Source({ p, controls = true }: { p: SegmentModel; controls?: boo
       ))}
     </>
   );
-  const entries = p.apparatus.entries ?? [];
+  // Words the apparatus has an entry for: each is marked once, at its first place in the verse.
+  let left: { id: string; lemma: string; status: string }[] = [
+    ...(p.apparatus.entries ?? []),
+    ...(p.apparatus.interp ?? []).filter((e) => e.lemma).map((e) => ({ id: e.id, lemma: e.lemma!, status: e.adopted === "none" ? "open" : "settled" })),
+  ];
   const roman = (
     <>
-      {iast.map((l, i) => (
-        <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">
-          {(entries.length ? markLemmas(l, entries) : [l]).map((piece, j) =>
-            typeof piece === "string" ? piece : (
-              <a key={j} href={`#${piece.entry.id}`} data-lemma={piece.entry.id} className={`lemma lemma--${piece.entry.status === "open" ? "open" : "settled"}`} title="See this reading in the apparatus">{piece.text}</a>
-            ),
-          )}
-        </p>
-      ))}
+      {iast.map((l, i) => {
+        const pieces = left.length ? markLemmas(l, left) : [l];
+        left = left.filter((e) => !pieces.some((x) => typeof x !== "string" && x.entry.id === e.id));
+        return (
+          <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">
+            {pieces.map((piece, j) =>
+              typeof piece === "string" ? piece : (
+                <a key={j} href={`#${piece.entry.id}`} data-lemma={piece.entry.id} className={`lemma lemma--${piece.entry.status === "open" ? "open" : "settled"}`} title="See this reading in the apparatus">{piece.text}</a>
+              ),
+            )}
+          </p>
+        );
+      })}
     </>
   );
   return (
@@ -290,6 +299,7 @@ export function Commentary({ p }: { p: SegmentModel }) {
 export function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   const nVar = a.variants.length;
   const nEnt = a.entries?.length ?? 0;
+  const nInt = a.interp?.length ?? 0;
   const tabs: TabSpec[] = [];
   if (a.terms?.length) {
     tabs.push({
@@ -297,6 +307,7 @@ export function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
       content: <dl className="terms">{a.terms.map((t, i) => <div key={i} className="terms__row"><dt lang="sa-Latn"><Rich p={t.term} /></dt><dd><Rich p={t.text} /></dd></div>)}</dl>,
     });
   }
+  if (nInt) tabs.push({ id: "int", label: "Notes on the text", count: nInt, content: <GkEntries entries={a.interp!} /> });
   if (nEnt) tabs.push({ id: "ent", label: "Readings", count: nEnt, content: <ApparatusEntries entries={a.entries!} /> });
   if (nVar) {
     tabs.push({
