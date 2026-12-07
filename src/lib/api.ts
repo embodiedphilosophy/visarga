@@ -39,6 +39,8 @@ import { SIDDHI, SIDDHI_LICENCE, isSiddhi, siddhiAbout, siddhiHeading, siddhiIte
 import type { SMatter, SPassage, SVerse, SiddhiSlug } from "../import/siddhi";
 import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkMatterKanda, vkVerseByKey, vkVerses } from "./vakyapadiya";
 import type { VkItem } from "../import/vakyapadiya";
+import { YS, YS_LICENCE, YS_TITLE, ysMangala, ysNote, ysNotes, ysNotesIntro, ysMissingNotes, ysOrientation, ysUnit, ysUnits, ysSectionOf } from "./yogasutra";
+import type { YsBlock } from "../import/yogasutra";
 import { GK, GK_LICENCE, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "./gaudapadiya";
 import { MVV, MVV_LICENCE, MVV_TITLE, mvvColophon, mvvCorrections, mvvGlossary, mvvHub, mvvIndex, mvvPartOf, mvvQuestions, mvvSigla, mvvVerse, mvvVerses } from "./malinivijayavarttika";
 import { NS, NS_LICENCE, NS_SIGLA, NS_TITLE, adhyayaOf, nsAbout, nsAllPassages, nsInstalments, nsRemarks, nsSutra, nsSutras } from "./nyayasutra";
@@ -319,6 +321,54 @@ export function vnMarkdown(key: string): string | null {
   if (key === "front/about") return `# ${VN_TITLE} · About this edition\n\n${d.items.filter((i: { text?: string }) => i.text).map((i: { text: string }) => i.text).join("\n\n")}\n`;
   const units: { devanagari: string; iast: string; translation: string }[] = d.units;
   return `# ${VN_TITLE} · ${key === "front/opening" ? "Opening verses and introduction" : "Conclusion and colophons"}\n\n${units.map((u) => unit(u).join("\n")).join("\n")}${key === "front/opening" ? `\n## Introduction\n\n${unit(d.introduction).join("\n")}` : ""}\n## Notes\n\n${d.notes.map((n: string) => `- ${n}`).join("\n")}\n`;
+}
+
+/* ── Yogasūtra with Vyāsa's Bhāṣya and Vācaspati Miśra's Tattvavaiśāradī ── */
+export function ysSegmentList() {
+  const title: Record<string, string> = { "front/about": "About this translation", "front/mangala": "The opening benedictions", "back/notes": "Variant readings and edition notes" };
+  return pageKeys(YS).map((key) => ({ key, title: ysUnit(key) ? `Sūtra ${key}` : title[key] ?? key, url: absolute(`/t/${YS}/${key}`), api: absolute(`/api/v1/texts/${YS}/segments/${key}`) }));
+}
+
+const ysBlockDoc = (b: YsBlock) => ({ role: b.role === "bha" ? "Bhāṣya" : "Ṭīkā", sanskrit: { devanagari: b.devanagari, iast: b.iast }, translation: b.en.map(plain) });
+
+export function ysDoc(key: string) {
+  const l = YS_LICENCE();
+  const base = { text: YS, segment: key, version: SITE.version, status: "draft, awaiting philological revision", url: absolute(`/t/${YS}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, note: l.licence, commercialUse: l.commercialUse } } };
+  const noteDoc = (id: number) => { const n = ysNote(id); return n ? { id: `V${n.id}`, place: n.place, printed: n.printed ? plain(n.printed) : null, variant: n.variant ? plain(n.variant) : null, note: plain(n.note) } : { id: `V${id}`, note: null }; };
+  if (key === "front/about") return { ...base, items: ysOrientation().map((p) => ({ text: plain(p) })) };
+  if (key === "front/mangala") return { ...base, introduction: ysMangala().intro.map(plain), benedictions: ysMangala().items.map((m) => ({ heading: plain(m.heading), blocks: m.blocks.map(ysBlockDoc), notes: m.noteIds.map(noteDoc) })) };
+  if (key === "back/notes") return { ...base, introduction: ysNotesIntro().map(plain), notes: ysNotes().map((n) => noteDoc(n.id)), notesNotYetWritten: ysMissingNotes().map((id) => `V${id}`) };
+  const u = ysUnit(key);
+  if (!u) return null;
+  const keys = pageKeys(YS);
+  const i = keys.indexOf(key);
+  return {
+    ...base, number: key, pada: u.pada, section: ysSectionOf(key)?.title,
+    citation: `The Visarga editors, trans., ${YS_TITLE}, ${SITE.version}, sūtra ${key}. Visarga, ${SITE.year}. ${absolute(`/t/${YS}/${key}`)}`,
+    editorsIntroduction: u.lead ? { title: u.lead.title, paragraphs: u.lead.intro.map(plain) } : null,
+    sanskrit: { devanagari: u.sutra.devanagari, iast: u.sutra.iast }, translation: plain(u.sutra.en),
+    commentary: { by: "Vyāsa’s Bhāṣya and Vācaspati Miśra’s Tattvavaiśāradī", before: u.before.map(ysBlockDoc), blocks: u.blocks.map(ysBlockDoc), continued: u.more.map((m) => ({ title: m.title, introduction: m.intro.map(plain), blocks: m.blocks.map(ysBlockDoc) })) },
+    notes: u.noteIds.map(noteDoc),
+    navigation: { previous: i > 0 ? absolute(`/api/v1/texts/${YS}/segments/${keys[i - 1]}`) : null, next: i < keys.length - 1 ? absolute(`/api/v1/texts/${YS}/segments/${keys[i + 1]}`) : null },
+  };
+}
+
+export function ysMarkdown(key: string): string | null {
+  const d = ysDoc(key) as Record<string, any> | null;
+  if (!d) return null;
+  if (key === "front/about") return `# ${YS_TITLE} · About this translation\n\n${d.items.map((i: { text: string }) => i.text).join("\n\n")}\n`;
+  const note = (n: any) => `- ${n.id}${n.place ? ` · ${n.place}` : ""}${n.printed ? ` · printed: ${n.printed}` : ""}${n.variant ? ` · variant: ${n.variant}` : ""}${n.note ? ` · ${n.note}` : " · (the note is not yet in the editors’ document)"}`;
+  const blk = (b: any) => [`### ${b.role}`, "", b.sanskrit.devanagari, "", b.sanskrit.iast, "", ...b.translation.flatMap((t: string) => [t, ""])];
+  if (key === "front/mangala") return [`# ${YS_TITLE} · The opening benedictions`, "", ...d.introduction.flatMap((t: string) => [t, ""]), ...d.benedictions.flatMap((m: any) => [`## ${m.heading}`, "", ...m.blocks.flatMap(blk), ...m.notes.map(note), ""])].join("\n");
+  if (key === "back/notes") return [`# ${YS_TITLE} · Variant readings and edition notes`, "", ...d.introduction.flatMap((t: string) => [t, ""]), ...(d.notesNotYetWritten.length ? [`Notes not yet written: ${d.notesNotYetWritten.length} (${d.notesNotYetWritten[0]} and others).`, ""] : []), ...d.notes.map(note), ""].join("\n");
+  return [
+    `# ${YS_TITLE} · Sūtra ${key}`, "", ...(d.editorsIntroduction ? [`## ${d.editorsIntroduction.title}`, "", ...d.editorsIntroduction.paragraphs.flatMap((t: string) => [t, ""])] : []),
+    ...d.commentary.before.flatMap(blk), d.sanskrit.devanagari, "", d.sanskrit.iast, "", d.translation, "",
+    ...d.commentary.blocks.flatMap(blk),
+    ...d.commentary.continued.flatMap((m: any) => [`## ${m.title}`, "", ...m.introduction.flatMap((t: string) => [t, ""]), ...m.blocks.flatMap(blk)]),
+    ...(d.notes.length ? ["## Notes", "", ...d.notes.map(note), ""] : []),
+    "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.note}; not cleared for commercial use.`, "",
+  ].join("\n");
 }
 
 /* ── Gauḍapādīya Kārikā with the Māṇḍūkya Upaniṣad ── */
@@ -681,6 +731,7 @@ export function textDoc(slug: string) {
   if (slug === VN) return { ...base, licences: { translation: LICENCES.translation, sanskrit: VN_LICENCE() }, segments: vnSegmentList() };
   if (slug === MVV) return { ...base, licences: { translation: LICENCES.translation, sanskrit: MVV_LICENCE() }, segments: mvvSegmentList() };
   if (slug === GK) return { ...base, licences: { translation: LICENCES.translation, sanskrit: GK_LICENCE() }, segments: gkSegmentList() };
+  if (slug === YS) return { ...base, licences: { translation: LICENCES.translation, sanskrit: YS_LICENCE() }, segments: ysSegmentList() };
   if (isSiddhi(slug)) return { ...base, licences: { translation: LICENCES.translation, sanskrit: SIDDHI_LICENCE() }, segments: siddhiSegmentList(slug) };
   if (slug === NB) return { ...base, licences: { translation: LICENCES.translation, sanskrit: NB_LICENCE() }, segments: nbSegmentList() };
   if (slug === NS) return { ...base, licences: { translation: LICENCES.translation, sanskrit: NS_LICENCE() }, segments: nsSegmentList() };
@@ -761,7 +812,7 @@ export function segmentDocFor(slug: string, key: string) {
   const canon = canonicalKey(slug, key);
   if (!canon) return null;
   const k = slug === SN ? canon : legacyKey(slug, canon);
-  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : isSiddhi(slug) ? siddhiDoc(slug, k) : slug === NB ? nbDoc(k) : slug === NS ? nsDoc(k) : slug === VK ? vkDoc(k) : slug === MVV ? mvvDoc(k) : slug === GK ? gkDoc(k) : null;
+  const doc = slug === HEART ? segmentDoc(k) : slug === RASA ? rasaDoc(k) : slug === MM ? mmDoc(k) : slug === SN ? snDoc(k) : slug === SD ? sdDoc(k) : slug === VN ? vnDoc(k) : isSiddhi(slug) ? siddhiDoc(slug, k) : slug === NB ? nbDoc(k) : slug === NS ? nsDoc(k) : slug === VK ? vkDoc(k) : slug === MVV ? mvvDoc(k) : slug === GK ? gkDoc(k) : slug === YS ? ysDoc(k) : null;
   return doc ? { ...doc, segment: canon, url: absolute(`/t/${slug}/${canon}`) } : null;
 }
 
@@ -778,7 +829,7 @@ export function segmentMarkdownFor(slug: string, key: string): string | null {
     if (k === "back/glossary") return `# The Heart of Recognition · Glossary\n\n${glossary().map((g) => `- **${g.term}**: ${plain(g.definition)}`).join("\n")}\n`;
     return null;
   };
-  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : isSiddhi(slug) ? siddhiMarkdown(slug, k) : slug === NB ? nbMarkdown(k) : slug === NS ? nsMarkdown(k) : slug === VK ? vkMarkdown(k) : slug === MVV ? mvvMarkdown(k) : slug === GK ? gkMarkdown(k) : null;
+  return slug === HEART ? (/^\d+$/.test(k) ? sutraMarkdown(Number(k)) : heartMatter()) : slug === RASA ? rasaMarkdown(k) : slug === MM ? mmMarkdown(k) : slug === SN ? snMarkdown(k) : slug === SD ? sdMarkdown(k) : slug === VN ? vnMarkdown(k) : isSiddhi(slug) ? siddhiMarkdown(slug, k) : slug === NB ? nbMarkdown(k) : slug === NS ? nsMarkdown(k) : slug === VK ? vkMarkdown(k) : slug === MVV ? mvvMarkdown(k) : slug === GK ? gkMarkdown(k) : slug === YS ? ysMarkdown(k) : null;
 }
 
 export function segmentDoc(segment: string) {
@@ -934,6 +985,16 @@ export function search(q: string, limit = 20) {
       if (hits.length >= limit) return hits;
     }
   }
+  for (const u of ysUnits()) {
+    const fields: [string, string][] = [["translation", [plain(u.sutra.en), ...[...u.before, ...u.blocks].flatMap((b) => b.en.map(plain))].join("\n")], ["transliteration", u.sutra.iast], ["notes", u.noteIds.map((id) => ysNote(id)).filter(Boolean).map((n) => plain(n!.note)).join("\n")]];
+    for (const [field, t] of fields) {
+      const i = fold(t).indexOf(needle);
+      if (i < 0) continue;
+      const a = Math.max(0, i - 60);
+      hits.push({ segment: `${YS}/${u.key}`, field, snippet: `${a > 0 ? "…" : ""}${t.slice(a, i + needle.length + 80).replace(/\s+/g, " ")}…`, url: absolute(`/t/${YS}/${u.key}`) });
+      if (hits.length >= limit) return hits;
+    }
+  }
   for (const v of mvvVerses()) {
     const fields: [string, string][] = [["translation", plain(v.english)], ["transliteration", v.iast], ["notes", v.notes.map((n) => plain(n.runs)).join("\n")]];
     for (const [field, t] of fields) {
@@ -1055,6 +1116,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/nyayasutra/segments/1.1.1 : the Nyāyasūtra with Vātsyāyana’s Bhāṣya (sūtras 1.1.1 to 5.2.24; "front/about", "front/instalments")
 - ${base}/api/v1/texts/malinivijayavarttika/segments/1.1 : Abhinavagupta’s Mālinīvijayavārttika, Kāṇḍa I (verses 1.1 to 1.1135) and Kāṇḍa II (2.1 to 2.335), with an apparatus where the text is uncertain; "front/about", "back/colophon", "back/colophon-ii", "back/corrections", "back/questions", "back/glossary", "back/index"
 - ${base}/api/v1/texts/gaudapadakarika/segments/mu.1 : the Gauḍapādīya Kārikā (Āgamaśāstra) with the Māṇḍūkya Upaniṣad (Upaniṣad sections "mu.1" to "mu.12" and kārikās 1.1 to 4.100, in the order the edition prints them; "front/about", "back/instalments", "back/questions", "back/decisions"); notes and an apparatus of construals on the verses that need one
+- ${base}/api/v1/texts/yogasutra/segments/1.1 : the Yogasūtra (sūtras 1.1 to 4.34) with Vyāsa's Bhāṣya and Vācaspati Miśra's Tattvavaiśāradī, each sūtra with the commentary on it in Devanāgarī, IAST and English; "front/about", "front/mangala", "back/notes"; numbered notes (V1…) on readings and construals
 - ${base}/api/v1/texts/vakyapadiya/segments/1.1 : Bhartṛhari’s Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa) kārikās 1.1 to 1.156 and Kāṇḍa II (Vākyakāṇḍa) kārikās 2.1 to 2.487, and Kāṇḍa III (Padakāṇḍa) in fourteen samuddeśas as 3.1.1 to 3.14.627 (samuddeśa, then kārikā); also "front/about", "front/about-ii", "front/about-iii", "back/colophon", "back/colophon-ii", "back/colophon-iii"
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search
 

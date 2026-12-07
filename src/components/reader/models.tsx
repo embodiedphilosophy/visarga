@@ -28,6 +28,8 @@ import type { VnUnit } from "../../import/vatulanatha";
 import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkMatterKanda, vkVerseByKey, vkVersesOf } from "../../lib/vakyapadiya";
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { YS, YS_LICENCE, YS_PADAS, YS_SUTRAS, YS_TITLE, ysMangala, ysNote, ysNoteLine, ysNotes, ysNotesIntro, ysMissingNotes, ysOrientation, ysSectionOf, ysSections, ysUnit, ysUnitRemarks, ysUnits } from "../../lib/yogasutra";
+import type { YsBlock } from "../../import/yogasutra";
 import { GK, GK_KARIKAS, GK_LICENCE, GK_MU, GK_PRAKARANAS, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "../../lib/gaudapadiya";
 import { MVV, MVV_LAST, MVV_LICENCE, MVV_TITLE, mvvColophon, mvvCorrections, mvvDivisionParts, mvvGlossary, mvvHub, mvvIndex, mvvQuestions, mvvSections, mvvSiglaLine, mvvVerse } from "../../lib/malinivijayavarttika";
 import { nnAbout, nnClosing, nnLeadText, nnOpening, nnVerses } from "../../lib/nirnaya";
@@ -200,6 +202,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. Rights in this edition have not yet been confirmed.</>,
       licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation, open to correction by specialists. The Upaniṣad (12 sections) and all {GK_KARIKAS} kārikās.</>,
       position: (k) => (/^mu\.\d+$/.test(k) ? `Upaniṣad section ${k.slice(3)} of ${GK_MU}` : /^\d\.\d+$/.test(k) ? `Kārikā ${k} of ${GK_KARIKAS}` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === YS) {
+    const l = YS_LICENCE();
+    const groups: TocGroup[] = ysSections().map((sec) => ({
+      id: sec.id, label: sec.title.replace(/^Yogasūtras? /, ""), range: sec.keys.length === 1 ? sec.keys[0] : `${sec.keys[0]}–${sec.keys[sec.keys.length - 1]}`,
+      items: sec.keys.map((k) => ({ key: k, label: firstWords(ysUnit(k)!.sutra.iast.replace(/ \|\|[\d.]*\|\|\s*$/, ""), 4), n: k })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation", mangala: "The opening benedictions" }), groups, back: tocItems(slug, "back", { notes: "Variant readings and edition notes" }) };
+    return {
+      ...base, title: YS_TITLE, unit: "Sūtra", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. Its status has not yet been confirmed.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A draft first translation awaiting philological revision. All {YS_SUTRAS} sūtras of the four pādas.</>,
+      position: (k) => (/^\d\.\d+$/.test(k) ? `Sūtra ${k} of ${YS_SUTRAS}` : keyLabel(toc, k)),
     };
   }
   if (slug === MVV) {
@@ -1449,6 +1465,107 @@ function gkPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Yogasūtra with Vyāsa's Bhāṣya and Vācaspati's Tattvavaiśāradī (Visarga translation) ── */
+
+const YS_ROLE = { bha: "Bhāṣya", ti: "Ṭīkā" } as const;
+
+function YsBlockView({ b }: { b: YsBlock }) {
+  return (
+    <section className="nb-pass">
+      <h3 className="h3">{YS_ROLE[b.role]}</h3>
+      {b.en.map((e, i) => <p key={i} className="commentary-p"><Rich p={e} /></p>)}
+    </section>
+  );
+}
+
+function ysPage(key: string, meta: Meta): PageModel | null {
+  const eyebrow = "Patañjali · Vyāsa · Vācaspati Miśra · Yogasūtra";
+  const matter = (title: string, body: React.ReactNode): PageModel => ({ kind: "matter", meta, key, eyebrow, title, citation: matterCite(meta, key, title), body });
+  if (key === "front/about") {
+    return matter("About this translation", <>{ysOrientation().map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}</>);
+  }
+  if (key === "front/mangala") {
+    const m = ysMangala();
+    return matter("The opening benedictions", (
+      <>
+        {m.intro.map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+        {m.items.map((it, i) => (
+          <section key={i}>
+            <h2 className="h3"><Rich p={it.heading} /></h2>
+            {it.blocks.map((b, j) => (
+              <div key={j}>
+                <p className="deva" lang="sa">{b.devanagari}</p>
+                <p className="iast iast--lg" lang="sa-Latn">{b.iast}</p>
+                {b.en.map((e, k) => <p key={k} className="tr tr--long"><Rich p={e} /></p>)}
+              </div>
+            ))}
+            {it.noteIds.map(ysNote).filter((n): n is NonNullable<typeof n> => !!n).map((n) => <p key={n.id} className="tnote tnote--rich"><span className="eye">Note </span>{ysNoteLine(n)}</p>)}
+          </section>
+        ))}
+      </>
+    ));
+  }
+  if (key === "back/notes") {
+    const groups: { group: string; ids: typeof ysNotes extends () => infer R ? R : never }[] = [];
+    for (const n of ysNotes()) {
+      const last = groups[groups.length - 1];
+      if (last && last.group === n.group) last.ids.push(n);
+      else groups.push({ group: n.group, ids: [n] });
+    }
+    const missing = ysMissingNotes();
+    return matter("Variant readings and edition notes", (
+      <>
+        {ysNotesIntro().map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}
+        {missing.length > 0 && <p className="commentary-p"><strong>Not yet written.</strong> The editors’ draft marks {missing.length} points (such as V{missing[0]}) whose notes are not yet in the document; they appear here once the editors supply them.</p>}
+        {groups.map((g, i) => (
+          <section key={i}>
+            <h2 className="h3">{g.group}</h2>
+            <ul className="plain-list">{g.ids.map((n) => <li key={n.id} id={`V${n.id}`}>{ysNoteLine(n)}</li>)}</ul>
+          </section>
+        ))}
+      </>
+    ));
+  }
+  const u = ysUnit(key);
+  if (!u) return null;
+  const pada = YS_PADAS[u.pada - 1];
+  const sec = ysSectionOf(key)!;
+  const all: YsBlock[] = [...u.before, ...u.blocks, ...u.more.flatMap((m) => m.blocks)];
+  const remarks = ysUnitRemarks(u);
+  const c = mk(meta, key, "sūtra");
+  return {
+    kind: "segment", meta, key, referenceLabel: `Sūtra ${key}`, referenceMore: [pada.name, "Bālarāmodāsīna (1911)", meta.version],
+    division: { id: sec.id, eyebrow: `${pada.name} · ${pada.english}`, title: sec.title.replace(/^Yogasūtras? /, "") },
+    firstInDivision: sec.keys[0] === key,
+    lead: u.lead && u.lead.intro.length ? { title: u.lead.title, pages: "", body: <>{u.lead.intro.map((p, i) => <p key={i}><Rich p={p} /></p>)}</> } : undefined,
+    source: { devanagari: [u.sutra.devanagari], iast: [u.sutra.iast], unproofed: true },
+    translation: [<Rich key={0} p={u.sutra.en} />],
+    notesByParagraph: {},
+    notes: [],
+    commentary: all.length || u.more.length
+      ? {
+          english: [
+            ...u.before.map((b, i) => <YsBlockView key={`b${i}`} b={b} />),
+            ...u.blocks.map((b, i) => <YsBlockView key={i} b={b} />),
+            ...u.more.map((m, i) => (
+              <div key={`m${i}`}>
+                <h3 className="h3">{m.title}</h3>
+                {m.intro.map((p, j) => <p key={j} className="commentary-p"><Rich p={p} /></p>)}
+                {m.blocks.map((b, j) => <YsBlockView key={j} b={b} />)}
+              </div>
+            )),
+          ],
+          sanskrit: all.map((b) => `${YS_ROLE[b.role]}\n${b.iast}`),
+          devanagari: all.map((b) => `${YS_ROLE[b.role]}\n${b.devanagari}`),
+          label: "Vyāsa’s Bhāṣya and Vācaspati’s Tattvavaiśāradī",
+        }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: remarks.length ? { variants: [], parallels: null, notes: remarks, sigla: null } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Mālinīvijayavārttika, Kāṇḍa I (Visarga Edition) ─────────────────── */
 
 const mvvNotes = (items: NoteItem[]): MarginNote[] =>
@@ -1560,6 +1677,7 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === VN) return vnPage(key, meta);
   if (slug === MVV) return mvvPage(key, meta);
   if (slug === GK) return gkPage(key, meta);
+  if (slug === YS) return ysPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
   if (slug === NS) return nsPage(key, meta);

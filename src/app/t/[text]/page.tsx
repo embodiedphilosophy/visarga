@@ -78,6 +78,8 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
                 ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "vakyapadiya"
                 ? "All three kāṇḍas: I (Brahmakāṇḍa), II (Vākyakāṇḍa) and III (Padakāṇḍa) · Sanskrit: Abhyankar and Limaye (Poona, 1965), typed by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "yogasutra"
+                ? "All 195 sūtras with Vyāsa’s Bhāṣya and Vācaspati Miśra’s Tattvavaiśāradī, in Devanāgarī, IAST and English · Sanskrit: Bālarāmodāsīna’s edition (Chowkhamba, 1911), transcribed by the editors from the scan; status not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a draft first translation awaiting philological revision"
                 : t.slug === "gaudapadakarika"
                 ? "The Māṇḍūkya Upaniṣad (12 sections) and all 215 kārikās · Sanskrit: Karmarkar, Gauḍapāda-Kārikā (Poona: BORI, 1953), read by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a working translation, open to correction by specialists"
                 : t.slug === "malinivijayavarttika"

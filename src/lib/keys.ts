@@ -11,6 +11,7 @@ import { abSectionKeys } from "./abhinava";
 import { VK, vkKeys } from "./vakyapadiya";
 import { MVV, mvvKeys } from "./malinivijayavarttika";
 import { GK, gkKeys } from "./gaudapadiya";
+import { YS, ysKeys } from "./yogasutra";
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
@@ -28,10 +29,11 @@ export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [VK]: { front: ["about", "about-ii", "about-iii"], back: ["colophon", "colophon-ii", "colophon-iii"] },
   [MVV]: { front: ["about"], back: ["colophon", "colophon-ii", "corrections", "questions", "glossary", "index"] },
   [GK]: { front: ["about"], back: ["instalments", "questions", "decisions"] },
+  [YS]: { front: ["about", "mangala"], back: ["notes"] },
   ...Object.fromEntries(SIDDHI.map((slug) => [slug, { front: ["about", "opening"], back: ["closing"] }])),
 };
 
-export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI, NB, NS, VK, MVV, GK];
+export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI, NB, NS, VK, MVV, GK, YS];
 
 function segmentKeys(slug: string): string[] {
   if (slug === HEART) return range(1, 20).map(String);
@@ -46,6 +48,7 @@ function segmentKeys(slug: string): string[] {
   if (slug === VK) return vkKeys();
   if (slug === MVV) return mvvKeys();
   if (slug === GK) return gkKeys();
+  if (slug === YS) return ysKeys();
   return [];
 }
 

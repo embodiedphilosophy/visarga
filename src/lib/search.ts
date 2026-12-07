@@ -20,6 +20,7 @@ import { NS, nsAllPassages, nsSutras } from "./nyayasutra";
 import { VK, vkVerses } from "./vakyapadiya";
 import { MVV, mvvVerses } from "./malinivijayavarttika";
 import { GK, gkUnits } from "./gaudapadiya";
+import { YS, ysNote, ysUnits } from "./yogasutra";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -144,6 +145,12 @@ function build(): Doc[] {
     add(GK, u.key, "sanskrit", [u.lead?.iast, u.iast, u.colophon?.iast].filter(Boolean).join(" "));
     add(GK, u.key, "translation", [u.lead?.english, u.english, u.colophon?.english].filter(Boolean).map((e) => plain(e!)).join(" "));
     add(GK, u.key, "notes", u.notes.map((n) => plain(n.runs)).join(" "));
+  }
+  for (const u of ysUnits()) {
+    const blocks = [...u.before, ...u.blocks, ...u.more.flatMap((m) => m.blocks)];
+    add(YS, u.key, "sanskrit", [u.sutra.iast, ...blocks.map((b) => b.iast)].join(" "));
+    add(YS, u.key, "translation", [plain(u.sutra.en), ...blocks.flatMap((b) => b.en.map(plain))].join(" "));
+    add(YS, u.key, "notes", u.noteIds.map((id) => ysNote(id)).filter(Boolean).map((n) => plain(n!.note)).join(" "));
   }
   for (const v of mvvVerses()) {
     add(MVV, v.key, "sanskrit", v.iast);
