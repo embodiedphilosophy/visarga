@@ -27,21 +27,3 @@ export function ContentsSheet({ children }: { children: ReactNode }) {
     </>
   );
 }
-
-/** Stacked or facing: facing lays the source text beside the translation. Open to everyone, wide screens only. */
-export function FacingToggle() {
-  const [facing, setFacing] = useState(false);
-  useEffect(() => {
-    try { setFacing(localStorage.getItem("visarga:facing") === "1"); } catch { /* storage unavailable */ }
-  }, []);
-  useEffect(() => {
-    document.documentElement.dataset.facing = facing ? "1" : "0";
-    try { localStorage.setItem("visarga:facing", facing ? "1" : "0"); } catch { /* storage unavailable */ }
-  }, [facing]);
-  return (
-    <span className="facing-toggle" role="group" aria-label="Layout">
-      <button type="button" aria-pressed={!facing} onClick={() => setFacing(false)}>Stacked</button>
-      <button type="button" aria-pressed={facing} onClick={() => setFacing(true)}>Facing</button>
-    </span>
-  );
-}

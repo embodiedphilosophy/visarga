@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 
 export interface TabSpec { id: string; label: string; count?: number; disabled?: boolean; content: ReactNode }
 
@@ -16,6 +16,25 @@ export function Tabs({ tabs, initial, label }: { tabs: TabSpec[]; initial?: stri
     setActive(next.id);
     document.getElementById(`${base}-tab-${next.id}`)?.focus();
   };
+  // A link to something inside a tab (a marked reading in the verse, a shared URL) opens the tab that holds it.
+  useEffect(() => {
+    const reveal = (id: string) => {
+      const el = document.getElementById(id);
+      const panel = el?.closest('[role="tabpanel"]');
+      if (!el || !panel || !panel.id.startsWith(`${base}-panel-`)) return;
+      setActive(panel.id.slice(`${base}-panel-`.length));
+      requestAnimationFrame(() => { el.scrollIntoView({ block: "center" }); el.classList.add("is-flash"); setTimeout(() => el.classList.remove("is-flash"), 1600); });
+    };
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest?.("a[data-lemma]") as HTMLAnchorElement | null;
+      if (a) { e.preventDefault(); history.replaceState(null, "", `#${a.dataset.lemma}`); reveal(a.dataset.lemma!); }
+    };
+    const onHash = () => reveal(decodeURIComponent(location.hash.slice(1)));
+    if (location.hash) onHash();
+    document.addEventListener("click", onClick);
+    window.addEventListener("hashchange", onHash);
+    return () => { document.removeEventListener("click", onClick); window.removeEventListener("hashchange", onHash); };
+  }, [base]);
   return (
     <div className="tabs">
       <div role="tablist" aria-label={label} className="tabs__list">

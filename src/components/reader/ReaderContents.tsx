@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JumpBox } from "./JumpBox";
 import { partsOf } from "../../lib/parts";
 import type { Meta, TocItem } from "./types";
 
@@ -20,6 +21,7 @@ export function ReaderContents({ m, current }: { m: Meta; current: string }) {
   return (
     <nav aria-label="Contents" className="toc toc--parts">
       <p className="eye toc__title">Contents</p>
+      {parts.reduce((n, p) => n + p.keys.length, 0) >= 40 && <JumpBox parts={parts.map((p) => p.keys)} base={m.base ?? `/t/${m.slug}`} slug={m.slug} />}
       {m.toc.front.length > 0 && <ol className="toc__plain">{m.toc.front.map(matter)}</ol>}
       <ol className="toc__pages">
         {parts.map((p) => {

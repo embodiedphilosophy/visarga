@@ -10,7 +10,9 @@ import { MembersPanel } from "../MembersPanel";
 import { WaitlistForm } from "../WaitlistForm";
 import { Rich } from "../RichText";
 import { Tabs, type TabSpec } from "./Tabs";
-import { ContentsSheet, FacingToggle } from "./Chrome";
+import { ContentsSheet } from "./Chrome";
+import { ReaderSettings } from "./ReaderSettings";
+import { markLemmas } from "./lemmas";
 import { SavePlace } from "../SavePlace";
 import { pageNeighbours } from "../../lib/parts";
 import { ReaderContents } from "./ReaderContents";
@@ -65,7 +67,7 @@ function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
         <span className="locbar__meta">{m.version} · working draft</span>
         <a href="#cite">cite</a>
         <SavePlace slug={m.slug} pageKey={page.key} />
-        {withFacing && <FacingToggle />}
+        {withFacing && <ReaderSettings />}
       </span>
     </div>
   );
@@ -140,7 +142,20 @@ export function Source({ p, controls = true }: { p: SegmentModel; controls?: boo
       ))}
     </>
   );
-  const roman = <>{iast.map((l, i) => <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">{l}</p>)}</>;
+  const entries = p.apparatus.entries ?? [];
+  const roman = (
+    <>
+      {iast.map((l, i) => (
+        <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">
+          {(entries.length ? markLemmas(l, entries) : [l]).map((piece, j) =>
+            typeof piece === "string" ? piece : (
+              <a key={j} href={`#${piece.entry.id}`} data-lemma={piece.entry.id} className={`lemma lemma--${piece.entry.status === "open" ? "open" : "settled"}`} title="See this reading in the apparatus">{piece.text}</a>
+            ),
+          )}
+        </p>
+      ))}
+    </>
+  );
   return (
     <section className={`slot slot--source ${prose ? "src-fold" : ""}`} aria-label="Source text">
       <SourceToggle deva={deva} iast={roman} controls={controls} />

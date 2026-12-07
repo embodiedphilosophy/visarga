@@ -7,7 +7,8 @@ import { CopyButton } from "../CopyButton";
 import { MembersPanel } from "../MembersPanel";
 import { WaitlistForm } from "../WaitlistForm";
 import { SavePlace } from "../SavePlace";
-import { ContentsSheet, FacingToggle } from "./Chrome";
+import { ContentsSheet } from "./Chrome";
+import { ReaderSettings } from "./ReaderSettings";
 import { SourceControls } from "./SourceToggle";
 import { ReaderContents } from "./ReaderContents";
 import { ApparatusBox, Commentary, DivisionFull, DivisionLine, Source, Translation } from "./PageView";
@@ -91,7 +92,7 @@ export function PartView({ meta: m, part, units }: { meta: Meta; part: Part; uni
           <ContentsSheet><ReaderContents m={m} current={part.key} /></ContentsSheet>
           <span className="locbar__meta">{m.version} · working draft</span>
           <SavePlace slug={m.slug} pageKey={part.key} />
-          <FacingToggle />
+          <ReaderSettings />
         </span>
       </div>
       <div className="reader__grid">
