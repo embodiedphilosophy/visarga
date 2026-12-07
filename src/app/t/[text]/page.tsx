@@ -81,7 +81,7 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
                 : t.slug === "gaudapadakarika"
                 ? "The Māṇḍūkya Upaniṣad (12 sections) and all 215 kārikās · Sanskrit: Karmarkar, Gauḍapāda-Kārikā (Poona: BORI, 1953), read by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a working translation, open to correction by specialists"
                 : t.slug === "malinivijayavarttika"
-                ? "Kāṇḍa I only so far (1.1–1.1135) · Sanskrit: KSTS 32 (1921), from the Muktabodha e-text M00158 and Sagar’s edition (1985); rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a first-pass draft with an open apparatus"
+                ? "Kāṇḍa I (1.1–1.1135) and Kāṇḍa II (2.1–2.335) · Sanskrit: KSTS 32 (1921), from the Muktabodha e-text M00158 and Sagar’s edition (1985); rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a first-pass draft with an open apparatus"
                 : t.slug === "nyayasutra"
                 ? "Sanskrit: Gautamīyanyāyadarśana with Bhāṣya of Vātsyāyana, ed. Anantalal Thakur (ICPR, New Delhi, 1997), read by the editors from the printed pages · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "nyayabindu"

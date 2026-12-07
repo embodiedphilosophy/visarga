@@ -2,6 +2,8 @@
 
 Visarga translation · Instalments 1–19 ·  ·
 
+Part of a three-doc edition. The front matter, the outline of both Kāṇḍas, the combined corrections register and open questions, the glossary and the index are in the edition hub. Kāṇḍa II is here.
+
 ## Edition, sigla and format
 
 This document translates Kāṇḍa I of Abhinavagupta's *Mālinīvijayavārttika* (MVV), his verse commentary on the opening verse of the *Mālinīvijayottaratantra*. The text is collated from two witnesses in the VISARGA folder. Kāṇḍa I has 1,135 verses and Kāṇḍa II 335; this document so far covers 1.1–1.1135 (the whole of Kāṇḍa I).
@@ -209,7 +211,7 @@ Asked again and again by my good disciples Karṇa and Mandra, I shall state her
 
 **Notes.**
 
-- Karṇa and Mandra are taken as the two disciples named in the dual. Both names are also linked with Abhinavagupta's circle in the *Tantrāloka*'s closing verses; this needs checking against that text.
+- Karṇa and Mandra are taken as the two disciples named in the dual. Both appear in the *Tantrāloka*'s closing verses: Mandra at TĀ 37.72, where he invites Abhinavagupta to stay in his town, and Karṇa at 37.76, where his wife (*karṇavadhūḥ*) is named among the household in which the *Tantrāloka* was written (checked against the wisdomlib/Takashima text of TĀ 37).
 
 - *Vākyārtha* is 'sentence-meaning', the term for interpretation of whole statements. In the transmitted text the commentary never gets past the tantra's first verse (1.14).
 
@@ -2047,7 +2049,7 @@ So in 'I know the pot' there is no difference at all. — Objection: but there i
 
 That is why Dvaipāyana and the other leading teachers, in places in their own scriptures, have called 'mine-ness' itself death, because it cuts things into pieces.
 
-**Notes.** Dvaipāyana is Vyāsa. The reference is probably to the *Mahābhārata* saying that 'mine' is death and 'not mine' is the eternal. Read *-deśeṣu* with S; M's *svaśāstraśeṣu* drops a syllable.
+**Notes.** Dvaipāyana is Vyāsa. The reference is to the *Mahābhārata* verse *dvyakṣaras tu bhaven mṛtyus tryakṣaraṃ brahma śāśvatam / mameti ca bhaven mṛtyur na mameti ca śāśvatam* ('the two syllables *mama*, "mine", are death; the three syllables *na mama*, "not mine", are the eternal brahman'). It occurs twice in the epic, at 12.13.4 (Sahadeva) and in the Āśvamedhikaparvan (14.50.29 in the vulgate numbering), which suits Abhinava's plural 'in their own teachings'. Read *-deśeṣu* with S; M's *svaśāstraśeṣu* drops a syllable.
 
 **1.131**
 
@@ -8109,7 +8111,7 @@ So the organs become mixed up in their functions. That is why, in the last syste
 
 set out a great array of fine statements to deny motion: 'What has been traversed is not being traversed, nor is what has not been traversed;
 
-**Notes.** The quotation is Mūlamadhyamakakārikā 2.1, continued in 1.539ab. 'The last system' is Madhyamaka.
+**Notes.** The quotation is *Mūlamadhyamakakārikā* 2.1, continued in 1.539ab: *gataṃ na gamyate tāvad agataṃ naiva gamyate / gatāgatavinirmuktaṃ gamyamānaṃ na gamyate*. The MVV's wording agrees with the standard text; Abhinava breaks off after *gatāgatavinirmuktaṃ* and closes with *nāsti ityādi*. 'The last system' is Madhyamaka.
 
 ## Kāṇḍa I, 1.539–1.561: the remaining organs, and the limits of sense-contact
 
@@ -10173,7 +10175,7 @@ That is why they accepted Śiva's power as depending on nothing. Without it ther
 
 'At the moment of the descent of power, Lord, you never weigh up what is deserved': this is how the glorious teacher Utpala put it, here and there in his own work.
 
-**Notes.** Rathoddhatā. The quotation is from Utpaladeva's *Śivastotrāvalī*; the exact reference is to be checked.
+**Notes.** Rathoddhatā. The quotation is Utpaladeva's *Śivastotrāvalī* 13.11 (the *Saṅgrahastotra*): *śaktipātasamaye vicāraṇaṃ prāptam īśa na karoṣi karhicit / adya māṃ prati kim āgataṃ yataḥ svaprakāśanavidhau vilambase* ('When the time for the descent of power has come, Lord, you never weigh whether it is deserved; what has happened today in my case, that you delay in revealing yourself?'). Abhinava quotes only the first half.
 
 **1.697**
 
@@ -14663,7 +14665,7 @@ corrections:
 
 - 1.3: whether the Trika stands beside the five streams or interprets them.
 
-- 1.11: whether Karṇa and Mandra are named in the *Tantrāloka*'s closing verses.
+- **Resolved.** 1.11: Mandra is named at TĀ 37.72 and Karṇa (through his wife) at 37.76; see the note.
 
 - 1.12: the construal of *vartanāvarta*.
 
@@ -14703,7 +14705,7 @@ corrections:
 
 - 1.129, 1.141: compressed or tentative construals.
 
-- 1.130: the *Mahābhārata* passage on 'mine-ness' as death.
+- **Resolved.** 1.130: the *Mahābhārata* verse is 12.13.4, repeated in the Āśvamedhikaparvan (14.50.29 vulgate). Still to do: give the Āśvamedhika number in the Critical Edition.
 
 - 1.138: the conjecture *saṃsthe* for printed *saṃsto*.
 
@@ -14785,7 +14787,7 @@ corrections:
 
 - 1.594–1.596: no text in M or S (both jump from 593 to 597). Lost verses or a KSTS numbering slip? See the note at 1.597.
 
-- 1.538–1.539ab: confirm the wording of the Madhyamaka quotation (*Mūlamadhyamakakārikā* 2.1) against a critical edition of the MMK.
+- **Resolved.** 1.538–1.539ab: the wording agrees with the standard text of *Mūlamadhyamakakārikā* 2.1; the verse is given in the note.
 
 - 1.586, 1.588, 1.601, 1.603–1.604ab, 1.608, 1.612, 1.637, 1.642 and 1.644: the construals are provisional.
 
@@ -14799,11 +14801,11 @@ corrections:
 
 - 1.660: unnumbered in M and S; identify the metre and check whether text is lost.
 
-- 1.696: find the *Śivastotrāvalī* verse Abhinavagupta is quoting. 1.697: identify the purāṇa source.
+- **Resolved:** 1.696 is *Śivastotrāvalī* 13.11. **Still open:** 1.697, identify the purāṇa source.
 
 - 1.655, 1.662cd, 1.671cd and 1.709–1.710: the construals are provisional.
 
-- 1.759–1.760: find the Spanda verse quoted ('when the mind is attentive, it shines all the more clearly').
+- 1.759–1.760: the Spanda verse is almost certainly *yathā hy artho 'sphuṭo dṛṣṭaḥ sāvadhāne 'pi cetasi / bhūyaḥ sphuṭataro bhāti svabalodyogabhāvitaḥ*, in the *Spandakārikā*'s third section. The verse number differs between the Kallaṭa and Kṣemarāja numberings; confirm it against an edition before citing.
 
 - 1.763–1.764: identify the teacher Narasiṃha and the *Sandhānakalikā*.
 

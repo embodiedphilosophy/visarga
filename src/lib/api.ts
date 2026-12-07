@@ -40,7 +40,7 @@ import type { SMatter, SPassage, SVerse, SiddhiSlug } from "../import/siddhi";
 import { VK, VK_LICENCE, VK_PARTS, VK_TITLE, vkAboutOf, vkColophon, vkMatterKanda, vkVerseByKey, vkVerses } from "./vakyapadiya";
 import type { VkItem } from "../import/vakyapadiya";
 import { GK, GK_LICENCE, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "./gaudapadiya";
-import { MVV, MVV_LICENCE, MVV_PART, MVV_TITLE, mvvAbout, mvvColophon, mvvCorrections, mvvQuestions, mvvSigla, mvvVerse, mvvVerses } from "./malinivijayavarttika";
+import { MVV, MVV_LICENCE, MVV_TITLE, mvvColophon, mvvCorrections, mvvGlossary, mvvHub, mvvIndex, mvvPartOf, mvvQuestions, mvvSigla, mvvVerse, mvvVerses } from "./malinivijayavarttika";
 import { NS, NS_LICENCE, NS_SIGLA, NS_TITLE, adhyayaOf, nsAbout, nsAllPassages, nsInstalments, nsRemarks, nsSutra, nsSutras } from "./nyayasutra";
 import type { NsPassage } from "../import/nyayasutra";
 import { NB, NB_LICENCE, NB_SIGLA, NB_TITLE, chapterOf, nbAbout, nbClosing, nbOpening, nbSutra, nbSutras, parseVariants } from "./nyayabindu";
@@ -369,19 +369,27 @@ export function gkMarkdown(key: string): string | null {
   return `# ${GK_TITLE} · Decisions for the whole text\n\n${d.introduction ? `${d.introduction}\n\n` : ""}${(d.decisions as string[]).map((q, i) => `${i + 1}. ${q}`).join("\n")}\n`;
 }
 
-/* ── Mālinīvijayavārttika, Kāṇḍa I ── */
+/* ── Mālinīvijayavārttika, Kāṇḍas I and II ── */
+const MVV_MATTER: Record<string, string> = {
+  "front/about": "About this edition", "back/colophon": "Colophon of Kāṇḍa I", "back/colophon-ii": "Colophon of Kāṇḍa II", "back/corrections": "Corrections to the e-text",
+  "back/questions": "Open questions", "back/glossary": "Glossary of key terms", "back/index": "Index of works and authors cited",
+};
 export function mvvSegmentList() {
-  const title: Record<string, string> = { "front/about": "About this translation", "back/colophon": "Colophon of Kāṇḍa I", "back/corrections": "Corrections to the e-text", "back/questions": "Open questions" };
-  return pageKeys(MVV).map((key) => ({ key, title: mvvVerse(key) ? `Verse ${key}` : title[key] ?? key, url: absolute(`/t/${MVV}/${key}`), api: absolute(`/api/v1/texts/${MVV}/segments/${key}`) }));
+  return pageKeys(MVV).map((key) => ({ key, title: mvvVerse(key) ? `Verse ${key}` : MVV_MATTER[key] ?? key, url: absolute(`/t/${MVV}/${key}`), api: absolute(`/api/v1/texts/${MVV}/segments/${key}`) }));
 }
 
 export function mvvDoc(key: string) {
   const l = MVV_LICENCE();
-  const base = { text: MVV, segment: key, part: MVV_PART, version: SITE.version, status: "working draft", url: absolute(`/t/${MVV}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, note: l.licence, commercialUse: l.commercialUse } } };
-  if (key === "front/about") return { ...base, items: mvvAbout().map((a) => (a.kind === "p" ? { text: plain(a.runs) } : { table: a.rows })), sigla: mvvSigla().map(([siglum, witness]) => ({ siglum, witness })) };
-  if (key === "back/colophon") { const c = mvvColophon(); return { ...base, sanskrit: { devanagari: c.devanagari, iast: c.iast }, translation: plain(c.english) }; }
-  if (key === "back/corrections") return { ...base, corrections: mvvCorrections().items, source: mvvCorrections().source };
-  if (key === "back/questions") return { ...base, questions: mvvQuestions().map((q) => plain(q.runs)) };
+  const base = { text: MVV, segment: key, part: mvvPartOf(key), version: SITE.version, status: "working draft", url: absolute(`/t/${MVV}/${key}`), licences: { translation: LICENCES.translation, sanskrit: { source: l.source, note: l.licence, commercialUse: l.commercialUse } } };
+  if (key === "front/about") {
+    const h = mvvHub();
+    return { ...base, items: h.intro.map((r) => ({ text: plain(r) })), sigla: mvvSigla().map(([siglum, witness]) => ({ siglum, witness })), conventions: h.witnesses.conventions.map((c) => plain(c.runs)) };
+  }
+  if (key === "back/colophon" || key === "back/colophon-ii") { const c = mvvColophon(key === "back/colophon" ? 1 : 2); return { ...base, sanskrit: { devanagari: c.devanagari, iast: c.iast }, translation: plain(c.english) }; }
+  if (key === "back/corrections") return { ...base, corrections: mvvCorrections().items, source: mvvCorrections().source, scope: mvvCorrections().scope };
+  if (key === "back/questions") return { ...base, questions: mvvQuestions().groups.flatMap((g) => g.items.map((q) => ({ group: g.title, text: plain(q.runs) }))) };
+  if (key === "back/glossary") return { ...base, glossary: mvvGlossary().rows.map((r) => ({ term: plain(r.term), sense: plain(r.sense), comment: plain(r.comment), occursAt: r.occurs })) };
+  if (key === "back/index") return { ...base, index: mvvIndex().groups.map((g) => ({ group: g.title, entries: g.items.map((q) => plain(q.runs)) })) };
   const v = mvvVerse(key);
   if (!v) return null;
   const keys = pageKeys(MVV);
@@ -406,10 +414,13 @@ export function mvvMarkdown(key: string): string | null {
       "## Cite", "", d.citation, "", `Translation: ${LICENCES.translation.credit}, ${LICENCES.translation.name}. Sanskrit: ${d.licences.sanskrit.source}. ${d.licences.sanskrit.note}; not cleared for commercial use.`, "",
     ].join("\n");
   }
-  if (key === "front/about") return `# ${MVV_TITLE} · About this translation\n\n${d.items.filter((i: { text?: string }) => i.text).map((i: { text: string }) => i.text).join("\n\n")}\n`;
-  if (key === "back/colophon") return `# ${MVV_TITLE} · Colophon of Kāṇḍa I\n\n${d.sanskrit.devanagari}\n\n${d.sanskrit.iast}\n\n${d.translation}\n`;
-  if (key === "back/corrections") return `# ${MVV_TITLE} · Corrections to the e-text\n\n${(d.corrections as { segment: string; from: string; to: string; note: string }[]).map((c) => `- ${c.segment.replace("mvv.", "")}: ${c.from} → ${c.to}${c.note ? ` (${c.note})` : ""}`).join("\n")}\n`;
-  return `# ${MVV_TITLE} · Open questions\n\n${(d.questions as string[]).map((q) => `- ${q}`).join("\n")}\n`;
+  const head = `# ${MVV_TITLE} · ${MVV_MATTER[key]}\n\n`;
+  if (key === "front/about") return `${head}${d.items.map((i: { text: string }) => i.text).join("\n\n")}\n`;
+  if (key === "back/colophon" || key === "back/colophon-ii") return `${head}${d.sanskrit.devanagari ? `${d.sanskrit.devanagari}\n\n` : ""}${d.sanskrit.iast}\n\n${d.translation}\n`;
+  if (key === "back/corrections") return `${head}${(d.corrections as { segment: string; from: string; to: string; note: string }[]).map((c) => `- ${c.segment.replace("mvv.", "")}: ${c.from} → ${c.to}${c.note ? ` (${c.note})` : ""}`).join("\n")}\n`;
+  if (key === "back/glossary") return `${head}${(d.glossary as { term: string; sense: string; comment: string; occursAt: string }[]).map((g) => `- ${g.term}: ${g.sense}. ${g.comment} (${g.occursAt})`).join("\n")}\n`;
+  if (key === "back/index") return `${head}${(d.index as { group: string; entries: string[] }[]).map((g) => `## ${g.group}\n\n${g.entries.map((e) => `- ${e}`).join("\n")}`).join("\n\n")}\n`;
+  return `${head}${(d.questions as { group: string; text: string }[]).map((q) => `- ${q.text}`).join("\n")}\n`;
 }
 
 const sdVerse = (v: SVerse) => ({ devanagari: v.devanagari, iast: v.iast, translation: plain(v.en) });
@@ -1042,7 +1053,7 @@ All of the following is public, read-only JSON or Markdown. No key is needed.
 - ${base}/api/v1/texts/ajadapramatrsiddhi/segments/1 : Utpaladeva’s Siddhitrayī, as three texts (ajadapramatrsiddhi, isvarasiddhi, sambandhasiddhi), each in numbered parts with "front/about", "front/opening", "back/closing"
 - ${base}/api/v1/texts/nyayabindu/segments/1.1 : Dharmakīrti’s Nyāyabindu with Dharmottara’s Ṭīkā (sūtras 1.1 to 3.163; "front/about", "front/opening", "back/closing"); each carries its variant readings
 - ${base}/api/v1/texts/nyayasutra/segments/1.1.1 : the Nyāyasūtra with Vātsyāyana’s Bhāṣya (sūtras 1.1.1 to 5.2.24; "front/about", "front/instalments")
-- ${base}/api/v1/texts/malinivijayavarttika/segments/1.1 : Abhinavagupta’s Mālinīvijayavārttika, Kāṇḍa I (verses 1.1 to 1.1135, with an apparatus where the text is uncertain; "front/about", "back/colophon", "back/corrections", "back/questions"); Kāṇḍa II to follow
+- ${base}/api/v1/texts/malinivijayavarttika/segments/1.1 : Abhinavagupta’s Mālinīvijayavārttika, Kāṇḍa I (verses 1.1 to 1.1135) and Kāṇḍa II (2.1 to 2.335), with an apparatus where the text is uncertain; "front/about", "back/colophon", "back/colophon-ii", "back/corrections", "back/questions", "back/glossary", "back/index"
 - ${base}/api/v1/texts/gaudapadakarika/segments/mu.1 : the Gauḍapādīya Kārikā (Āgamaśāstra) with the Māṇḍūkya Upaniṣad (Upaniṣad sections "mu.1" to "mu.12" and kārikās 1.1 to 4.100, in the order the edition prints them; "front/about", "back/instalments", "back/questions", "back/decisions"); notes and an apparatus of construals on the verses that need one
 - ${base}/api/v1/texts/vakyapadiya/segments/1.1 : Bhartṛhari’s Vākyapadīya, Kāṇḍa I (Brahmakāṇḍa) kārikās 1.1 to 1.156 and Kāṇḍa II (Vākyakāṇḍa) kārikās 2.1 to 2.487, and Kāṇḍa III (Padakāṇḍa) in fourteen samuddeśas as 3.1.1 to 3.14.627 (samuddeśa, then kārikā); also "front/about", "front/about-ii", "front/about-iii", "back/colophon", "back/colophon-ii", "back/colophon-iii"
 - ${base}/mcp : the same content as an MCP server (Streamable HTTP, POST JSON-RPC, read-only). Tools: list_texts, get_text, get_segment, search

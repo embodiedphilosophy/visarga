@@ -7,6 +7,7 @@ const KIND: Record<VnApparatus["kind"], string> = {
   construal: "Construal",
   crux: "Crux (corrupt text)",
   "kfn-adopted": "Reading from the KSTS footnote, adopted",
+  correction: "Correction of the e-text",
 };
 const RENDERING: Record<string, string> = { in_text: "In the text", on_record: "On record", declined: "Declined", alternative: "Alternative" };
 

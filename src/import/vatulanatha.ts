@@ -25,7 +25,7 @@ export interface VnUnit {
 
 export interface VnReading { text: string; sigla: string[]; adopted?: boolean; note?: string }
 export interface VnRendering { status: "in_text" | "on_record" | "declined" | "alternative"; en: string; construal?: string; credit?: string; note?: string; /** The witnesses an alternative rendering rests on. */ basis?: string }
-export type VnKind = "variant" | "emendation" | "division" | "construal" | "crux" | "kfn-adopted";
+export type VnKind = "variant" | "emendation" | "division" | "construal" | "crux" | "kfn-adopted" | "correction";
 export interface VnApparatus {
   id: string;
   segment: string;
@@ -131,7 +131,7 @@ export function readApparatus(label: string, y: string): VnApparatus {
   const m = /^\*\*Apparatus\*\* · (\S+) · ([\w-]+), (\w+)$/.exec(label);
   if (!m) throw new Error(`Vātūlanātha: unrecognised apparatus label “${label}”`);
   if (m[1] !== o.id || m[2] !== o.kind || m[3] !== o.status) throw new Error(`Vātūlanātha: apparatus label and block disagree (${label})`);
-  const kinds = ["variant", "emendation", "division", "construal", "crux", "kfn-adopted"];
+  const kinds = ["variant", "emendation", "division", "construal", "crux", "kfn-adopted", "correction"];
   if (!kinds.includes(String(o.kind))) throw new Error(`Vātūlanātha ${o.id}: unknown kind ${o.kind}`);
   if (o.status !== "open" && o.status !== "settled") throw new Error(`Vātūlanātha ${o.id}: unknown status ${o.status}`);
   const readings = ((o.readings as Record<string, unknown>[] | undefined) ?? []).map((r) => ({

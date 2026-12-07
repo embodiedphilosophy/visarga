@@ -197,7 +197,9 @@ describe("Mālinīvijayavārttika, Kāṇḍa I", () => {
     expect(segmentDocFor("malinivijayavarttika", "1.1136")).toBeNull();
     // the printed text has no verses 1.594–1.596
     expect(segmentDocFor("malinivijayavarttika", "1.594")).toBeNull();
-    for (const k of ["front/about", "back/colophon", "back/corrections", "back/questions"]) expect(segmentDocFor("malinivijayavarttika", k), k).not.toBeNull();
+    for (const k of ["front/about", "back/colophon", "back/colophon-ii", "back/corrections", "back/questions", "back/glossary", "back/index", "2.1", "2.335"]) expect(segmentDocFor("malinivijayavarttika", k), k).not.toBeNull();
+    expect(segmentDocFor("malinivijayavarttika", "2.336")).toBeNull();
+    expect(segmentMarkdownFor("malinivijayavarttika", "2.60")).toContain("## Apparatus");
     expect(segmentMarkdownFor("malinivijayavarttika", "1.3")).toContain("## Apparatus");
     expect(segmentMarkdownFor("malinivijayavarttika", "1.593")).toContain("## Cite");
   });
