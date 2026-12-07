@@ -28,6 +28,8 @@ import type { VnUnit } from "../../import/vatulanatha";
 import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vkCount, vkGroupOf, vkGroups, vkMatterKanda, vkVerseByKey, vkVersesOf } from "../../lib/vakyapadiya";
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
+import { GkEntries } from "./GkEntries";
+import { PT, PT_LICENCE, PT_TITLE, ptAbout, ptSigla, ptEntries, ptInstalmentOf, ptInstalments, ptSubtitle, ptUnit, ptUnits } from "../../lib/paratrimsikavivarana";
 import { YS, YS_LICENCE, YS_PADAS, YS_SUTRAS, YS_TITLE, ysMangala, ysNote, ysNoteLine, ysNotes, ysNotesIntro, ysMissingNotes, ysOrientation, ysSectionOf, ysSections, ysUnit, ysUnitRemarks, ysUnits } from "../../lib/yogasutra";
 import type { YsBlock } from "../../import/yogasutra";
 import { GK, GK_KARIKAS, GK_LICENCE, GK_MU, GK_PRAKARANAS, GK_TITLE, gkAbout, gkDecisions, gkInstalments, gkIsMu, gkLabel, gkUnit, gkUnits } from "../../lib/gaudapadiya";
@@ -202,6 +204,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. Rights in this edition have not yet been confirmed.</>,
       licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation, open to correction by specialists. The Upaniṣad (12 sections) and all {GK_KARIKAS} kārikās.</>,
       position: (k) => (/^mu\.\d+$/.test(k) ? `Upaniṣad section ${k.slice(3)} of ${GK_MU}` : /^\d\.\d+$/.test(k) ? `Kārikā ${k} of ${GK_KARIKAS}` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === PT) {
+    const l = PT_LICENCE();
+    const groups: TocGroup[] = ptInstalments().map((x) => ({
+      id: `i${x.id}`, label: `Instalment ${x.id} — ${x.title.replace(/\*/g, "")}`, range: `KSTS pp. ${x.pages}`,
+      items: x.keys.map((k) => ({ key: k, label: firstWords(ptUnit(k)!.iast[0].replace(/ ?\|\|.*$/, ""), 4), n: ptUnit(k)!.label })),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "Edition note" }), groups, back: tocItems(slug, "back", { apparatus: "Apparatus" }) };
+    return {
+      ...base, title: PT_TITLE, unit: "Unit", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. Rights have not yet been confirmed.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation; unfinished (the document reaches §{ptUnits().filter((u) => u.kind === "section").length} so far).</>,
+      position: (k) => (ptUnit(k) ? `${ptUnit(k)!.label} of ${ptUnits().length} units` : keyLabel(toc, k)),
     };
   }
   if (slug === YS) {
@@ -1465,6 +1481,63 @@ function gkPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Parātriṃśikāvivaraṇa (Visarga working translation) ── */
+
+function ptPage(key: string, meta: Meta): PageModel | null {
+  const eyebrow = "Abhinavagupta · Parātriṃśikāvivaraṇa";
+  const matter = (title: string, body: React.ReactNode): PageModel => ({ kind: "matter", meta, key, eyebrow, title, citation: matterCite(meta, key, title), body });
+  const list = (items: { kind: "p" | "li"; runs: import("../../import/manuscript").Para }[]) => {
+    const out: React.ReactNode[] = [];
+    let ul: React.ReactNode[] = [];
+    items.forEach((a, i) => {
+      if (a.kind === "li") { ul.push(<li key={i}><Rich p={a.runs} /></li>); return; }
+      if (ul.length) { out.push(<ul key={`u${i}`} className="plain-list">{ul}</ul>); ul = []; }
+      out.push(<p key={i} className="commentary-p"><Rich p={a.runs} /></p>);
+    });
+    if (ul.length) out.push(<ul key="u-end" className="plain-list">{ul}</ul>);
+    return out;
+  };
+  if (key === "front/about") return matter("Edition note", <><p className="divhead__desc">{ptSubtitle()}</p>{list(ptAbout())}</>);
+  if (key === "back/apparatus") {
+    return matter("Apparatus", (
+      <>
+        <p className="divhead__desc">Corrections to the Muktabodha e-text, conjectures and construals, by instalment. Sigla: {Object.entries(ptSigla()).map(([k, v]) => `${k} = ${v}`).join("; ")}. The text is unfinished: the last instalment has no apparatus yet.</p>
+        {ptInstalments().map((x) => {
+          const es = ptEntries().filter((e) => e.instalment === x.n && x.id === (ptInstalments().find((y) => y.n === x.n)!.id)).map((e) => e.entry);
+          return es.length ? (
+            <section key={x.id}>
+              <h2 className="h3">Instalment {x.n}</h2>
+              <GkEntries entries={es} />
+            </section>
+          ) : null;
+        })}
+      </>
+    ));
+  }
+  const u = ptUnit(key);
+  if (!u) return null;
+  const inst = ptInstalmentOf(key)!;
+  const notes = u.notes.map((n, i) => ({ n: i + 1, text: plain(n), items: [{ list: false, runs: n }], wide: plain(n).length > 380 }));
+  const c = mk(meta, key, "unit");
+  return {
+    kind: "segment", meta, key, referenceLabel: u.label, referenceMore: [`Instalment ${inst.id}`, `KSTS p${u.pages.includes("–") ? "p" : ""}. ${u.pages}`, meta.version],
+    heading: u.title ? plain(u.title) : undefined,
+    division: { id: `i${inst.id}`, eyebrow: `Instalment ${inst.id}`, title: inst.title.replace(/\*/g, "") },
+    firstInDivision: inst.keys[0] === key,
+    lead: inst.keys[0] === key && inst.intro.length ? { title: `Instalment ${inst.id}`, pages: `KSTS pp. ${inst.pages}`, body: <>{list(inst.intro)}</> } : undefined,
+    source: { devanagari: u.devanagari, iast: u.iast, unproofed: true },
+    translation: list(u.english),
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: u.tippani.length
+      ? { english: u.tippani.map((t, i) => <p key={i} className="commentary-p"><Rich p={t} /></p>), sanskrit: null, label: "Ṭippaṇī (the KSTS footnote glosses)", note: "A later annotator’s glosses, not Abhinavagupta’s words." }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: u.apparatus.length ? { variants: [], parallels: null, notes: [], sigla: null, interp: u.apparatus } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Yogasūtra with Vyāsa's Bhāṣya and Vācaspati's Tattvavaiśāradī (Visarga translation) ── */
 
 const YS_ROLE = { bha: "Bhāṣya", ti: "Ṭīkā" } as const;
@@ -1678,6 +1751,7 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === MVV) return mvvPage(key, meta);
   if (slug === GK) return gkPage(key, meta);
   if (slug === YS) return ysPage(key, meta);
+  if (slug === PT) return ptPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
   if (slug === NS) return nsPage(key, meta);

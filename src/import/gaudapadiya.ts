@@ -31,6 +31,8 @@ export interface GkEntry {
   lemma?: string;
   readings: GkReading[];
   adopted?: string;
+  /** Alternative construals, where the editors list them rather than witnesses. */
+  options?: string[];
   note?: string;
 }
 export interface GkUnit {

@@ -7,7 +7,17 @@ describe("the public API", () => {
   it("lists every text, and marks only the thirteen live texts as having content", () => {
     const all = listTexts();
     expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika", "gaudapadakarika", "yogasutra"].sort());
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika", "gaudapadakarika", "yogasutra", "paratrisikavivarana"].sort());
+  });
+  it("serves the Parātriṃśikāvivaraṇa: the maṅgala verses, the Parātriṃśikā and the numbered sections, with ṭippaṇī and apparatus", () => {
+    const d = segmentDocFor("paratrisikavivarana", "m.3") as unknown as { sanskrit: { iast: string[] }; tippani: string[]; apparatus: { id: string }[]; citation: string };
+    expect(d.sanskrit.iast.join(" ")).toMatch(/\|\| 3 \|\|/);
+    expect(d.apparatus.map((a) => a.id)).toContain("ptv-1-03");
+    expect(d.citation).toContain("/t/paratrisikavivarana/m.3");
+    expect(segmentDocFor("paratrisikavivarana", "s.86")).not.toBeNull();
+    expect(segmentDocFor("paratrisikavivarana", "s.87")).toBeNull();
+    for (const k of ["front/about", "back/apparatus"]) expect(segmentDocFor("paratrisikavivarana", k), k).not.toBeNull();
+    expect(segmentMarkdownFor("paratrisikavivarana", "s.1")).toContain("## Cite");
   });
   it("serves the Yogasūtra: each sūtra with its Bhāṣya and Ṭīkā, and the numbered notes", () => {
     const d = segmentDocFor("yogasutra", "1.2") as unknown as { sanskrit: { iast: string }; commentary: { blocks: unknown[] }; notes: { id: string }[]; citation: string };

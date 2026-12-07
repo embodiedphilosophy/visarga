@@ -78,6 +78,8 @@ export default async function TextPage({ params }: { params: Promise<{ text: str
                 ? "Sanskrit credited in the front matter · Translation, commentary and notes: the Visarga editors, CC BY-SA 4.0"
                 : t.slug === "vakyapadiya"
                 ? "All three kāṇḍas: I (Brahmakāṇḍa), II (Vākyakāṇḍa) and III (Padakāṇḍa) · Sanskrit: Abhyankar and Limaye (Poona, 1965), typed by the editors from the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0"
+                : t.slug === "paratrisikavivarana"
+                ? "Abhinavagupta’s commentary on the Parātriṃśikā: the five maṅgala verses and the first 86 sections, with the verses of PT 1–9a · Sanskrit: Muktabodha e-text of KSTS 18 (1918), not yet collated with the scan; rights not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a working translation, still unfinished"
                 : t.slug === "yogasutra"
                 ? "All 195 sūtras with Vyāsa’s Bhāṣya and Vācaspati Miśra’s Tattvavaiśāradī, in Devanāgarī, IAST and English · Sanskrit: Bālarāmodāsīna’s edition (Chowkhamba, 1911), transcribed by the editors from the scan; status not yet confirmed · Translation and notes: the Visarga editors, CC BY-SA 4.0 · a draft first translation awaiting philological revision"
                 : t.slug === "gaudapadakarika"

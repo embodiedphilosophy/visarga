@@ -50,6 +50,6 @@ describe("searching every text", () => {
     for (const t of allThemes()) expect(search(`theme:${t.slug}`, { includeMembers: false }).total, t.slug).toBeGreaterThan(0);
   });
   it("indexes every live text", () => {
-    expect(new Set(searchIndex().map((d) => d.slug)).size).toBe(15);
+    expect(new Set(searchIndex().map((d) => d.slug)).size).toBe(16);
   });
 });
