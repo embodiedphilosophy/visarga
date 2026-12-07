@@ -4,7 +4,7 @@ import { currentViewer } from "../../../../../../lib/access";
 import { getDraft } from "../../../../../../lib/drafts";
 import { parseStandard } from "../../../../../../import/standard";
 import { stdMeta, stdPage } from "../../../../../../components/reader/standard";
-import { PageView } from "../../../../../../components/reader/PageView";
+import { readerPage } from "../../../../../../components/reader/readerPage";
 
 export const metadata: Metadata = { title: "Draft preview", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -17,12 +17,10 @@ export default async function PreviewPage({ params }: { params: Promise<{ id: st
   if (!d) notFound();
   const std = parseStandard(d.markdown, d.unit);
   const meta = stdMeta(d.text_slug, std, "draft", `/desk/drafts/${d.id}/preview`, true);
-  const page = stdPage(d.text_slug, std, meta, key.join("/"));
-  if (!page) notFound();
   return (
     <>
       <p className="wrap notice draft-banner">Draft preview, visible only to editors. <a href={`/desk/drafts/${d.id}`}>Back to the draft</a></p>
-      <PageView page={page} />
+      {readerPage({ meta, page: (k) => stdPage(d.text_slug, std, meta, k), canonical: (k) => k }, key.join("/"))}
     </>
   );
 }

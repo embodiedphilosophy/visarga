@@ -4,6 +4,8 @@
 
 **Status: agreed by design, pending Jake's sign-off on the items in section 6.**
 
+> **Amendment, 7 December 2026 (Jake).** A text is now read a *page* at a time, not a segment at a time. A page is a part of the text (a chapter, a section, or a run of short sections; at most 40 units), and its segments run down the page in the slot order below, each with its own anchor, reference and citation. The apparatus, the study and the citation of each segment sit under a "Apparatus · Study · Cite" disclosure beneath it. Segment URLs still work and land on the segment inside its page. See `CLAUDE.md` ("Build budget") and `src/lib/parts.ts`.
+
 Order of authority is unchanged: `docs/launch-2026-12/HANDOFF.md`, then `design/`, then the layout proposal as amended by this file.
 
 ---

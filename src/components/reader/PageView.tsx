@@ -12,42 +12,14 @@ import { Rich } from "../RichText";
 import { Tabs, type TabSpec } from "./Tabs";
 import { ContentsSheet, FacingToggle } from "./Chrome";
 import { SavePlace } from "../SavePlace";
-import { neighbours } from "./models";
-import type { DivisionHead, MatterModel, Meta, PageModel, SegmentModel, Toc } from "./types";
+import { pageNeighbours } from "../../lib/parts";
+import { ReaderContents } from "./ReaderContents";
+import type { DivisionHead, MatterModel, PageModel, SegmentModel } from "./types";
 
 const href = (m: { slug: string; base?: string }, key: string) => `${m.base ?? `/t/${m.slug}`}/${key}`;
 
-function Contents({ m, toc, current }: { m: Meta; toc: Toc; current: string }) {
-  const row = (i: { key: string; label: string; n?: string }) => (
-    <li key={i.key} className={current === i.key ? "is-current" : ""}>
-      <span className="toc__n">{i.n ?? "—"}</span><Link href={href(m, i.key)}>{i.label}</Link>
-    </li>
-  );
-  return (
-    <nav aria-label="Contents" className="toc toc--parts">
-      <p className="eye toc__title">Contents</p>
-      {toc.front.length > 0 && <ol className="toc__plain">{toc.front.map(row)}</ol>}
-      {toc.groups.map((g) =>
-        g.label ? (
-          <details key={g.id} open={g.items.some((i) => i.key === current)} className="toc__part">
-            <summary><span className="toc__gl">{g.label}</span>{g.range && <span className="toc__range"> · {g.range}</span>}</summary>
-            <ol>{g.items.map(row)}</ol>
-          </details>
-        ) : (
-          <ol key={g.id} className="toc__flat">{g.items.map(row)}</ol>
-        ),
-      )}
-      {toc.back.length > 0 && (
-        <details open={toc.back.some((i) => i.key === current)} className="toc__part">
-          <summary><span className="toc__gl">After the text</span></summary>
-          <ol>{toc.back.map(row)}</ol>
-        </details>
-      )}
-    </nav>
-  );
-}
 
-function CiteBox({ page }: { page: PageModel }) {
+export function CiteBox({ page }: { page: PageModel }) {
   const bib = page.kind === "segment" ? page.bibtex : null;
   return (
     <div id="cite" className="citebox">
@@ -62,7 +34,7 @@ function Sidebar({ page, open }: { page: PageModel; open: boolean }) {
   const m = page.meta;
   return (
     <aside className="reader__side">
-      <div className="side-contents"><Contents m={m} toc={m.toc} current={page.key} /></div>
+      <div className="side-contents"><ReaderContents m={m} current={page.key} /></div>
       <CiteBox page={page} />
       <aside className="sources">
         <p className="sources__h">Sources and licences</p>
@@ -80,7 +52,7 @@ function Sidebar({ page, open }: { page: PageModel; open: boolean }) {
 
 function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
   const m = page.meta;
-  const nb = neighbours(m, page.key);
+  const nb = pageNeighbours(m, page.key);
   return (
     <div className="reader__bar locbar">
       <span className="locbar__nav">
@@ -89,7 +61,7 @@ function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
         {nb.next ? <Link href={href(m, nb.next.key)}>{nb.next.label} ›</Link> : <span className="muted">end ›</span>}
       </span>
       <span className="locbar__tools">
-        <ContentsSheet><Contents m={m} toc={m.toc} current={page.key} /></ContentsSheet>
+        <ContentsSheet><ReaderContents m={m} current={page.key} /></ContentsSheet>
         <span className="locbar__meta">{m.version} · working draft</span>
         <a href="#cite">cite</a>
         <SavePlace slug={m.slug} pageKey={page.key} />
@@ -100,7 +72,7 @@ function Bar({ page, withFacing }: { page: PageModel; withFacing: boolean }) {
 }
 
 function PhoneBar({ page }: { page: PageModel }) {
-  const nb = neighbours(page.meta, page.key);
+  const nb = pageNeighbours(page.meta, page.key);
   return (
     <nav className="phonebar" aria-label="Previous and next">
       {nb.prev ? <Link href={href(page.meta, nb.prev.key)}>‹ {nb.prev.label}</Link> : <span />}
@@ -111,7 +83,7 @@ function PhoneBar({ page }: { page: PageModel }) {
 
 /* ── Slots ──────────────────────────────────────────────────────────── */
 
-function DivisionFull({ d }: { d: DivisionHead }) {
+export function DivisionFull({ d }: { d: DivisionHead }) {
   const rich = !!d.root;
   return (
     <header className={`divhead ${rich ? "divhead--root" : ""}`}>
@@ -139,7 +111,7 @@ function RootText({ d }: { d: DivisionHead }) {
   );
 }
 
-function DivisionLine({ d }: { d: DivisionHead }) {
+export function DivisionLine({ d }: { d: DivisionHead }) {
   const more = d.root || d.note || d.description;
   return (
     <details className="divline">
@@ -154,7 +126,7 @@ function DivisionLine({ d }: { d: DivisionHead }) {
   );
 }
 
-function Source({ p }: { p: SegmentModel }) {
+export function Source({ p, controls = true }: { p: SegmentModel; controls?: boolean }) {
   const { devanagari, iast, unproofed } = p.source;
   // A passage of prose is long, so its Sanskrit is set smaller than a verse's.
   const prose = [...devanagari, ...iast].some((l) => l.length > 220);
@@ -171,7 +143,7 @@ function Source({ p }: { p: SegmentModel }) {
   const roman = <>{iast.map((l, i) => <p key={i} className={`iast iast--lg ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa-Latn">{l}</p>)}</>;
   return (
     <section className={`slot slot--source ${prose ? "src-fold" : ""}`} aria-label="Source text">
-      <SourceToggle deva={deva} iast={roman} />
+      <SourceToggle deva={deva} iast={roman} controls={controls} />
       {p.source.gloss && <p className="gloss"><Rich p={p.source.gloss} /></p>}
       {p.source.prakrit && (
         <div className="prakrit">
@@ -210,7 +182,7 @@ const trClass = (t: React.ReactNode, i: number) => {
   return n > 260 ? "tr--long" : i === 0 ? (n > 150 ? "tr--run" : "tr--lead") : "tr--run";
 };
 
-function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
+export function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
   if (!p.translation && p.translationNote) {
     return <section className="slot slot--tr" aria-label="Translation"><p className="meta">{p.translationNote}</p></section>;
   }
@@ -262,7 +234,7 @@ function Translation({ p, open }: { p: SegmentModel; open: boolean }) {
   );
 }
 
-function Commentary({ p }: { p: SegmentModel }) {
+export function Commentary({ p }: { p: SegmentModel }) {
   const c = p.commentary;
   if (!c.english && !c.sanskrit && !c.note) return null;
   const rest = (nodes: React.ReactNode[]) => (
@@ -300,7 +272,7 @@ function Commentary({ p }: { p: SegmentModel }) {
   );
 }
 
-function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
+export function ApparatusBox({ a }: { a: SegmentModel["apparatus"] }) {
   const nVar = a.variants.length;
   const nEnt = a.entries?.length ?? 0;
   const tabs: TabSpec[] = [];

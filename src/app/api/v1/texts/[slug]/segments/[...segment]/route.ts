@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
-import { LIVE_SLUGS, pageKeys } from "../../../../../../../lib/keys";
 import { segmentDocFor } from "../../../../../../../lib/api";
 
+/**
+ * One segment, answered on demand and then cached: nothing is built ahead of time, so the build does
+ * not grow with the corpus (see CLAUDE.md, "Build budget"). Unknown keys answer 404.
+ */
 export const dynamic = "force-static";
-export const dynamicParams = false;
-export const generateStaticParams = () => LIVE_SLUGS.flatMap((slug) => pageKeys(slug).map((k) => ({ slug, segment: k.split("/") })));
+export const dynamicParams = true;
+export const generateStaticParams = () => [];
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string; segment: string[] }> }) {
   const { slug, segment } = await params;
