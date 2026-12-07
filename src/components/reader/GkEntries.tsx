@@ -24,7 +24,7 @@ export function GkEntries({ entries }: { entries: GkEntry[] }) {
         <article key={e.id} className="app-entry" id={e.id}>
           <p className="app-entry__head">
             <span className="eye">{KIND[e.kind] ?? e.kind}</span>{" "}
-            <span className="meta">{e.locus.replace(/^mu\./, "MU ")}{/^KSTS/.test(e.locus) ? "" : ` · ed. p. ${e.page}`}</span>
+            <span className="meta">{e.locus.replace(/^mu\./, "MU ")}{/^KSTS/.test(e.locus) || !e.page ? "" : ` · ed. p. ${e.page}`}</span>
             {e.readings.length > 0 && e.adopted && (
               <> <span className={`chip chip--${e.adopted === "none" ? "open" : "settled"}`}>{e.adopted === "none" ? "left open" : "settled"}</span></>
             )}

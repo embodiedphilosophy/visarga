@@ -22,6 +22,7 @@ import { MVV, mvvVerses } from "./malinivijayavarttika";
 import { GK, gkUnits } from "./gaudapadiya";
 import { YS, ysNote, ysUnits } from "./yogasutra";
 import { PT, ptUnits } from "./paratrimsikavivarana";
+import { KT, ktUnits } from "./kiranatantra";
 import { sdParas, sdRoot } from "./samdoha";
 import { VN, vnSutras } from "./vatulanatha";
 import { nnVerses } from "./nirnaya";
@@ -152,6 +153,11 @@ function build(): Doc[] {
     add(YS, u.key, "sanskrit", [u.sutra.iast, ...blocks.map((b) => b.iast)].join(" "));
     add(YS, u.key, "translation", [plain(u.sutra.en), ...blocks.flatMap((b) => b.en.map(plain))].join(" "));
     add(YS, u.key, "notes", u.noteIds.map((id) => ysNote(id)).filter(Boolean).map((n) => plain(n!.note)).join(" "));
+  }
+  for (const u of ktUnits()) {
+    add(KT, u.key, "sanskrit", u.passages.map((p) => p.iast).join(" "));
+    add(KT, u.key, "translation", u.passages.map((p) => p.english.map(plain).join(" ")).join(" "));
+    add(KT, u.key, "notes", u.passages.flatMap((p) => p.notes).map(plain).join(" "));
   }
   for (const u of ptUnits()) {
     add(PT, u.key, "sanskrit", u.iast.join(" "));

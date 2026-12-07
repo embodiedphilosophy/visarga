@@ -19,7 +19,7 @@ describe("every live text meets the standard layout", () => {
 
       it("uses the standard keys", () => {
         expect(keys.length).toBeGreaterThan(2);
-        for (const k of keys) expect(k, k).toMatch(/^(?:(?:front|back)\/[a-z-]+|[a-z]{1,2}\.\d+[a-z]?|\d+(?:\.\d+){0,2})$/);
+        for (const k of keys) expect(k, k).toMatch(/^(?:(?:front|back)\/[a-z-]+|[a-z]{1,2}\.\d+[a-z]?|\d+\.(?:\d+[a-z]{1,2}|col)|\d+(?:\.\d+){0,2})$/);
         expect(new Set(keys).size).toBe(keys.length);
       });
 

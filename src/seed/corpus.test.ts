@@ -9,14 +9,14 @@ import { CLOTH, loadCorpus, seedCorpus } from "./corpus";
 const data = loadCorpus();
 
 describe("corpus data", () => {
-  it("has the 5 collections, 21 sections and 178 texts of the final sheet", () => {
+  it("has the 5 collections, 21 sections and 179 texts of the final sheet", () => {
     expect(data.collections).toHaveLength(5);
     expect(data.sections).toHaveLength(21);
-    expect(data.texts).toHaveLength(178);
+    expect(data.texts).toHaveLength(179);
   });
-  it("matches the per-collection counts in VERIFY.md (20 / 53 / 46 / 32 / 27)", () => {
+  it("matches the per-collection counts in VERIFY.md (20 / 53 / 47 / 32 / 27)", () => {
     const by = [1, 2, 3, 4, 5].map((n) => data.texts.filter((t) => t.collectionNumber === n).length);
-    expect(by).toEqual([20, 53, 46, 32, 27]);
+    expect(by).toEqual([20, 53, 47, 32, 27]);
   });
   it("keeps the facts the handoff and the sheet agree on", () => {
     const ph = data.texts.find((t) => t.slug === "pratyabhijnahrdaya")!;
@@ -43,7 +43,7 @@ describe("seeding a database", () => {
 
   it("inserts every text, with the cloth colours from the handoff", async () => {
     const [{ n }] = await db.select({ n: sql<number>`count(*)::int` }).from(texts);
-    expect(n).toBe(178);
+    expect(n).toBe(179);
     const cols = await db.select().from(collections);
     for (const c of cols) expect(c.clothColour).toBe(CLOTH[c.number]);
   });

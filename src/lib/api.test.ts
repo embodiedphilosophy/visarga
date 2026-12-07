@@ -6,8 +6,19 @@ import { plain } from "../import/manuscript";
 describe("the public API", () => {
   it("lists every text, and marks only the thirteen live texts as having content", () => {
     const all = listTexts();
-    expect(all).toHaveLength(178);
-    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika", "gaudapadakarika", "yogasutra", "paratrisikavivarana"].sort());
+    expect(all).toHaveLength(179);
+    expect(all.filter((t) => t.hasContent).map((t) => t.slug).sort()).toEqual(["abhinavabharati", "maharthamanjari", "pratyabhijnahrdaya", "spandanirnaya", "spandasamdoha", "vatulanatha-sutras", "ajadapramatrsiddhi", "isvarasiddhi", "sambandhasiddhi", "nyayabindu", "nyayasutra", "vakyapadiya", "malinivijayavarttika", "gaudapadakarika", "yogasutra", "paratrisikavivarana", "kiranatantra"].sort());
+  });
+  it("serves the Kiraṇatantra: each verse with the Vṛtti on it, the variants, the chapter introductions and the glossary", () => {
+    const d = segmentDocFor("kiranatantra", "1.20ab") as unknown as { root: { sanskrit: { iast: string } }[]; commentary: unknown[]; citation: string; chapter: { number: number } };
+    expect(d.root).toHaveLength(1);
+    expect(d.commentary.length).toBeGreaterThan(0);
+    expect(d.chapter.number).toBe(1);
+    expect(d.citation).toContain("/t/kiranatantra/1.20ab");
+    expect((segmentDocFor("kiranatantra", "1.18") as unknown as { variants: unknown[] }).variants.length).toBeGreaterThan(0);
+    for (const k of ["1.0a", "1.0b", "3.0", "6.0", "2.col", "front/about", "back/glossary"]) expect(segmentDocFor("kiranatantra", k), k).not.toBeNull();
+    expect(segmentDocFor("kiranatantra", "6.27")).toBeNull();
+    expect(segmentMarkdownFor("kiranatantra", "1.2")).toContain("## Cite");
   });
   it("serves the Parātriṃśikāvivaraṇa: the maṅgala verses, the Parātriṃśikā and the numbered sections, with ṭippaṇī and apparatus", () => {
     const d = segmentDocFor("paratrisikavivarana", "m.3") as unknown as { sanskrit: { iast: string[] }; tippani: string[]; apparatus: { id: string }[]; citation: string };

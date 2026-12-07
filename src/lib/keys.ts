@@ -13,6 +13,7 @@ import { MVV, mvvKeys } from "./malinivijayavarttika";
 import { GK, gkKeys } from "./gaudapadiya";
 import { YS, ysKeys } from "./yogasutra";
 import { PT, ptKeys } from "./paratrimsikavivarana";
+import { KT, ktKeys } from "./kiranatantra";
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
@@ -32,10 +33,11 @@ export const FRONT_BACK: Record<string, { front: string[]; back: string[] }> = {
   [GK]: { front: ["about"], back: ["instalments", "questions", "decisions"] },
   [YS]: { front: ["about", "mangala"], back: ["notes"] },
   [PT]: { front: ["about"], back: ["apparatus"] },
+  [KT]: { front: ["about"], back: ["glossary"] },
   ...Object.fromEntries(SIDDHI.map((slug) => [slug, { front: ["about", "opening"], back: ["closing"] }])),
 };
 
-export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI, NB, NS, VK, MVV, GK, YS, PT];
+export const LIVE_SLUGS: string[] = [HEART, RASA, MM, SN, SD, VN, ...SIDDHI, NB, NS, VK, MVV, GK, YS, PT, KT];
 
 function segmentKeys(slug: string): string[] {
   if (slug === HEART) return range(1, 20).map(String);
@@ -52,6 +54,7 @@ function segmentKeys(slug: string): string[] {
   if (slug === GK) return gkKeys();
   if (slug === YS) return ysKeys();
   if (slug === PT) return ptKeys();
+  if (slug === KT) return ktKeys();
   return [];
 }
 

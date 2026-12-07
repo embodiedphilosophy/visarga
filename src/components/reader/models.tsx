@@ -29,6 +29,8 @@ import { VK, VK_LICENCE, VK_PARTS, VK_ROMAN, VK_TITLE, vkAboutOf, vkColophon, vk
 import type { VkItem, VkRest } from "../../import/vakyapadiya";
 import { ApparatusEntries } from "./ApparatusEntries";
 import { GkEntries } from "./GkEntries";
+import { KT, KT_LICENCE, KT_TITLE, ktChapterOf, ktChapters, ktFront, ktGlossary, ktLabel, ktSplit, ktUnit, ktUnits, ktVariantEntries } from "../../lib/kiranatantra";
+import type { KtItem, KtMatter } from "../../import/kiranatantra";
 import { PT, PT_LICENCE, PT_TITLE, ptAbout, ptSigla, ptEntries, ptInstalmentOf, ptInstalments, ptSubtitle, ptUnit, ptUnits } from "../../lib/paratrimsikavivarana";
 import { YS, YS_LICENCE, YS_PADAS, YS_SUTRAS, YS_TITLE, ysMangala, ysNote, ysNoteLine, ysNotes, ysNotesIntro, ysMissingNotes, ysOrientation, ysSectionOf, ysSections, ysUnit, ysUnitRemarks, ysUnits } from "../../lib/yogasutra";
 import type { YsBlock } from "../../import/yogasutra";
@@ -218,6 +220,20 @@ function buildMeta(slug: string): Meta {
       sourceLines: <>Sanskrit: {l.source}. Rights have not yet been confirmed.</>,
       licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation; unfinished (the document reaches §{ptUnits().filter((u) => u.kind === "section").length} so far).</>,
       position: (k) => (ptUnit(k) ? `${ptUnit(k)!.label} of ${ptUnits().length} units` : keyLabel(toc, k)),
+    };
+  }
+  if (slug === KT) {
+    const l = KT_LICENCE();
+    const groups: TocGroup[] = ktChapters().map((c) => ({
+      id: `c${c.n}`, label: `Chapter ${c.n} — ${c.name} (${c.english.replace(/^The Chapter on /, "")})`, range: `${c.keys.length} units`,
+      items: c.keys.map((k) => { const u = ktUnit(k)!; return { key: k, label: u.kind === "verses" && u.title ? firstWords(plain(u.title), 6) : ktLabel(k), n: u.kind === "verses" ? u.verses! : ktLabel(k) }; }),
+    }));
+    const toc: Toc = { front: tocItems(slug, "front", { about: "About this translation" }), groups, back: tocItems(slug, "back", { glossary: "Glossary of key terms" }) };
+    return {
+      ...base, title: KT_TITLE, unit: "KT", hasTranslation: true, toc,
+      sourceLines: <>Sanskrit: {l.source}. Rights have not yet been confirmed.</>,
+      licenceLines: <>Translation and notes: the Visarga editors, CC BY-SA 4.0. A working translation of chapters 1–6; the Sanskrit of the edition stops at the Vṛtti on 6.26ef.</>,
+      position: (k) => (ktUnit(k) ? `${ktLabel(k)} · chapter ${ktUnit(k)!.chapter}, unit ${ktUnits().findIndex((u) => u.key === k) + 1} of ${ktUnits().length}` : keyLabel(toc, k)),
     };
   }
   if (slug === YS) {
@@ -1538,6 +1554,72 @@ function ptPage(key: string, meta: Meta): PageModel | null {
   };
 }
 
+/* ── Kiraṇatantra with Rāmakaṇṭha's Vṛtti (Visarga translation) ── */
+
+function KtMatterView({ items }: { items: KtItem[] }) {
+  const out: React.ReactNode[] = [];
+  let ul: React.ReactNode[] = [];
+  items.forEach((it, i) => {
+    if (it.kind === "li") { ul.push(<li key={i}><Rich p={it.runs} /></li>); return; }
+    if (ul.length) { out.push(<ul key={`u${i}`} className="plain-list">{ul}</ul>); ul = []; }
+    if (it.kind === "p") { out.push(<p key={i} className="commentary-p"><Rich p={it.runs} /></p>); return; }
+    if (it.kind !== "table") return;
+    const [head, ...rows] = it.rows;
+    out.push(
+      <div key={i} className="wbw-wrap">
+        <table className="wit-table">
+          <thead><tr>{head.map((c, j) => <th key={j}><Rich p={runs(c)} /></th>)}</tr></thead>
+          <tbody>{rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k}><Rich p={runs(c)} /></td>)}</tr>)}</tbody>
+        </table>
+      </div>,
+    );
+  });
+  if (ul.length) out.push(<ul key="u-end" className="plain-list">{ul}</ul>);
+  return <>{out}</>;
+}
+
+function ktPage(key: string, meta: Meta): PageModel | null {
+  const eyebrow = "Kiraṇatantra · Bhaṭṭa Rāmakaṇṭha’s Vṛtti";
+  const matter = (title: string, body: React.ReactNode): PageModel => ({ kind: "matter", meta, key, eyebrow, title, citation: matterCite(meta, key, title), body });
+  const section = (m: KtMatter) => <section key={m.heading}><h2 className="h3">{m.heading}</h2><KtMatterView items={m.items} /></section>;
+  if (key === "front/about") return matter("About this translation", <>{ktFront().map(section)}</>);
+  if (key === "back/glossary") return matter("Glossary of key terms", <KtMatterView items={ktGlossary().items} />);
+  const u = ktUnit(key);
+  if (!u) return null;
+  const ch = ktChapterOf(key)!;
+  const { source, commentary } = ktSplit(u);
+  const notes = u.passages.flatMap((p) => p.notes).map((n, i) => ({ n: i + 1, text: plain(n), items: [{ list: false, runs: n }], wide: plain(n).length > 380 }));
+  const variants = ktVariantEntries(u);
+  const c = mk(meta, key, "unit");
+  return {
+    kind: "segment", meta, key, referenceLabel: ktLabel(key), referenceMore: [`Chapter ${ch.n} · ${ch.name}`, "Goodall (1998)", meta.version],
+    heading: u.kind === "verses" && u.title ? plain(u.title) : undefined,
+    division: { id: `c${ch.n}`, eyebrow: `Chapter ${ch.n}`, title: `${ch.name} · ${ch.english}` },
+    firstInDivision: ch.keys[0] === key,
+    lead: ch.keys[0] === key && ch.blurb.length ? { title: `Chapter ${ch.n}`, pages: "", body: <>{ch.blurb.map((p, i) => <p key={i} className="commentary-p"><Rich p={p} /></p>)}</> } : undefined,
+    source: { devanagari: source.map((p) => p.devanagari), iast: source.map((p) => p.iast), unproofed: true },
+    translation: source.flatMap((p, i) => p.english.map((e, j) => <Rich key={`${i}.${j}`} p={e} />)),
+    notesByParagraph: notes.length ? { 0: notes } : {},
+    notes,
+    commentary: commentary.length
+      ? {
+          english: commentary.map((p, i) => (
+            <section key={i} className="nb-pass">
+              {p.heading && <h3 className="h3">{p.heading}</h3>}
+              {p.english.map((e, j) => <p key={j} className="commentary-p"><Rich p={e} /></p>)}
+            </section>
+          )),
+          sanskrit: commentary.map((p) => `${p.heading ?? "Vṛtti"}\n${p.iast}`),
+          devanagari: commentary.map((p) => `${p.heading ?? "Vṛtti"}\n${p.devanagari}`),
+          label: "Rāmakaṇṭha’s Vṛtti",
+        }
+      : { english: null, sanskrit: null, label: "" },
+    apparatus: variants.length ? { variants: [], parallels: null, notes: [], sigla: null, interp: variants } : NO_APPARATUS,
+    study: { any: false },
+    ...c,
+  };
+}
+
 /* ── Yogasūtra with Vyāsa's Bhāṣya and Vācaspati's Tattvavaiśāradī (Visarga translation) ── */
 
 const YS_ROLE = { bha: "Bhāṣya", ti: "Ṭīkā" } as const;
@@ -1752,6 +1834,7 @@ export function getPage(slug: string, key: string): PageModel | null {
   if (slug === GK) return gkPage(key, meta);
   if (slug === YS) return ysPage(key, meta);
   if (slug === PT) return ptPage(key, meta);
+  if (slug === KT) return ktPage(key, meta);
   if (isSiddhi(slug)) return siddhiPage(slug, key, meta);
   if (slug === NB) return nbPage(key, meta);
   if (slug === NS) return nsPage(key, meta);
