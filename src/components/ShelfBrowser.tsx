@@ -102,65 +102,73 @@ export function ShelfBrowser({ rows, categories, orderLabel }: { rows: ShelfRow[
   const reset = () => { setCat(""); setSchool(""); setQ(""); };
   const filtered = !!(cat || school || q.trim());
 
-  const chip = (active: boolean, label: string, onClick: () => void, key: string, disabled = false) => (
-    <button key={key} type="button" className={`shelf-tab ${active ? "is-active" : ""}`} aria-pressed={active} onClick={onClick} disabled={disabled}>{label}</button>
+  const [open, setOpen] = useState(false);
+  const option = (active: boolean, label: string, n: number | null, onClick: () => void, key: string) => (
+    <li key={key}>
+      <button type="button" className={`shelf-opt ${active ? "is-active" : ""}`} aria-pressed={active} onClick={onClick} disabled={n === 0}>
+        <span>{label}</span>{n !== null && <span className="shelf-opt__n">{n}</span>}
+      </button>
+    </li>
   );
 
   return (
     <div className="shelf-browser">
-      <div className="shelf-filters" role="search" aria-label="Filter the shelf">
-        <div className="shelf-filters__row">
-          <span className="shelf-filters__label">Category</span>
-          <div className="shelf-tabs shelf-tabs--filter" role="group" aria-label="Category">
-            {chip(!cat, `All · ${rows.length}`, () => pickCat(""), "all")}
-            {categories.map((c) => {
-              const n = countCat(c.slug);
-              return chip(cat === c.slug, `${c.short} · ${n}`, () => pickCat(c.slug), c.slug, n === 0);
-            })}
+      <aside className="shelf-side" aria-label="Filter the shelf">
+        <button type="button" className="shelf-side__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? "Hide filters" : "Filters"}{filtered ? " · on" : ""}
+        </button>
+        <div className={`shelf-side__body ${open ? "is-open" : ""}`} role="search">
+          <div className="shelf-side__group">
+            <label className="shelf-side__label" htmlFor="shelf-q">Find</label>
+            <input id="shelf-q" className="shelf-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Title or author" />
           </div>
-        </div>
 
-        <div className="shelf-filters__row">
-          <span className="shelf-filters__label">School</span>
-          {category ? (
-            <div className="shelf-tabs shelf-tabs--filter" role="group" aria-label="School">
-              {chip(!school, "All schools", () => setSchool(""), "all")}
-              {category.schools.map((s) => {
-                const n = countSchool(s.key);
-                return n ? chip(school === s.key, `${s.title} · ${n}`, () => setSchool(s.key), s.key) : null;
+          <div className="shelf-side__group">
+            <p className="shelf-side__label">Order</p>
+            <ul className="shelf-opts">
+              {option(sort === "order", orderLabel, null, () => setSort("order"), "order")}
+              {option(sort === "title", "Title A–Z", null, () => setSort("title"), "title")}
+              {option(sort === "author", "Author A–Z", null, () => setSort("author"), "author")}
+            </ul>
+          </div>
+
+          <div className="shelf-side__group">
+            <p className="shelf-side__label">Category</p>
+            <ul className="shelf-opts">
+              {option(!cat, "All categories", rows.length, () => pickCat(""), "all")}
+              {categories.map((c) => option(cat === c.slug, c.short, countCat(c.slug), () => pickCat(c.slug), c.slug))}
+            </ul>
+          </div>
+
+          <div className="shelf-side__group">
+            <p className="shelf-side__label">School</p>
+            <ul className="shelf-opts">
+              {option(!school, "All schools", null, () => setSchool(""), "all")}
+              {(category ? [category] : categories).map((c) => {
+                const list = c.schools.filter((s) => countSchool(s.key) > 0);
+                if (!list.length) return null;
+                return (
+                  <li key={c.slug} className="shelf-opts__group">
+                    {!category && <p className="shelf-opts__head">{c.short}</p>}
+                    <ul className="shelf-opts">
+                      {list.map((s) => option(school === s.key, s.title, countSchool(s.key), () => setSchool(s.key), s.key))}
+                    </ul>
+                  </li>
+                );
               })}
-            </div>
-          ) : (
-            <select className="shelf-select" value={school} onChange={(e) => setSchool(e.target.value)} aria-label="School">
-              <option value="">All schools</option>
-              {categories.map((c) => (
-                <optgroup key={c.slug} label={c.short}>
-                  {c.schools.filter((s) => countSchool(s.key)).map((s) => (
-                    <option key={s.key} value={s.key}>{s.title} ({countSchool(s.key)})</option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          )}
-        </div>
-
-        <div className="shelf-filters__row">
-          <span className="shelf-filters__label">Order</span>
-          <div className="shelf-tabs shelf-tabs--filter" role="group" aria-label="Order">
-            {chip(sort === "order", orderLabel, () => setSort("order"), "order")}
-            {chip(sort === "title", "Title A–Z", () => setSort("title"), "title")}
-            {chip(sort === "author", "Author A–Z", () => setSort("author"), "author")}
+            </ul>
           </div>
-        </div>
 
-        <div className="shelf-filters__row">
-          <label className="shelf-filters__label" htmlFor="shelf-q">Find</label>
-          <input id="shelf-q" className="shelf-search" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="A title or an author, with or without diacritics" />
+          {filtered && <button type="button" className="shelf-clear" onClick={reset}>Clear filters</button>}
         </div>
+      </aside>
 
-        <p className="meta shelf-filters__count" aria-live="polite">
+      <div className="shelf-results">
+        <p className="meta shelf-results__count" aria-live="polite">
           {shown.length === rows.length ? `${rows.length} texts` : `${shown.length} of ${rows.length} texts`}
-          {filtered && <> · <button type="button" className="shelf-clear" onClick={reset}>Clear filters</button></>}
+          {category && <> · {category.short}</>}
+          {school && <> · {categories.flatMap((c) => c.schools).find((s) => s.key === school)?.title}</>}
+          {q.trim() && <> · “{q.trim()}”</>}
         </p>
 
         {letters.length > 0 && (
@@ -170,7 +178,6 @@ export function ShelfBrowser({ rows, categories, orderLabel }: { rows: ShelfRow[
               : <span key={l} aria-hidden="true">{l}</span>)}
           </nav>
         )}
-      </div>
 
       {groups.length === 0 && <p className="lead">Nothing matches. <button type="button" className="shelf-clear" onClick={reset}>Clear filters</button></p>}
 
@@ -202,6 +209,7 @@ export function ShelfBrowser({ rows, categories, orderLabel }: { rows: ShelfRow[
           </ul>
         </section>
       ))}
+      </div>
     </div>
   );
 }

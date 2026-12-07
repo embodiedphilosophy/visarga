@@ -574,23 +574,37 @@
 .toc li { min-width: 0; }
 .toc li a { overflow-wrap: anywhere; min-width: 0; }
 
-/* Shelf filters: category, school, order, find (components/ShelfBrowser) */
-.shelf-filters { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 16px 0 12px; margin-bottom: 32px; }
-.shelf-filters__row { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; }
-.shelf-filters__label { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); }
-.shelf-filters .shelf-tabs--filter { margin: 0; gap: 6px; }
-.shelf-filters .shelf-tab { font-size: 13px; padding: 6px 12px; min-height: 34px; }
-.shelf-tab:disabled { opacity: .4; cursor: default; }
-.shelf-select, .shelf-search { font-family: var(--font-sans); font-size: 14px; padding: 8px 10px; min-height: 36px; border: 1px solid var(--rule); background: var(--paper-light); color: var(--ink); border-radius: 0; max-width: 420px; width: 100%; }
-.shelf-filters__count { margin: 6px 0 0; }
-.shelf-clear { font: inherit; background: none; border: 0; padding: 0; color: var(--rust); text-decoration: underline; cursor: pointer; }
-.shelf-letters { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 12px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
+/* Shelf browser: filters in a left panel, texts on the right (components/ShelfBrowser) */
+.shelf-browser { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
+.shelf-side { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; border-top: 2px solid var(--ink); padding: 14px 4px 24px 0; }
+.shelf-side__toggle { display: none; }
+.shelf-side__group { margin-bottom: 22px; }
+.shelf-side__label { display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 8px; }
+.shelf-opts { list-style: none; margin: 0; padding: 0; }
+.shelf-opt { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 14px; color: var(--ink); background: none; border: 0; border-left: 2px solid transparent; padding: 6px 8px 6px 10px; cursor: pointer; }
+.shelf-opt:hover { background: var(--paper-light); }
+.shelf-opt.is-active { border-left-color: var(--rust); background: var(--paper-light); font-weight: 600; }
+.shelf-opt:disabled { opacity: .4; cursor: default; }
+.shelf-opt__n { font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.shelf-opts__group { margin-top: 8px; }
+.shelf-opts__head { font-family: var(--font-serif); font-style: italic; font-size: 14px; color: var(--ink-soft); margin: 6px 0 2px 10px; }
+.shelf-search { font-family: var(--font-sans); font-size: 14px; padding: 8px 10px; min-height: 38px; border: 1px solid var(--rule); background: var(--paper-light); color: var(--ink); border-radius: 0; width: 100%; }
+.shelf-clear { font-family: var(--font-sans); font-size: 14px; background: none; border: 0; padding: 0 10px; color: var(--rust); text-decoration: underline; cursor: pointer; }
+.shelf-results { min-width: 0; }
+.shelf-results__count { border-top: 2px solid var(--ink); padding-top: 14px; margin: 0 0 12px; }
+.shelf-letters { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 24px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; }
 .shelf-letters a, .shelf-letters span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
 .shelf-letters a { color: var(--indigo); text-decoration: none; border: 1px solid var(--rule); }
 .shelf-letters a:hover { background: var(--ink); color: var(--paper-light); }
 .shelf-letters span { color: var(--rule); }
-.shelf-browser .shelf-section { scroll-margin-top: 90px; }
-@media (max-width: 700px) { .shelf-filters__row { grid-template-columns: 1fr; gap: 6px; } }
+.shelf-browser .shelf-section { scroll-margin-top: 24px; }
+@media (max-width: 900px) {
+  .shelf-browser { grid-template-columns: 1fr; gap: 16px; }
+  .shelf-side { position: static; max-height: none; overflow: visible; padding-bottom: 0; }
+  .shelf-side__toggle { display: block; width: 100%; text-align: left; font-family: var(--font-sans); font-size: 14px; font-weight: 600; padding: 10px 12px; border: 1px solid var(--ink); background: var(--paper-light); color: var(--ink); cursor: pointer; }
+  .shelf-side__body { display: none; padding-top: 16px; }
+  .shelf-side__body.is-open { display: block; }
+}
 
 /* ── Reading pages: a part of a text, its units running down one page ── */
 .part .reader__main { max-width: 820px; }
