@@ -19,7 +19,7 @@ export default async function EditionsHome() {
         <dl className="ed-counts" aria-label="What the catalogue holds">
           <div><dt>Works</dt><dd>{n(c?.works)}</dd></div>
           <div><dt>Witnesses</dt><dd>{n(c?.witnesses)}</dd></div>
-          <div><dt>Repositories</dt><dd>{n(c?.repositories)}</dd></div>
+          <div><dt>Repositories</dt><dd><Link href="/editions/repositories">{n(c?.repositories)}</Link></dd></div>
           <div><dt>With images online</dt><dd>{n(c?.images)}</dd></div>
         </dl>
       </div>

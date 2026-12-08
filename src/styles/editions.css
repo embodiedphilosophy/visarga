@@ -51,3 +51,12 @@
   .ed-cards li { border: 1px solid var(--rule); background: var(--paper-light); padding: 14px; margin-bottom: 12px; }
   .ed-record .ed-viewer { order: -1; }
 }
+.ed-viewer:has(.ed-iiif) { display: block; padding: 0; text-align: left; }
+.ed-iiif__stage { height: 480px; background: #111; }
+.ed-iiif__bar { display: flex; gap: 14px; align-items: center; padding: 8px 12px; font: 400 var(--size-ui)/1 var(--font-sans); }
+.ed-iiif__bar button, .ed-iiif__strip button { background: transparent; color: var(--indigo-tint); border: 1px solid var(--indigo-tint); padding: 6px 10px; cursor: pointer; font: inherit; }
+.ed-iiif__bar button:focus-visible, .ed-iiif__strip button:focus-visible { outline: 3px solid var(--gold); }
+.ed-iiif__strip { display: flex; gap: 6px; overflow-x: auto; list-style: none; margin: 0; padding: 8px 12px 12px; }
+.ed-iiif__strip button { padding: 0; width: 48px; height: 64px; overflow: hidden; flex: none; }
+.ed-iiif__strip button[aria-current="true"] { border-color: var(--gold); border-width: 2px; }
+.ed-iiif__strip img { width: 100%; height: 100%; object-fit: cover; display: block; }

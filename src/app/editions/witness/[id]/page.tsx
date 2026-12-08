@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { showsImages, witnessRecord } from "../../../../lib/editions/finder";
+import { IiifViewer } from "../../../../components/editions/IiifViewer";
+import { safeManifest } from "../../../../lib/editions/iiif";
 import { reportCorrection } from "../../actions";
 import { Tags } from "../../../../components/editions/Tags";
 
@@ -24,8 +26,8 @@ export default async function Witness({ params, searchParams }: P) {
     <div className="ed-record">
       <section aria-label="Images">
         <div className="ed-viewer">
-          {images
-            ? <p>The viewer opens the holding library&rsquo;s IIIF manifest.<br /><a href={w.manifestUrl!} style={{ color: "var(--gold)" }}>Open the manifest</a></p>
+          {images && safeManifest(w.manifestUrl)
+            ? <IiifViewer manifest={safeManifest(w.manifestUrl)!} />
             : <p>{w.tier === "closed" ? "This library does not allow its images to be shown. The existence of the manuscript is recorded here." : w.tier === "images_on_request" ? "Images are available from the library on request." : "No images are online for this witness."}</p>}
         </div>
         {w.rights && <p className="meta">{w.rights}</p>}

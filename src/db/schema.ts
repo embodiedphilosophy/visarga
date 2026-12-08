@@ -501,6 +501,16 @@ export const edRepositories = pgTable("ed_repositories", {
   iiif: boolean("iiif").notNull().default(false),
   tier: accessTier("tier").notNull().default("open"),
   url: text("url"),
+  /** From the registry Sheet: 1 is first to integrate. */
+  priority: integer("priority"),
+  relevance: text("relevance"),
+  kind: text("kind"),
+  holdings: text("holdings"),
+  online: text("online"),
+  access: text("access"),
+  machineAccess: text("machine_access"),
+  notes: text("notes"),
+  status: text("status"),
 });
 
 export const edWitnesses = pgTable("ed_witnesses", {
