@@ -17,7 +17,14 @@ def load(path):
         text = next(a["text"] for a in arr if a["text"].lstrip().startswith("{"))
     except Exception:
         text = raw
-    return ET.fromstring(json.loads(text.split("\n")[0])["data"]["xml"])
+    root = ET.fromstring(json.loads(text.split("\n")[0])["data"]["xml"])
+    # a page that continues an earlier one writes the first block's id in full ("abc123.118448") where the earlier page
+    # wrote it short (".118448"): both are made short, so the two are seen to be one block
+    for el in root.iter():
+        i = el.get("id")
+        if i and not i.startswith("."):
+            el.set("id", i[i.index("."):] if "." in i else i)
+    return root
 
 def inline(e):
     """Text of a paragraph as Markdown. Adjacent runs of the same style are merged first, so two italic
@@ -59,8 +66,17 @@ def main(out, pages):
                     prior = next(x for x in elems if x.get("id") == e.get("id"))
                     have = {c.get("id") for c in prior}
                     for c in e:
-                        if c.tag != "gap" and c.get("id") not in have:
+                        if c.tag == "gap":
+                            continue
+                        if c.get("id") not in have:
                             prior.append(c)
+                        elif c.tag == "list":
+                            # a list cut by a page break comes again with its remaining items
+                            pl = next(x for x in prior if x.get("id") == c.get("id"))
+                            have_items = {li.get("id") for li in pl}
+                            for li in c:
+                                if li.tag != "gap" and li.get("id") not in have_items:
+                                    pl.append(li)
                 continue
             seen.add(e.get("id")); elems.append(e)
     lines = []
@@ -79,6 +95,17 @@ def main(out, pages):
                         num += 1
         elif e.tag == "blockquote":
             for p in e:
+                if p.tag == "list":
+                    # a list inside a quote (the numbered English of a group of verses): one quoted line per item
+                    ordered = p.get("kind") == "ordered"
+                    num = int(p.get("start") or 1)
+                    for li in p:
+                        for q in li:
+                            t = para(q)
+                            if t:
+                                lines.append(f"> {num}. {t}" if ordered else "> - " + t)
+                                num += 1
+                    continue
                 t = para(p)
                 if t: lines.append("> " + t)
         elif e.tag == "table":

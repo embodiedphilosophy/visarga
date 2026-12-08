@@ -97,7 +97,7 @@ const noteOf = (t: string): Para | null => {
   const m = /^\*Note:\s*([\s\S]*)\*$/.exec(t);
   if (m) return runs(m[1].trim());
   // a variants paragraph without the "Note:" lead-in
-  return /^\*Variants\b[\s\S]*\*$/.test(t) ? runs(t) : null;
+  return /^\*(Variants|Chapter division)\b/.test(t) ? runs(t) : null;
 };
 
 /** Sort the paragraphs of an item or a Bharata block into Devanāgarī, IAST, English and notes. */
@@ -183,7 +183,7 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
       i = j;
       continue;
     }
-    if (mode === "comm" && b.kind === "q" && /^\*\*Editor's note/.test(b.text) && sec.bharata.length) {
+    if (mode === "comm" && (b.kind === "q" || b.kind === "p") && /^\*{1,2}Editor's note/.test(b.text) && sec.bharata.length) {
       // the editor's remark on the commentary, kept with the section's Bharata notes
       sec.bharata[sec.bharata.length - 1].notes.push(runs(b.text));
       i++;
@@ -204,7 +204,14 @@ function readSection(chapter: number, index: number, head: string, body: Block[]
       mode = "bharata";
     }
     if (b.kind === "q") {
-      if (!bh) throw new Error(`Nāṭyaśāstra ${where}: a quoted block before Bharata's label`);
+      if (!bh) {
+        // some sections (chapter 9, from §5 on) give Bharata's verses without the "**Bharata · …**" label line: it is made from the heading
+        const vm = /^Verses ([^:]+):/.exec(title);
+        if (!vm) throw new Error(`Nāṭyaśāstra ${where}: a quoted block before Bharata's label`);
+        bh = { label: `Bharata · Nāṭyaśāstra ${chapter}.${vm[1]}${pages ? ` · ${pages.replace(/^GOS /, "")}` : ""}`, devanagari: [], iast: [], en: [], notes: [] };
+        sec.bharata.push(bh);
+        mode = "bharata";
+      }
       fill(bh, b, where);
       i++;
       continue;
