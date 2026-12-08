@@ -2,39 +2,39 @@
 .deskshell { position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 240px 1fr; background: var(--paper); font-family: var(--font-sans); color: var(--ink); overflow: auto; }
 .deskmain { padding: 32px 40px 80px; max-width: 1280px; width: 100%; min-width: 0; }
 .deskmain h1, .deskmain h2, .deskmain h3 { font-family: var(--font-serif); font-weight: 500; margin: 0; }
-.deskmain h1 { font-size: 40px; line-height: 1.1; margin: 4px 0 20px; }
-.deskmain h2 { font-size: 24px; }
-.deskeye { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); margin: 0; }
+.deskmain h1 { font-size: var(--size-display); line-height: 1.1; margin: 4px 0 20px; }
+.deskmain h2 { font-size: var(--size-h3); }
+.deskeye { font-size: var(--size-eyebrow); letter-spacing: .16em; text-transform: uppercase; color: var(--rust); margin: 0; }
 .desklead { color: var(--ink-soft); max-width: 46em; line-height: 1.5; margin: 0 0 20px; }
-.deskmeta { color: var(--ink-soft); font-size: 14px; }
+.deskmeta { color: var(--ink-soft); font-size: var(--size-ui); }
 
 .desknav { background: var(--indigo-deep); color: var(--indigo-tint); position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; }
 .desknav__bar { list-style: none; cursor: default; padding: 20px 20px 8px; display: flex; justify-content: space-between; align-items: center; }
 .desknav__bar::-webkit-details-marker { display: none; }
-.desknav__brand { font-family: var(--font-serif); letter-spacing: .16em; font-size: 20px; color: var(--paper); display: flex; align-items: center; gap: 8px; }
-.desknav__brand small { font-family: var(--font-sans); font-size: 11px; color: var(--gold); letter-spacing: .16em; }
+.desknav__brand { font-family: var(--font-serif); letter-spacing: .16em; font-size: var(--size-body); color: var(--paper); display: flex; align-items: center; gap: 8px; }
+.desknav__brand small { font-family: var(--font-sans); font-size: var(--size-eyebrow); color: var(--gold); letter-spacing: .16em; }
 .desknav__dots { width: 10px; height: 22px; background: radial-gradient(circle at 5px 5px, var(--gold) 4.5px, transparent 5px), radial-gradient(circle at 5px 17px, var(--rust-light) 4.5px, transparent 5px); display: inline-block; }
-.desknav__menu { display: none; font-size: 14px; }
+.desknav__menu { display: none; font-size: var(--size-ui); }
 .desknav__list { display: flex; flex-direction: column; padding-bottom: 16px; min-height: calc(100vh - 62px); }
 .desknav__group { padding: 6px 0; }
-.desknav__title { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8d98c4; margin: 14px 20px 4px; }
-.desknav a { display: flex; justify-content: space-between; align-items: center; padding: 9px 20px; color: var(--indigo-tint); text-decoration: none; font-size: 15px; border-left: 3px solid transparent; }
+.desknav__title { font-size: var(--size-eyebrow); letter-spacing: .18em; text-transform: uppercase; color: #8d98c4; margin: 14px 20px 4px; }
+.desknav a { display: flex; justify-content: space-between; align-items: center; padding: 9px 20px; color: var(--indigo-tint); text-decoration: none; font-size: var(--size-ui); border-left: 3px solid transparent; }
 .desknav a:hover { background: rgba(255,255,255,.06); }
 .desknav a.is-on { background: rgba(255,255,255,.12); border-left-color: var(--gold); color: #fff; }
-.deskbadge { background: var(--gold); color: var(--ink); font-size: 12px; font-weight: 600; border-radius: 3px; padding: 1px 7px; min-width: 22px; text-align: center; }
-.desknav__later { color: #8d98c4; font-size: 12px; margin: 18px 20px 0; line-height: 1.5; }
-.desknav__who { margin-top: auto; display: flex; gap: 12px; align-items: center; padding: 16px 20px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
-.desknav__who a { display: inline; padding: 0; border: 0; text-decoration: underline; font-size: 13px; }
-.deskavatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; }
+.deskbadge { background: var(--gold); color: var(--ink); font-size: var(--size-eyebrow); font-weight: 600; border-radius: 3px; padding: 1px 7px; min-width: 22px; text-align: center; }
+.desknav__later { color: #8d98c4; font-size: var(--size-eyebrow); margin: 18px 20px 0; line-height: 1.5; }
+.desknav__who { margin-top: auto; display: flex; gap: 12px; align-items: center; padding: 16px 20px 0; border-top: 1px solid rgba(255,255,255,.12); font-size: var(--size-meta); }
+.desknav__who a { display: inline; padding: 0; border: 0; text-decoration: underline; font-size: var(--size-meta); }
+.deskavatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; font-weight: 600; font-size: var(--size-ui); flex: none; }
 
 .deskgrid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .deskcard { background: var(--white); border: 1px solid var(--rule); padding: 20px 24px; margin-bottom: 20px; }
 .deskcard__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
-.deskcard__head span { font-size: 13px; color: var(--ink-soft); }
+.deskcard__head span { font-size: var(--size-meta); color: var(--ink-soft); }
 .deskrow { display: grid; grid-template-columns: 140px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); }
-.deskrow__title { font-family: var(--font-serif); font-size: 19px; line-height: 1.25; margin: 0; }
-.deskrow__ctx { color: var(--ink-soft); font-size: 14px; margin: 2px 0 0; }
-.desktag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 0; background: var(--paper-band); color: var(--ink-soft); white-space: nowrap; }
+.deskrow__title { font-family: var(--font-serif); font-size: var(--size-body); line-height: 1.25; margin: 0; }
+.deskrow__ctx { color: var(--ink-soft); font-size: var(--size-ui); margin: 2px 0 0; }
+.desktag { display: inline-block; font-size: var(--size-eyebrow); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 0; background: var(--paper-band); color: var(--ink-soft); white-space: nowrap; }
 .desktag--bad { background: #F3D5CC; color: var(--rust); }
 .desktag--wait { background: var(--gold-soft); color: #7a5316; }
 .desktag--live { background: var(--indigo-tint); color: var(--indigo-deep); }
@@ -42,7 +42,7 @@
 .desktag--line { background: transparent; border: 1px solid var(--ink); color: var(--ink); }
 .desktag--later { background: transparent; border: 1px dashed var(--ink-soft); color: var(--ink-soft); }
 .desktag--new { background: var(--indigo-tint); color: var(--indigo-deep); }
-.deskbtn { display: inline-block; font: inherit; font-size: 15px; font-weight: 500; padding: 9px 18px; border: 1px solid var(--indigo); color: var(--indigo); background: var(--white); text-decoration: none; cursor: pointer; text-align: center; min-height: 40px; }
+.deskbtn { display: inline-block; font: inherit; font-size: var(--size-ui); font-weight: 500; padding: 9px 18px; border: 1px solid var(--indigo); color: var(--indigo); background: var(--white); text-decoration: none; cursor: pointer; text-align: center; min-height: 40px; }
 .deskbtn--primary { background: var(--indigo); color: #fff; }
 .deskbtn--block { display: block; width: 100%; margin-bottom: 10px; }
 .deskbtn[disabled], .deskbtn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
@@ -50,39 +50,39 @@
 .deskbar i { display: block; height: 100%; }
 .deskempty { padding: 28px 0 12px; color: var(--ink-soft); }
 
-.desktable { width: 100%; border-collapse: collapse; font-size: 15px; }
-.desktable th { text-align: left; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 600; }
+.desktable { width: 100%; border-collapse: collapse; font-size: var(--size-ui); }
+.desktable th { text-align: left; font-size: var(--size-eyebrow); letter-spacing: .14em; text-transform: uppercase; padding: 10px 12px 10px 0; border-bottom: 2px solid var(--ink); font-weight: 600; }
 .desktable td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
-.desktable td .t { font-family: var(--font-serif); font-size: 18px; display: block; }
-.desktable td .a { font-size: 13px; color: var(--ink-soft); }
+.desktable td .t { font-family: var(--font-serif); font-size: var(--size-body); display: block; }
+.desktable td .a { font-size: var(--size-meta); color: var(--ink-soft); }
 .desktable tr.is-sel td { background: #EEF0FA; }
 .desktable a { color: var(--indigo); }
 .deskchips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
-.deskchips a { border: 1px solid var(--rule); background: var(--white); padding: 9px 16px; text-decoration: none; color: var(--indigo); font-size: 15px; }
+.deskchips a { border: 1px solid var(--rule); background: var(--white); padding: 9px 16px; text-decoration: none; color: var(--indigo); font-size: var(--size-ui); }
 .deskchips a.is-on { background: var(--indigo-deep); color: #fff; border-color: var(--indigo-deep); }
 .deskdl { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 0 0 16px; }
-.deskdl dt, .deskdl dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.deskdl dt, .deskdl dd { margin: 0; padding: 12px 0; border-top: 1px solid var(--rule); font-size: var(--size-ui); }
 .deskdl dt { color: var(--ink-soft); }
 .deskcheck { border: 1px solid var(--rule); background: var(--white); padding: 18px 22px; margin: 0 0 18px; }
 .deskcheck--bad { border-left: 5px solid var(--rust); }
 .deskcheck--ok { border-left: 5px solid #2c5a35; }
-.deskcheck h2 { font-size: 26px; margin-bottom: 4px; }
+.deskcheck h2 { font-size: var(--size-reader); margin-bottom: 4px; }
 .deskfix { background: var(--white); border: 1px solid var(--rule); padding: 14px 18px; margin: 0 0 12px; display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; }
 .deskfix p { margin: 0 0 4px; }
-.deskfix .do { color: var(--ink-soft); font-size: 14px; }
-.deskstep { display: flex; gap: 0; margin: 0 0 22px; padding: 0; list-style: none; font-size: 14px; flex-wrap: wrap; }
+.deskfix .do { color: var(--ink-soft); font-size: var(--size-ui); }
+.deskstep { display: flex; gap: 0; margin: 0 0 22px; padding: 0; list-style: none; font-size: var(--size-ui); flex-wrap: wrap; }
 .deskstep li { padding: 8px 18px; border: 1px solid var(--rule); background: var(--white); color: var(--ink-soft); }
 .deskstep li.is-done { background: var(--indigo-tint); color: var(--indigo-deep); }
 .deskstep li.is-now { background: var(--indigo-deep); color: #fff; }
-.deskcover { display: grid; grid-template-columns: 200px repeat(5, 1fr); gap: 4px; font-size: 13px; }
+.deskcover { display: grid; grid-template-columns: 200px repeat(5, 1fr); gap: 4px; font-size: var(--size-meta); }
 .deskcover > div { padding: 10px 8px; background: var(--white); border: 1px solid var(--rule); text-align: center; }
-.deskcover .h { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; background: transparent; border: 0; }
-.deskcover .n { text-align: left; font-family: var(--font-serif); font-size: 16px; }
+.deskcover .h { font-size: var(--size-eyebrow); letter-spacing: .08em; text-transform: uppercase; font-weight: 600; background: transparent; border: 0; }
+.deskcover .n { text-align: left; font-family: var(--font-serif); font-size: var(--size-sm); }
 .deskcover .full { background: var(--indigo); color: #fff; }
 .deskcover .part { background: var(--indigo-tint); }
 .deskcover .none { background: var(--paper); color: #9a958a; }
 .deskmask { font-family: ui-monospace, Menlo, Consolas, monospace; }
-.desknote { border-left: 3px solid var(--gold); padding: 6px 14px; color: var(--ink-soft); font-size: 14px; margin: 14px 0; }
+.desknote { border-left: 3px solid var(--gold); padding: 6px 14px; color: var(--ink-soft); font-size: var(--size-ui); margin: 14px 0; }
 
 @media (max-width: 900px) {
   .deskshell { grid-template-columns: 1fr; display: block; }
@@ -93,5 +93,5 @@
   .deskmain { padding: 20px 16px 60px; }
   .deskgrid { grid-template-columns: 1fr; }
   .deskrow { grid-template-columns: 1fr; gap: 8px; }
-  .deskcover { grid-template-columns: 120px repeat(5, 1fr); font-size: 11px; }
+  .deskcover { grid-template-columns: 120px repeat(5, 1fr); font-size: var(--size-eyebrow); }
 }

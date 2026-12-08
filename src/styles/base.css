@@ -29,7 +29,7 @@ img, svg { max-width: 100%; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; padding: 0 20px;
-  font-family: var(--font-sans); font-size: 14px; font-weight: 600;
+  font-family: var(--font-sans); font-size: var(--size-ui); font-weight: 600;
   border-radius: 2px; border: 1px solid transparent; text-decoration: none; cursor: pointer;
 }
 .btn-gold { background: var(--gold); color: var(--ink); }
@@ -50,21 +50,21 @@ img, svg { max-width: 100%; }
 .site-header__bar { display: flex; align-items: center; gap: 24px; min-height: 75px; }
 .site-header__brand { display: inline-flex; align-items: center; gap: 12px; }
 .site-header__word {
-  font-family: var(--font-serif); font-weight: 500; font-size: 26px;
+  font-family: var(--font-serif); font-weight: 500; font-size: var(--size-reader);
   letter-spacing: 4px; color: var(--paper);
 }
-.site-header__cta { display: flex; align-items: center; gap: 20px; font-family: var(--font-sans); font-size: 14px; }
+.site-header__cta { display: flex; align-items: center; gap: 20px; font-family: var(--font-sans); font-size: var(--size-ui); }
 .site-header__cta .btn-gold { color: var(--ink); white-space: nowrap; }
-.site-footer { border-top: 1px solid var(--rule); padding: 20px 0; font-family: var(--font-sans); font-size: 13px; color: var(--ink-soft); }
+.site-footer { border-top: 1px solid var(--rule); padding: 20px 0; font-family: var(--font-sans); font-size: var(--size-meta); color: var(--ink-soft); }
 .site-footer--dark { background: var(--indigo-deep); color: var(--indigo-tint); border-top: 0; padding: 28px 0; }
 .site-footer--dark a { color: var(--indigo-tint); }
-.site-header__open { font-family: var(--font-sans); font-size: 13px; margin-left: auto; }
+.site-header__open { font-family: var(--font-sans); font-size: var(--size-meta); margin-left: auto; }
 .site-footer__row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* Main navigation: inline on wide screens, a menu button under 900px. */
 .navmenu { flex: 1; position: relative; }
-.navmenu__toggle { display: none; background: none; border: 1px solid var(--indigo-tint); color: var(--indigo-tint); font: 600 14px var(--font-sans); min-height: 44px; padding: 0 16px; cursor: pointer; }
-.navmenu__nav { display: flex; gap: 28px; justify-content: center; font-family: var(--font-sans); font-size: 14px; text-transform: uppercase; letter-spacing: 1.5px; }
+.navmenu__toggle { display: none; background: none; border: 1px solid var(--indigo-tint); color: var(--indigo-tint); font: 600 var(--size-ui) var(--font-sans); min-height: 44px; padding: 0 16px; cursor: pointer; }
+.navmenu__nav { display: flex; gap: 28px; justify-content: center; font-family: var(--font-sans); font-size: var(--size-ui); text-transform: uppercase; letter-spacing: 1.5px; }
 .navmenu__nav a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 900px) {
   .site-header__bar { gap: 12px; }
