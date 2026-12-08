@@ -26,8 +26,8 @@ export default async function Witness({ params, searchParams }: P) {
     <div className="ed-record">
       <section aria-label="Images">
         <div className="ed-viewer">
-          {images && safeManifest(w.manifestUrl)
-            ? <IiifViewer manifest={safeManifest(w.manifestUrl)!} />
+          {images && (w.leaves?.length || safeManifest(w.manifestUrl))
+            ? <IiifViewer manifest={safeManifest(w.manifestUrl) ?? undefined} leaves={w.leaves?.length ? w.leaves : undefined} />
             : <p>{w.tier === "closed" ? "This library does not allow its images to be shown. The existence of the manuscript is recorded here." : w.tier === "images_on_request" ? "Images are available from the library on request." : "No images are online for this witness."}</p>}
         </div>
         {w.rights && <p className="meta">{w.rights}</p>}

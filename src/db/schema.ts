@@ -469,7 +469,8 @@ export const correctionStatus = pgEnum("correction_status", ["new", "accepted", 
 /** A Sanskrit work as the Pandit catalogue knows it. */
 export const edWorks = pgTable("ed_works", {
   id: serial("id").primaryKey(),
-  panditId: text("pandit_id").notNull().unique(),
+  /** The Pandit work ID when the work has been matched to one; null until then. */
+  panditId: text("pandit_id").unique(),
   title: text("title").notNull(),
   commentaryOn: text("commentary_on"),
   author: text("author"),
@@ -527,11 +528,13 @@ export const edWitnesses = pgTable("ed_witnesses", {
   size: text("size"),
   /** The holding library's IIIF manifest. Images are shown from there and never copied. */
   manifestUrl: text("manifest_url"),
+  /** For libraries without a manifest: the leaves as the library serves them ({label, image, thumb}). Addresses only; no images are kept. */
+  leaves: jsonb("leaves"),
   rights: text("rights"),
   provenanceNote: text("provenance_note"),
   tier: accessTier("tier").notNull().default("open"),
   sample: boolean("sample").notNull().default(false),
-});
+}, (t) => [uniqueIndex("ed_witnesses_shelfmark").on(t.repositoryId, t.shelfmark)]);
 
 /** Where a fact came from: the catalogue and its page. */
 export const edWitnessSources = pgTable("ed_witness_sources", {

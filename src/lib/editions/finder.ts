@@ -4,6 +4,7 @@
  * Without DATABASE_URL every call answers as an empty catalogue.
  */
 import { queryForms } from "../fold";
+import type { Leaf } from "./iiif";
 
 export type Tier = "open" | "images_on_request" | "restricted" | "closed";
 
@@ -14,7 +15,7 @@ export interface WitnessRow {
 }
 export interface WitnessRecord extends WitnessRow {
   work: { id: number; panditId: string; title: string };
-  repositoryUrl: string | null; repositoryPlace: string | null; size: string | null; manifestUrl: string | null; rights: string | null; provenanceNote: string | null;
+  repositoryUrl: string | null; repositoryPlace: string | null; size: string | null; manifestUrl: string | null; leaves: Leaf[] | null; rights: string | null; provenanceNote: string | null;
   sources: { catalogue: string; page: string | null; url: string | null }[];
 }
 export interface Counts { works: number; witnesses: number; repositories: number; images: number }
@@ -35,7 +36,7 @@ const WORK_SELECT =
   "select w.id, w.pandit_id, w.title, w.commentary_on, w.author, w.genre, w.sample, " +
   "(select count(*)::int from ed_witnesses x where x.work_id = w.id) as witnesses, " +
   "(select count(distinct x.repository_id)::int from ed_witnesses x where x.work_id = w.id) as repositories, " +
-  "(select count(*)::int from ed_witnesses x where x.work_id = w.id and x.manifest_url is not null and x.tier = 'open') as images " +
+  "(select count(*)::int from ed_witnesses x where x.work_id = w.id and (x.manifest_url is not null or x.leaves is not null) and x.tier = 'open') as images " +
   "from ed_works w ";
 export const SQL_WORKS =
   WORK_SELECT + "where exists (select 1 from ed_work_titles t where t.work_id = w.id and exists (select 1 from unnest($1::text[]) q where t.folded like '%' || q || '%')) " +
@@ -58,7 +59,7 @@ export async function findWorks(q: string): Promise<WorkRow[]> {
 export const SQL_COUNTS =
   "select (select count(*)::int from ed_works) as works, (select count(*)::int from ed_witnesses) as witnesses, " +
   "(select count(*)::int from ed_repositories) as repositories, " +
-  "(select count(*)::int from ed_witnesses where manifest_url is not null and tier = 'open') as images";
+  "(select count(*)::int from ed_witnesses where (manifest_url is not null or leaves is not null) and tier = 'open') as images";
 
 export async function counts(): Promise<Counts | null> {
   if (!process.env.DATABASE_URL) return null;
@@ -69,13 +70,13 @@ export async function counts(): Promise<Counts | null> {
 }
 
 const WITNESS_COLS =
-  "x.id, x.work_id, x.shelfmark, x.script, x.material, x.date_text, x.folios, x.tier, x.sample, (x.manifest_url is not null and x.tier = 'open') as images, r.name as repository, r.slug as repository_slug";
+  "x.id, x.work_id, x.shelfmark, x.script, x.material, x.date_text, x.folios, x.tier, x.sample, ((x.manifest_url is not null or x.leaves is not null) and x.tier = 'open') as images, r.name as repository, r.slug as repository_slug";
 
 /** Witnesses of a work, filtered. Parameters: $1 work id, $2 script, $3 material, $4 images only, $5 repository slug, $6 from year, $7 to year. */
 export const SQL_WITNESSES =
   `select ${WITNESS_COLS} from ed_witnesses x join ed_repositories r on r.id = x.repository_id where x.work_id = $1 ` +
   "and ($2::text is null or x.script = $2) and ($3::text is null or x.material = $3) " +
-  "and (not $4::boolean or (x.manifest_url is not null and x.tier = 'open')) and ($5::text is null or r.slug = $5) " +
+  "and (not $4::boolean or ((x.manifest_url is not null or x.leaves is not null) and x.tier = 'open')) and ($5::text is null or r.slug = $5) " +
   "and ($6::int is null or x.date_to is null or x.date_to >= $6) and ($7::int is null or x.date_from is null or x.date_from <= $7) " +
   "order by r.name, x.shelfmark";
 
@@ -126,14 +127,14 @@ export async function witnessRecord(id: number): Promise<WitnessRecord | null> {
   if (!process.env.DATABASE_URL) return null;
   try {
     const rows = (await withSql((sql) => sql.unsafe(
-      `select ${WITNESS_COLS}, x.size, x.manifest_url, x.rights, x.provenance_note, r.url as repository_url, r.place as repository_place, w.pandit_id, w.title as work_title ` +
+      `select ${WITNESS_COLS}, x.size, x.manifest_url, x.leaves, x.rights, x.provenance_note, r.url as repository_url, r.place as repository_place, w.pandit_id, w.title as work_title ` +
       "from ed_witnesses x join ed_repositories r on r.id = x.repository_id join ed_works w on w.id = x.work_id where x.id = $1", [id]))) as unknown as Raw[];
     const r = rows[0];
     if (!r) return null;
     const sources = (await withSql((sql) => sql.unsafe("select catalogue, page, url from ed_witness_sources where witness_id = $1 order by id", [id]))) as unknown as { catalogue: string; page: string | null; url: string | null }[];
-    return { ...toWitness(r), work: { id: r.work_id as number, panditId: r.pandit_id as string, title: r.work_title as string }, repositoryUrl: r.repository_url as string | null, repositoryPlace: r.repository_place as string | null, size: r.size as string | null, manifestUrl: r.manifest_url as string | null, rights: r.rights as string | null, provenanceNote: r.provenance_note as string | null, sources: [...sources] };
+    return { ...toWitness(r), work: { id: r.work_id as number, panditId: r.pandit_id as string, title: r.work_title as string }, repositoryUrl: r.repository_url as string | null, repositoryPlace: r.repository_place as string | null, size: r.size as string | null, manifestUrl: r.manifest_url as string | null, leaves: (r.leaves as Leaf[] | null) ?? null, rights: r.rights as string | null, provenanceNote: r.provenance_note as string | null, sources: [...sources] };
   } catch { return null; }
 }
 
 /** A manifest is only ever shown for a witness whose library lets the images be seen. */
-export const showsImages = (w: Pick<WitnessRecord, "manifestUrl" | "tier">) => !!w.manifestUrl && w.tier === "open";
+export const showsImages = (w: { manifestUrl: string | null; leaves?: unknown[] | null; tier: Tier }) => (!!w.manifestUrl || !!w.leaves?.length) && w.tier === "open";
