@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editions — mobile Finder</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF9F4}
+a{color:#2E3F7F}
+.pg{background:#FBF9F4;color:#1B1A17;font-family:'Newsreader',serif;min-height:100%}
+.plex{font-family:'IBM Plex Sans',sans-serif}
+.eye{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#9C3B22}
+.dv{font-family:'Noto Serif Devanagari',serif;color:#2E3F7F;font-weight:500}
+.iast{font-style:italic;color:#3A3832}
+.tr{font-weight:400;line-height:1.3;margin:0}
+.body{font-size:20px;line-height:1.7;margin:0 0 16px}
+.chip{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:2px;display:inline-block;vertical-align:middle}
+.mem{background:#D9A441;color:#1B1A17}
+.unp{background:#F6E7C6;color:#7F5B1F}
+.live{background:#DCE2F4;color:#1F2C5C}
+.card{background:#fff;border:1px solid #D9D4C7;padding:20px 22px}
+.paper{background:#F6F3EC;border:1px solid #D9D4C7;padding:18px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #D9D4C7;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500}
+.tabs span{padding:0 0 9px;color:#3A3832}
+.tabs .on{color:#1B1A17;border-bottom:2px solid #2E3F7F}
+.toc a{display:flex;gap:10px;padding:7px 0;text-decoration:none;color:#1B1A17;font-size:16px;line-height:1.3}
+.toc .n{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#3A3832;width:30px;flex:none;padding-top:2px}
+.grp{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;color:#1B1A17;padding:10px 0;border-top:1px solid #D9D4C7;display:flex;justify-content:space-between}
+.note{font-size:15px;line-height:1.5;padding-left:12px;border-left:2px solid #9C3B22;color:#3A3832}
+.sup{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#9C3B22;vertical-align:super;font-weight:600}
+.fade{-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.ht{background-image:radial-gradient(rgba(246,243,236,0.16) 1.2px,transparent 1.5px);background-size:7px 7px}
+.btn{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;text-decoration:none;display:inline-block}
+.gold{background:#D9A441;color:#1B1A17}
+.line{border:1px solid #2E3F7F;color:#2E3F7F}
+table.wbw{border-collapse:collapse;width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px}
+.wbw th{text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#3A3832;font-weight:600;padding:0 10px 8px 0;border-bottom:1px solid #1B1A17}
+.wbw td{padding:10px 10px 10px 0;border-bottom:1px solid #E2DCCF}
+.lbl{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7F5B1F;background:#FBF9F4;padding:2px 6px;border:1px dashed #D9A441}
+</style>
+<style>
+body{margin:0;background:#F6F3EC}
+a{color:#2E3F7F}
+.pg{background:#F6F3EC;color:#1B1A17;font-family:'IBM Plex Sans',sans-serif;min-height:100%}
+.nr{font-family:'Newsreader',serif}
+.dv{font-family:'Noto Serif Devanagari',serif;color:#2E3F7F}
+.eye{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#9C3B22}
+.card{background:#FBF9F4;border:1px solid #D9D4C7}
+.p2{background:#EDE8DD}
+.tag{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:3px 7px;display:inline-block;white-space:nowrap;border:1px solid #D9D4C7;color:#3A3832;background:#fff}
+.t-img{background:#DCE2F4;border-color:#B8C3E6;color:#1F2C5C}
+.t-ai{border:1px dashed #9C3B22;color:#9C3B22;background:#FBF3EF}
+.t-ok{background:#DDE8DF;border-color:#B9CDBD;color:#20302A}
+.t-sample{border:1px dashed #9C978A;color:#6B675D;background:transparent}
+.t-gold{background:#F6E7C6;border-color:#E3C27A;color:#7F5B1F}
+.btn{font-size:13px;font-weight:600;padding:9px 14px;border-radius:2px;text-decoration:none;display:inline-block;border:1px solid transparent;white-space:nowrap}
+.b-ind{background:#2E3F7F;color:#fff}.b-line{border-color:#2E3F7F;color:#2E3F7F;background:#FBF9F4}.b-gold{background:#D9A441;color:#1B1A17}
+table.dt{border-collapse:collapse;width:100%;font-size:13px}
+.dt th{text-align:left;font-weight:600;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:#3A3832;padding:0 10px 8px 0;border-bottom:1px solid #1B1A17}
+.dt td{padding:10px 10px 10px 0;border-bottom:1px solid #E2DCCF;vertical-align:middle}
+.sig{font-family:'Newsreader',serif;font-weight:600;font-size:16px;color:#1F2C5C}
+.var{color:#9C3B22;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.leaf{background:linear-gradient(180deg,#E9DCC0,#DCC9A3);border-radius:6px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.25),0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.leaf .ln{height:6px;border-radius:3px;background:rgba(70,45,15,.42);margin:11px 18px}
+.paper{background:linear-gradient(180deg,#EFE6D3,#E4D7BC);box-shadow:inset 0 0 0 1px rgba(90,60,20,.2),0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.paper .ln{height:5px;border-radius:3px;background:rgba(60,40,15,.38);margin:10px 22px}
+</style>
+</head>
+<body>
+<div class="pg" style="background:#E2DCCF;padding:40px;display:flex;gap:36px"><div><div style="font-size:13px;font-weight:600;color:#3A3832;margin-bottom:10px">1 · Finder home</div><div style="width:390px;height:844px;overflow:hidden;background:#F6F3EC;border:1px solid #D9D4C7;box-shadow:0 2px 14px rgba(0,0,0,.08)"><div style="background:#1F2C5C;color:#F6F3EC;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="display:flex;flex-direction:column;gap:3px"><span style="width:9px;height:9px;border-radius:50%;background:#D9A441;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#C25A3C;display:block"></span></span><span class="nr" style="font-size:17px;letter-spacing:3px">VISARGA</span><span style="font-size:9px;font-weight:600;letter-spacing:2px;color:#D9A441">EDITIONS</span></span><span style="font-size:13px;border:1px solid rgba(220,226,244,.5);padding:5px 9px">☰</span></div><div style="padding:40px 18px 20px;text-align:center"><div class="eye" style="font-size:10px">Manuscript Finder</div><div class="nr" style="font-size:30px;line-height:1.12;margin:10px 0 18px">Find every manuscript of a Sanskrit work.</div>
+<div style="display:flex;border:2px solid #2E3F7F;background:#fff"><div class="nr" style="flex:1;text-align:left;padding:12px;font-size:18px;color:#6B675D">Title, any script</div><span class="btn b-ind" style="border-radius:0">Search</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px"><span style="padding:6px 10px;border:1px solid #D9D4C7;background:#FBF9F4;font-size:13px;color:#1F2C5C">Spandakārikā</span><span style="padding:6px 10px;border:1px solid #D9D4C7;background:#FBF9F4;font-size:13px;color:#1F2C5C">स्पन्दनिर्णय</span><span style="padding:6px 10px;border:1px solid #D9D4C7;background:#FBF9F4;font-size:13px;color:#1F2C5C">spanda nirnaya</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px"><div style="border-top:1px solid #D9D4C7;padding-top:8px"><div class="nr" style="font-size:28px">[n]</div><div style="font-size:12px;color:#3A3832">works</div></div><div style="border-top:1px solid #D9D4C7;padding-top:8px"><div class="nr" style="font-size:28px">[n]</div><div style="font-size:12px;color:#3A3832">witnesses</div></div><div style="border-top:1px solid #D9D4C7;padding-top:8px"><div class="nr" style="font-size:28px">[n]</div><div style="font-size:12px;color:#3A3832">repositories</div></div><div style="border-top:1px solid #D9D4C7;padding-top:8px"><div class="nr" style="font-size:28px">[n]</div><div style="font-size:12px;color:#3A3832">with images online</div></div></div></div></div><div><div style="font-size:13px;font-weight:600;color:#3A3832;margin-bottom:10px">2 · Results: cards, filters in a sheet</div><div style="width:390px;height:844px;overflow:hidden;background:#F6F3EC;border:1px solid #D9D4C7;box-shadow:0 2px 14px rgba(0,0,0,.08)"><div style="background:#1F2C5C;color:#F6F3EC;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="display:flex;flex-direction:column;gap:3px"><span style="width:9px;height:9px;border-radius:50%;background:#D9A441;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#C25A3C;display:block"></span></span><span class="nr" style="font-size:17px;letter-spacing:3px">VISARGA</span><span style="font-size:9px;font-weight:600;letter-spacing:2px;color:#D9A441">EDITIONS</span></span><span style="font-size:13px;border:1px solid rgba(220,226,244,.5);padding:5px 9px">☰</span></div><div style="padding:12px 16px;border-bottom:1px solid #D9D4C7"><div style="display:flex;border:1.5px solid #2E3F7F;background:#fff"><div class="nr" style="flex:1;padding:8px 10px;font-size:16px">Spandakārikā</div></div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:8px"><span><b>6 witnesses</b> · 1 work</span><span style="color:#2E3F7F;font-weight:600">Filters (1)</span></div></div>
+<div style="padding:14px 16px"><div class="eye" style="font-size:10px">Work</div><div class="nr" style="font-size:22px;margin:2px 0 12px">Spandakārikā</div><div style="background:#FBF9F4;border:1px solid #D9D4C7;padding:12px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600">Staatsbibliothek zu Berlin</span><span class="tag t-img">Images</span></div><div class="nr" style="font-size:16px;margin-top:3px">Hs. or. [n]</div><div style="font-size:12px;color:#3A3832;margin-top:3px">Śāradā · Paper · [sample] 18th c. · ff. 1–14</div></div><div style="background:#FBF9F4;border:1px solid #D9D4C7;padding:12px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600">Oriental Research Library, Srinagar</span></div><div class="nr" style="font-size:16px;margin-top:3px">[n]</div><div style="font-size:12px;color:#3A3832;margin-top:3px">Śāradā · Paper · [sample] 19th c. · ff. 1–22</div></div><div style="background:#FBF9F4;border:1px solid #D9D4C7;padding:12px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600">NGMCP (Nepal)</span><span class="tag t-img">Images</span></div><div class="nr" style="font-size:16px;margin-top:3px">Reel A [n]/[n]</div><div style="font-size:12px;color:#3A3832;margin-top:3px">Newari · Palm leaf · [sample] NS [n] · ff. 1–9</div></div><div style="background:#FBF9F4;border:1px solid #D9D4C7;padding:12px 14px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600">NGMCP (Nepal)</span></div><div class="nr" style="font-size:16px;margin-top:3px">Reel B [n]/[n]</div><div style="font-size:12px;color:#3A3832;margin-top:3px">Newari · Palm leaf · [sample] NS [n] · ff. 1–11</div></div><div style="font-size:12px;color:#6B675D">2 more · <span class="tag t-sample">sample</span></div></div></div></div><div><div style="font-size:13px;font-weight:600;color:#3A3832;margin-bottom:10px">3 · Witness record: image first</div><div style="width:390px;height:844px;overflow:hidden;background:#F6F3EC;border:1px solid #D9D4C7;box-shadow:0 2px 14px rgba(0,0,0,.08)"><div style="background:#1F2C5C;color:#F6F3EC;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center"><span aria-hidden="true" style="display:flex;flex-direction:column;gap:3px"><span style="width:9px;height:9px;border-radius:50%;background:#D9A441;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#C25A3C;display:block"></span></span><span class="nr" style="font-size:17px;letter-spacing:3px">VISARGA</span><span style="font-size:9px;font-weight:600;letter-spacing:2px;color:#D9A441">EDITIONS</span></span><span style="font-size:13px;border:1px solid rgba(220,226,244,.5);padding:5px 9px">☰</span></div><div style="padding:12px 16px;font-size:12.5px"><a href="#">‹ Spandakārikā</a></div><div style="background:#2B2A27;padding:18px 14px"><div class="leaf" style="width:100%;height:90px"><div class="ln" style="width:90%;margin:8px 12px;height:4px"></div><div class="ln" style="width:86%;margin:8px 12px;height:4px"></div><div class="ln" style="width:92%;margin:8px 12px;height:4px"></div><div class="ln" style="width:84%;margin:8px 12px;height:4px"></div><div class="ln" style="width:88%;margin:8px 12px;height:4px"></div></div><div style="color:#DCE2F4;font-size:11px;margin-top:10px;display:flex;justify-content:space-between"><span>fol. 1v of 9</span><span>Pinch to zoom · ‹ ›</span></div></div>
+<div style="padding:16px"><div class="eye" style="font-size:10px">Witness record</div><div class="nr" style="font-size:21px;margin:2px 0 10px">NGMCP Reel A [n]/[n]</div><div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #E2DCCF;font-size:13px"><span style="color:#3A3832">Script</span><span>Newari</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #E2DCCF;font-size:13px"><span style="color:#3A3832">Material</span><span>Palm leaf</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #E2DCCF;font-size:13px"><span style="color:#3A3832">Date</span><span>[sample]</span></div><div style="display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #E2DCCF;font-size:13px"><span style="color:#3A3832">Folios</span><span>1–9</span></div>
+<div style="font-size:12px;color:#3A3832;margin-top:10px;line-height:1.5">Source: NGMCP title list, entry [n] · Rights: [library statement]</div><span class="btn b-ind" style="display:block;text-align:center;margin-top:14px">Add to project</span></div></div></div></div>
+</body>
+</html>
