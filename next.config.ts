@@ -12,6 +12,16 @@ const LEGACY: [string, string, string][] = [
 
 const config: NextConfig = {
   reactStrictMode: true,
+  /** Editions is its own subdomain (set EDITIONS_HOST, for example editions.visarga.online); its pages live under /editions. */
+  async rewrites() {
+    const host = process.env.EDITIONS_HOST;
+    if (!host) return [];
+    return { beforeFiles: [
+      { source: "/", has: [{ type: "host", value: host }], destination: "/editions" },
+      { source: "/search", has: [{ type: "host", value: host }], destination: "/editions/search" },
+      { source: "/witness/:id", has: [{ type: "host", value: host }], destination: "/editions/witness/:id" },
+    ] };
+  },
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: false },

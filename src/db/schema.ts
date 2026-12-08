@@ -460,3 +460,83 @@ export const documents = pgTable("documents", {
   versionsCited: jsonb("versions_cited").notNull().default({}),
   madeAt: timestamp("made_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/* ── Visarga Editions: the manuscript catalogue (Finder, Phase 1) ──────── */
+
+export const accessTier = pgEnum("access_tier", ["open", "images_on_request", "restricted", "closed"]);
+export const correctionStatus = pgEnum("correction_status", ["new", "accepted", "declined"]);
+
+/** A Sanskrit work as the Pandit catalogue knows it. */
+export const edWorks = pgTable("ed_works", {
+  id: serial("id").primaryKey(),
+  panditId: text("pandit_id").notNull().unique(),
+  title: text("title").notNull(),
+  commentaryOn: text("commentary_on"),
+  author: text("author"),
+  genre: text("genre"),
+  /** Plain-letter spellings (see fold in search.ts) of the title and every known alternative, for matching. */
+  folded: jsonb("folded").notNull().default([]),
+  sample: boolean("sample").notNull().default(false),
+});
+
+export const edWorkTitles = pgTable("ed_work_titles", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  folded: text("folded").notNull(),
+});
+
+export const edWorkRelations = pgTable("ed_work_relations", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  relatedId: integer("related_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  note: text("note").notNull().default("on the same root text"),
+});
+
+export const edRepositories = pgTable("ed_repositories", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  place: text("place"),
+  iiif: boolean("iiif").notNull().default(false),
+  tier: accessTier("tier").notNull().default("open"),
+  url: text("url"),
+});
+
+export const edWitnesses = pgTable("ed_witnesses", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  repositoryId: integer("repository_id").notNull().references(() => edRepositories.id),
+  shelfmark: text("shelfmark").notNull(),
+  script: text("script"),
+  material: text("material"),
+  dateText: text("date_text"),
+  dateFrom: integer("date_from"),
+  dateTo: integer("date_to"),
+  folios: integer("folios"),
+  size: text("size"),
+  /** The holding library's IIIF manifest. Images are shown from there and never copied. */
+  manifestUrl: text("manifest_url"),
+  rights: text("rights"),
+  provenanceNote: text("provenance_note"),
+  tier: accessTier("tier").notNull().default("open"),
+  sample: boolean("sample").notNull().default(false),
+});
+
+/** Where a fact came from: the catalogue and its page. */
+export const edWitnessSources = pgTable("ed_witness_sources", {
+  id: serial("id").primaryKey(),
+  witnessId: integer("witness_id").notNull().references(() => edWitnesses.id, { onDelete: "cascade" }),
+  catalogue: text("catalogue").notNull(),
+  page: text("page"),
+  url: text("url"),
+});
+
+export const edCorrections = pgTable("ed_corrections", {
+  id: serial("id").primaryKey(),
+  witnessId: integer("witness_id").notNull().references(() => edWitnesses.id, { onDelete: "cascade" }),
+  userId: text("user_id"),
+  message: text("message").notNull(),
+  status: correctionStatus("status").notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
