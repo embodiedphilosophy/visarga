@@ -23,7 +23,7 @@ export function IiifViewer({ manifest, leaves: given }: { manifest?: string; lea
     import("openseadragon").then((m) => {
       if (gone || !el.current) return;
       const OSD = m.default;
-      osd.current = OSD({ element: el.current, prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@6.1.1/build/openseadragon/images/", showNavigator: false, gestureSettingsMouse: { clickToZoom: false }, crossOriginPolicy: "Anonymous" });
+      osd.current = OSD({ element: el.current, prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@6.1.1/build/openseadragon/images/", showNavigator: false, gestureSettingsMouse: { clickToZoom: false }, crossOriginPolicy: "Anonymous", drawer: "canvas" });
     });
     return () => { gone = true; osd.current?.destroy(); osd.current = null; };
   }, [leaves]);
@@ -31,7 +31,9 @@ export function IiifViewer({ manifest, leaves: given }: { manifest?: string; lea
   useEffect(() => {
     const l = leaves?.[at];
     if (!l || !osd.current) return;
-    osd.current.open((l.service ? `${l.service}/info.json` : { type: "image", url: l.image! }) as never);
+    // IIIF image services send CORS headers; many libraries' plain JPEGs (e.g. OpenN) do not,
+    // so those are loaded without a CORS request or the browser refuses them.
+    osd.current.open((l.service ? `${l.service}/info.json` : { type: "image", url: l.image!, crossOriginPolicy: false, ajaxWithCredentials: false }) as never);
   }, [leaves, at]);
 
   if (failed) return <p>The library&rsquo;s viewer could not be loaded here. <a href={manifest ?? "#"} style={{ color: "var(--gold)" }}>Open the manifest</a>.</p>;
