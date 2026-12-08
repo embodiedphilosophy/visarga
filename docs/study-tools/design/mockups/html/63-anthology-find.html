@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make an anthology — find</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF9F4}
+a{color:#2E3F7F}
+.pg{background:#FBF9F4;color:#1B1A17;font-family:'Newsreader',serif;min-height:100%}
+.plex{font-family:'IBM Plex Sans',sans-serif}
+.eye{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#9C3B22}
+.dv{font-family:'Noto Serif Devanagari',serif;color:#2E3F7F;font-weight:500}
+.iast{font-style:italic;color:#3A3832}
+.tr{font-weight:400;line-height:1.3;margin:0}
+.body{font-size:20px;line-height:1.7;margin:0 0 16px}
+.chip{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:2px;display:inline-block;vertical-align:middle}
+.mem{background:#D9A441;color:#1B1A17}
+.unp{background:#F6E7C6;color:#7F5B1F}
+.live{background:#DCE2F4;color:#1F2C5C}
+.card{background:#fff;border:1px solid #D9D4C7;padding:20px 22px}
+.paper{background:#F6F3EC;border:1px solid #D9D4C7;padding:18px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #D9D4C7;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500}
+.tabs span{padding:0 0 9px;color:#3A3832}
+.tabs .on{color:#1B1A17;border-bottom:2px solid #2E3F7F}
+.toc a{display:flex;gap:10px;padding:7px 0;text-decoration:none;color:#1B1A17;font-size:16px;line-height:1.3}
+.toc .n{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#3A3832;width:30px;flex:none;padding-top:2px}
+.grp{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;color:#1B1A17;padding:10px 0;border-top:1px solid #D9D4C7;display:flex;justify-content:space-between}
+.note{font-size:15px;line-height:1.5;padding-left:12px;border-left:2px solid #9C3B22;color:#3A3832}
+.sup{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#9C3B22;vertical-align:super;font-weight:600}
+.fade{-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.ht{background-image:radial-gradient(rgba(246,243,236,0.16) 1.2px,transparent 1.5px);background-size:7px 7px}
+.btn{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;text-decoration:none;display:inline-block}
+.gold{background:#D9A441;color:#1B1A17}
+.line{border:1px solid #2E3F7F;color:#2E3F7F}
+table.wbw{border-collapse:collapse;width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px}
+.wbw th{text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#3A3832;font-weight:600;padding:0 10px 8px 0;border-bottom:1px solid #1B1A17}
+.wbw td{padding:10px 10px 10px 0;border-bottom:1px solid #E2DCCF}
+.lbl{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7F5B1F;background:#FBF9F4;padding:2px 6px;border:1px dashed #D9A441}
+</style>
+<style>
+.chipq{font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:5px 10px;border:1px solid #2E3F7F;background:#EEF1FA;color:#1F2C5C;display:inline-flex;gap:6px;align-items:center}
+.chipq.off{background:#fff;border-color:#D9D4C7;color:#6B675D;text-decoration:line-through}
+.hl{background:#F6E7C6;border-bottom:2px solid #D9A441;padding:0 2px}
+.res{background:#fff;border:1px solid #D9D4C7;padding:20px 22px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 14px}
+.box{width:18px;height:18px;border:1.5px solid #2E3F7F;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:3px}
+.box.on{background:#2E3F7F}
+.kind{font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border:1px solid #D9D4C7;color:#3A3832}
+</style>
+</head>
+<body>
+<div class="pg"><header style="background:#1F2C5C;color:#F6F3EC"><div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span style="display:flex;gap:10px;align-items:center"><span aria-hidden="true" style="display:flex;flex-direction:column;gap:3px"><span style="width:9px;height:9px;border-radius:50%;background:#D9A441;display:block"></span><span style="width:9px;height:9px;border-radius:50%;background:#C25A3C;display:block"></span></span><span style="font-size:22px;letter-spacing:3px">VISARGA</span></span><nav class="plex" style="display:flex;gap:24px;font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase"><span style="">Texts</span><span style="color:#D9A441;border-bottom:1px solid #D9A441;padding-bottom:3px">Study</span><span style="">Coming</span><span style="">Our method</span></nav><span class="plex" style="display:flex;gap:10px;align-items:center;font-size:13px"><span class="chip mem">MEMBER</span><a href="#" style="color:#DCE2F4">Your account</a></span></div></header>
+<div style="max-width:1280px;margin:0 auto;padding:36px 32px 70px">
+<div class="eye">Study · Make an anthology</div>
+<h1 style="font-weight:500;font-size:44px;margin:6px 0 6px">Make an anthology on a theme</h1>
+<p style="font-size:19px;color:#3A3832;margin:0 0 22px;max-width:70ch">Search every text on Visarga, choose the passages, and make one document with the Sanskrit, the translation and a citation for each.</p>
+<div class="plex" style="display:flex;gap:26px;font-size:13px;margin:0 0 22px;flex-wrap:wrap"><span style="display:flex;gap:8px;align-items:center;font-weight:600;color:#1B1A17"><span style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;background:#2E3F7F;color:#fff">1</span>Find passages</span><span style="display:flex;gap:8px;align-items:center;color:#6B675D"><span style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:1px solid #9C978A">2</span>Arrange</span><span style="display:flex;gap:8px;align-items:center;color:#6B675D"><span style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;border:1px solid #9C978A">3</span>Make the document</span></div>
+<section style="background:#fff;border:1px solid #D9D4C7;padding:20px 22px;margin-bottom:24px">
+<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="plex" style="flex:1 1 420px;border:2px solid #2E3F7F;padding:12px 14px;font-size:18px">the guru</div><span class="plex" style="display:inline-flex;border:1px solid #D9D4C7;font-size:13px"><span style="padding:12px 12px;background:#2E3F7F;color:#fff">Words and their forms</span><span style="padding:12px 12px">Words + passages about the theme</span></span></div>
+<div class="plex" style="font-size:12.5px;color:#3A3832;margin:14px 0 8px"><b style="color:#1B1A17">Searching for</b> · every inflected form and compound · edit the list</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipq">guru <span aria-hidden="true">×</span></span><span class="chipq">ācārya <span aria-hidden="true">×</span></span><span class="chipq">deśika <span aria-hidden="true">×</span></span><span class="chipq">gurumukha <span aria-hidden="true">×</span></span><span class="chipq">śrīguru <span aria-hidden="true">×</span></span><span class="chipq">teacher <span aria-hidden="true">×</span></span><span class="chipq off">master <span aria-hidden="true">+</span></span><span class="chipq off" style="text-decoration:none;border-style:dashed">+ add a word</span></div>
+<div class="plex" style="font-size:12px;color:#6B675D;margin-top:10px">Suggested from the lexicon and the editors’ theme index. “Passages about the theme” also finds passages that never use the word; those are marked <span class="kind" style="border-color:#9C3B22;color:#9C3B22">Machine-matched</span> and are never chosen for you.</div>
+</section>
+<div style="display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap">
+<aside class="plex" style="flex:0 1 220px"><div class="eye" style="margin-bottom:6px">Kind of passage</div><div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span><span class="box on" style="width:14px;height:14px;font-size:10px;margin:0 8px -2px 0">✓</span>Root texts</span><span style="color:#6B675D">12</span></div><div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span><span class="box on" style="width:14px;height:14px;font-size:10px;margin:0 8px -2px 0">✓</span>Commentaries</span><span style="color:#6B675D">19</span></div><div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span><span class="box on" style="width:14px;height:14px;font-size:10px;margin:0 8px -2px 0">✓</span>Quoted verses</span><span style="color:#6B675D">5</span></div><div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px"><span><span class="box" style="width:14px;height:14px;font-size:10px;margin:0 8px -2px 0"></span>Translated only</span><span style="color:#6B675D">22</span></div><div class="eye" style="margin:18px 0 6px">Texts</div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Śiva Sūtras</span><span style="color:#6B675D">11</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Yogasūtra</span><span style="color:#6B675D">6</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Heart of Recognition</span><span style="color:#6B675D">4</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Spandakārikā</span><span style="color:#6B675D">3</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Mahārthamañjarī</span><span style="color:#6B675D">3</span></div><div style="display:flex;justify-content:space-between;padding:5px 0;font-size:13px"><span>Others (5 texts)</span><span style="color:#6B675D">4</span></div><div class="eye" style="margin:18px 0 6px">Order</div><div style="font-size:13px;line-height:1.9">● By text, in the order of the shelf<br>○ By how closely it matches<br>○ By date of the text</div></aside>
+<section style="flex:3 1 560px;min-width:0">
+<div class="plex" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;flex-wrap:wrap;gap:8px"><span style="font-size:14px"><b>31 passages</b> in 9 texts · showing Śiva Sūtras, Yogasūtra, Spandakārikā</span><span style="font-size:13px"><a href="#">Choose all on this page</a> · <a href="#">Clear</a></span></div>
+<div style="display:flex;flex-direction:column;gap:12px"><div class="res"><span class="box on">✓</span><div>
+<div class="plex" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px"><span><b style="color:#9C3B22;letter-spacing:1px">ŚIVA SŪTRAS · 2.6</b></span><span style="display:flex;gap:6px"><span class="kind">Root text</span><span class="kind" style="border-color:#D9A441;color:#7F5B1F">Names the guru</span></span></div>
+<div lang="sa" class="dv" style="font-size:23px;line-height:1.55;margin-top:8px"><span class='hl'>गुरु</span>रुपायः ॥ ६ ॥</div>
+<div lang="sa-Latn" class="iast" style="font-size:16.5px;margin-top:2px"><span class='hl'>gurur</span> upāyaḥ</div><p style="font-size:20px;line-height:1.45;margin:8px 0 0">The <span class='hl'>guru</span> is the means.</p>
+<div class="plex" style="font-size:12px;color:#6B675D;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap"><span>Śiva Sūtras with the Vimarśinī · v0.1</span><a href="#">Open in context</a><a href="#">Show commentary</a></div></div></div><div class="res"><span class="box on">✓</span><div>
+<div class="plex" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px"><span><b style="color:#9C3B22;letter-spacing:1px">ŚIVA SŪTRAS · 2.6 · VIMARŚINĪ ¶3, QUOTING MĀLINĪVIJAYOTTARA 2.10</b></span><span style="display:flex;gap:6px"><span class="kind">Commentary · quoted verse</span><span class="kind" style="border-color:#D9A441;color:#7F5B1F">Discusses the guru</span></span></div>
+<div lang="sa" class="dv" style="font-size:23px;line-height:1.55;margin-top:8px">स <span class='hl'>गुरु</span>र्मत्समः प्रोक्तो मन्त्रवीर्यप्रकाशकः ।</div>
+<div lang="sa-Latn" class="iast" style="font-size:16.5px;margin-top:2px">sa <span class='hl'>gurur</span> matsamaḥ prokto mantravīryaprakāśakaḥ</div><p style="font-size:20px;line-height:1.45;margin:8px 0 0">He who makes the power of mantra shine forth is called a <span class='hl'>guru</span> equal to me.</p>
+<div class="plex" style="font-size:12px;color:#6B675D;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap"><span>Śiva Sūtras with the Vimarśinī · v0.1</span><a href="#">Open in context</a><a href="#">Show commentary</a></div></div></div><div class="res"><span class="box on">✓</span><div>
+<div class="plex" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px"><span><b style="color:#9C3B22;letter-spacing:1px">YOGASŪTRA · 1.26</b></span><span style="display:flex;gap:6px"><span class="kind">Root text</span><span class="kind" style="border-color:#D9A441;color:#7F5B1F">Names the guru</span></span></div>
+<div lang="sa" class="dv" style="font-size:23px;line-height:1.55;margin-top:8px">पूर्वेषामपि <span class='hl'>गुरुः</span> कालेनानवच्छेदात् ॥ २६ ॥</div>
+<div lang="sa-Latn" class="iast" style="font-size:16.5px;margin-top:2px">pūrveṣām api <span class='hl'>guruḥ</span> kālenānavacchedāt</div><p style="font-size:20px;line-height:1.45;margin:8px 0 0">He is the <span class='hl'>teacher</span> even of the ancients, since he is not limited by time.</p>
+<div class="plex" style="font-size:12px;color:#6B675D;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap"><span>Yogasūtra with the Tattvavaiśāradī · v0.1</span><a href="#">Open in context</a><a href="#">Show commentary</a></div></div></div><div class="res"><span class="box on">✓</span><div>
+<div class="plex" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px"><span><b style="color:#9C3B22;letter-spacing:1px">SPANDAKĀRIKĀ · EPILOGUE</b></span><span style="display:flex;gap:6px"><span class="kind">Root text · Sanskrit only</span><span class="kind" style="border-color:#D9A441;color:#7F5B1F">Mentions the guru</span></span></div>
+<div lang="sa" class="dv" style="font-size:23px;line-height:1.55;margin-top:8px">अगाधसंशयाम्भोधिसमुत्तरणतारिणीम् ।<br>वन्दे विचित्रार्थपदां चित्रां तां <span class='hl'>गुरु</span>भारतीम् ॥</div>
+<div lang="sa-Latn" class="iast" style="font-size:16.5px;margin-top:2px">agādhasaṃśayāmbhodhisamuttaraṇatāriṇīm / vande vicitrārthapadāṃ citrāṃ tāṃ <span class='hl'>guru</span>bhāratīm</div><p class="plex" style="font-size:13px;color:#9C3B22;margin:8px 0 0">No Visarga translation yet. The document will carry the Sanskrit with “translation in preparation”.</p>
+<div class="plex" style="font-size:12px;color:#6B675D;margin-top:10px;display:flex;gap:14px;flex-wrap:wrap"><span>Spandakārikā with the Nirṇaya · v0.1</span><a href="#">Open in context</a><a href="#">Show commentary</a></div></div></div></div>
+<div class="plex" style="text-align:center;margin-top:16px;font-size:14px"><a href="#">Show 27 more</a></div>
+</section>
+<aside style="flex:1 1 260px;position:sticky;top:20px">
+<div style="background:#1F2C5C;color:#F6F3EC;padding:20px" class="ht"><div class="eye" style="color:#D9A441">Your anthology</div><div style="font-size:34px;margin:6px 0 2px">4 passages</div><div class="plex" style="font-size:13px;color:#DCE2F4">from 3 texts · kept as you search</div>
+<div class="plex" style="font-size:13px;line-height:1.8;margin:14px 0;border-top:1px solid rgba(220,226,244,.3);padding-top:10px">Śiva Sūtras 2.6<br>Śiva Sūtras 2.6, Vimarśinī ¶3<br>Yogasūtra 1.26<br>Spandakārikā epilogue</div>
+<a href="#" class="btn gold" style="display:block;text-align:center">Arrange and make the document →</a></div>
+<p class="plex" style="font-size:12px;color:#6B675D;margin-top:10px">Saved to your account as “the guru”. You can come back and add to it.</p>
+</aside></div></div></div>
+</body>
+</html>

@@ -690,3 +690,17 @@ html[data-size="2"] .seg .reader__main { zoom: 1.18; }
 .docstatus--needs-remaking, .docstatus--older, .docstatus--notes-missing { color: var(--rust); border-color: var(--rust); }
 .docstatus--draft { border-style: dashed; }
 @media (max-width: 700px) { .docrow { grid-template-columns: 1fr; } .docrow .btn { justify-self: start; } }
+
+/* Make an anthology */
+.steps { display: flex; gap: 20px; list-style: none; padding: 0; margin: 0 0 20px; font: 600 var(--size-meta)/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.steps .is-on { color: var(--ink); border-bottom: 2px solid var(--gold); padding-bottom: 6px; }
+.anth { display: grid; grid-template-columns: 1fr 300px; gap: 40px; margin-top: 24px; }
+.anth__hit { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+.anth__hit mark { background: var(--gold-soft); border-bottom: 2px solid var(--gold); }
+.anth__side { position: sticky; top: 16px; align-self: start; background: var(--paper-light); border: 1px solid var(--rule); padding: 16px; }
+.anth__form label { display: block; margin: 10px 0; font: 400 var(--size-ui)/1.4 var(--font-sans); }
+.anth__wide { display: block; width: 100%; max-width: 640px; font: 400 var(--size-sm)/1.4 var(--font-serif); padding: 8px; border: 1px solid var(--rule); background: var(--paper-light); }
+.anth__opt { display: inline-block; margin-right: 18px; }
+.anth__items { padding-left: 20px; } .anth__items li { margin-bottom: 28px; }
+.anth__row { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 800px) { .anth { grid-template-columns: 1fr; } .anth__side { position: static; } }
