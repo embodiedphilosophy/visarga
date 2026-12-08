@@ -1,0 +1,1504 @@
+{
+ "parts": [
+  {
+   "n": 1,
+   "title": "The Sūtra and the First Readings: Lollaṭa and Śaṅkuka",
+   "pages": "pp. 620–628",
+   "sections": [
+    1,
+    10
+   ],
+   "description": "Bharata announces that rasa comes first and states the sūtra. Abhinavagupta explains why rasa takes priority, reports Bhaṭṭa Lollaṭa’s reading of the sūtra, and gives Śaṅkuka’s objections to it.",
+   "bharata": {
+    "label": "Bharata · Nāṭyaśāstra 6, prose after v. 31 · p. 620",
+    "devanagari": "तत्र रसानेव तावदादावभिव्याख्यास्यामः । न हि रसादृते कश्चिदर्थः प्रवर्तते । तत्र विभावानुभावव्यभिचारिसंयोगाद् रसनिष्पत्तिः ।",
+    "iast": "tatra rasān eva tāvad ādāv abhivyākhyāsyāmaḥ | na hi rasād ṛte kaścid arthaḥ pravartate | tatra vibhāvānubhāva-vyabhicāri-saṃyogād rasa-niṣpattiḥ |",
+    "translation": "Of these [topics], we shall explain the rasas first, in full. For without rasa no meaning whatever comes into play. Now: rasa comes to fruition (niṣpatti) from the conjunction (saṃyoga) of the determinants (vibhāva), the consequents (anubhāva) and the transitory states (vyabhicāribhāva).",
+    "notes": [],
+    "devanagariRepaired": true
+   }
+  },
+  {
+   "n": 2,
+   "title": "The Critique of Imitation: Bhaṭṭa Tauta, and a Sāṃkhya View",
+   "pages": "pp. 628–640",
+   "sections": [
+    11,
+    21
+   ],
+   "description": "Abhinavagupta’s teacher, Bhaṭṭa Tauta (“the teacher”, upādhyāya), dismantles the imitation theory. Whose point of view is meant: the spectator’s, the actor’s, or the critic’s who analyses the facts? On each, the theory fails. A brief dismissal of a view along Sāṃkhya lines follows.",
+   "bharata": null
+  },
+  {
+   "n": 3,
+   "title": "Bhaṭṭa Nāyaka: Bringing-into-Being and Enjoyment",
+   "pages": "pp. 641–649",
+   "sections": [
+    22,
+    28
+   ],
+   "description": "Bhaṭṭa Nāyaka rejects every earlier account: rasa is not perceived, not produced, not manifested. In its place he proposes a second power of language beside denotation, “bringing-into-being” (bhāvakatva), which universalizes the determinants, and a third, “enjoyment” (bhoga), in which rasa is savoured in a state close to tasting the supreme brahman. Abhinavagupta then takes the theory apart, keeping what he can use. This part runs to p. 649, where Abhinavagupta turns to his own view.",
+   "bharata": null
+  },
+  {
+   "n": 4,
+   "title": "Abhinavagupta’s View: The Poem, Universalization and the Audience",
+   "pages": "pp. 649–657",
+   "sections": [
+    29,
+    35
+   ],
+   "description": "Abhinavagupta now gives his own account. He opens with four verses on how a tradition advances: earlier views are not refuted but refined. Then he states the thesis: rasa is the “meaning of poetry”, grasped by a sensitive reader in a further, quasi-perceptual cognition that drops the particulars of time, place and person. The frightened fawn of the Śākuntala is the worked example. The section ends with the definition: rasa is a mental state grasped by a cognition that is tasting, free of obstacles. This is the stretch of the commentary on which the Tasting Together handout most depends (§32–§33).",
+   "bharata": null
+  },
+  {
+   "n": 5,
+   "title": "The Seven Obstacles and Their Removal",
+   "pages": "pp. 658–668",
+   "sections": [
+    36,
+    46
+   ],
+   "description": "Rasa was defined as a state grasped by a tasting “free of obstacles”. Abhinavagupta now names the seven obstacles (vighna) and shows how each element of theatre, from famous names and the preliminary rites to music, acting and the conjunction (saṃyoga) of the sūtra, is there to remove one. Along the way he explains why only the stable emotions are tasted as principal, why all the rasas are at bottom bliss, and how the transitory states are strung on the stable emotion like beads on a thread. The part ends where the sūtra’s word saṃyoga has been accounted for.",
+   "bharata": null
+  },
+  {
+   "n": 6,
+   "title": "Rasa as Tasting: The Sūtra Re-read",
+   "pages": "pp. 668–676",
+   "sections": [
+    47,
+    56
+   ],
+   "description": "With the obstacles cleared, Abhinavagupta states what rasa is: not the stable emotion inferred, but something that exists only while it is being tasted. The determinants are neither causes that produce it nor signs that reveal it; “produced” in the sūtra means that the tasting is produced. He then summarizes the whole account, gives verse examples in which determinants, consequents or transitory states predominate, and ends on why drama is the fullest vehicle: it clears the heart even of those without one, and works like a meditation image.",
+   "bharata": null
+  },
+  {
+   "n": 7,
+   "title": "Bharata’s Example: “Because It Is Tasted”",
+   "pages": "pp. 677–680",
+   "sections": [
+    57,
+    60
+   ],
+   "description": "Bharata now gives the example that grounds the sūtra (a dish made from many ingredients) and answers the question “what is meant by the word rasa?” with one word: āsvādyatvāt, “because it is tasted”. Abhinavagupta maps the parts of the dish onto determinants, consequents and transitory states, and explains the grammar of Bharata’s answer.",
+   "bharata": {
+    "label": "Bharata · Nāṭyaśāstra 6, prose after the sūtra (pp. 677–680)",
+    "devanagari": "को दृष्टान्तः । अत्राह — यथा हि नानाव्यञ्जनौषधिद्रव्यसंयोगाद् रसनिष्पत्तिः तथा नानाभावोपगमाद् रसनिष्पत्तिः । यथा हि — गुडादिभिर् द्रव्यैर् व्यञ्जनैरोषधिभिश् च षाडवादयो रसा निर्वर्त्यन्ते तथा नानाभावोपगता अपि स्थायिनो भावा रसत्वमाप्नुवन्तीति । अत्राह — रस इति कः पदार्थः । उच्यते — आस्वाद्यत्वात् । कथमास्वाद्यते रसः । यथा हि नानाव्यञ्जनसंस्कृतमन्नं भुञ्जाना रसानास्वादयन्ति सुमनसः पुरुषा हर्षादींश् चाधिगच्छन्ति तथा नानाभावाभिनयव्यञ्जितान् वागङ्गसत्त्वोपेतान् स्थायिभावानास्वादयन्ति सुमनसः प्रेक्षकाः हर्षादींश् चाधिगच्छन्ति । तस्मान् नाट्यरसा इत्यभिव्याख्याताः ।",
+    "iast": "ko dṛṣṭāntaḥ | atrāha — yathā hi nānā-vyañjanauṣadhi-dravya-saṃyogād rasa-niṣpattiḥ tathā nānā-bhāvopagamād rasa-niṣpattiḥ | yathā hi — guḍādibhir dravyair vyañjanair oṣadhibhiś ca ṣāḍavādayo rasā nirvartyante tathā nānā-bhāvopagatā api sthāyino bhāvā rasatvam āpnuvantīti | atrāha — rasa iti kaḥ padārthaḥ | ucyate — āsvādyatvāt | katham āsvādyate rasaḥ | yathā hi nānā-vyañjana-saṃskṛtam annaṃ bhuñjānā rasān āsvādayanti sumanasaḥ puruṣā harṣādīṃś cādhigacchanti tathā nānā-bhāvābhinaya-vyañjitān vāg-aṅga-sattvopetān sthāyi-bhāvān āsvādayanti sumanasaḥ prekṣakāḥ harṣādīṃś cādhigacchanti | tasmān nāṭya-rasā ity abhivyākhyātāḥ |",
+    "translation": "What is the example? To this he says: just as flavour (rasa) is produced from the combination of various condiments, herbs and ingredients, so rasa is produced when various mental states come together. Just as flavours such as the ṣāḍava are made from ingredients such as molasses, from condiments and from herbs, so the stable emotions too, joined by various states, attain the condition of rasa. To this he says: what is meant by the word “rasa”? The answer: because it is tasted (āsvādyatvāt). How is rasa tasted? Just as people of good heart (sumanas), eating food prepared with various condiments, taste the flavours and attain delight and so on, so spectators of good heart taste the stable emotions, made manifest by the acting of the various states and endowed with speech, gesture and inner feeling (sattva), and attain delight and so on. Therefore they are called the rasas of drama.",
+    "notes": [
+     "ṣāḍava is a kind of sweet-sour-spicy dish or drink. The print brackets “(śṛṅgārādi)” after “the stable emotions” in the first paragraph, a gloss. Sumanas means both “well-disposed, cultivated” and “of good heart”; it is the word Bharata uses where Abhinavagupta will say sahṛdaya."
+    ],
+    "devanagariRepaired": true
+   }
+  }
+ ],
+ "front": [
+  {
+   "heading": "A Note on the Translation",
+   "paragraphs": [
+    "This is a complete translation of the rasa-sūtra section of Nāṭyaśāstra 6 with Abhinavagupta’s Abhinavabhāratī. It runs from Bharata’s announcement “we shall first explain the rasas” to the end of the commentary on the two verses that close the topic (vv. 32–33), pp. 620–686 of the edition used. Bharata’s next question, whether rasas arise from bhāvas or bhāvas from rasas (p. 687), is the natural boundary.",
+    "Edition. Nāṭyaśāstra of Bharata with the Abhinavabhāratī of Abhinavagupta and the modern commentaries Madhusūdanī and Bālakrīḍā (cited as “MS ed.”, with its printed page numbers). Bharata’s text is printed there in large bold type and the Abhinavabhāratī under its own heading; the two modern commentaries are not translated here. Readings follow the printed text; square brackets in the Sanskrit are the editor’s.",
+    "Layout.",
+    "Bharata’s text appears in a quoted block headed Bharata · Nāṭyaśāstra, with Devanagari, transliteration (IAST) and translation. Abhinavagupta’s commentary follows under the heading Abhinavabhāratī, cut into numbered paragraphs (§1, §2 …), each with Devanagari, IAST and translation. The views of other commentators that Abhinavagupta reports (Bhaṭṭa Lollaṭa, Śaṅkuka, Bhaṭṭa Nāyaka and others) are marked as such in the translation. Short notes in italics explain terms or the logic of an argument. Words in square brackets in the English are added for sense.",
+    "Structure. The translation is divided into seven parts that follow the argument’s own shifts of topic (see the contents above). Paragraph numbers (§1–§60) run continuously through all of them. The commentary on Bharata’s two concluding verses (vv. 32–33, pp. 681–686) is still to be added."
+   ]
+  },
+  {
+   "heading": "Introduction",
+   "paragraphs": []
+  },
+  {
+   "heading": "One sentence, four centuries of argument",
+   "paragraphs": [
+    "The sixth chapter of the Nāṭyaśāstra contains a single prose sentence that became the most commented-upon line in Indian aesthetics: vibhāvānubhāva-vyabhicāri-saṃyogād rasa-niṣpattiḥ, “rasa comes to fruition from the conjunction of the determinants, the consequents and the transitory states.” Bharata offers it as a working definition for theatre-makers. The determinants (vibhāva) are the circumstances that occasion an emotion: a beloved, a garden, a moonlit night. The consequents (anubhāva) are its outward signs: glances, tears, gooseflesh. The transitory states (vyabhicāribhāva) are the passing feelings that colour it: anxiety, weariness, longing. Put these together on stage and rasa results.",
+    "The sentence is deceptively simple. It names three ingredients but leaves out the fourth term that the rest of the chapter makes central, the stable emotion (sthāyibhāva), the lasting disposition such as love or grief that each rasa is “of”. And it leaves its two key words open. What kind of saṃyoga, conjunction, is meant: causal, inferential, aesthetic? And what kind of niṣpatti: is rasa produced, inferred, revealed, enjoyed? Above all, where does it happen: in the character, in the actor, or in the spectator?",
+    "Abhinavagupta’s Abhinavabhāratī (early eleventh century) answers these questions by staging a history of answers. Its commentary on the sūtra, translated here in full, is less a gloss than a dialectical treatise. It reports and refutes, in sequence, Bhaṭṭa Lollaṭa, Śaṅkuka, Abhinavagupta’s teacher Bhaṭṭa Tauta (whose objections are given at length), an unnamed theorist working with Sāṃkhya categories, and Bhaṭṭa Nāyaka. Only then does it state its own position, which it presents not as a break with these predecessors but as the purification of what each had seen. What follows is a guide to that argument and to the theory of rasa that emerges from it."
+   ]
+  },
+  {
+   "heading": "The debate: from the character to the spectator",
+   "paragraphs": [
+    "Read as a whole, the debate moves steadily inward and outward at once: inward, from the fictional character to the awareness of the person watching; outward, from a single mind to an audience.",
+    "Bhaṭṭa Lollaṭa: rasa as the character’s emotion intensified (§4–§6). For Lollaṭa the conjunction is with the stable emotion, which is implied; rasa is that stable emotion brought to its peak by the determinants and the rest. It belongs first to the character (Rāma) and only secondarily to the actor, who “connects” himself with Rāma. The spectator barely figures. Śaṅkuka’s objections",
+    "expose the cost: if rasa were intensified emotion, grief would grow over time, whereas in fact it fades; and the rasas would multiply without limit, one for every degree of intensity.",
+    "Śaṅkuka: rasa as an inferred imitation (§7–§10). Śaṅkuka moves the theory into the spectator’s cognition. The determinants and the rest are artificial signs produced by the actor’s craft, yet they are not taken as artificial. From them the spectator infers an emotion in the actor, and that emotion, being an imitation of Rāma’s, is called rasa. The cognition involved is of a special kind, “on the principle of the painted horse”: we look at a picture and say “a horse”, and we are neither right nor wrong, neither doubting nor merely noting resemblance.",
+    "Bhaṭṭa Tauta’s refutation (§11–§20). Tauta asks from whose standpoint rasa is an imitation, and shows that it is one from none. The spectator perceives nothing on stage as an imitation of love: one can only recognise an imitation of something one has perceived, and no one has perceived Rāma’s love. The actor does not think he is imitating: “by force of training, by recalling determinants of his own, through the universalization of the mental state, and through the resonance of the heart”, he simply acts (§19). And the critic finds no warrant for “imitation” either in how things are or in Bharata’s words. Two remarks in this refutation seed the later theory. If the cognition “this is Rāma” arises with any actor, then “Rāma-ness has the form of a universal” (§17). And the actor’s own process is already described in the vocabulary of universalization (sādhāraṇī- bhāva) and resonance of the heart (hṛdaya-saṃvāda).",
+    "A Sāṃkhya view (§21) treats rasa as pleasure and pain on Sāṃkhya lines, with the determinants as the pulse of a dish and the other factors as its seasoning. It is dismissed briefly, but its culinary image survives into Bharata’s own example (§57–§58).",
+    "Bhaṭṭa Nāyaka (§22–§28). Nāyaka accepts that rasa is not inferred, but he goes further: rasa is not perceived, not produced and not manifested. If it were perceived as one’s own, tragedy would simply hurt; if as another’s, the spectator would be indifferent; and gods and superhuman deeds cannot be shared at all. His solution is to posit two powers of poetic language beyond denotation. Bhāvakatva, “bringing-into-being”, universalizes the determinants and breaks “the thick distress of one’s own delusion”. Bhoga, “enjoyment”, then lets the spectator rest in consciousness “akin to tasting the supreme brahman”. Abhinavagupta’s reply is pointed: Nāyaka’s refutations hit a position no one holds; “enjoyment” is just a cognition under another name; and bhāvanā can be kept only as a name for what the determinants do. But Nāyaka has given the debate its decisive concept, sādhāraṇīkaraṇa, universalization, and Abhinavagupta keeps it.",
+    "Abhinavagupta: refined, not refuted (§29). The four verses that open Abhinavagupta’s own account are a theory of tradition: the truth the mind sees as it climbs “is the fruit of the stairways of discernment that those who came first built”, and so “the views of good thinkers are not",
+    "refuted; they are only refined.” The final definition (§35) grants each predecessor a restricted truth: rasa may even be called an “imitation” or “the complex of objects”, in a qualified sense. The theory presents itself as the work of a lineage."
+   ]
+  },
+  {
+   "heading": "Abhinavagupta’s account",
+   "paragraphs": [
+    "Rasa is the meaning of poetry, grasped by a further cognition (§30–§31). Abhinavagupta grounds his view in Bharata’s own derivation of bhāva (“they bring into being the meanings of poetry”) and in an analogy from Vedic exegesis. A qualified hearer of a Vedic sentence first understands it literally, then forms a further understanding that drops the sentence’s stated time and takes the form “I shall offer”. In the same way, a reader “whose heart is graced with clear, luminous intuition” first understands a verse and then has a further cognition that is “mental, has the character of direct perception, and sweeps away the distinctions of time and the rest”. In the verse about the fleeing fawn, what appears is no longer this fawn fleeing that king, but “fear itself, untouched by place, time and the rest”.",
+    "Universalization (§31–§32, §51). The core of the theory is a precise account of what universalization does and does not do. It does not erase the self or the other: “one’s own self is neither wholly set aside nor specifically singled out, and so too with the other person” (§31). Nor is it a narrowing to some common denominator: “the universality is not narrowly bounded but extended”, like the grasp of pervasion when one learns that smoke goes with fire (§32). It works because the factors that would pin the feeling to a particular place, time and perceiver, both those of the story and those of the theatre, block one another and fall away. The summary at §51 gives the result: love, “universalized, the object of an awareness that is a continuous stream or is simply one, is the erotic rasa.”",
+    "The audience as one dense mass (§1, §33). From the first lines of the commentary the spectators appear as a collective, “devoted to rasa and resting as one dense mass in a cognition whose nature is tasting” (§1). At §33 this becomes an explicit claim: “the cognition of all the spectators, as one dense mass (eka-ghanatā), serves above all to nourish rasa. For the minds of all of them are painted with latent impressions without beginning, and those impressions resonate together.” The ground of this resonance is laid at §44: every creature “as soon as it is born” is pervaded by the latent impressions of the nine stable emotions. The play does not import feelings into its audience; it awakens what each already carries, and in doing so brings them into accord. The Madhusūdanī glosses eka-ghanatā as “having the same form”, but Abhinavagupta’s stated reason is resonance (saṃvāda) among impressions that remain each person’s own, which is closer to solidarity than to uniformity.",
+    "The seven obstacles (§36–§46). Abhinavagupta’s most practical contribution is his diagnosis of what prevents tasting, and his reading of every element of theatre as a remedy. Awareness free of obstacles is what is called wonder (camatkāra), immersion, tasting, savouring, enjoyment, attainment, dissolution and rest (viśrānti). The obstacles are:",
+    "1. implausibility, remedied by the resonance of the heart and, for superhuman deeds, by famous names and well-known stories; 2. restriction of the feeling to oneself or to another, remedied by the conventions of the stage: the preliminaries, the prologue, the headdress, the stylised speech, which together make the feeling no one’s in particular; 3. being at the mercy of one’s own pleasures, remedied by music, song and spectacle “enjoyed by everyone”, through which “even someone without heart attains a clear heart and is made a person of heart (sahṛdaya)”; 4. and 5. lack of means and lack of vividness, remedied by acting, which works “like perception” rather than like words or inference; 5. lack of predominance, remedied by centring the play on a stable emotion bound up with the aims of life; 6. doubt, remedied by the saṃyoga of the sūtra itself: no single sign decides the emotion, but their conjunction does.",
+    "Two consequences stand out. First, the sahṛdaya is not simply born but can be made: the theatre is an apparatus for producing receptive hearts (§40, §56). Second, private feeling is the paradigm obstacle. Pleasure or pain felt as one’s own immediately breeds fear of losing it, the wish to keep it, to show it, to hide it; this is “the greatest obstacle” (§38).",
+    "Rasa is an event of tasting (§47–§50). Having cleared the obstacles, Abhinavagupta states what rasa is. It is not the stable emotion inferred; that inference “comes before”. Rasa is the meaning brought within range of “a non-ordinary, obstacle-free awareness”; “its whole essence is being tasted”; “it exists only at that time, and not for any time beyond the tasting” (§47). The determinants therefore neither produce it as a cause nor reveal it as a sign; they serve the tasting (§49). And the sūtra’s word niṣpatti is reinterpreted accordingly: what is produced is not rasa but the tasting whose object it is (§50). Bharata’s own answer to the question “what is meant by rasa?” confirms this from the grammar: āsvādyatvāt, “because it is tasted”, names rasa after an act rather than a thing (§59).",
+    "Tasting, yoga and bliss (§43, §48, §56). Abhinavagupta locates aesthetic experience precisely in relation to contemplative experience. It differs from a yogin’s perception of another’s mind, which",
+    "is detached, and from the highest yogin’s bliss, which has no object at all (§48). Aesthetic tasting has an object, yet “one’s own self enters in”. All the rasas, even the tragic, are “predominantly pleasure”, because the light of awareness tasting itself “has bliss as its essence”; pain is nothing but the absence of rest (§43). And the actor is compared to the painted image on which a meditator concentrates: the meditator does not think “this vermilion figure is the god”, but through it reaches the deity itself (§56)."
+   ]
+  },
+  {
+   "heading": "Bharata’s example",
+   "paragraphs": [
+    "Bharata’s own explanation of the sūtra is culinary (§57–§59). Just as a skilled cook combines condiments, herbs and ingredients into a dish whose flavour is in none of them, so the stable emotions, joined with various states, “attain the condition of rasa”; and just as people “of good heart” (sumanas) taste such food and feel delight, so spectators taste the stable emotions displayed by acting. Abhinavagupta maps the analogy term by term and notes that Bharata, in both the sūtra and the example, names three things and omits the fourth: the stable emotion corresponds to the ordinary flavour of the raw mixture, rasa to the finished dish that only the skilled can make and only connoisseurs can taste."
+   ]
+  },
+  {
+   "heading": "Themes for the reader",
+   "paragraphs": [
+    "Several threads run through the whole commentary and are worth following across the parts.",
+    "Where rasa happens. The debate relocates rasa from the character (Lollaṭa) to the actor’s imitation (Śaṅkuka) to the spectator’s awareness (Nāyaka, Abhinavagupta). By the end, rasa is neither in the story nor in the performer but in an event of tasting that they jointly occasion. Universal, not general. Sādhāraṇīkaraṇa is not abstraction into a type. The fawn’s fear is fully vivid, “dancing before one’s eyes” (§31); what falls away is only its tie to particular persons, places and times. The collective. Rasa is tasted most fully by an audience whose impressions resonate together (§1, §33), supported by a shared environment of music and spectacle (§40) and by a tradition of renowned stories (§37). The phrase at §51, “an awareness that is a continuous stream or is simply one”, has been read by some as extending this collective dimension to a single awareness across spectators; the grammar allows it, but it is an interpretation. Delight and instruction. From §1 onward the purpose of drama is “an education that comes with delight” (prīti-vyutpatti). Tasting is not opposed to understanding; at §56 the clarified meaning “functions like an injunction” and “grants instruction”.",
+    "Tradition as cumulative. Abhinavagupta’s own method, refining rather than refuting, models the communal process his theory describes: understanding that matures through many minds."
+   ]
+  },
+  {
+   "heading": "Reading the translation",
+   "paragraphs": [
+    "Parts One to Three present the earlier theories and their critiques; Parts Four to Six give Abhinavagupta’s own account (universalization and the audience, the obstacles, rasa as tasting); Part Seven gives Bharata’s culinary example and his one-word definition. A reader short of time might begin with §31–§33 (universalization and the audience), §36–§40 (the obstacles), and §47– §50 (rasa as tasting), and then return to the debate that leads up to them."
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "n": 1,
+   "part": 1,
+   "title": "Why rasa comes first",
+   "pages": "p. 620",
+   "devanagari": [
+    "उद्देशक्रमस्यैव पर्यनुयोज्यतामाशङ्क्यापरं क्रमहेतुमाह — न हीति । हि यस्मात् रसं विना विभावादिरर्थो बुद्धौ व्याख्येयतया न प्रवर्तते । यतश् च तं विनार्थः प्रयोजनं च प्रीतिपुरःसरं व्युत्पत्तिमयं न प्रवर्तते । यतश् च रसं प्रत्यादृते रसनात्मकप्रतीत्येकघनविश्रान्ते सामाजिकलोके ऽन्यो भावादिरर्थः प्रविभागेन बुद्धौ न वर्तते, सर्वस्य जडस्य चित्तवृत्त्यन्तरोपकृतप्रधानस्थायिनामधेयचित्तवृत्तिमग्नत्वेन विभावानुभावादिवर्गस्यावभासात् । अतो व्याख्यातृनटसामाजिकाभिप्रायेण तस्यैव प्राधान्यमिति रस एव तावत् पूर्वमुद्दिष्ट इति तस्यैव लक्षणादि कर्तव्यमिति तात्पर्यम् ।"
+   ],
+   "iast": [
+    "uddeśa-kramasyaiva paryanuyojyatām āśaṅkyāparaṃ krama-hetum āha — na hīti | hi yasmāt rasaṃ vinā vibhāvādir artho buddhau vyākhyeyatayā na pravartate | yataś ca taṃ vinārthaḥ prayojanaṃ ca prīti-puraḥsaraṃ vyutpatti-mayaṃ na pravartate | yataś ca rasaṃ pratyādṛte rasanātmaka-pratīty-eka-ghana-viśrānte sāmājika-loke ‘nyo bhāvādir arthaḥ pravibhāgena buddhau na vartate, sarvasya jaḍasya citta-vṛtty-antaropakṛta-pradhāna-sthāyi-nāmadheya-citta-vṛtti-magnatvena vibhāvānubhāvādi-vargasyāvabhāsāt | ato vyākhyātṛ-naṭa-sāmājikābhiprāyeṇa tasyaiva prādhānyam iti rasa eva tāvat pūrvam uddiṣṭa iti tasyaiva lakṣaṇādi kartavyam iti tātparyam |"
+   ],
+   "translation": [
+    "Anticipating that the very order of the topics might be questioned, he gives a further reason for it: “For without …”. “For” (hi) means “because”. Without rasa, the meaning — the determinants and the rest — does not present itself to the mind as something to be explained. Without it, meaning does not come about, nor does the purpose [of drama]: an education (vyutpatti) that comes with delight. And in the community of spectators (sāmājika-loka), who are devoted to rasa and rest as one dense mass in a cognition whose nature is tasting, no other meaning, such as an emotion, appears in the mind as a separate item. For the whole class of determinants, consequents and the rest, insentient in itself, appears immersed in that principal mental state called the “lasting” one, which the other mental states support. So, from the standpoint of the commentator, the actor and the spectator alike, rasa alone is principal. That is why rasa was named first, and why its definition and the rest must be given first. That is the purport."
+   ],
+   "notes": [
+    "the audience as a single “dense mass” (eka-ghana) already appears here, in the first lines of the commentary."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 2,
+   "part": 1,
+   "title": "One rasa, seen in parts",
+   "pages": "p. 621",
+   "devanagari": [
+    "पूर्वत्र बहुवचनमत्र चैकवचनं प्रयुञ्जानस्यायमाशयः — एक एव तावत् परमार्थतो रसः सूत्रस्थानीयत्वेन रूपके प्रतिभाति । तस्यैव पुनर् भागदृशा विभागः । सोऽपि च न तदेकमुखप्रेक्षितामतिवर्तते । एतच् चोद्देश एवास्माभिरभिहितचरम् । अभिधास्यते चाग्रे ।"
+   ],
+   "iast": [
+    "pūrvatra bahu-vacanam atra caika-vacanaṃ prayuñjānasyāyam āśayaḥ — eka eva tāvat paramārthato rasaḥ sūtra-sthānīyatvena rūpake pratibhāti | tasyaiva punar bhāga-dṛśā vibhāgaḥ | so ‘pi ca na tad-eka-mukha-prekṣitām ativartate | etac coddeśa evāsmābhir abhihita-caram | abhidhāsyate cāgre |"
+   ],
+   "translation": [
+    "Bharata used the plural before (“the rasas”) and the singular here (“without rasa”). His intention is this: in truth there is only one rasa, which shines forth in a play as the thread that runs through it (sūtra-sthānīya). It is divided only when one looks at its parts, and even that division never stops looking to that one rasa as its single face. We have said this already, in the section listing the topics, and it will be said again further on."
+   ],
+   "notes": [
+    "sūtra-sthānīya plays on the sūtra as a thread, and perhaps on the sūtradhāra, the stage-manager who “holds the thread”."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 3,
+   "part": 1,
+   "title": "The sūtra",
+   "pages": "p. 621",
+   "devanagari": [
+    "एवं क्रमहेतुमभिधाय रसविषयं लक्षणसूत्रमाह — विभावानुभावव्यभिचारिसंयोगाद् रसनिष्पत्तिः ।"
+   ],
+   "iast": [
+    "evaṃ krama-hetum abhidhāya rasa-viṣayaṃ lakṣaṇa-sūtram āha — vibhāvānubhāva-vyabhicāri-saṃyogād rasa-niṣpattiḥ |"
+   ],
+   "translation": [
+    "Having given the reason for the order, he states the defining sūtra on rasa: “Rasa comes to fruition from the conjunction of the determinants, the consequents and the transitory states.”"
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 4,
+   "part": 1,
+   "title": "Bhaṭṭa Lollaṭa: rasa is the lasting emotion intensified",
+   "pages": "pp. 621–623",
+   "devanagari": [
+    "अत्र भट्टलोल्लटप्रभृतयस् तावदेवं व्याचख्युः — विभावादिभिः संयोगोऽर्थात् स्थायिनस् ततो रसनिष्पत्तिः । तत्र विभावश् चित्तवृत्तेः स्थाय्यात्मिकाया उत्पत्तौ कारणम् । अनुभावाश् च न रसजन्या अत्र विवक्षिताः । तेषां रसकारणत्वेन गणनानर्हत्वात् । अपि तु भावानामेव । विभावा अनुभावाश् च चित्तवृत्त्यनात्मकत्वात् यद्यपि न सहभाविनः स्थायिना तथापि वासनात्मकतेह तेषां विवक्षिता । दृष्टान्तेऽपि व्यञ्जनादिमध्ये कस्यचिद् वासनात्मकता स्थायिवत् । अन्यस्योद्भूतता व्यभिचारिवत् । तेन स्थाय्येव विभावानुभावादिभिरुपचितो रसः । स्थायी भवत्वनुपचितः । स चोभयोरपि । [मुख्यया वृत्त्या रामादौ] अनुकार्ये; अनुकर्तर्यपि चानुसन्धानबलात् — इति ।"
+   ],
+   "iast": [
+    "atra bhaṭṭa-lollaṭa-prabhṛtayas tāvad evaṃ vyācakhyuḥ — vibhāvādibhiḥ saṃyogo ‘rthāt sthāyinas tato rasa-niṣpattiḥ | tatra vibhāvaś citta-vṛtteḥ sthāyy-ātmikāyā utpattau kāraṇam | anubhāvāś ca na rasa-janyā atra vivakṣitāḥ | teṣāṃ rasa-kāraṇatvena gaṇanānarhatvāt | api tu bhāvānām eva | vibhāvā anubhāvāś ca citta-vṛtty-anātmakatvāt yadyapi na saha-bhāvinaḥ sthāyinā tathāpi vāsanātmakateha teṣāṃ vivakṣitā | dṛṣṭānte ‘pi vyañjanādi-madhye kasyacid vāsanātmakatā sthāyivat | anyasyodbhūtatā vyabhicārivat | tena sthāyy eva vibhāvānubhāvādibhir upacito rasaḥ | sthāyī bhavatv anupacitaḥ | sa cobhayor api | [mukhyayā vṛttyā rāmādau] anukārye; anukartary api cānusandhāna-balāt — iti |"
+   ],
+   "translation": [
+    "On this, Bhaṭṭa Lollaṭa and others first explained it as follows. “The conjunction is of the determinants and the rest with, by implication, the lasting emotion (sthāyin); from that, rasa comes to fruition. Of these, the determinant is the cause of the arising of the mental state that is the lasting emotion. The consequents meant here are not those produced by rasa, since they do not deserve to be counted as causes of rasa; they are those produced by the emotions (bhāva) themselves. The determinants and consequents are not mental states, so they are not present together with the lasting emotion. Even so, what is meant here is their presence as latent impressions (vāsanā). In the example [of food] too, among the spices and other ingredients, one is present as a latent flavour, like the lasting emotion, and another stands out, like the transitory states. So the lasting emotion itself, intensified (upacita) by the determinants, consequents and the rest, is rasa; unintensified, let it remain a lasting emotion. And it belongs to both: [primarily, to Rāma and the others,] the characters imitated; and to the imitator, the actor, as well, by virtue of his connecting himself [with them] (anusandhāna).”"
+   ],
+   "notes": [
+    "Lollaṭa’s “production” theory. Rasa is the character’s own emotion, intensified by the dramatic factors, and it is located first in the character and only secondarily in the actor. The spectator does not yet figure in his account."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 5,
+   "part": 1,
+   "title": "The ancients agree with Lollaṭa",
+   "pages": "p. 623",
+   "devanagari": [
+    "चिरन्तनानां चायमेव पक्षः । तथा हि दण्डिना स्वालङ्कारलक्षणेऽभ्यधायि । “रतिः शृङ्गारतां गता रूपबाहुल्ययोगेन” इति । “अधिरुह्य परां कोटिं कोपो रौद्रात्मतां गतः ।” इत्यादि च ।"
+   ],
+   "iast": [
+    "cirantanānāṃ cāyam eva pakṣaḥ | tathā hi daṇḍinā svālaṅkāra-lakṣaṇe ‘bhyadhāyi | “ratiḥ śṛṅgāratāṃ gatā rūpa-bāhulya-yogena” iti | “adhiruhya parāṃ koṭiṃ kopo raudrātmatāṃ gataḥ |” ityādi ca |"
+   ],
+   "translation": [
+    "This was also the position of the ancients. Daṇḍin, in defining his ornaments, said: “Love (rati) has become the erotic rasa (śṛṅgāra) through abundance of forms” (Kāvyādarśa 2.281), and “Anger, climbing to its highest point, has become the furious rasa (raudra)” (2.283), and so on."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 6,
+   "part": 1,
+   "title": "Śaṅkuka’s objections to Lollaṭa",
+   "pages": "p. 624",
+   "devanagari": [
+    "एतन् नेति श्रीशङ्कुकः । विभावाद्ययोगे स्थायिनो लिङ्गाभावेनावगत्यनुपपत्तेः । भावानां पृथक् पूर्वमभिधेयताप्रसङ्गात् । स्थितदशायां लक्षणान्तरवैयर्थ्यात् । मन्दतरतममाध्यस्थ्याद्यानन्त्यापत्तेः । हास्यरसे षोढात्वाभावप्राप्तेः । कामावस्थासु दशस्वसङ्ख्यरसभावादिप्रसङ्गात् । शोकस्य प्रथमं तीव्रत्वं कालात् तु मान्द्यदर्शनं क्रोधोत्साहरतीनाममर्षस्थैर्यसेवाविपर्यये ह्रासदर्शनमिति विपर्ययस्य दृश्यमानत्वाच् च ।"
+   ],
+   "iast": [
+    "etan neti śrī-śaṅkukaḥ | vibhāvādy-ayoge sthāyino liṅgābhāvenāvagaty-anupapatteḥ | bhāvānāṃ pṛthak pūrvam abhidheyatā-prasaṅgāt | sthita-daśāyāṃ lakṣaṇāntara-vaiyarthyāt | mandatara-tama-mādhyasthyādy-ānantyāpatteḥ | hāsya-rase ṣoḍhātvābhāva-prāpteḥ | kāmāvasthāsu daśasv asaṅkhya-rasa-bhāvādi-prasaṅgāt | śokasya prathamaṃ tīvratvaṃ kālāt tu māndya-darśanaṃ krodhotsāha-ratīnām amarṣa-sthairya-sevā-viparyaye hrāsa-darśanam iti viparyayasya dṛśyamānatvāc ca |"
+   ],
+   "translation": [
+    "“Not so,” says the venerable Śaṅkuka, for these reasons:",
+    "1. Without its connection to the determinants and the rest, the lasting emotion could not be known, since there would be no sign (liṅga) of it. 2. The emotions (bhāva) would then have to be described separately, and before the rasas. 3. In the state in which the lasting emotion simply exists [unintensified], a further defining mark would be pointless. 4. There would be an endless number [of rasas], by degrees: weaker, weakest, middling and so on. 5. The comic rasa would no longer have its six kinds. 6. The ten stages of love would yield countless rasas, emotions and the like. 7. And the opposite is what we actually see. Grief is intense at first, and over time it is seen to fade. Anger, energy and love are seen to dwindle when there is no indignation, steadfastness or devoted attention [to feed them].",
+    "Śaṅkuka: rasa as imitation (pp. 625–628) Having rejected Lollaṭa, Śaṅkuka gives his own reading. The spectator infers the lasting emotion from artificial signs and takes it as belonging to the actor; this inferred emotion is an imitation of Rāma’s, and that imitation is what is called rasa. The cognition involved is of a special kind, like seeing a painted horse as “a horse”."
+   ],
+   "notes": [
+    "point 7 is the decisive one against Lollaṭa. If rasa were the lasting emotion intensified, grief would grow over time; in fact it weakens. Points 4–6 refer to Bharata’s own classifications: the sixfold gradation of laughter in the comic rasa and the ten stages of love-longing. Śaṅkuka’s own theory follows below (§7)."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 7,
+   "part": 1,
+   "title": "Śaṅkuka’s thesis",
+   "pages": "p. 625",
+   "devanagari": [
+    "तस्माद् धेतुभिर् विभावाख्यैः कार्यैश् चानुभावात्मभिः सहचारिरूपैश् च व्यभिचारिभिः प्रयत्नार्जिततया कृत्रिमैरपि तथानभिमन्यमानैरनुकर्तृस्थत्वेन लिङ्गबलतः प्रतीयमानः स्थायी भावो मुख्यरामादिगतस्थाय्यनुकरणरूपः । अनुकरणरूपत्वादेव च नामान्तरेण व्यपदिष्टो रसः ।"
+   ],
+   "iast": [
+    "tasmād dhetubhir vibhāvākhyaiḥ kāryaiś cānubhāvātmabhiḥ sahacāri-rūpaiś ca vyabhicāribhiḥ prayatnārjitatayā kṛtrimair api tathānabhimanyamānair anukartṛ-sthatvena liṅga-balataḥ pratīyamānaḥ sthāyī bhāvo mukhya-rāmādi-gata-sthāyy-anukaraṇa-rūpaḥ | anukaraṇa-rūpatvād eva ca nāmāntareṇa vyapadiṣṭo rasaḥ |"
+   ],
+   "translation": [
+    "Therefore: there are causes, called determinants; effects, which are the consequents; and accompanying factors, the transitory states. Because they are produced by effort they are artificial, yet they are not regarded as such. By the force of these signs (liṅga) the lasting emotion is apprehended as located in the imitator, the actor. This lasting emotion is an imitation of the lasting emotion found in the original Rāma and the others. And precisely because it is an imitation, it is called by another name: rasa."
+   ],
+   "notes": [
+    "Śaṅkuka’s “inference” or “imitation” theory. The spectator infers an emotion from signs, as one infers fire from smoke. The emotion inferred is the actor’s imitation of the character’s emotion, and rasa is that imitation."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 8,
+   "part": 1,
+   "title": "How each factor reaches the stage, and why the lasting emotion can only be acted",
+   "pages": "pp. 625–626",
+   "devanagari": [
+    "विभावा हि काव्यबलादनुसन्धेयाः । अनुभावाः शिक्षातः । व्यभिचारिणः कृ त्रिमनिजानुभावार्जनबलात् । स्थायी तु काव्यबलादपि नानुसन्धेयः । ‘रतिः शोक’ इत्यादयो हि शब्दा रत्यादिकमभिधेयीकु र्वन्त्यभिधानत्वेन । न तु वाचिकाभिनयरूपतयावगमयन्ति । न हि वागेव वाचिकः । अपि तु तया निर्वृत्तः । अङ्गै रिवाङ्गिकः । तेन — “विवृद्धात्माप्यगाधोऽपि दुरन्तोऽपि महानपि । वाडवेनेव जलधिः शोकः क्रोधेन पीयते ॥” इति । तथा — “शोके न कृ तः स्तम्भस्तथा स्थितो योऽनवस्थिताक्रन्दैः । हृदयस्फु टनभयार्तैरर्दितुमभ्यर्थ्यते सचिवैः ॥” इत्येवमादौ न शोकोऽभिनेयः । अपि त्वभिधेयः । “भाति पतितो लिखन्त्यास्तस्या बाष्पाम्बुशीकरकणौघः । स्वेदोद्गम इव करतलसंस्पर्शादे ष मे वपुषि ॥” इत्यनेन तु वाक्येन स्वार्थमभिदधता उदयनगतः सुखात्मा रतिः स्थायीभावोऽभिनीयते न तूच्यते । अवगमनशक्तिर्ह्यभिनयनं वाचकत्वादन्या ।"
+   ],
+   "iast": [
+    "vibhāvā hi kāvya-balād anusandheyāḥ | anubhāvāḥ śikṣātaḥ | vyabhicāriṇaḥ kṛtrima-nijānubhāvārjana-balāt | sthāyī tu kāvya-balād api nānusandheyaḥ | ‘ratiḥ śoka’ ityādayo hi śabdā ratyādikam abhidheyīkurvanty abhidhānatvena |",
+    "na tu vācikābhinaya-rūpatayāvagamayanti | na hi vāg eva vācikaḥ | api tu tayā nirvṛttaḥ | aṅgair ivāṅgikaḥ | tena — “vivṛddhātmāpy agādho ‘pi duranto ‘pi mahān api | vāḍaveneva jaladhiḥ śokaḥ krodhena pīyate ||” iti | tathā — “śokena kṛtaḥ stambhas tathā sthito yo ‘navasthitākrandaiḥ | hṛdaya-sphuṭana-bhayārtair arditum abhyarthyate sacivaiḥ ||” ity evamādau na śoko ‘bhineyaḥ | api tv abhidheyaḥ | “bhāti patito likhantyās tasyā bāṣpāmbu-śīkara-kaṇaughaḥ | svedodgama iva kara-tala-saṃsparśād eṣa me vapuṣi ||” ity anena tu vākyena svārtham abhidadhatā udayana-gataḥ sukhātmā ratiḥ sthāyī-bhāvo ‘bhinīyate na tūcyate | avagamana-śaktir hy abhinayanaṃ vācakatvād anyā |",
+    "“Though swollen, though fathomless, though boundless, though vast, grief is swallowed by anger, as the ocean is by the undersea fire.”",
+    "“He whom grief has turned to stone, standing so, is begged by his ministers, crying out uncontrollably and distraught for fear his heart will burst, to arditum.”",
+    "“This shower of tear-drops that fell from her as she painted shines on my body like sweat sprung from the touch of her palm.” (Ratnāvalī 2.11)"
+   ],
+   "translation": [
+    "For the determinants are to be grasped through the power of the poem; the consequents through the actor’s training; the transitory states through his power to produce their consequents artificially in himself. But the lasting emotion cannot be grasped even through the power of the poem. Words like “love” and “grief” make love and the rest an object of denotation, by naming them. They do not convey it in the manner of vocal acting (vācika abhinaya). For the “vocal” is not speech itself but what is accomplished by speech, just as the “bodily” is what is accomplished by the limbs.",
+    "So in verses such as these, grief is not acted but only named:",
+    "But take a sentence like this:",
+    "This sentence states its own meaning, and through it the lasting emotion love, blissful in nature and located in Udayana, is acted, not stated. For acting (abhinayana) is a power of conveying that is distinct from denotation."
+   ],
+   "notes": [
+    "the second verse is from the Tāpasavatsarāja, on King Udayana’s grief. This edition reads arditum, which the Madhusūdanī glosses as “to set out” (from Lāvāṇaka); other editions read roditum, “to weep”, which gives the better sense: the stunned king is begged to weep so that his heart will not break."
+   ],
+   "noteAfter": [
+    4
+   ],
+   "devanagariRepaired": false
+  },
+  {
+   "n": 9,
+   "part": 1,
+   "title": "Why the sūtra omits the lasting emotion; the gem and the lamp",
+   "pages": "pp. 626–627",
+   "devanagari": [
+    "अत एव स्थायिपदं सूत्रे भिन्नविभक्तिकमपि नोक्तम् । तेन रतिरनुक्रियमाणा शृङ्गार इति तदात्मकत्वं तत्प्रभवत्वं च युक्तम् । अर्थक्रियापि मिथ्याज्ञानाद् दृष्टा — “मणिप्रदीपप्रभयोर् मणिबुद्ध्याभिधावतोः । मिथ्याज्ञानाविशेषेऽपि विशेषोऽर्थक्रियां प्रति ॥” इति ।"
+   ],
+   "iast": [
+    "ata eva sthāyi-padaṃ sūtre bhinna-vibhaktikam api noktam | tena ratir anukriyamāṇā śṛṅgāra iti tad-ātmakatvaṃ tat-prabhavatvaṃ ca yuktam | artha-kriyāpi mithyā-jñānād dṛṣṭā — “maṇi-pradīpa-prabhayor maṇi-buddhyābhidhāvatoḥ | mithyā-jñānāviśeṣe ‘pi viśeṣo ‘rtha-kriyāṃ prati ||” iti |"
+   ],
+   "translation": [
+    "That is why the word “lasting emotion” is not mentioned in the sūtra, not even in a different case- ending. So love, as imitated, is the erotic rasa; and it is right to say that the erotic has love as its nature and arises from it. And an effective result (artha-kriyā) is seen to come even from a false cognition: “Two people run toward the glow of a gem and the glow of a lamp, each taking it for a gem. Their false cognitions are no different, yet there is a difference in what they obtain.”"
+   ],
+   "notes": [
+    "the person who ran to the gem’s glow finds a gem; the other finds only a lamp. Śaṅkuka’s point is that an imitation, though not the real thing, can still yield a real experience. “Has love as its nature and arises from it” refers to Bharata’s later descriptions of the erotic rasa."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 10,
+   "part": 1,
+   "title": "The painted horse: a cognition of its own kind",
+   "pages": "pp. 627–628",
+   "devanagari": [
+    "न चात्र नर्तक एव सुखीति प्रतिपत्तिः । न चाप्ययं न सुखीति । नाप्ययमेव राम इति । नापि रामः स्याद्वा न वायमिति । न चापि तत्सदृश इति । किन्तु सम्यङ्मिथ्यासंशयसादृश्यप्रतीतिभ्यो विलक्षणा चित्रतुरगादिन्यायेन यः सुखी रामः असावयमिति प्रतीतिरस्तीति । तदाह — “प्रतिभाति न सन्दे हो न तत्त्वं न विपर्ययः । धीरसावयमित्यस्ति नासावेवायमित्यपि ॥ विरुद्धबुद्धिसम्भेदादविवेचितसंप्लवः । युक्त्या पर्यनुयुज्येत स्फु रन्ननुभवः कया ॥” इति ।"
+   ],
+   "iast": [
+    "na cātra nartaka eva sukhīti pratipattiḥ | na cāpy ayaṃ na sukhīti | nāpy ayam eva rāma iti | nāpi rāmaḥ syād vā na vāyam iti | na cāpi tat-sadṛśa iti | kintu samyaṅ-mithyā-saṃśaya-sādṛśya-pratītibhyo vilakṣaṇā citra-turagādi-nyāyena yaḥ sukhī rāmaḥ asāv ayam iti pratītir astīti | tad āha — “pratibhāti na sandeho na tattvaṃ na viparyayaḥ | dhīr asāv ayam ity asti nāsāv evāyam ity api || viruddha-buddhi-sambhedād avivecita-saṃplavaḥ | yuktyā paryanuyujyeta sphurann anubhavaḥ kayā ||” iti |",
+    "“It appears: there is no doubt, no truth, no error. The thought ‘this is that one’ is there, and not ‘this is that very one’. Contradictory cognitions are mingled in it, a fusion left unexamined. By what reasoning could an experience that shines forth be called into question?”"
+   ],
+   "translation": [
+    "Nor is the understanding here “the dancer himself is happy”; nor “he is not happy”; nor “this is Rāma himself”; nor “this may or may not be Rāma”; nor “he resembles Rāma”. Rather, on the principle of the painted horse (citra-turaga), there is the cognition “this is that happy Rāma”. It is distinct from cognitions that are correct, false, doubtful or based on resemblance. As it is said:"
+   ],
+   "notes": [
+    "we look at a painting of a horse and say “a horse”. We are neither right nor wrong, neither in doubt nor merely noting a likeness. Śaṅkuka claims the spectator’s cognition of Rāma in the actor is of this sui generis kind. The refutation by Abhinavagupta’s teacher, Bhaṭṭa Tauta, opens Part Two."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": false
+  },
+  {
+   "n": 11,
+   "part": 2,
+   "title": "“Hollow inside”: three standpoints",
+   "pages": "pp. 628–629",
+   "devanagari": [
+    "तदिदमन्तस्तत्त्वशून्यं न विमर्दक्षममित्युपाध्यायाः । तथा हि — अनुकरणरूपो रस इति यदुच्यते तत् किं सामाजिकप्रतीत्यभिप्रायेण, [उत नटाभिप्रायेण,] किं वा वस्तुवृत्तविवेचकव्याख्यातृबुद्धिसमवलम्बनेन यथाहुः — “व्याख्यातारः खल्वेवं विवेचयन्ति” इति ।"
+   ],
+   "iast": [
+    "tad idam antas-tattva-śūnyaṃ na vimarda-kṣamam ity upādhyāyāḥ | tathā hi — anukaraṇa-rūpo rasa iti yad ucyate tat kiṃ sāmājika-pratīty-abhiprāyeṇa, [uta naṭābhiprāyeṇa,] kiṃ vā vastu-vṛtta-vivecaka-vyākhyātṛ-buddhi-samavalambanena yathāhuḥ — “vyākhyātāraḥ khalv evaṃ vivecayanti” iti |"
+   ],
+   "translation": [
+    "This view too, says our teacher, is hollow inside and cannot stand up to scrutiny. For consider: when it is said that rasa has the form of an imitation, is this meant from the standpoint of the spectator’s experience, [or from the actor’s,] or by relying on the understanding of the commentator who analyses how things actually are? As they say, “commentators, of course, make distinctions like this.”"
+   ],
+   "notes": [
+    "the phrase in square brackets, “or from the actor’s”, is added by hand in the margin of the scan; the argument goes on to treat all three standpoints (§§12–18, §19, §20)."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 12,
+   "part": 2,
+   "title": "The spectator: nothing on stage is perceived as an imitation of love",
+   "pages": "pp. 629–630",
+   "devanagari": [
+    "अत्र भरतमुनिवचनानुसारेणाद्यः पक्षोऽसङ्गतः । किञ्चिद् धि प्रमाणेनोपलब्धं तदनुकरणमिति शक्यं वक्तुम् । यथा ‘एवमसौ सुरां पिबति’ इति सुरापानानुकरणत्वेन पयःपानं प्रत्यक्षावलोकितं प्रतिभाति । इह च नटगतं किं तदुपलब्धं यदनुकरणतया भातीति चिन्त्यम् । तच्छरीरं , तन्निष्ठं प्रतिशीर्षकादि, रोमाञ्चगद्गदिकादि, भुजाक्षेपादि, अङ्गवलनप्रभृति, भ्रूक्षेपादि, कटाक्षादिकं च न रतेश् चित्तवृत्तिरूपतयानुकारत्वेन कस्यचित् प्रतिभाति । जडत्वेन भिन्नेन्द्रियग्राह्यत्वेन भिन्नाधिकरणत्वेन च ततोऽतिवैलक्षण्यात् । मुख्यामुख्यावलोकने च तदनुकरणप्रतिभासः । न च रामगतां रतिमुपलब्धपूर्विणः केचित् । एतेन रामानुकारो नट इत्यपि निरस्तः प्रवादः ।"
+   ],
+   "iast": [
+    "atra bharata-muni-vacanānusāreṇādyaḥ pakṣo ‘saṅgataḥ | kiñcid dhi pramāṇenopalabdhaṃ tad-anukaraṇam iti śakyaṃ vaktum | yathā ‘evam asau surāṃ pibati’ iti surā-pānānukaraṇatvena payaḥ-pānaṃ pratyakṣāvalokitaṃ pratibhāti | iha ca naṭa-gataṃ kiṃ tad upalabdhaṃ yad anukaraṇatayā bhātīti cintyam | tac-charīraṃ, tan-niṣṭhaṃ pratiśīrṣakādi, romāñca-gadgadikādi, bhujākṣepādi, aṅga-valana-prabhṛti, bhrū-kṣepādi, kaṭākṣādikaṃ ca na rateś citta-vṛtti-rūpatayānukāratvena kasyacit pratibhāti | jaḍatvena bhinnendriya-grāhyatvena bhinnādhikaraṇatvena ca tato ‘tivailakṣaṇyāt | mukhyāmukhyāvalokane ca tad-anukaraṇa-pratibhāsaḥ | na ca rāma-gatāṃ ratim upalabdha-pūrviṇaḥ kecit | etena rāmānukāro naṭa ity api nirastaḥ pravādaḥ |"
+   ],
+   "translation": [
+    "On this, the first alternative does not hold. Only of something that has been perceived by a valid means of knowledge can one say “this is an imitation of it”. For example, when someone drinks milk and we say “this is how he drinks wine”, the drinking of milk, seen directly, appears as an imitation of drinking wine. But here we must ask: what is perceived in the actor that appears as an imitation? His body, the headdress on it, his goosebumps and faltering voice, the flinging of his arms, the swaying of his limbs, the raising of his brows, his sidelong glances: none of these appears to anyone as an imitation of love, which is a mental state. They are utterly different from it: they are insentient, they are grasped by different senses, and they rest in a different substrate. Besides, the appearance of something as an imitation requires seeing both the original and the copy, and no one has ever perceived the love that was in Rāma. This also disposes of the common saying that “the actor imitates Rāma”."
+   ],
+   "notes": [
+    "the print reads bhata-muni, probably a misprint; I have read bharata-muni. The phrase “following the words of the sage Bharata” sits oddly here and may be corrupt."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 13,
+   "part": 2,
+   "title": "If it is the actor’s own state, it is simply love",
+   "pages": "pp. 630–631",
+   "devanagari": [
+    "अथ नटगता चित्तवृत्तिरेव प्रतिपन्ना सती रत्यनुकारः शृङ्गार इत्युच्यते, तत्रापि किमात्मकत्वेन सा प्रतीयत इति चिन्त्यम् । ननु प्रमदादिभिः कारणैः कटाक्षादिभिः कार्यैः धृत्यादिभिश् च सहचारिभिर् लिङ्गभूतैर् या लौकिकी कार्यरूपा कारणरूपा सहचारिरूपा च चित्तवृत्तिः प्रतीतियोग्या तदात्मकत्वेन सा नटे चित्तवृत्तिः प्रतिभाति । हन्त तर्हि रत्याकारेणैव सा प्रतिपन्नेति दूरे रत्यनुकरणतावाचोयुक्तिः ।"
+   ],
+   "iast": [
+    "atha naṭa-gatā citta-vṛttir eva pratipannā satī raty-anukāraḥ śṛṅgāra ity ucyate, tatrāpi kim-ātmakatvena sā pratīyata iti cintyam | nanu pramadādibhiḥ kāraṇaiḥ kaṭākṣādibhiḥ kāryaiḥ dhṛty-ādibhiś ca sahacāribhir liṅga-bhūtair yā laukikī kārya-rūpā kāraṇa-rūpā sahacāri-rūpā ca citta-vṛttiḥ pratīti-yogyā tad-ātmakatvena sā naṭe citta-vṛttiḥ pratibhāti | hanta tarhi raty-ākāreṇaiva sā pratipanneti dūre raty-anukaraṇatā-vāco-yuktiḥ |"
+   ],
+   "translation": [
+    "Suppose instead that it is a mental state in the actor which, once apprehended, is called the erotic rasa, an imitation of love. Even then we must ask: as what is that state apprehended? [Objection:] “There is an ordinary mental state, apt to be inferred from signs: its causes, such as a beloved woman; its effects, such as sidelong glances; and its companions, such as contentment. The mental state in the actor appears as having the nature of that.” Well then, it is apprehended simply in the form of love, and any talk of an “imitation of love” is far off the mark."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 14,
+   "part": 2,
+   "title": "The artificial factors: recognized as artificial or not?",
+   "pages": "pp. 631–632",
+   "devanagari": [
+    "ननु ते विभावादयोऽनुकार्ये पारमार्थिकाः । इह त्वनुकर्तरि न तथेति विशेषः । अस्त्वेवम् । किन्तु ते हि विभावादयोऽतत्कारणाऽतत्कार्याऽतत्सहचाररूपा अपि काव्यशिक्षादिबलोपकल्पिताः कृत्रिमाः सन्तः किं कृत्रिमत्वेन सामाजिकैर् गृह्यन्ते न वा । यदि गृह्यन्ते तदा तैः कथं रतेरवगतिः ।"
+   ],
+   "iast": [
+    "nanu te vibhāvādayo ‘nukārye pāramārthikāḥ | iha tv anukartari na tatheti viśeṣaḥ | astv evam | kintu te hi vibhāvādayo ‘tat-kāraṇā ‘tat-kāryā ‘tat-sahacāra-rūpā api kāvya-śikṣādi-balopakalpitāḥ kṛtrimāḥ santaḥ kiṃ kṛtrimatvena sāmājikair gṛhyante na vā | yadi gṛhyante tadā taiḥ kathaṃ rater avagatiḥ |"
+   ],
+   "translation": [
+    "[Objection:] “The determinants and the rest are real in the character imitated, but not in the imitator; that is the difference.” Granted. But these determinants are not in fact the causes, effects or companions of that love. They are contrived by the power of poetry, training and the like, and are artificial. So: do the spectators grasp them as artificial or not? If they do, how can love be known through them?"
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 15,
+   "part": 2,
+   "title": "No inference yields an “imitation”",
+   "pages": "pp. 632–633",
+   "devanagari": [
+    "नन्वत एव तत् प्रतीयमानं रत्यनुकरणबुद्धेः कारणम् । कारणान्तरप्रभवेषु हि कार्येषु सुशिक्षितेन तथाज्ञाने वस्त्वन्तरस्यानुमानं तावदयुक्तम् । असुशिक्षितेन तु तस्यैव प्रसिद्धस्य कारणस्य । यथा वृश्चिकविशेषाद् गोमयस्यैवानुमानम् । वृश्चिकस्यैव तत्परं मिथ्याज्ञानम् । यत्रापि लिङ्गज्ञानं मिथ्या तत्रापि न तदाभासानुमानमयुक्तम् । न हि बाष्पाद् धूमत्वेन ज्ञातादनुकारप्रतिभासमानादपि लिङ्गात् तदनुकारानुमानमयुक्तम् । धूमानुकारत्वेन हि ज्ञायमानान् नीहारान् नाग्न्यनुकारजपापुष्पप्रतीतिर् दृष्टा ।"
+   ],
+   "iast": [
+    "nanv ata eva tat pratīyamānaṃ raty-anukaraṇa-buddheḥ kāraṇam | kāraṇāntara-prabhaveṣu hi kāryeṣu suśikṣitena tathā-jñāne vastv-antarasyānumānaṃ tāvad ayuktam | asuśikṣitena tu tasyaiva prasiddhasya kāraṇasya | yathā vṛścika-viśeṣād gomayasyaivānumānam | vṛścikasyaiva tat-paraṃ mithyā-jñānam | yatrāpi liṅga-jñānaṃ mithyā tatrāpi na tad-ābhāsānumānam ayuktam | na hi bāṣpād dhūmatvena jñātād anukāra-pratibhāsamānād api liṅgāt tad-anukārānumānam ayuktam | dhūmānukāratvena hi jñāyamānān nīhārān nāgny-anukāra-japā-puṣpa-pratītir dṛṣṭā |"
+   ],
+   "translation": [
+    "[Objection:] “Precisely because the factors are artificial, what is apprehended through them causes the notion of an imitation of love. When effects arise from a different cause and a well-trained person knows them to be such, he will not infer some other thing. An untrained person, however, infers the familiar cause: from a certain kind of scorpion, for instance, he infers cow-dung [as its source].” [Reply:] That is just a false cognition about the scorpion. Even where the cognition of the sign is false, what is inferred is not a semblance of the thing. If steam is taken for smoke, what one infers from it is fire, not an imitation of fire, even if the sign appears to be an imitation. And when mist is known to be an imitation of smoke, no one is seen to take a red japā flower as an imitation of fire."
+   ],
+   "notes": [
+    "this paragraph is difficult, and the division between objection and reply is mine. I follow the Madhusūdanī, which takes the last sentences as denials: inference leads to the real thing or to nothing, never to “an imitation”. Scorpions were believed to be born from cow-dung as well as from other scorpions."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 16,
+   "part": 2,
+   "title": "Resemblance is not imitation",
+   "pages": "pp. 633–634",
+   "devanagari": [
+    "नन्वक्रुद्धोऽपि नटः क्रुद्ध इव भाति । सत्यम् । क्रुद्धेन सदृशः । सादृश्यं च भ्रुकुट्यादिभिः । गौरिव गवयो मुखादिभिरिति । नैतावतानुकारः कश्चित् । न चापि सामाजिकानां सादृश्यमतिरस्ति । सामाजिकानां च न भावशून्या नर्तके प्रतिपत्तिरित्युच्यते । अथ च तदनुकारप्रतिभास इति रिक्ता वाचोयुक्तिः ।"
+   ],
+   "iast": [
+    "nanv akruddho ‘pi naṭaḥ kruddha iva bhāti | satyam | kruddhena sadṛśaḥ | sādṛśyaṃ ca bhrukuṭy-ādibhiḥ | gaur iva gavayo mukhādibhir iti | naitāvatānukāraḥ kaścit | na cāpi sāmājikānāṃ sādṛśya-matir asti | sāmājikānāṃ ca na bhāva-śūnyā nartake pratipattir ity ucyate | atha ca tad-anukāra-pratibhāsa iti riktā vāco-yuktiḥ |"
+   ],
+   "translation": [
+    "[Objection:] “But the actor, though not angry, appears as if angry.” True: he resembles an angry man, by his frown and so on, as the wild ox resembles the cow by its face and so on. But that does not make it an imitation. Nor do spectators have any thought of resemblance. And it is admitted that the spectators’ apprehension of the dancer is not empty of emotion. To speak, then, of “the appearance of an imitation” is empty talk."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 17,
+   "part": 2,
+   "title": "Against “this is Rāma”",
+   "pages": "p. 634",
+   "devanagari": [
+    "यच् चोक्तं रामोऽयमित्यस्ति प्रतिपत्तिः । तदपि तदात्वे वा संततं वा । यदि तदात्वे इति निश्चितं तदुत्तरकालभाविबाधकवैधुर्याभावे कथं न तत्त्वज्ञानं स्यात् । बाधकसद्भावे वा कथं न मिथ्याज्ञानम् । वास्तवे च वृत्ते बाधकानुदयेऽपि मिथ्याज्ञानमेव स्यात् । तेन विरुद्धबुद्धिसंभेदादित्यसत् । नर्तकान्तरे ऽपि च रामोऽयमिति प्रतिपत्तिरस्ति । ततश् च रामत्वं सामान्यरूपमित्यायातम् ।"
+   ],
+   "iast": [
+    "yac coktaṃ rāmo ‘yam ity asti pratipattiḥ | tad api tadātve vā saṃtataṃ vā | yadi tadātve iti niścitaṃ tad uttara-kāla-bhāvi-bādhaka-vaidhuryābhāve kathaṃ na tattva-jñānaṃ syāt | bādhaka-sadbhāve vā kathaṃ na mithyā-jñānam | vāstave ca vṛtte bādhakānudaye ‘pi mithyā-jñānam eva syāt | tena viruddha-buddhi-saṃbhedād ity asat | nartakāntare ‘pi ca rāmo ‘yam iti pratipattir asti | tataś ca rāmatvaṃ sāmānya-rūpam ity āyātam |"
+   ],
+   "translation": [
+    "It was also said that there is the cognition “this is Rāma”. Does it hold only at that moment, or continuously? If it is a definite cognition at that moment, then, so long as no later cognition comes to cancel it, why would it not be a true cognition? And if a cancelling cognition does come, why is it not simply a false one? In actual fact, since the actor is not Rāma, it would be a false cognition even if no cancellation ever arose. So the claim that this cognition is unique because contradictory cognitions are blended in it is untenable. Moreover, the cognition “this is Rāma” arises with a different dancer too. It follows that Rāma-ness has the form of a universal.",
+    "turns the argument round: if anyone can be “Rāma”, what we grasp is not an individual imitated but something general, which anticipates the universalization Abhinavagupta will build on."
+   ],
+   "notes": [
+    "the target is Śaṅkuka’s “picture-horse” argument (§9 above): the spectator’s cognition of the actor as Rāma is neither true, false, doubtful nor a cognition of similarity, as when one looks at a painted horse. Tauta’s last sentence"
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 18,
+   "part": 2,
+   "title": "Against “connecting” the determinants; conclusion for the spectator",
+   "pages": "pp. 635–636",
+   "devanagari": [
+    "यच् चोच्यते विभावाः काव्यादनुसन्धीयन्त इति तदपि न विद्मः । न हि ‘ममेयं सीता काचित्’ इति स्वात्मीयत्वेन प्रतिपत्तिर् नटस्य । अथ सामाजिकस्य तथा प्रतीतियोग्याः क्रियन्त इत्येतदेवानुसन्धानमुच्यते, तर्हि स्थायिनि सुतरामनुसन्धानं स्यात् । तस्यैव हि मुख्यत्वेन ‘स्वस्मिन्नयम्’ इति सामाजिकानां प्रतिपत्तिः । यत् तु ‘वागेव वाचिकः’ इत्यादिना भेदाभिधानसंरम्भगर्भमहीयानभिनयरूपताविवेकः कृतः स उत्तरत्र स्वावसरे चर्चयिष्यते । तस्मात् सामाजिकप्रतीत्यनुसारेण स्थाय्यनुकरणं रस इत्यसत् ।"
+   ],
+   "iast": [
+    "yac cocyate vibhāvāḥ kāvyād anusandhīyanta iti tad api na vidmaḥ | na hi ‘mameyaṃ sītā kācit’ iti svātmīyatvena pratipattir naṭasya | atha sāmājikasya tathā pratīti-yogyāḥ kriyanta ity etad evānusandhānam ucyate, tarhi sthāyini sutarām anusandhānaṃ syāt | tasyaiva hi mukhyatvena ‘svasminn ayam’ iti sāmājikānāṃ pratipattiḥ | yat tu ‘vāg eva vācikaḥ’ ityādinā bhedābhidhāna-saṃrambha-garbha-mahīyān abhinaya-rūpatā-vivekaḥ kṛtaḥ sa uttaratra svāvasare carcayiṣyate | tasmāt sāmājika-pratīty-anusāreṇa sthāyy-anukaraṇaṃ rasa ity asat |"
+   ],
+   "translation": [
+    "It is also said that the determinants are “connected” [to the actor] from the poem. We do not understand this either. The actor does not apprehend “this Sītā is someone of mine”, as belonging to himself. If “connecting” just means that they are made fit to be apprehended that way by the spectator, then connecting would apply all the more to the stable emotion, since it is that, as the principal element, which the spectators apprehend as “in him”. As for the grand analysis of the forms of acting, swollen with an eager listing of distinctions (“the verbal is just speech” and so on), it will be discussed later in its proper place. Therefore the claim that, judged by the spectator’s experience, rasa is an imitation of the stable emotion is untenable."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 19,
+   "part": 2,
+   "title": "The actor does not think he imitates",
+   "pages": "pp. 636–638",
+   "devanagari": [
+    "न चापि नटस्येत्थं प्रतिपत्तिः ‘रामं तच्चित्तवृत्तिं वानुकरोमि’ इति । सदृशकरणं हि तावदनुकरणमनुपलब्धप्रकृतिना न शक्यं कर्तुम् । अथ पश्चात्करणमनुकरणं तल् लोके ऽप्यनुकरणात्मतातिप्रसक्ता । अथ न नियतस्य कस्यचिदनुकारः अपि तूत्तमप्रकृतेः शोकमनुकरोति, तर्हि केनेति चिन्त्यम् । न तावच् छोकेन, तस्य तदभावात् । न चाश्रुपातादिना शोकस्यानुकारः, तद्वैलक्षण्यादित्युक्तम् । इयत् तु स्यात् — उत्तमप्रकृतेर् ये शोकानुभावास् ताननुकरोमीति । तत्रापि कस्योत्तमप्रकृतेः । यस्य कस्यचिदिति चेत् सोऽपि विशिष्टतां विना कथं बुद्धावारोपयितुं शक्यः । य एवं रोदितीति चेत् स्वात्मापि मध्ये नटस्यानुप्रविष्ट इति गलितोऽनुकार्यानुकर्तृभावः । किञ्च नटः शिक्षावशात् स्वविभावस्मरणाच् चित्तवृत्तिसाधारणीभावेन हृदयसंवादात् केवलमनुभावान् प्रदर्शयन् काव्यमुपचितकाकुप्रभृत्युपस्कारेण पठंश् चेष्टत इत्येतावन्मात्रेऽस्य प्रतीतिर् न त्वनुकारं वेदयते । कान्तवेषानुकारवद् धि न रामचेष्टितस्यानुकारः । एतच् च प्रथमाध्यायेऽपि दर्शितमस्माभिः ।"
+   ],
+   "iast": [
+    "na cāpi naṭasyetthaṃ pratipattiḥ ‘rāmaṃ tac-citta-vṛttiṃ vānukaromi’ iti | sadṛśa-karaṇaṃ hi tāvad anukaraṇam anupalabdha-prakṛtinā na śakyaṃ kartum | atha paścāt-karaṇam anukaraṇaṃ tal loke ‘py anukaraṇātmatātiprasaktā | atha na niyatasya kasyacid anukāraḥ api tūttama-prakṛteḥ śokam anukaroti, tarhi keneti cintyam | na tāvac chokena, tasya tad-abhāvāt | na cāśru-pātādinā śokasyānukāraḥ, tad-vailakṣaṇyād ity uktam | iyat tu syāt — uttama-prakṛter ye śokānubhāvās tān anukaromīti | tatrāpi kasyottama-prakṛteḥ | yasya kasyacid iti cet so ‘pi viśiṣṭatāṃ vinā kathaṃ buddhāv āropayituṃ śakyaḥ | ya evaṃ roditīti cet svātmāpi madhye naṭasyānupraviṣṭa iti galito ‘nukāryānukartṛ-bhāvaḥ | kiñca naṭaḥ śikṣā-vaśāt sva-vibhāva-smaraṇāc citta-vṛtti-sādhāraṇī-bhāvena hṛdaya-saṃvādāt kevalam anubhāvān pradarśayan kāvyam upacita-kāku-prabhṛty-upaskāreṇa paṭhaṃś ceṣṭata ity etāvan-mātre ‘sya pratītir na tv anukāraṃ vedayate | kānta-veṣānukāravad dhi na rāma-ceṣṭitasyānukāraḥ | etac ca prathamādhyāye ‘pi darśitam asmābhiḥ |"
+   ],
+   "translation": [
+    "Nor does the actor himself think, “I am imitating Rāma, or his state of mind.” If imitation means making something similar, it cannot be done by someone who has never perceived the original. If it means “doing after”, then everything in ordinary life would count as imitation, which goes too far. Suppose it is not the imitation of any particular person: he imitates the grief of a noble character in general. Then we must ask: by what means? Not by grief, since he has none. Nor are tears and the like an imitation of grief, since they are utterly different from it, as already said. At most it might be: “I imitate the outward signs of grief of a noble character.” But even then: which noble character? If “anyone at all”, how can such a person be brought to mind without any particular features? If “whoever weeps like this”, then the actor’s own self is included among them, and the relation of imitated and imitator collapses. In fact the actor, by force of training, by recalling determinants of his own, through the universalization of the state of mind, and through the resonance of the heart, simply displays the consequents and recites the poem with its embellishments of heightened intonation and the like, and moves. His awareness goes only this far. He has no experience of imitating. There is no imitation of Rāma’s actions here, in the way one imitates a lover’s dress. We have shown this in the first chapter as well."
+   ],
+   "notes": [
+    "an important sentence for the later theory. The actor’s own process is described with the same terms Abhinavagupta will use for the spectator: universalization (sādhāraṇī-bhāva) of the mental state and resonance of the heart (hṛdaya-saṃvāda). Imitating a lover’s dress is a real imitation, of an external, perceptible thing; mental states are not imitated like that."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 20,
+   "part": 2,
+   "title": "The critic: neither the facts nor Bharata; the painted cow",
+   "pages": "pp. 638–639",
+   "devanagari": [
+    "नापि वस्तुवृत्तानुसारेण तदनुकारत्वम् । अनुसंवेद्यमानस्य वस्तुवृत्तत्वानुपपत्तेः । यच् च वस्तुवृत्तं तद् दर्शयिष्यामः । न च मुनिवचनमेवंविधमस्ति क्वचित् “स्थाय्यनुकरणं रसाः” इति । नापि लिङ्गमत्रार्थे मुनेरुपलभ्यते । प्रत्युत ध्रुवागानतालवैचित्र्यलास्याङ्गोपजीवननिरूपणादि विपर्यये लिङ्गमिति सन्ध्यङ्गाध्यायान्ते वितनिष्यामः । ‘सप्तद्वीपानुकरणम्’ इत्यादि त्वन्यथापि शक्यगमनिकमिति । तदनुकारे ऽपि च क्व नामान्तरं कान्तवेषगत्यनुकरणादौ । यच् चोच्यते वर्णकैर् हरितालादिभिः संयुज्यमान एव गौरित्यादि । तत्र यद्यभिव्यज्यमान इत्यर्थोऽभिप्रेतः । तदसत् । न हि सिन्दूरादिभिः पारमार्थिको गौरभिव्यज्यते प्रदीपादिभिरिव । किन्तु तत्सदृशः समूहविशेषो निर्वर्त्यते । अत एव हि सिन्दूरादयो गवावयवसन्निवेशसदृशेन सन्निवेशविशेषेणावस्थिता गोसदृगिति प्रतिभासस्य विषयः । नैवं विभावादिसमूहो रतिसदृश इति प्रतिपत्तिग्राह्यः । तस्माद् भावानुकरणं रसा इत्यसत् ।"
+   ],
+   "iast": [
+    "nāpi vastu-vṛttānusāreṇa tad-anukāratvam | anusaṃvedyamānasya vastu-vṛttatvānupapatteḥ | yac ca vastu-vṛttaṃ tad darśayiṣyāmaḥ | na ca muni-vacanam evaṃvidham asti kvacit “sthāyy-anukaraṇaṃ rasāḥ” iti | nāpi liṅgam atrārthe muner upalabhyate | pratyuta dhruvā-gāna-tāla-vaicitrya-lāsyāṅgopajīvana-nirūpaṇādi viparyaye liṅgam iti sandhy-aṅgādhyāyānte vitaniṣyāmaḥ | ‘sapta-dvīpānukaraṇam’ ityādi tv anyathāpi śakya-gamanikam iti | tad-anukāre ‘pi ca kva nāmāntaraṃ kānta-veṣa-gaty-anukaraṇādau | yac cocyate varṇakair haritālādibhiḥ saṃyujyamāna eva gaur ityādi | tatra yady abhivyajyamāna ity artho ‘bhipretaḥ | tad asat | na hi sindūrādibhiḥ pāramārthiko gaur abhivyajyate pradīpādibhir iva | kintu tat-sadṛśaḥ samūha-viśeṣo nirvartyate | ata eva hi sindūrādayo gavāvayava-sanniveśa-sadṛśena sanniveśa-viśeṣeṇāvasthitā go-sadṛg iti pratibhāsasya viṣayaḥ | naivaṃ vibhāvādi-samūho rati-sadṛśa iti pratipatti-grāhyaḥ | tasmād bhāvānukaraṇaṃ rasā ity asat |"
+   ],
+   "translation": [
+    "Nor is rasa an imitation from the standpoint of how things actually are, because what is being experienced cannot be the actual state of affairs. We will show what the actual state of affairs is. Nowhere does the sage say anything like “the rasas are imitations of the stable emotions”, and no indication of this meaning is found in him either. On the contrary, his treatment of the variety of dhruvā songs and rhythms, his reliance on the elements of lāsya dance and so on, point the other way, as we will explain at the end of the chapter on the limbs of the junctures. Statements such as “an imitation of the seven continents” can be construed differently. And even where there is imitation, as when one imitates a lover’s dress or gait, where is there any separate name for it [such as “rasa”]? As for the saying, “just as a cow [appears] when combined with pigments such as orpiment”: if the intended meaning is that the cow is manifested, that is wrong. Vermilion and the rest do not manifest a real cow, as lamps manifest objects. Rather, a particular arrangement resembling a cow is produced. That is why vermilion and so on, laid out in a pattern resembling the arrangement of a cow’s limbs, become the object of the appearance “like a cow”. The ensemble of determinants and the rest is not apprehended in that way, as “resembling love”. Therefore the claim that the rasas are imitations of the emotions is untenable."
+   ],
+   "notes": [
+    "“an imitation of the seven continents” refers to NŚ 1, where drama is called an imitation of the three worlds. The painted-cow example answers Śaṅkuka’s citra-turaga (painted horse) analogy: a painting really is a likeness of a visible thing, but no one experiences the play’s ensemble of factors as a likeness of love."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 21,
+   "part": 2,
+   "title": "A Sāṃkhya view dismissed",
+   "pages": "p. 640",
+   "devanagari": [
+    "येन त्वभ्यधायि — सुखदुःखजननशक्तियुक्ता विषयसामग्री बाह्यैव । साङ्ख्यदृशा सुखदुःखस्वभावो रसः । तस्यां च सामग्र्यां दलस्थानीया विभावाः । संस्कारका अनुभावव्यभिचारिणः । स्थायिनस् तु तत्सामग्रीजन्या आन्तराः सुखदुःखस्वभावा इति । तेन ‘स्थायिभावान् रसत्वम्’ इत्यादावुपचारमङ्गीकुर्वता ग्रन्थविरोधं स्वयमेव बुध्यमानेन दूषणाविष्करणमौर्ख्यात् प्रामाणिको जनः परिरक्षित इति किमस्योच्यते । यत् त्वत्यन्तं नः प्रतीतिवैषम्यप्रसङ्गादि, तत् कियदत्रोच्यताम् ।"
+   ],
+   "iast": [
+    "yena tv abhyadhāyi — sukha-duḥkha-janana-śakti-yuktā viṣaya-sāmagrī bāhyaiva | sāṅkhya-dṛśā sukha-duḥkha-svabhāvo rasaḥ | tasyāṃ ca sāmagryāṃ dala-sthānīyā vibhāvāḥ | saṃskārakā anubhāva-vyabhicāriṇaḥ | sthāyinas tu tat-sāmagrī-janyā āntarāḥ sukha-duḥkha-svabhāvā iti | tena ‘sthāyi-bhāvān rasatvam’ ityādāv upacāram aṅgīkurvatā grantha-virodhaṃ svayam eva budhyamānena dūṣaṇāviṣkaraṇa-maurkhyāt prāmāṇiko janaḥ parirakṣita iti kim asyocyate | yat tv atyantaṃ naḥ pratīti-vaiṣamya-prasaṅgādi, tat kiyad atrocyatām |"
+   ],
+   "translation": [
+    "Then there is the one who said: “The complex of objects, which has the power to produce pleasure and pain, is purely external. On the Sāṃkhya view, rasa has the nature of pleasure and pain. In that complex the determinants play the part of the pulse, and the consequents and transitory states are the seasonings. The stable emotions, by contrast, are inner states of pleasure and pain produced by that complex.” What need be said of him? By admitting figurative usage in passages such as “the stable emotions attain the state of rasa”, he himself recognizes that he contradicts the text, and so has spared learned people the folly of exposing his faults. As for our own serious objections, such as the consequence that experience would be inconsistent, how much need be said here?"
+   ],
+   "notes": [
+    "dala (“pulse”, split lentils) and saṃskāraka (“seasonings”) continue the culinary image of the rasa-sūtra. The theorist is unnamed; some modern scholars have guessed at an identity, but the text gives none. “Inconsistency of experience” presumably means that the tasting of rasa, even of the tragic, does not sort into pleasure versus pain as this view requires."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 22,
+   "part": 3,
+   "title": "Nāyaka: rasa is not perceived",
+   "pages": "pp. 641–643",
+   "devanagari": [
+    "भट्टनायकस् त्वाह — रसो न प्रतीयते । नोत्पद्यते । नाभिव्यज्यते । स्वगतत्वेन हि प्रतीतौ करुणे दुःखित्वं स्यात् । न च सा प्रतीतिर् युक्ता । सीतादेरविभावत्वात् । स्वकान्तास्मृत्यसंवेदनात् । देवतादौ साधारणीकरणायोग्यत्वात् । समुद्रलङ्घनादेरसाधारण्यात् । न च तद्वतो रामस्य स्मृतिः । अनुपलब्धत्वात् । न च शब्दानुमानादिभ्यस् तत्प्रतीतौ लोकस्य सरसतापि युक्ता, प्रत्यक्षादिव । नायकयुगलकावभासे हि प्रत्युत लज्जाजुगुप्सास्पृहादिस्वोचितचित्तवृत्त्यन्तरोदयव्यग्रतयाकाशरसत्वमथापि स्यात् । तन् न प्रतीतिरनुभवस्मृत्यादिरूपा रसस्य युक्ता ।"
+   ],
+   "iast": [
+    "bhaṭṭa-nāyakas tv āha — raso na pratīyate | notpadyate | nābhivyajyate | svagatatvena hi pratītau karuṇe duḥkhitvaṃ syāt | na ca sā pratītir yuktā | sītāder avibhāvatvāt | sva-kāntā-smṛty-asaṃvedanāt | devatādau sādhāraṇīkaraṇāyogyatvāt | samudra-laṅghanāder asādhāraṇyāt | na ca tadvato rāmasya smṛtiḥ | anupalabdhatvāt | na ca śabdānumānādibhyas tat-pratītau lokasya sarasatāpi yuktā, pratyakṣād iva | nāyaka-yugalakāvabhāse hi pratyuta lajjā-jugupsā-spṛhādi-svocita-citta-vṛtty-antarodaya-vyagratayākāśa-rasatvam athāpi syāt | tan na pratītir anubhava-smṛty-ādi-rūpā rasasya yuktā |"
+   ],
+   "translation": [
+    "Bhaṭṭa Nāyaka, however, says: rasa is not perceived, it is not produced, and it is not manifested. If it were perceived as belonging to oneself, then in the tragic rasa one would simply be in pain. Nor is such a perception plausible. Sītā and the rest are not determinants [for the spectator]. Nor is there an awareness of a memory of one’s own beloved. With gods and the like, universalization is not possible. Deeds such as leaping across the ocean are extraordinary [and so cannot be shared]. Nor is there a memory of Rāma as one who did such things, since he has never been perceived. And if one knew of him through testimony, inference and the like, it would not make sense for people to be filled with rasa, as they are when they see something directly. On the contrary, when a pair of lovers appears before them, people are preoccupied with the various mental states that suit each of them, such as embarrassment, disgust or desire, and so rasa would end up as empty as the sky. Therefore it is not right that rasa is perceived, whether as direct experience, memory or the like."
+   ],
+   "notes": [
+    "“as empty as the sky” (ākāśa-rasatva) follows the print and the Madhusūdanī (śūnyatva, “emptiness”); other editions read a rhetorical question here (“what rasa would there be?”). The list of obstacles to universalization (gods, extraordinary deeds, private memories) is the problem Nāyaka’s second power is designed to solve, and the problem Abhinavagupta inherits."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 23,
+   "part": 3,
+   "title": "Nor produced, nor manifested",
+   "pages": "p. 643",
+   "devanagari": [
+    "उत्पत्तावपि तुल्यमेतद् दूषणम् । शक्तिरूपत्वेन पूर्वं स्थितस्य पश्चादभिव्यक्तौ विषयार्जनतारतम्यापत्तिः । स्वगतत्वपरगतत्वादि च पूर्ववद् विकल्प्यम् ।"
+   ],
+   "iast": [
+    "utpattāv api tulyam etad dūṣaṇam | śakti-rūpatvena pūrvaṃ sthitasya paścād abhivyaktau viṣayārjana-tāratamyāpattiḥ | svagatatva-paragatatvādi ca pūrvavad vikalpyam |"
+   ],
+   "translation": [
+    "The same objection applies if rasa is produced. If it is manifested later, having existed beforehand as a latent power, then it would vary in degree according to how far its objects were acquired. And the alternatives “in oneself” or “in another” must be weighed here as before."
+   ],
+   "notes": [
+    "the Madhusūdanī glosses “latent power” with the Mīmāṃsā example of the oil already present in sesame (not in sand), and explains the objection as follows: if rasa pre-exists and is merely revealed, like a pot by a lamp, it would come in more or less depending on the revealing conditions."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 24,
+   "part": 3,
+   "title": "Nāyaka’s own view: bhāvakatva and bhoga",
+   "pages": "pp. 643–645",
+   "devanagari": [
+    "तस्मात् काव्ये दोषाभावगुणालङ्कारमयत्वलक्षणेन, नाट्ये चतुर्विधाभिनयरूपेण निबिडनिजमोहसङ्कटकारिणा विभावादिसाधारणीकरणात्मनाभिधातोऽद्वितीयेनांशेन भावकत्वव्यापारेण भाव्यमानो रसोऽनुभवस्मृत्यादिविलक्षणेन रजस्तमोऽनुवेधवैचित्र्यबलाद् द्रुतिविस्तारविकासलक्षणेन सत्त्वोद्रेकप्रकाशानन्दमयनिजसंविद्विश्रान्तिलक्षणेन परब्रह्मास्वादसविधेन भोगेन परं भुज्यत इति ।"
+   ],
+   "iast": [
+    "tasmāt kāvye doṣābhāva-guṇālaṅkāra-mayatva-lakṣaṇena, nāṭye catur-vidhābhinaya-rūpeṇa nibiḍa-nija-moha-saṅkaṭa-kāriṇā vibhāvādi-sādhāraṇīkaraṇātmanābhidhāto ‘dvitīyenāṃśena bhāvakatva-vyāpāreṇa bhāvyamāno raso ‘nubhava-smṛty-ādi-vilakṣaṇena rajas-tamo-’nuvedha-vaicitrya-balād druti-vistāra-vikāsa-lakṣaṇena sattvodreka-prakāśānanda-maya-nija-saṃvid-viśrānti-lakṣaṇena para-brahmāsvāda-savidhena bhogena paraṃ bhujyata iti |"
+   ],
+   "translation": [
+    "Therefore: there is a power of language beyond denotation, a second aspect of it, called bhāvakatva, “bringing-into-being”. In poetry it consists in freedom from faults and the presence of qualities and ornaments; in drama it takes the form of the four kinds of acting. It breaks the thick distress of one’s own delusion, and its essence is the universalization of the determinants and the rest. Rasa, brought into being by this power, is then enjoyed by bhoga, “enjoyment”, which is quite unlike direct experience, memory and the like. Through the varied ways rajas and tamas are interwoven with it, this enjoyment takes the forms of melting, expanding and opening out. It consists in resting in one’s own consciousness, which is made of light and bliss because sattva predominates. It is akin to tasting the supreme brahman."
+   ],
+   "notes": [
+    "“beyond denotation, a second aspect” reads abhidhāto dvitīyena aṃśena, the usual understanding: bhāvakatva is the second of the three powers named in §27. The print divides abhidhāto ‘dvitīyena, and the Madhusūdanī takes advitīya as “unique, found in no other śāstra”; I have not followed it. This is the first statement in the commentary of sādhāraṇīkaraṇa as the work of the artwork itself, the idea at the centre of the Tasting Together handout. “Melting, expanding, opening out” (druti, vistāra, vikāsa) map onto three families of rasa."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 25,
+   "part": 3,
+   "title": "Abhinavagupta’s reply: a refutation of no one, and “enjoyment” is just cognition",
+   "pages": "pp. 645–646",
+   "devanagari": [
+    "तत्र पूर्वपक्षोऽयं भट्टलोल्लटपक्षानभ्युपगमादेव नाभ्युपगत इति तद्दूषणमनुत्थानोपहतमेव । प्रतीत्यादिव्यतिरिक्तश् च संसारे को भोग इति न विद्मः । रसनेति चेत् । सापि प्रतिपत्तिरेव । केवलमुपायवैलक्षण्यान् नामान्तरं प्रतिपद्यतां दर्शनानुमितिश्रुत्युपमितिप्रतिभानादिनामान्तरवत् । निष्पादनाभिव्यक्तिद्वयानभ्युपगमे च नित्यो वा [सद् वा] असद् वा रस इति न तृतीया गतिः स्यात् । न चाप्रतीतं वस्त्वस्ति व्यवहारे योग्यम् ।"
+   ],
+   "iast": [
+    "tatra pūrva-pakṣo ‘yaṃ bhaṭṭa-lollaṭa-pakṣānabhyupagamād eva nābhyupagata iti tad-dūṣaṇam anutthānopahatam eva | pratīty-ādi-vyatiriktaś ca saṃsāre ko bhoga iti na vidmaḥ | rasaneti cet | sāpi pratipattir eva | kevalam upāya-vailakṣaṇyān nāmāntaraṃ pratipadyatāṃ darśanānumiti-śruty-upamiti-pratibhānādi-nāmāntaravat | niṣpādanābhivyakti-dvayānabhyupagame ca nityo vā [sad vā] asad vā rasa iti na tṛtīyā gatiḥ syāt | na cāpratītaṃ vastv asti vyavahāre yogyam |"
+   ],
+   "translation": [
+    "On this: the opposing view [Nāyaka attacks] is one we do not hold, since we have already rejected Bhaṭṭa Lollaṭa’s position. So his refutation of it falls flat, its target never having been put forward. And we do not know of any “enjoyment” in the world apart from cognition and the like. If it is called “tasting”, that too is simply a cognition. Let it take a different name only because the means that bring it about are different, just as seeing, inference, testimony, analogy, intuition and the rest have different names. Besides, if both production and manifestation are denied, rasa must be either eternal [i.e. always existing] or nonexistent; there is no third option. And a thing that is not cognized is of no use in our dealings."
+   ],
+   "notes": [
+    "the bracketed “sad vā” (“or existent”) is in brackets in the print. The Madhusūdanī reads the last sentences against the Advaita idea of the indescribable (anirvacanīya), neither existent nor nonexistent: rasa cannot be given that status."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 26,
+   "part": 3,
+   "title": "Against “making into enjoyment”",
+   "pages": "p. 646",
+   "devanagari": [
+    "अथोच्यते — तस्य प्रतीतिरिति भोगीकरणम् । तच् च रसनाख्यं द्रुत्यादिस्वरूपम् । तदस्तु । तथा हि न तावन्मात्रम् । यावन्तो हि रसास् तावन्त एव रसनात्मानः प्रतीतयो भोगीकरणस्वभावाः । सत्त्वादिगुणानां चाङ्गाङ्गिवैचित्र्यमनन्तं कल्प्यमिति कर्तृत्वे नेयत्ता ।"
+   ],
+   "iast": [
+    "athocyate — tasya pratītir iti bhogīkaraṇam | tac ca rasanākhyaṃ druty-ādi-svarūpam | tad astu | tathā hi na tāvan-mātram | yāvanto hi rasās tāvanta eva rasanātmānaḥ pratītayo bhogīkaraṇa-svabhāvāḥ | sattvādi-guṇānāṃ cāṅgāṅgi-vaicitryam anantaṃ kalpyam iti kartṛtve neyattā |"
+   ],
+   "translation": [
+    "Suppose it is said that “making into enjoyment” just means the cognition of rasa, and that this, called “tasting”, has the form of melting and so on. Granted. But it is not limited to that much. There are as many cognitions of the nature of tasting, which make things into enjoyment, as there are rasas. And the combinations of sattva and the other qualities, as principal and subordinate, must be supposed to be endless, so this activity has no fixed number of forms."
+   ],
+   "notes": [
+    "the print’s “kartṛtve neyattā” is obscure. The Madhusūdanī takes it as “there is no limit to the agency [of enjoying]”. Other editions read “kathaṃ tritvena iyattā”, “how can it be limited to three?”, meaning Nāyaka’s three forms (melting, expanding, opening out). The sense is the same either way."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 27,
+   "part": 3,
+   "title": "The three powers; what can be kept of bhāvanā",
+   "pages": "p. 647",
+   "devanagari": [
+    "“अभिधा भावना चान्या तद्भोगीकृतिरेव च । अभिधाधामतां यातः शब्दार्थालङ्कृती ततः ॥ भावनाभाव्य एषोऽपि शृङ्गारादिगणोऽभवत् । तद्भोगीकृतिरूपेण व्याप्यते सिद्धिमान् नरः ॥” इति । यत् ‘काव्येन भाव्यन्ते रसाः’ इत्युच्यते तत्र विभावादिजनितचर्वणात्मकास्वादरूपप्रत्ययगोचरतापादनमेव यदि भावनं तदभ्युपगम्यत एव ।"
+   ],
+   "iast": [
+    "“abhidhā bhāvanā cānyā tad-bhogīkṛtir eva ca | abhidhā-dhāmatāṃ yātaḥ śabdārthālaṅkṛtī tataḥ || bhāvanā-bhāvya eṣo ‘pi śṛṅgārādi-gaṇo ‘bhavat | tad-bhogīkṛti-rūpeṇa vyāpyate siddhimān naraḥ ||” iti | yat ‘kāvyena bhāvyante rasāḥ’ ity ucyate tatra vibhāvādi-janita-carvaṇātmakāsvāda-rūpa-pratyaya-gocaratāpādanam eva yadi bhāvanaṃ tad abhyupagamyata eva |"
+   ],
+   "translation": [
+    "“Denotation; another, bringing-into-being; and the making of it into enjoyment. The ornaments of sound and sense, then, fall to denotation. This group, the erotic and the rest, is what bringing- into-being brings about. And the accomplished person is pervaded by it in the form of enjoyment.” As for the statement that “the rasas are brought into being by poetry”: if bringing- into-being means simply making something the object of a cognition that is a tasting, a savouring produced by the determinants and the rest, then we accept it entirely."
+   ],
+   "notes": [
+    "the verses are Nāyaka’s summary of his three powers (in the print they close a parenthesis whose opening bracket is missing). The Madhusūdanī glosses “group” as the rasa together with its determinants, the stable emotion and the perceiver, all universalized together, and “accomplished” as a mind matured by contemplating poetry. Abhinavagupta keeps bhāvanā only as a name for what the determinants do. On carvaṇā (“chewing”, tasting) the Madhusūdanī derives it from carv in the sense of “going”, hence “knowing”."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 28,
+   "part": 3,
+   "title": "Reinterpreting Nāyaka’s verse",
+   "pages": "pp. 647–649",
+   "devanagari": [
+    "यत् तूक्तम् — “संवेदनाख्यया व्यङ्ग्यः परसंवित्तिगोचरः । आस्वादनात्मानुभवो रसः काव्यार्थ उच्यते ॥” इति । तत्र व्यज्यमानतया व्यङ्ग्यो लक्ष्यते । अनुभवेन च तद्विषय इति मन्तव्यम् ।"
+   ],
+   "iast": [
+    "yat tūktam — “saṃvedanākhyayā vyaṅgyaḥ para-saṃvitti-gocaraḥ | āsvādanātmānubhavo rasaḥ kāvyārtha ucyate ||” iti | tatra vyajyamānatayā vyaṅgyo lakṣyate | anubhavena ca tad-viṣaya iti mantavyam |"
+   ],
+   "translation": [
+    "As for what has been said: “Manifested by what is called awareness, within the range of a higher consciousness, an experience whose nature is savouring: rasa is called the meaning of poetry.” Here “manifested” should be understood as “being manifested”, and “experience” should be taken to mean that rasa is its object."
+   ],
+   "notes": [
+    "the verse comes from Nāyaka’s lost Hṛdayadarpaṇa (the Madhusūdanī corrects its own earlier attribution of that work to Śaṅkuka). Its reading is unstable: earlier editions print “saṃvedanākhya-vyaṅgya-sva-para-saṃvitti- gocaraḥ” (“within the range of one’s own and others’ awareness”), and the Vyaktiviveka quotes “bhāva-saṃyojanā- vyaṅgya…”. Abhinavagupta’s move is to turn Nāyaka’s own words against him: if rasa is “manifested” and an object of “experience”, it is manifested and cognized after all. His positive account begins on p. 649."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 29,
+   "part": 4,
+   "title": "Four verses: refining, not refuting",
+   "pages": "pp. 649–651",
+   "devanagari": [
+    "नन्वेवं कथं रसतत्त्वमास्ताम् । किं कुर्मः । आम्नायसिद्धे किमपूर्वमेतत् संविद्विकासेऽधिगतागमित्वम् । इत्थं स्वयंग्राह्यमहार्हहेतुद्वन्द्वेन किं दूषयिता न लोकः ॥ ऊर्ध्वोर्ध्वमारुह्य यदर्थतत्त्वं धीः पश्यति श्रान्तिमवेदयन्ती । फलं तदाद्यैः परिकल्पितानां विवेकसोपानपरम्पराणाम् ॥ चित्रं निरालम्बनमेव मन्ये प्रमेयसिद्धौ प्रथमावतारम् । सन्मार्गलाभे सति सेतुबन्धपुरप्रतिष्ठादि न विस्मयाय ॥ तस्मात् सतामत्र न दूषितानि मतानि तान्येव तु शोधितानि । पूर्वप्रतिष्ठापितयोजनासु मूलप्रतिष्ठाफलमामनन्ति ॥"
+   ],
+   "iast": [
+    "nanv evaṃ kathaṃ rasa-tattvam āstām | kiṃ kurmaḥ | āmnāya-siddhe kim apūrvam etat saṃvid-vikāse ‘dhigatāgamitvam | itthaṃ svayaṃ-grāhya-mahārha-hetu-dvandvena kiṃ dūṣayitā na lokaḥ || ūrdhvordhvam āruhya yad artha-tattvaṃ dhīḥ paśyati śrāntim avedayantī | phalaṃ tad ādyaiḥ parikalpitānāṃ viveka-sopāna-paramparāṇām || citraṃ nirālambanam eva manye prameya-siddhau prathamāvatāram | san-mārga-lābhe sati setu-bandha-pura-pratiṣṭhādi na vismayāya || tasmāt satām atra na dūṣitāni matāni tāny eva tu śodhitāni | pūrva-pratiṣṭhāpita-yojanāsu mūla-pratiṣṭhā-phalam āmananti ||"
+   ],
+   "translation": [
+    "[Objection:] “If so, how is the truth about rasa to be settled?” What can we do?",
+    "In a matter already established by tradition, what is new in this: that as awareness opens out, it arrives again at what was already understood? Will people not find fault, then, with this pair of grounds, the self-evident and the precious?",
+    "The truth of the matter that the mind sees as it climbs higher and higher, without feeling weariness, is the fruit of the stairways of discernment that those who came first built, one after another.",
+    "I think it a marvel that the first step towards establishing anything knowable has no support at all. Once the right path has been found, building a causeway or founding a city is no cause for wonder.",
+    "So here the views of good thinkers are not refuted; they are only refined. In plans their predecessors laid down, people say the fruit lies in establishing the foundations."
+   ],
+   "notes": [
+    "the first verse is among the hardest in the commentary, and my rendering is tentative. The Madhusūdanī reads adhigatāgamitva as adhigata + agamitva, “not grasping what has been grasped”, and takes the “pair” as self- luminous knowledge and the Veda (“of great worth”), or the two doctrines of intrinsic and extrinsic validity. The general sense of all four verses is clear: Abhinavagupta presents his view as the culmination of a line of predecessors, each standing on the last. Given the theme of the Tasting Together handout, it is worth noticing that he frames the theory itself as a collective achievement."
+   ],
+   "noteAfter": [
+    5
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 30,
+   "part": 4,
+   "title": "Rasa is the meaning of poetry; the Vedic analogy",
+   "pages": "p. 652",
+   "devanagari": [
+    "तर्ह्युच्यतां परिशुद्धतत्त्वम् । उक्तमेव मुनिना न त्वपूर्वं किञ्चित् । तथा ह्याह — ‘काव्यार्थान् भावयन्ति’ इति । तत् काव्यार्थो रसः । यथा हि ‘रात्रमासत’ ‘तामग्नौ प्रादात्’ इत्यादावर्थितादिलक्षितस्याधिकारिणः प्रतिपत्तिमात्रादतितीव्रप्ररोचितात् प्रथमं प्रवृत्तादनन्तरमधिकैवोपात्तकालतिरस्कारेणैव ‘आसे’ ‘प्रददानि’ इत्यादिरूपा सङ्क्रमणादिस्वभावा यथादर्शनं प्रतिभाभावनाविध्युद्योगादिभाषाभिर् व्यवहृता प्रतिपत्तिस् तथैव काव्यात्मकादपि शब्दादधिकारिणोऽधिकास्ति प्रतिपत्तिः ।"
+   ],
+   "iast": [
+    "tarhy ucyatāṃ pariśuddha-tattvam | uktam eva muninā na tv apūrvaṃ kiñcit | tathā hy āha — ‘kāvyārthān bhāvayanti’ iti | tat kāvyārtho rasaḥ | yathā hi ‘rātram āsata’ ‘tām agnau prādāt’ ity-ādāv arthitādi-lakṣitasyādhikāriṇaḥ pratipatti-mātrād atitīvra-prarocitāt prathamaṃ pravṛttād anantaram adhikaivopātta-kāla-tiraskāreṇaiva ‘āse’ ‘pradadāni’ ity-ādi-rūpā saṅkramaṇādi-svabhāvā yathā-darśanaṃ pratibhā-bhāvanā-vidhy-udyogādi-bhāṣābhir vyavahṛtā pratipattis tathaiva kāvyātmakād api śabdād adhikāriṇo ‘dhikāsti pratipattiḥ |"
+   ],
+   "translation": [
+    "“Then state the purified truth.” The sage has already stated it; there is nothing new. For he says [in chapter 7], “they bring into being the meanings of poetry.” So rasa is the meaning of poetry. Consider Vedic sentences such as “they sat [the rite of twenty-one] nights” or “he offered it in the fire”. The person qualified to act on them is marked by desiring the result and so on. First he simply understands the sentence; because it is so strongly commended, this sets him going. Then a further understanding arises, which sets aside the time stated in the sentence and takes the form “I shall sit [the rite]”, “I shall offer”. It is a transfer [of the sentence to oneself], and the different schools, each by its own lights, call it intuition (pratibhā), efficient force (bhāvanā), injunction (vidhi), impulsion and so on. In just the same way, words that are poetry give a qualified person a further understanding as well."
+   ],
+   "notes": [
+    "“they bring into being the meanings of poetry” is NŚ 7.1, Bharata’s derivation of bhāva. The Vedic sentences are from the Taittirīya Saṃhitā (7.3.10). The print reads udyoga, glossed by the Madhusūdanī as the “higher yoga” of the Pātañjalas; other editions read niyoga, the Prābhākara term, which fits the list of exegetical theories better. The point of the analogy: just as a hearer turns a Vedic past-tense report into a first-person directive, the sensitive reader turns a poem’s description into a present experience, no longer tied to its stated time."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 31,
+   "part": 4,
+   "title": "The sensitive reader and the frightened fawn",
+   "pages": "pp. 653–654",
+   "devanagari": [
+    "अधिकारी चात्र विमलप्रतिभानशालिहृदयः । तस्य च ‘ग्रीवाभङ्गाभिरामम्’ इति ‘उमापि नीलालक’ इति ‘हरस् तु किञ्चित्’ इत्यादिवाक्येभ्यो वाक्यार्थप्रतिपत्तेरनन्तरं मानसी साक्षात्कारात्मिकापहसिततत्तद्वाक्योपात्तकालादिविभागा तावत् प्रतीतिरुपजायते । तस्यां च यो मृगपोतकादिर् भाति तस्य विशेषरूपत्वाभावाद् भीत इति त्रासकस्यापारमार्थिकत्वाद् भयमेव परं देशकालाद्यनालिङ्गितम् । तत एव ‘भीतोऽहं भीतोऽयं शत्रुर् वयस्यो मध्यस्थो वा’ इत्यादिप्रत्ययेभ्यो दुःखसुखादिकृतहानादिबुद्ध्यन्तरोदयनियमवत्तया विघ्नबहुलेभ्यो विलक्षणं निर्विघ्नप्रतीतिग्राह्यं साक्षादिव हृदये निविशमानं चक्षुषोरिव विपरिवर्तमानं भयं भयानको रसः । तथाविधे हि भये नात्मात्यन्तं तिरस्कृतो न विशेषत उल्लिखितः । एवं परोऽपि ।"
+   ],
+   "iast": [
+    "adhikārī cātra vimala-pratibhāna-śāli-hṛdayaḥ | tasya ca ‘grīvā-bhaṅgābhirāmam’ iti ‘umāpi nīlālaka-’ iti ‘haras tu kiñcit-’ ity-ādi-vākyebhyo vākyārtha-pratipatter anantaraṃ mānasī sākṣātkārātmikāpahasita-tat-tad-vākyopātta-kālādi-vibhāgā tāvat pratītir upajāyate | tasyāṃ ca yo mṛga-potakādir bhāti tasya viśeṣa-rūpatvābhāvād bhīta iti trāsakasyāpāramārthikatvād bhayam eva paraṃ deśa-kālādy-anāliṅgitam | tata eva ‘bhīto ‘haṃ bhīto ‘yaṃ śatrur vayasyo madhyastho vā’ ity-ādi-pratyayebhyo duḥkha-sukhādi-kṛta-hānādi-buddhy-antarodaya-niyamavattayā vighna-bahulebhyo vilakṣaṇaṃ nirvighna-pratīti-grāhyaṃ sākṣād iva hṛdaye niviśamānaṃ cakṣuṣor iva viparivartamānaṃ bhayaṃ bhayānako rasaḥ | tathāvidhe hi bhaye nātmātyantaṃ tiraskṛto na viśeṣata ullikhitaḥ | evaṃ paro ‘pi |"
+   ],
+   "translation": [
+    "The qualified person here is one whose heart is graced with clear, luminous intuition. From sentences such as “lovely in the turning of its neck”, “Umā too, [with] dark curls…” and “But Hara, a little…”, once he has understood their literal meaning, there arises a further cognition. It is mental, it has the character of direct perception, and it sweeps away the distinctions of time and the rest that each sentence had stated. In that cognition the young fawn and so on appear, but without particular identity. And because the one who frightens it is not real either, what appears is nothing but fear itself, “frightened”, untouched by place, time and the rest. That is why it differs from ordinary cognitions such as “I am afraid”, “he is afraid”, “[he is] my enemy”, “my friend”, “a stranger”. Those are full of obstacles, since they regularly give rise to further thoughts, of escaping and so on, prompted by pain and pleasure. This fear is grasped by a cognition free of obstacles. It seems to enter the heart directly and to dance before one’s eyes. That fear is the fearful rasa. In fear of this kind one’s own self is neither wholly set aside nor specifically singled out, and so too with the other person."
+   ],
+   "notes": [
+    "the three quotations are Śākuntala 1.7 (the fawn fleeing Duṣyanta’s chariot, glancing back), Kumārasambhava 3.62 and 3.67 (Umā and Śiva at the moment of desire). Here begins the treatment of sādhāraṇīkaraṇa. The last sentence is the key: neither “I” nor “he” is erased, but neither is marked out. This is the structure the Tasting Together handout calls solidarity rather than uniformity."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 32,
+   "part": 4,
+   "title": "Universalization is not limited but extended",
+   "pages": "p. 654",
+   "devanagari": [
+    "तत एव न परिमितमेव साधारण्यम् । अपि तु विततम् । व्याप्तिग्रह इव धूमाग्न्योः । भयकम्पयोरेव वा । तदत्र साक्षात्कारायमाणत्वे परिपोषिका नटादिसामग्री । यस्यां वस्तुसतां काव्यार्पितानां च देशकालप्रमात्रादीनां नियमहेतूनामन्योन्यप्रतिबन्धबलादत्यन्तमपसरणे स एव साधारणीभावः सुतरां पुष्यति ।"
+   ],
+   "iast": [
+    "tata eva na parimitam eva sādhāraṇyam | api tu vitatam | vyāpti-graha iva dhūmāgnyoḥ | bhaya-kampayor eva vā | tad atra sākṣātkārāyamāṇatve paripoṣikā naṭādi-sāmagrī | yasyāṃ vastu-satāṃ kāvyārpitānāṃ ca deśa-kāla-pramātrādīnāṃ niyama-hetūnām anyonya-pratibandha-balād atyantam apasaraṇe sa eva sādhāraṇī-bhāvaḥ sutarāṃ puṣyati |"
+   ],
+   "translation": [
+    "For that very reason the universality is not narrowly bounded but extended, as when we grasp the pervasion of smoke by fire, or indeed of trembling by fear. And here, in making the experience seem like direct perception, the whole apparatus of actors and the rest nourishes it. In that apparatus the factors that would tie the experience down are place, time, the perceiver and so on, both those that really exist and those the poem supplies. These block one another, and so fall away entirely, and as they do the universalization grows all the stronger."
+   ],
+   "notes": [
+    "the comparison with the grasp of pervasion (vyāpti) is exact: when one learns that where there is smoke there is fire, the knowledge is not about this smoke here and now but about smoke as such. So with fear on stage. The “mutual blocking” is glossed by the Madhusūdanī: the place, time and perceiver of the Rāmāyaṇa and those of tonight’s theatre cannot be reconciled, so both fall away. This and §33 are the core of the collective-rasa argument."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 33,
+   "part": 4,
+   "title": "One dense mass of spectators; camatkāra",
+   "pages": "p. 655",
+   "devanagari": [
+    "अत एव सर्वसामाजिकानामेकघनतयैव प्रतिपत्तिः सुतरां रसपरिपोषाय । सर्वेषामनादिवासनाचित्रीकृ तचेतसां वासनासंवादात् । सा चाविघ्ना संविच्चमत्कारः । तज्जोऽपि कम्पपुलकोल्लुकसनादिविकारश्चमत्कारः । यथा — “अज्ज वि हरी चमक्कइ कह वि ण मंदरे ण दलिआइं । चंदकलादलसच्छीआइं लच्छीए अंगाइं ॥”"
+   ],
+   "iast": [
+    "ata eva sarva-sāmājikānām eka-ghanatayaiva pratipattiḥ sutarāṃ rasa-paripoṣāya | sarveṣām anādi-vāsanā-citrīkṛta-cetasāṃ vāsanā-saṃvādāt | sā cāvighnā saṃvic camatkāraḥ | taj-jo ‘pi kampa-pulakollukasanādi-vikāraś camatkāraḥ | yathā — “ajja vi harī camakkai kaha vi ṇa maṃdareṇa daliāiṃ | caṃdakalādalasacchīāiṃ lacchīe aṃgāiṃ ||”"
+   ],
+   "translation": [
+    "That is why the cognition of all the spectators, as one dense mass, serves above all to nourish rasa. For the minds of all of them are painted with latent impressions without beginning, and those impressions resonate together. That awareness, free of obstacles, is camatkāra, wonder. The bodily changes born of it, trembling, goosebumps, the hair standing up and so on, are also called camatkāra. For example:",
+    "“Even today Hari marvels: somehow they were not crushed by Mount Mandara, Lakṣmī’s limbs, lovely as a sliver of the crescent moon.”",
+    "impressions that are each person’s own, not on their being identical. The Prakrit verse, glossed in Sanskrit by the Madhusūdanī, recalls the churning of the ocean, when Mandara was the churning-stick and Lakṣmī emerged unharmed; Viṣṇu’s lasting wonder is the example of camatkāra."
+   ],
+   "notes": [
+    "eka-ghanatā, “being one dense mass”, is the phrase the Tasting Together handout turns on. The Madhusūdanī glosses it as samāna-rūpatā, “having the same form”, but the argument rests on vāsanā-saṃvāda, the resonance of"
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": false
+  },
+  {
+   "n": 34,
+   "part": 4,
+   "title": "Camatkāra as unbroken immersion; remembering what was never known",
+   "pages": "pp. 655–656",
+   "devanagari": [
+    "तथा हि — स चातृप्तिव्यतिरेकेणाविच्छिन्नो भोगावेश इत्युच्यते । भुञ्जानस्याद्भुतभोगस्पन्दाविष्टस्य च मनःकरणं चमत्कार इति । स च साक्षात्कारस्वभावो मानसोऽध्यवसायो वा सङ्कल्पो वा स्मृतिर् वा तथात्वेन स्फुरन्नस्तु । यदाह — “रम्याणि वीक्ष्य मधुरांश् च निशम्य शब्दान् पर्युत्सुको भवति यत् सुखितोऽपि जन्तुः । तच् चेतसा स्मरति नूनमबोधपूर्वं भावस्थिराणि जननान्तरसौहृदानि ॥” इत्यादि । अत्र हि स्मरतीति या स्मृतिरुपदर्शिता सा न तार्किकप्रसिद्धा । पूर्वमेतस्यार्थस्याननुभूतत्वात् । अपि तु प्रतिभानापरपर्यायसाक्षात्कारस्वभावेयमिति ।"
+   ],
+   "iast": [
+    "tathā hi — sa cātṛpti-vyatirekeṇāvicchinno bhogāveśa ity ucyate | bhuñjānasyādbhuta-bhoga-spandāviṣṭasya ca manaḥ-karaṇaṃ camatkāra iti | sa ca sākṣātkāra-svabhāvo mānaso ‘dhyavasāyo vā saṅkalpo vā smṛtir vā tathātvena sphurann astu | yad āha — “ramyāṇi vīkṣya madhurāṃś ca niśamya śabdān paryutsuko bhavati yat sukhito ‘pi jantuḥ | tac cetasā smarati nūnam abodha-pūrvaṃ bhāva-sthirāṇi jananāntara-sauhṛdāni ||” ity-ādi | atra hi smaratīti yā smṛtir upadarśitā sā na tārkika-prasiddhā | pūrvam etasyārthasyānanubhūtatvāt | api tu pratibhānāpara-paryāya-sākṣātkāra-svabhāveyam iti |"
+   ],
+   "translation": [
+    "To explain: camatkāra is called an immersion in enjoyment, unbroken because one is never sated. It is the act of mind of someone who is enjoying, absorbed in the pulse of a wondrous enjoyment. It has the character of direct perception, and it may present itself as a mental determination, an intention or a memory; let it be so. As [Kālidāsa] says:",
+    "“When a creature, even a happy one, grows restless at the sight of lovely things or the sound of sweet voices, surely it remembers in its heart, without knowing it, friendships from another birth, fixed there by its feelings.”",
+    "The “memory” pointed to here by “remembers” is not memory as the logicians define it, since the thing was never experienced before. It is of the nature of direct perception, another name for which is intuition (pratibhāna)."
+   ],
+   "notes": [
+    "the verse is Śākuntala 5.2. The Madhusūdanī explains the first sentence: ordinarily a sated person turns away from the object, but in camatkāra satiety never arrives, so there is no turning away. “Fixed there by its feelings” (bhāva-sthira) could also be read “fixed as latent impressions”; both senses are probably intended."
+   ],
+   "noteAfter": [
+    3
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 35,
+   "part": 4,
+   "title": "Definition: rasa is the state grasped by an obstacle-free tasting",
+   "pages": "pp. 656–657",
+   "devanagari": [
+    "सर्वथा तावदेषास्ति प्रतीतिरास्वादात्मा यस्यां रतिरेव भाति । तत एव विशेषान्तरानुपहितत्वात् सा रसनीया सती न लौकिकी न मिथ्या नानिर्वाच्या न लौकिकतुल्या न तदारोपादिरूपा । तथैव चोपचयावस्थासु देशाद्यनियन्त्रणादनुकारोऽप्यस्तु । भावानुगामितया करणाद् विषयसामग्र्यपि भवतु विज्ञानवादावलम्बनात् । सर्वथा रसनात्मकवीतविघ्नप्रतीतिग्राह्यो भाव एव रसः ।"
+   ],
+   "iast": [
+    "sarvathā tāvad eṣāsti pratītir āsvādātmā yasyāṃ ratir eva bhāti | tata eva viśeṣāntarānupahitatvāt sā rasanīyā satī na laukikī na mithyā nānirvācyā na laukika-tulyā na tad-āropādi-rūpā | tathaiva copacayāvasthāsu deśādy-aniyantraṇād anukāro ‘py astu | bhāvānugāmitayā karaṇād viṣaya-sāmagry api bhavatu vijñāna-vādāvalambanāt | sarvathā rasanātmaka-vīta-vighna-pratīti-grāhyo bhāva eva rasaḥ |"
+   ],
+   "translation": [
+    "In any case, there is this cognition, whose nature is savouring, in which love alone appears. Because it is not coloured by any other particular, that love, being something to be tasted, is not worldly, not false, not indescribable, not like the worldly, and not a superimposition or the like. In the same way, in its states of intensification, since it is not tied to place and the rest, let it even be called an “imitation”. And let it be called “the complex of objects” too, since it is made by following the mental states, if one takes the standpoint of the Vijñānavāda. In every way, rasa is simply the mental state grasped by a cognition that is tasting, free of obstacles."
+   ],
+   "notes": [
+    "the list of negations answers each earlier theory in turn: Lollaṭa (worldly), the picture-horse view of Śaṅkuka (neither true nor false), Advaita-style indescribability, and superimposition. Abhinavagupta then grants the old terms, “imitation” (Śaṅkuka) and “complex of objects” (the Sāṃkhya view of §21), a restricted sense, in line with the verses of §29: refined, not refuted. The “obstacles” (vighna) are the subject of Part Five."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 36,
+   "part": 5,
+   "title": "The seven obstacles",
+   "pages": "p. 658",
+   "devanagari": [
+    "तत्र विघ्नापसारका विभावप्रभृतयः । तथा हि — लोके सकलविघ्नविनिर्मुक्ता संवित्तिरेव चमत्कारनिर्वेशरसनास्वादनभोगसमापत्तिलयविश्रान्त्यादिशब्दैरभिधीयते । विघ्नाश् चास्यां प्रतिपत्तावयोग्यताः, संभावनाविरहो नाम, स्वगतत्वपरगतत्वनियमेन देशकालविशेषावेशः, निजसुखादिविवशीभावः, प्रतीत्युपायवैकल्यं, स्फुटत्वाभावः, अप्रधानता, संशययोगश् च ।"
+   ],
+   "iast": [
+    "tatra vighnāpasārakā vibhāva-prabhṛtayaḥ | tathā hi — loke sakala-vighna-vinirmuktā saṃvittir eva camatkāra-nirveśa-rasanāsvādana-bhoga-samāpatti-laya-viśrānty-ādi-śabdair abhidhīyate | vighnāś cāsyāṃ pratipattāv ayogyatāḥ, saṃbhāvanā-viraho nāma, svagatatva-paragatatva-niyamena deśa-kāla-viśeṣāveśaḥ, nija-sukhādi-vivaśībhāvaḥ, pratīty-upāya-vaikalyaṃ, sphuṭatvābhāvaḥ, apradhānatā, saṃśaya-yogaś ca |"
+   ],
+   "translation": [
+    "In this, it is the determinants and the rest that remove the obstacles. For in ordinary life, it is precisely awareness free of all obstacles that is called by words such as wonder (camatkāra), immersion (nirveśa), tasting, savouring, enjoyment, attainment (samāpatti), dissolution (laya) and rest (viśrānti). The obstacles are what make one unfit for this cognition. They are:",
+    "1. the lack of plausibility (saṃbhāvanā-viraha); 2. immersion in particular times and places, through the restriction [of the feeling] to oneself or to another; 3. being at the mercy of one’s own pleasure and the like; 4. deficiency in the means of cognition; 5. lack of vividness; 6. lack of predominance; 7. the presence of doubt."
+   ],
+   "notes": [
+    "the list of synonyms for obstacle-free awareness gathers vocabulary from several disciplines; the Bālakrīḍā assigns them (savouring to the poeticians, enjoyment to Sāṃkhya, dissolution to the musicians, rest to Advaita), though that assignment is the modern commentator’s. The Madhusūdanī adds that, strictly, it is the universalization brought about by the activity of the determinants that removes the obstacles. In the print the second and third obstacles are run together (“svagatatva-paragatatva-niyamena deśa-kāla-viśeṣāveśaḥ”); the treatment that follows (§38–§39) takes “in oneself” and “in another” separately, which is why some count the list differently."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 37,
+   "part": 5,
+   "title": "Obstacle 1: implausibility. Remedy: resonance of the heart, and famous names",
+   "pages": "pp. 658–659",
+   "devanagari": [
+    "तथा हि — संवेद्यमसंभावयमानः संवेद्ये संविदं विनिवेशयितुमेव यो न शक्नोति का तत्र विश्रान्तिरिति प्रथमो विघ्नः । तदपसारणे हृदयसंवादो लोकसामान्यवस्तुविषयः । अलोकसामान्येषु तु चेष्टितेष्वखण्डितप्रसिद्धिजनितगाढारूढप्रत्ययप्रसरकारी प्रख्यातरामादिनामधेयपरिग्रहः । अत एव निःसामान्योत्कर्षोपदेशव्युत्पत्तिप्रयोजने नाटकादौ प्रख्यातवस्तुविषयत्वादि नियमेन निरूपयिष्यते । न तु प्रहसनादाविव । तच् च स्वावसर एव वक्ष्याम इत्यास्तां तावत् ।"
+   ],
+   "iast": [
+    "tathā hi — saṃvedyam asaṃbhāvayamānaḥ saṃvedye saṃvidaṃ viniveśayitum eva yo na śaknoti kā tatra viśrāntir iti prathamo vighnaḥ | tad-apasāraṇe hṛdaya-saṃvādo loka-sāmānya-vastu-viṣayaḥ | aloka-sāmānyeṣu tu ceṣṭiteṣv akhaṇḍita-prasiddhi-janita-gāḍhārūḍha-pratyaya-prasara-kārī prakhyāta-rāmādi-nāmadheya-parigrahaḥ | ata eva niḥsāmānyotkarṣopadeśa-vyutpatti-prayojane nāṭakādau prakhyāta-vastu-viṣayatvādi niyamena nirūpayiṣyate | na tu prahasanādāv iva | tac ca svāvasara eva vakṣyāma ity āstāṃ tāvat |"
+   ],
+   "translation": [
+    "To explain. Someone who finds what is to be experienced implausible cannot even settle his awareness on it, so what rest could there be? That is the first obstacle. To remove it, for things common to ordinary life there is the resonance of the heart (hṛdaya-saṃvāda). For deeds beyond ordinary life, there is the adoption of famous names such as Rāma, which spreads a conviction deep-rooted and firmly established by an unbroken tradition of renown. That is why, for the nāṭaka and similar forms, whose purpose is instruction and cultivation in an excellence beyond the ordinary, it will be laid down as a rule that the plot must be well known, and so on; not so for farce and the like. We will discuss that in its place; let it rest for now."
+   ],
+   "notes": [
+    "hṛdaya-saṃvāda here is the remedy for implausibility: a situation is credible because it resonates with what the heart already knows. Where it cannot (leaping the ocean), a shared tradition of renown does the same work, a point relevant to the Tasting Together handout, since the plausibility rests on what a community already holds in common."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 38,
+   "part": 5,
+   "title": "Obstacle 2a: feelings located in oneself",
+   "pages": "p. 659",
+   "devanagari": [
+    "स्वैकगतानां च सुखदुःखसंविदामास्वादे यथासंभवं तदपगमभीरुतया वा तत्परिरक्षाव्यग्रतया वा तत्सदृशार्जिजीषया वा तज्जिहासया वा तत्प्रचिख्यापयिषया वा तद्गोपनेच्छया वा प्रकारान्तरेण वा संवेदनान्तरसमुद्गम एव परमो विघ्नः ।"
+   ],
+   "iast": [
+    "svaikagatānāṃ ca sukha-duḥkha-saṃvidām āsvāde yathāsaṃbhavaṃ tad-apagama-bhīrutayā vā tat-parirakṣā-vyagratayā vā tat-sadṛśārjijīṣayā vā taj-jihāsayā vā tat-pracikhyāpayiṣayā vā tad-gopanecchayā vā prakārāntareṇa vā saṃvedanāntara-samudgama eva paramo vighnaḥ |"
+   ],
+   "translation": [
+    "When one savours experiences of pleasure or pain that belong to oneself alone, other cognitions inevitably spring up, as the case may be: fear of losing it, anxiety to keep it safe, the wish to gain more like it, the wish to be rid of it, the wish to announce it, the wish to hide it, or something else. This is the greatest obstacle."
+   ],
+   "notes": [
+    "the Madhusūdanī divides the list: fear of loss, protecting it and gaining more of it concern pleasure; wanting to be rid of it, to proclaim it and to hide it concern pain. Abhinavagupta’s psychology of why private feeling cannot be tasted is the counterpart of the collective account of §33."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 39,
+   "part": 5,
+   "title": "Obstacle 2b: feelings located in another. Remedy: the conventions of the stage",
+   "pages": "pp. 659–660",
+   "devanagari": [
+    "परगतत्वनियमभाजामपि सुखदुःखानां संवेदने नियमेन स्वात्मनि सुखदुःखमोहमाध्यस्थ्यादिसंविदन्तरोद्गमनसंभावनादवश्यंभावी विघ्नः । तदपाकरणे ‘कार्यो नातिप्रसङ्गोऽत्र पूर्वरङ्गविधिं प्रति’ इत्यादिना पूर्वरङ्गानिगूहनेन ‘नटो विदूषको वापि’ इति लक्षितप्रस्तावनावलोकनेन च यो नटरूपताधिगमस् तत्पुरःसरः प्रतिशीर्षकादिना तत्प्रच्छादनप्रकारोऽभ्युपायः अलौकिकभाषादिभेदलास्याङ्गरङ्गपीठमण्डपगतकक्ष्यादिपरिग्रहनाट्यधर्मिसहितः । तस्मिन् हि ‘तस्यैवात्रैवैतस्यैव च सुखं वा दुःखं वा’ इति भवति न वा भवति । प्रतीतिस्वरूपस्य निह्नवात् । रूपान्तरस्य चारोपितस्य प्रतिभासंविद्विश्रान्तिवैकल्येन स्वरूपे विश्रान्त्यभावात् । सत्ये तदीयरूपनिह्नवमात्र एव पर्यवसानात् । ततः स एष स्वपरनियतताविघ्नापसरणप्रकारो व्याख्यातः ।"
+   ],
+   "iast": [
+    "paragatatva-niyama-bhājām api sukha-duḥkhānāṃ saṃvedane niyamena svātmani sukha-duḥkha-moha-mādhyasthyādi-saṃvid-antarodgamana-saṃbhāvanād avaśyaṃbhāvī vighnaḥ | tad-apākaraṇe ‘kāryo nātiprasaṅgo ‘tra pūrvaraṅga-vidhiṃ prati’ ity-ādinā pūrvaraṅgānigūhanena ‘naṭo vidūṣako vāpi’ iti lakṣita-prastāvanāvalokanena ca yo naṭa-rūpatādhigamas tat-puraḥsaraḥ pratiśīrṣakādinā tat-pracchādana-prakāro ‘bhyupāyaḥ alaukika-bhāṣādi-bheda-lāsyāṅga-raṅgapīṭha-maṇḍapa-gata-kakṣyādi-parigraha-nāṭyadharmi-sahitaḥ | tasmin hi ‘tasyaivātraivaitasyaiva ca sukhaṃ vā duḥkhaṃ vā’ iti bhavati na vā bhavati | pratīti-svarūpasya nihnavāt | rūpāntarasya cāropitasya pratibhā-saṃvid-viśrānti-vaikalyena svarūpe viśrānty-abhāvāt | satye tadīya-rūpa-nihnava-mātra eva paryavasānāt | tataḥ sa eṣa sva-para-niyatatā-vighnāpasaraṇa-prakāro vyākhyātaḥ |"
+   ],
+   "translation": [
+    "Even when pleasure and pain are restricted to another person, when one becomes aware of them other cognitions are bound to arise in oneself, of pleasure, pain, bewilderment, indifference and so on; so this obstacle is unavoidable. The means of removing it is as follows. The preliminary rites are not hidden (“one should not overdo the preliminaries”, and so on), and the prologue is seen as such (“the actor, or the jester”), so one realises that these are actors. On that basis, their identity is then concealed by headdresses and the like. Along with this come the theatrical conventions (nāṭyadharmī): non-ordinary forms of speech and the like, the elements of the lāsya dance, the stage, the zones of the playhouse, and so on. With these in place, the cognition “this pleasure or pain is his alone, here, or this [actor]’s alone” both arises and does not arise. It does not, because the actor’s own form is concealed. And the different form superimposed on him [Rāma’s] cannot settle into its own form, for want of the rest of intuitive awareness; while as for what is real, it comes down simply to concealing that actor’s own form. This, then, explains how the obstacle of restriction to oneself or to another is removed."
+   ],
+   "notes": [
+    "“one should not overdo the preliminaries” is NŚ 5.162; “the actor, or the jester” is from the definition of the prologue. The reading “tasyaivātraivaitasyaiva” is uncertain in the print; the Madhusūdanī glosses “his” as Rāma’s, “here” as “in this context”, “this one’s” as the actor’s. The point: the theatre is built so that the spectator never fully believes the feeling belongs to a particular person, which is what lets it be tasted as no one’s and so as everyone’s."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 40,
+   "part": 5,
+   "title": "Obstacle 3: being at the mercy of one’s own pleasure. Remedy: delight of the senses; the heartless made sahṛdaya",
+   "pages": "pp. 660–661",
+   "devanagari": [
+    "निजसुखादिविवशीभूतश् च कथं वस्त्वन्तरे संविदं विश्रामयेदिति तत्प्रत्यूहव्यपोहनाय प्रतिपदार्थनिष्ठैः साधारण्यमहिम्ना सकलभोग्यत्वसहिष्णुभिः शब्दादिविषयमयैरातोद्यगानविचित्रमण्डपपदविदग्धगणिकादिभिरुपरञ्जनं समाश्रितम् । येनाहृदयोऽपि हृदयवैमल्यप्राप्त्या सहृदयीक्रियते । उक्तं हि ‘दृश्यं श्रव्यं च’ इति । अन्यत्र — आसीनसंपाठ्यपुष्पशकटिकापुष्पगान्धिकादि लोके श्रुतं दृष्टम् । न च तत्र किञ्चित् । कथञ्चित् संभाव्यत्वादिति । स एष सर्वो मुनिना साधारणीभावसिद्ध्या रसचर्वणोपयोगित्वेन परिकरबन्धः समाश्रित इति तत्रैव स्फुटीभविष्यतीति तदिह तावन् नोद्यमनीयम् ।"
+   ],
+   "iast": [
+    "nija-sukhādi-vivaśībhūtaś ca kathaṃ vastv-antare saṃvidaṃ viśrāmayed iti tat-pratyūha-vyapohanāya prati-padārtha-niṣṭhaiḥ sādhāraṇya-mahimnā sakala-bhogyatva-sahiṣṇubhiḥ śabdādi-viṣaya-mayair ātodya-gāna-vicitra-maṇḍapa-pada-vidagdha-gaṇikādibhir uparañjanaṃ samāśritam | yenāhṛdayo ‘pi hṛdaya-vaimalya-prāptyā sahṛdayīkriyate | uktaṃ hi ‘dṛśyaṃ śravyaṃ ca’ iti | anyatra — āsīna-saṃpāṭhya-puṣpa-śakaṭikā-puṣpa-gāndhikādi loke śrutaṃ dṛṣṭam | na ca tatra kiñcit | kathañcit saṃbhāvyatvād iti | sa eṣa sarvo muninā sādhāraṇī-bhāva-siddhyā rasa-carvaṇopayogitvena parikara-bandhaḥ samāśrita iti tatraiva sphuṭībhaviṣyatīti tad iha tāvan nodyamanīyam |"
+   ],
+   "translation": [
+    "And how could someone at the mercy of his own pleasure and the like settle his awareness on anything else? To clear away that hindrance, [the sage] has relied on delighting the senses: instrumental music and song, a splendid playhouse, skilled courtesans and the like, all made of sound and the other objects of sense. Each of these rests in its own object, and yet by the power of their universality they can be enjoyed by everyone. By this means even someone without heart (ahṛdaya) attains a clear heart and is made a person of heart (sahṛdaya). As it is said [of drama], “something to be seen and heard”. Elsewhere, too, people hear of and see such things in the world as group recitations by people sitting together, flower-carts, perfume stalls and the like. Not that these are nothing, since in some way they can be shared in imagination. All this apparatus the sage adopted because it serves the tasting of rasa by bringing about universalization. That will become clear in its place, so we need not take it up here."
+   ],
+   "notes": [
+    "this is one of the most important sentences for the Tasting Together handout: sahṛdaya-hood is not simply given but produced, by a shared sensory environment made enjoyable “for all”. “Something to be seen and heard” is NŚ 1.11. The sentence on recitations, flower-carts and perfume stalls is obscure, and my rendering is tentative; the Madhusūdanī explains āsīna-saṃpāṭhya as a recitation in which one person leads a set passage and the others follow, and reads paṇya-gāndhika (“perfume shop”) for the print’s puṣpa-gāndhika. The point seems to be that ordinary public festivities work the same way: pleasure made common."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 41,
+   "part": 5,
+   "title": "Obstacles 4 and 5: lacking the means, lacking vividness. Remedy: acting, which is like perception",
+   "pages": "pp. 662–663",
+   "devanagari": [
+    "किञ्च प्रतीत्युपायानामभावे कथं प्रतीतिः । अस्फुटप्रतीतिकारिशब्दलिङ्गसंभवेऽपि न प्रतीतिर् विश्राम्यति । स्फुटप्रतीतिरूपप्रत्यक्षोचितप्रत्ययसाकाङ्क्षत्वात् । यथाहुः ‘सर्वा चेयं प्रमितिः प्रत्यक्षपरा’ इति । स्वसाक्षात्कृते आगमानुमानशतैरप्यनन्यथाभावस्य स्वसंवेदनात् । अलातचक्रादौ साक्षात्कारान्तरेणैव बलवता तदवधारणादिति लौकिकस् तावदयं क्रमः । तस्मात् तदुभयविघ्नविघातेऽभिनया लोकधर्मिवृत्तिप्रवृत्त्युपस्कृताः समभिषिच्यन्ते । अभिनयनं हि शब्दलिङ्गव्यापारविसदृशमेव प्रत्यक्षव्यापारकल्पमिति निश्चेष्यामः ।"
+   ],
+   "iast": [
+    "kiñca pratīty-upāyānām abhāve kathaṃ pratītiḥ | asphuṭa-pratīti-kāri-śabda-liṅga-saṃbhave ‘pi na pratītir viśrāmyati | sphuṭa-pratīti-rūpa-pratyakṣocita-pratyaya-sākāṅkṣatvāt | yathāhuḥ ‘sarvā ceyaṃ pramitiḥ pratyakṣa-parā’ iti | sva-sākṣātkṛte āgamānumāna-śatair apy ananyathā-bhāvasya sva-saṃvedanāt | alāta-cakrādau sākṣātkārāntareṇaiva balavatā tad-avadhāraṇād iti laukikas tāvad ayaṃ kramaḥ | tasmāt tad-ubhaya-vighna-vighāte ‘bhinayā loka-dharmi-vṛtti-pravṛtty-upaskṛtāḥ samabhiṣicyante | abhinayanaṃ hi śabda-liṅga-vyāpāra-visadṛśam eva pratyakṣa-vyāpāra-kalpam iti niśceṣyāmaḥ |"
+   ],
+   "translation": [
+    "Moreover, without the means of cognition, how can there be cognition? Even where there are words and inferential signs, they produce only an indistinct cognition, and cognition does not come to rest in them. It still longs for the kind of evidence proper to perception, which is vivid cognition. As they say, “all knowing culminates in perception.” For everyone knows from their own experience that what they have seen with their own eyes cannot be overturned even by a hundred testimonies and inferences. And in the case of a firebrand whirled into a circle, it is only another, stronger perception that settles the matter. Such is the ordinary order of things. Therefore, to defeat both these obstacles, the forms of acting are anointed [as means], enriched by realistic convention, the styles (vṛtti) and the regional usages (pravṛtti). For acting, we shall establish, is quite unlike the operation of words and signs; it is akin to the operation of perception."
+   ],
+   "notes": [
+    "“all knowing culminates in perception” is Nyāyabhāṣya on NS 1.1.3. The firebrand circle (alāta-cakra) is the stock example of an illusion corrected only by another perception (seeing the brand stop). Abhinavagupta’s view that acting works “like perception” is the basis of the claim in §31 that rasa-cognition is quasi-perceptual (sākṣātkārāyamāṇa)."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 42,
+   "part": 5,
+   "title": "Obstacle 6: lack of predominance. Remedy: the stable emotion, tied to the aims of life",
+   "pages": "pp. 663–664",
+   "devanagari": [
+    "अप्रधाने च वस्तुनि कस्य संविद् विश्राम्यति । तस्यैव प्रत्ययस्य प्रधानान्तरं प्रत्यनुधावतः स्वात्मन्यविश्रान्तत्वात् । अतोऽप्रधानत्वं जडे विभावानुभाववर्गे व्यभिचारिनिचये च संविदात्मके ऽपि नियमेनान्यमुखसंप्रेक्षिणि संभवतीति तदतिरिक्तः स्थाय्येव तथा चर्वणापात्रम् । तत्र पुरुषार्थनिष्ठाः केचित् स्थायिन इति त एव प्रधानम् । तद् यथा रतिः कामतदनुषङ्गिधर्मार्थनिष्ठा । क्रोधस् तत्प्रधानेष्वर्थनिष्ठः । अर्थकामपर्यवसितोऽप्युत्साहः समस्तधर्मादिपर्यवसितः । तत्त्वज्ञानजनितनिर्वेदः पुष्टो विभावादिभिर् मोक्षोपाय इति तावदेषां प्राधान्यम् । यद्यपि चैषामप्यन्योन्यं गुणभावोऽस्ति तथापि तत्तत्प्रधाने रूपके तत्तत्प्रधानं भवतीति रूपकभेदपर्यायेण सर्वेषां प्राधान्यमेषां वक्ष्यते । आदूरभागाभिनिविष्टदृशस् त्वेकस्मिन्नपि रूपके पृथक् प्राधान्यम् ।"
+   ],
+   "iast": [
+    "apradhāne ca vastuni kasya saṃvid viśrāmyati | tasyaiva pratyayasya pradhānāntaraṃ praty anudhāvataḥ svātmany aviśrāntatvāt | ato ‘pradhānatvaṃ jaḍe vibhāvānubhāva-varge vyabhicāri-nicaye ca saṃvid-ātmake ‘pi niyamenānya-mukha-saṃprekṣiṇi saṃbhavatīti tad-atiriktaḥ sthāyy eva tathā carvaṇā-pātram | tatra puruṣārtha-niṣṭhāḥ kecit sthāyina iti ta eva pradhānam | tad yathā ratiḥ kāma-tad-anuṣaṅgi-dharmārtha-niṣṭhā | krodhas tat-pradhāneṣv artha-niṣṭhaḥ | artha-kāma-paryavasito ‘py utsāhaḥ samasta-dharmādi-paryavasitaḥ | tattva-jñāna-janita-nirvedaḥ puṣṭo vibhāvādibhir mokṣopāya iti tāvad eṣāṃ prādhānyam | yadyapi caiṣām apy anyonyaṃ guṇa-bhāvo ‘sti tathāpi tat-tat-pradhāne rūpake tat-tat-pradhānaṃ bhavatīti rūpaka-bheda-paryāyeṇa sarveṣāṃ prādhānyam eṣāṃ vakṣyate | ādūra-bhāgābhiniviṣṭa-dṛśas tv ekasminn api rūpake pṛthak prādhānyam |"
+   ],
+   "translation": [
+    "And whose awareness comes to rest in something that is not predominant? The cognition keeps running on towards something else that is, and so does not rest in itself. Subordination is natural to the determinants and consequents, which are insentient, and to the host of transitory states too, which, though they are awareness, always look to something beyond themselves. So it is only the stable emotion, distinct from these, that is fit to be tasted in that way. Among the stable emotions, some are bound up with the aims of human life, and these are predominant. Love rests in pleasure (kāma), and in the dharma and wealth connected with it. Anger rests in wealth (artha), among those for whom that is primary. Energy, even when it ends in wealth and pleasure, culminates in dharma and all the aims. And world-weariness born of knowing reality, nourished by the determinants and the rest, is a means to liberation. These, then, are predominant. They too are subordinate to one another; but in a play in which one is predominant, that one becomes the principal, and so, as the types of play vary, all of them in turn will be said to be predominant. Those whose sight reaches far into the parts, however, see a different predominance even within a single play."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 43,
+   "part": 5,
+   "title": "All rasas are bliss, with a touch of bitterness",
+   "pages": "pp. 664–665",
+   "devanagari": [
+    "तत्र सर्वेऽमी सुखप्रधानाः । स्वसंविच्चर्वणरूपस्यैकघनस्य प्रकाशस्यानन्दसारत्वात् । तथा हि — एकघनशोकसंविच्चर्वणेऽपि लोके स्त्रीलोकस्य हृदयविश्रान्तिः, अन्तरायशून्यविश्रान्तिशरीरत्वात् सुखस्य । अविश्रान्तिरूपतैव दुःखम् । तत एव कापिलैर् दुःखस्य चाञ्चल्यमेव प्राणत्वेनोक्तं रजोवृत्तितां वदद्भिरित्यानन्दरूपता सर्वरसानाम् । किन्तूपरञ्जकविषयवशात् तेषामपि कटुतास्पर्शः किं नास्ति वीरस्येव । स हि क्लेशसहिष्णुतादिप्राण एव ।"
+   ],
+   "iast": [
+    "tatra sarve ‘mī sukha-pradhānāḥ | sva-saṃvic-carvaṇa-rūpasyaika-ghanasya prakāśasyānanda-sāratvāt | tathā hi — eka-ghana-śoka-saṃvic-carvaṇe ‘pi loke strī-lokasya hṛdaya-viśrāntiḥ, antarāya-śūnya-viśrānti-śarīratvāt sukhasya | aviśrānti-rūpataiva duḥkham | tata eva kāpilair duḥkhasya cāñcalyam eva prāṇatvenoktaṃ rajo-vṛttitāṃ vadadbhir ity ānanda-rūpatā sarva-rasānām | kintūparañjaka-viṣaya-vaśāt teṣām api kaṭutā-sparśaḥ kiṃ nāsti vīrasyeva | sa hi kleśa-sahiṣṇutādi-prāṇa eva |"
+   ],
+   "translation": [
+    "All of these are predominantly pleasure. For the light that is the tasting of one’s own awareness, one dense mass, has bliss as its essence. Thus even in the world, women find rest in their hearts when they savour an awareness that is one dense mass of grief; for the very body of pleasure is rest without obstruction, and pain is nothing but the absence of rest. That is why the followers of Kapila [Sāṃkhya], who say pain is a working of rajas, call restlessness the very life of pain. So all the rasas are of the nature of bliss. And yet, because of the objects that colour them, is there not a touch of bitterness in them too, as in the heroic? For its very life is endurance of hardship and the like."
+   ],
+   "notes": [
+    "eka-ghana (“one dense mass”) returns here, now of awareness tasting itself, the same phrase used of the audience in §33. The example of women “resting” in shared mourning is ordinary-life evidence that grief, when it is concentrated and unobstructed, is restful rather than agitating."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 44,
+   "part": 5,
+   "title": "Why some emotions are not principal; the nine stable emotions are innate",
+   "pages": "p. 665",
+   "devanagari": [
+    "एवं रत्यादीनां प्राधान्यम् । हासादीनां तु सातिशयसकललोकसुलभविभावतयोपरञ्जकत्वमिति न प्राधान्यम् । अत एवानुत्तमप्रकृतिषु बाहुल्येन हासादयो भवन्ति । पामरप्रायः सर्वोऽपि हसति शोचति बिभेति परनिन्दामाद्रियते । अल्पसुखभाषितत्वेन च सर्वत्र विस्मयते । रत्याद्यङ्गतया तु पुमर्थोपयोगित्वमपि स्यादेषाम् । एतद्गुणप्रधानभावकृत एव च दशरूपकादिभेद इति वक्ष्यामः । स्थायित्वं चैतावतामेव । जात एव हि जन्तुरियतीभिः संविद्भिः परीतो भवति । तथा हि — ‘दुःखसंश्लेषविद्वेषी सुखास्वादनसादरः’ इति न्यायेन सर्वो रिरंसया व्याप्तः, स्वात्मन्युत्कर्षमानितया परमुपहसन्, अभीष्टवियोगसंतप्तः, तद्धेतुषु कोपपरवशः, अशक्तौ च ततो भीरुः, किञ्चिदार्जिजीषुरपि, अनुचितवस्तुविषयवैमुख्यात्मकतयाक्रान्तः किञ्चिदनभीष्टतयाभिमन्यमानः, तत्तत्कर्तव्यदर्शनसमुदितविस्मयः, किञ्चिच् च जिहासुरेव जायते । न ह्येतच्चित्तवृत्तिवासनाशून्यः प्राणी भवति । केवलं कस्यचित् काचिदधिका चित्तवृत्तिः काचिदूना । कस्यचिदुचितविषयनियन्त्रिता कस्यचिदन्यथा । तत् काचिदेव पुमर्थोपयोगिनीत्युपदेश्या । तद्विभागकृतश् चोत्तमप्रकृत्यादिव्यवहारः ।"
+   ],
+   "iast": [
+    "evaṃ raty-ādīnāṃ prādhānyam | hāsādīnāṃ tu sātiśaya-sakala-loka-sulabha-vibhāvatayoparañjakatvam iti na prādhānyam | ata evānuttama-prakṛtiṣu bāhulyena hāsādayo bhavanti | pāmara-prāyaḥ sarvo ‘pi hasati śocati bibheti para-nindām ādriyate | alpa-sukha-bhāṣitatvena ca sarvatra vismayate | raty-ādy-aṅgatayā tu pum-arthopayogitvam api syād eṣām | etad-guṇa-pradhāna-bhāva-kṛta eva ca daśarūpakādi-bheda iti vakṣyāmaḥ | sthāyitvaṃ caitāvatām eva | jāta eva hi jantur iyatībhiḥ saṃvidbhiḥ parīto bhavati | tathā hi — ‘duḥkha-saṃśleṣa-vidveṣī sukhāsvādana-sādaraḥ’ iti nyāyena sarvo riraṃsayā vyāptaḥ, svātmany utkarṣa-mānitayā param upahasan, abhīṣṭa-viyoga-saṃtaptaḥ, tad-dhetuṣu kopa-paravaśaḥ, aśaktau ca tato bhīruḥ, kiñcid ārjijīṣur api, anucita-vastu-viṣaya-vaimukhyātmakatayākrāntaḥ kiñcid anabhīṣṭatayābhimanyamānaḥ, tat-tat-kartavya-darśana-samudita-vismayaḥ, kiñcic ca jihāsur eva jāyate | na hy etac-citta-vṛtti-vāsanā-śūnyaḥ prāṇī bhavati | kevalaṃ kasyacit kācid adhikā citta-vṛttiḥ kācid ūnā | kasyacid ucita-viṣaya-niyantritā kasyacid anyathā | tat kācid eva pum-arthopayoginīty upadeśyā | tad-vibhāga-kṛtaś cottama-prakṛty-ādi-vyavahāraḥ |"
+   ],
+   "translation": [
+    "Such is the predominance of love and the rest. Laughter and the others, however, are not predominant: their determinants are extremely common, within everyone’s reach, so they merely colour [the principal emotion]. That is why laughter and the like abound in characters of lesser rank. Almost every common person laughs, grieves, fears and delights in running others down, and, pleased by little, marvels at everything. As subordinate to love and the rest, though, these too may serve the aims of life. The different types of drama (the ten rūpakas and so on) arise from just this relation of principal and subordinate, as we will explain.",
+    "Only this many [nine] are stable emotions. For a creature, as soon as it is born, is pervaded by just these awarenesses. Following the principle “it hates contact with pain and is eager to taste pleasure”, everyone is pervaded by the desire for love (rati); thinking himself superior, he laughs at others (hāsa); separated from what he wants, he burns with grief (śoka); he is overcome by anger at its causes (krodha); and if he is powerless, he fears them (bhaya). He wants to gain something (utsāha); he is seized by aversion to unfit things, regarding something as undesirable (jugupsā); seeing this or that deed done, he is filled with wonder (vismaya); and he wishes to let something go (śama). No living being is without the latent impressions of these mental states. It is only that in one some state is stronger and another weaker; in one it is bound to fitting objects, in another not. So some of them are to be taught as serving the aims of life, and it is by this distribution that we speak of characters of high rank and so on."
+   ],
+   "notes": [
+    "the bracketed names of the nine stable emotions are mine, following the Bālakrīḍā’s numbering of the clauses. “Pleased by little” renders the print’s alpa-sukha-bhāṣitatvena loosely; the reading is doubtful. The claim that all beings are born pervaded by these nine impressions is the ground of vāsanā-saṃvāda in §33: everyone already carries what the play will awaken."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 45,
+   "part": 5,
+   "title": "Transitory states: beads on the thread of the stable emotion",
+   "pages": "p. 666",
+   "devanagari": [
+    "ये पुनरमी ग्लानिशङ्काप्रभृतयश् चित्तवृत्तिविशेषास् ते समुचितविभावाभावाज् जन्ममध्येऽपि न भवन्त्येव । तथा हि — रसायनमुपयुक्तवतो मुनेर् ग्लान्यालस्यश्रमप्रभृतयो नोत्तिष्ठन्ति । यस्यापि भवन्ति विभावबलात् तस्यापि हेतुप्रक्षये क्षीयमाणाः संस्कारशेषतां तावन् नावश्यमनुबध्नन्ति । उत्साहादयस् तु संपादितस्वकर्तव्यतया प्रलीनकल्पा अपि संस्कारशेषतां नातिवर्तन्ते । कर्तव्यान्तरविषयस्योत्साहादेरखण्डनात् । यथाह पतञ्जलिः — ‘न हि चैत्र एकस्यां स्त्रियां रक्त इत्यन्यासु विरक्तः’ इत्यादि । तस्मात् स्थायिरूपचित्तवृत्तिसूत्रस्यूता एवामी व्यभिचारिणः स्वात्मानमुदयास्तमयवैचित्र्यशतसहस्रधर्माणं प्रतिलभमाना रक्तनीलादिसूत्रस्यूतविरलभावोपलम्भनसंभावितभङ्गीसहस्रगर्भस्फटिककाचाभ्रकपद्मरागमरकतमहानीलादिमयगोलकवत् तस्मिन् सूत्रे स्वसंस्कारवैचित्र्यमनिवेशयन्तोऽपि तत्सूत्रकृतमुपकारसन्दर्भं बिभ्रतः स्वयं च विचित्राः स्थायिसूत्रं च विचित्रयन्तोऽन्तरा शुद्धमपि स्थायिसूत्रं प्रतिभासावकाशमुपनयन्तोऽपि पूर्वापरव्यभिचारिरत्नच्छायाशबलिमानमवश्यमानयन्तः प्रतिभासन्त इति व्यभिचारिण उच्यन्ते ।"
+   ],
+   "iast": [
+    "ye punar amī glāni-śaṅkā-prabhṛtayaś citta-vṛtti-viśeṣās te samucita-vibhāvābhāvāj janma-madhye ‘pi na bhavanty eva | tathā hi — rasāyanam upayuktavato muner glāny-ālasya-śrama-prabhṛtayo nottiṣṭhanti | yasyāpi bhavanti vibhāva-balāt tasyāpi hetu-prakṣaye kṣīyamāṇāḥ saṃskāra-śeṣatāṃ tāvan nāvaśyam anubadhnanti | utsāhādayas tu saṃpādita-sva-kartavyatayā pralīna-kalpā api saṃskāra-śeṣatāṃ nātivartante | kartavyāntara-viṣayasyotsāhāder akhaṇḍanāt | yathāha patañjaliḥ — ‘na hi caitra ekasyāṃ striyāṃ rakta ity anyāsu viraktaḥ’ ity-ādi | tasmāt sthāyi-rūpa-citta-vṛtti-sūtra-syūtā evāmī vyabhicāriṇaḥ svātmānam udayāstamaya-vaicitrya-śata-sahasra-dharmāṇaṃ pratilabhamānā rakta-nīlādi-sūtra-syūta-virala-bhāvopalambhana-saṃbhāvita-bhaṅgī-sahasra-garbha-sphaṭika-kācābhraka-padmarāga-marakata-mahānīlādi-maya-golakavat tasmin sūtre sva-saṃskāra-vaicitryam aniveśayanto ‘pi tat-sūtra-kṛtam upakāra-sandarbhaṃ bibhrataḥ svayaṃ ca vicitrāḥ sthāyi-sūtraṃ ca vicitrayanto ‘ntarā śuddham api sthāyi-sūtraṃ pratibhāsāvakāśam upanayanto ‘pi pūrvāpara-vyabhicāri-ratna-cchāyā-śabalimānam avaśyam ānayantaḥ pratibhāsanta iti vyabhicāriṇa ucyante |"
+   ],
+   "translation": [
+    "But the particular mental states such as weariness and apprehension may not arise even once in a lifetime, if the proper determinants are lacking. A sage who has taken an elixir, for instance, is never troubled by weariness, sloth, fatigue and the like. And even in someone in whom they arise by force of their determinants, when the cause wears away they fade, and need not leave so much as a residual impression. Energy and the like, by contrast, even when they seem dissolved because their task is done, do not pass beyond remaining as impressions, since energy for other tasks remains unbroken. As Patañjali says: “Caitra is not indifferent to other women just because he is in love with one.” So these transitory states are strung on the thread of the mental state that is the stable emotion. They take on a nature with hundreds of thousands of varieties of rising and setting. They are like beads of crystal, glass, mica, ruby, emerald, sapphire and the like, strung on a red or blue thread. Because they are spaced apart, the thread shows between them, and so a thousand patterns become possible. They do not deposit the variety of their own impressions in the thread, yet they bear the many benefits it gives them. Themselves various, they make the thread of the stable emotion various too. Here and there they leave room for the pure thread to show, yet they always bring with them a mingled lustre from the gem-like transitory states before and after. Because they appear in this way they are called vyabhicārin, “wanderers”."
+   ],
+   "notes": [
+    "the Patañjali quotation is Vyāsa’s Yogasūtrabhāṣya on YS 2.4, on dormant afflictions. The bead image is one of Abhinavagupta’s most celebrated: the stable emotion is continuous, the transitory states are discrete and colourful, and each changes the other’s appearance without changing its substance."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 46,
+   "part": 5,
+   "title": "Obstacle 7: doubt. Remedy: conjunction (saṃyoga)",
+   "pages": "pp. 667–668",
+   "devanagari": [
+    "तथा हि — ग्लानोऽयमित्युक्ते कुत इति हेतुप्रश्नेनास्थायितास्य सूच्यते । न तु राम उत्साहशक्तिमानित्यत्र हेतुप्रश्नमाहुः । अत एव विभावास् तत्रोद्बोधकाः सन्तः स्वरूपोपरञ्जकत्वं विदधाना रत्युत्साहादेरुचितानुचितत्वमात्रमावहन्ति । न तु तदभावे सर्वथैव ते निरुपाख्याः । वासनात्मना सर्वजन्तूनां तन्मयत्वेनोक्तत्वात् । व्यभिचारिणां तु स्वविभावाभावे नामापि नास्तीति । वितनिष्यते चैतद् यथायोगं व्याख्यावसरे । एवमप्रधानत्वनिरासः स्थायिनिरूपणायां ‘स्थायिभावान् रसत्वम्’ इत्यनया सामान्यलक्षणशेषभूतया विशेषलक्षणनिष्ठया च कृतः । तत्रानुभावानां विभावानां व्यभिचारिणां च पृथक् स्थायिनि नियमो नास्ति । बाष्पादेरानन्दाक्षिरोगादिजत्वदर्शनात् । व्याघ्रादेश् च कोपभयादिहेतुत्वात् । श्रमचिन्तादेरुत्साहभयाद्यनेकसहचरत्वावलोकनात् । इत्येवं संशयोदये शङ्कात्मकविघ्नशमनाय संयोग उपात्तः । संयोगस् तु न व्यभिचारी । तथा हि — बन्धुविनाशो यत्र विभावः परिदेविताश्रुपातादिस् त्वनुभावः चिन्तादैन्यादिर् व्यभिचारी सोऽवश्यं शोक एव ।"
+   ],
+   "iast": [
+    "tathā hi — glāno ‘yam ity ukte kuta iti hetu-praśnenāsthāyitāsya sūcyate | na tu rāma utsāha-śaktimān ity atra hetu-praśnam āhuḥ | ata eva vibhāvās tatrodbodhakāḥ santaḥ svarūpoparañjakatvaṃ vidadhānā raty-utsāhāder ucitānucitatva-mātram āvahanti | na tu tad-abhāve sarvathaiva te nirupākhyāḥ | vāsanātmanā sarva-jantūnāṃ tan-mayatvenoktatvāt | vyabhicāriṇāṃ tu sva-vibhāvābhāve nāmāpi nāstīti | vitaniṣyate caitad yathāyogaṃ vyākhyāvasare | evam apradhānatva-nirāsaḥ sthāyi-nirūpaṇāyāṃ ‘sthāyi-bhāvān rasatvam’ ity anayā sāmānya-lakṣaṇa-śeṣa-bhūtayā viśeṣa-lakṣaṇa-niṣṭhayā ca kṛtaḥ | tatrānubhāvānāṃ vibhāvānāṃ vyabhicāriṇāṃ ca pṛthak sthāyini niyamo nāsti | bāṣpāder ānandākṣi-rogādi-jatva-darśanāt | vyāghrādeś ca kopa-bhayādi-hetutvāt | śrama-cintāder utsāha-bhayādy-aneka-sahacaratvāvalokanāt | ity evaṃ saṃśayodaye śaṅkātmaka-vighna-śamanāya saṃyoga upāttaḥ | saṃyogas tu na vyabhicārī | tathā hi — bandhu-vināśo yatra vibhāvaḥ paridevitāśru-pātādis tv anubhāvaḥ cintā-dainyādir vyabhicārī so ‘vaśyaṃ śoka eva |"
+   ],
+   "translation": [
+    "To explain. When someone is said to be weary, we ask “why?”; the very question about the cause shows that the state is not stable. But no one asks for a cause when told that Rāma has great energy. So where the stable emotions are concerned, the determinants are what awaken them. They colour their form, and they make the love, energy and so on only fitting or unfitting [to the situation]. In their absence the stable emotions do not become wholly unnameable, since all creatures have been said to be made of them in the form of latent impressions. The transitory states, on the other hand, do not even have a name without their own determinants. This will be explained in due course when we come to comment on them. Thus the objection that [the stable emotion] is not predominant is answered, in the treatment of the stable emotions, by the statement “we shall bring the stable emotions to the state of rasa”, which completes the general definition and grounds the particular ones.",
+    "Now the consequents, determinants and transitory states taken one by one are not tied to any one stable emotion. Tears and the like are seen to come from joy, from eye disease and so on; a tiger and the like can cause anger as well as fear; fatigue, anxiety and the like are seen to accompany many states, energy, fear and the rest. When doubt arises in this way, [the sūtra] adopts conjunction (saṃyoga) to quiet the obstacle that consists in doubt. Conjunction is not ambiguous. Where the determinant is the death of a kinsman, the consequents lamentation, tears and the like, and the transitory states anxiety, dejection and the like, that is necessarily grief."
+   ],
+   "notes": [
+    "“we shall bring the stable emotions to the state of rasa” is NŚ 6.31 (prose after it). This closes the account of the seven obstacles: the word saṃyoga in the rasa-sūtra is read as the remedy for the last of them. It is also the ground of the Obstacle 7 notice in the Tasting the Real handout: no single signal decides the emotion; the conjunction does."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 47,
+   "part": 6,
+   "title": "Rasa is not the stable emotion",
+   "pages": "pp. 668–669",
+   "devanagari": [
+    "तत्र लोकव्यवहारे कार्यकारणसहचारात्मकलिङ्गदर्शने स्थाय्यात्मपरचित्तवृत्त्यनुमानाभ्यासपाटवादधुना तैरेवोद्यानकटाक्षवीक्षादिभिर् लौकिकीं कारणत्वादिभुवमतिक्रान्तैर् विभावनानुभावनसमुपरञ्जकत्वमात्रप्राणैः, अत एव प्राच्यकारणादिरूपसंस्कारोपजीवनख्यापनाय अलौकिकविभावादिनामधेयव्यपदेश्यैर् भावाध्यायेऽपि वक्ष्यमाणस्वरूपभेदैर् गुणप्रधानतापर्यायेण सामाजिकधियि सम्यग्योगं सम्बन्धमैकाग्र्यं वासादितवद्भिरलौकिकनिर्विघ्नसंवेदनात्मकचर्वणागोचरतां नीतोऽर्थश् चर्व्यमाणतैकसारो न तु सिद्धस्वभावः, तात्कालिक एव न तु चर्वणातिरिक्तकालावलम्बी स्थायिविलक्षण एव रसः । न तु यथा शङ्कुकादिभिरभ्यधीयत, “स्थाय्येव विभावादिप्रत्याय्यो रस्यमानत्वाद् रस उच्यते” इति । एवं हि लौकिकोऽपि किं न रसः । असतोऽपि हि यत्र रसनीयता स्यात् तत्र वस्तुसतः कथं न भविष्यति । तेन स्थायिप्रतीतिरनुमितिरूपा प्राच्या । न रसः । अत एव सूत्रे स्थायिग्रहणं न कृतम् । तत् प्रत्युत शल्यभूतं स्यात् । केवलमौचित्यादेवमुच्यते स्थायी रसीभूत इति । औचित्यं तु तत्स्थायिगतत्वेन कारणादितया प्रसिद्धानामधुना चर्वणोपयोगितया विभावादित्वावलम्बनात् ।"
+   ],
+   "iast": [
+    "tatra loka-vyavahāre kārya-kāraṇa-sahacārātmaka-liṅga-darśane sthāyy-ātma-para-citta-vṛtty-anumānābhyāsa-pāṭavād adhunā tair evodyāna-kaṭākṣa-vīkṣādibhir laukikīṃ kāraṇatvādi-bhuvam atikrāntair vibhāvanānubhāvana-samuparañjakatva-mātra-prāṇaiḥ, ata eva prācya-kāraṇādi-rūpa-saṃskāropajīvana-khyāpanāya alaukika-vibhāvādi-nāmadheya-vyapadeśyair bhāvādhyāye ‘pi vakṣyamāṇa-svarūpa-bhedair guṇa-pradhānatā-paryāyeṇa sāmājika-dhiyi samyag-yogaṃ sambandham aikāgryaṃ vāsāditavadbhir alaukika-nirvighna-saṃvedanātmaka-carvaṇā-gocaratāṃ nīto ‘rthaś carvyamāṇataika-sāro na tu siddha-svabhāvaḥ, tātkālika eva na tu carvaṇātirikta-kālāvalambī sthāyi-vilakṣaṇa eva rasaḥ | na tu yathā śaṅkukādibhir abhyadhīyata, “sthāyy eva vibhāvādi-pratyāyyo rasyamānatvād rasa ucyate” iti | evaṃ hi laukiko ‘pi kiṃ na rasaḥ | asato ‘pi hi yatra rasanīyatā syāt tatra vastu-sataḥ kathaṃ na bhaviṣyati | tena sthāyi-pratītir anumiti-rūpā prācyā | na rasaḥ | ata eva sūtre sthāyi-grahaṇaṃ na kṛtam | tat pratyuta śalya-bhūtaṃ syāt | kevalam aucityād evam ucyate sthāyī rasībhūta iti | aucityaṃ tu tat-sthāyi-gatatvena kāraṇāditayā prasiddhānām adhunā carvaṇopayogitayā vibhāvāditvāvalambanāt |"
+   ],
+   "translation": [
+    "In ordinary life, from seeing signs that are causes, effects and accompaniments, we become skilled through practice at inferring the mental states of others, their stable emotions. Now [in the theatre] those very things, gardens, sidelong glances and the like, have passed beyond the ordinary ground of being causes and so on. Their whole life now is only to determine, to make felt and to colour (vibhāvana, anubhāvana, samuparañjana); and that is why they are given the non-ordinary names “determinants” and the rest, to show that they live on the impressions of their earlier status as causes and so on. Their forms and kinds will be described in the chapter on the bhāvas. Taking turns as principal and subordinate, they achieve in the spectator’s mind a proper conjunction (samyag-yoga), that is, a connection, or a one-pointedness. The meaning they bring within range of a tasting, a non-ordinary, obstacle-free awareness, is rasa. Its whole essence is being tasted; it is not something already established. It exists only at that time, and not for any time beyond the tasting. It is quite different from the stable emotion.",
+    "It is not, as Śaṅkuka and others held, that “the stable emotion itself, made known by the determinants, is called rasa because it is tasted.” If that were so, why would the ordinary [stable emotion] not be rasa too? If even something unreal [the actor’s inferred emotion] could be tasted, why not something real? So the cognition of the stable emotion, which is an inference, comes before; it is not rasa. That is why the sūtra does not mention the stable emotion; if it did, it would be a thorn. It is only by way of propriety that people say “the stable emotion becomes rasa”: things familiar as the causes of that stable emotion now, because they serve the tasting, take on the role of determinants and the rest."
+   ],
+   "notes": [
+    "“proper conjunction” (samyag-yoga) glosses the sūtra’s saṃyoga. “Comes before” follows the print’s prācyā; the bracket in the print offers an alternative reading. The claim that rasa is tātkālika, existing only in the time of tasting, is central: rasa is an event of awareness, not a thing."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 48,
+   "part": 6,
+   "title": "Tasting is unlike inference, memory, ordinary and yogic perception",
+   "pages": "pp. 669–670",
+   "devanagari": [
+    "तद् धि लौकिकचित्तवृत्त्यनुमाने का रसता । तेनालौकिकचमत्कारात्मा रसास्वादः स्मृत्यनुमानलौकिकसंवेदनविलक्षण एव । तथा हि — लौकिकेनानुमानेन संस्कृतः प्रमदादिना न ताटस्थ्येन प्रतिपद्यते । अपि तु हृदयसंवादात्मकसहृदयत्वबलात् पूर्णीभविष्यद्रसास्वादाङ्कुरीभावेनानुमानस्मृत्यादिसोपानमनारुह्यैव तन्मयीभावोचितचर्वणाप्राणतया । न च सा चर्वणा प्राङ्मानान्तराद् येनाधुना स्मृतिः स्यात् । न चात्र लौकिकप्रत्यक्षादिप्रमाणव्यापारः । किन्त्वलौकिकविभावादिसंयोगबलोपनतैवेयं चर्वणा । सा च प्रत्यक्षानुमानागमोपमानादिलौकिकप्रमाणजनितरत्याद्यवबोधतः तथा योगिप्रत्यक्षजनिततटस्थपरसंवित्तिज्ञानात् सकलवैषयिकोपरागशून्यशुद्धपरयोगिगतस्वात्मानन्दैकघनानुभवाच् च विशिष्यते । एतेषां यथायोगमर्जनादिविघ्नान्तरोदयात् ताटस्थ्यास्फुटत्वविषयावेशवैवश्यकृतसौन्दर्यविरहात् । अत्र तु स्वात्मैकगतत्वनियमासंभवान् न विषयावेशवैवश्यम्, स्वानुप्रवेशात् परगतत्वनियमाभावान् न ताटस्थ्यास्फुटत्वे, तद्विभावादिसाधारण्यवशसंप्रबुद्धोचितनिजरत्यादिवासनावेशवशाच् च न विघ्नान्तरादीनां संभव इत्यवोचाम बहुशः ।"
+   ],
+   "iast": [
+    "tad dhi laukika-citta-vṛtty-anumāne kā rasatā | tenālaukika-camatkārātmā rasāsvādaḥ smṛty-anumāna-laukika-saṃvedana-vilakṣaṇa eva | tathā hi — laukikenānumānena saṃskṛtaḥ pramadādinā na tāṭasthyena pratipadyate | api tu hṛdaya-saṃvādātmaka-sahṛdayatva-balāt pūrṇībhaviṣyad-rasāsvādāṅkurī-bhāvenānumāna-smṛty-ādi-sopānam anāruhyaiva tan-mayī-bhāvocita-carvaṇā-prāṇatayā | na ca sā carvaṇā prāṅ-mānāntarād yenādhunā smṛtiḥ syāt |",
+    "na cātra laukika-pratyakṣādi-pramāṇa-vyāpāraḥ | kintv alaukika-vibhāvādi-saṃyoga-balopanataiveyaṃ carvaṇā | sā ca pratyakṣānumānāgamopamānādi-laukika-pramāṇa-janita-raty-ādy-avabodhataḥ tathā yogi-pratyakṣa-janita-taṭastha-para-saṃvitti-jñānāt sakala-vaiṣayikoparāga-śūnya-śuddha-para-yogi-gata-svātmānandaika-ghanānubhavāc ca viśiṣyate | eteṣāṃ yathāyogam arjanādi-vighnāntarodayāt tāṭasthyāsphuṭatva-viṣayāveśa-vaivaśya-kṛta-saundarya-virahāt | atra tu svātmaika-gatatva-niyamāsaṃbhavān na viṣayāveśa-vaivaśyam, svānupraveśāt para-gatatva-niyamābhāvān na tāṭasthyāsphuṭatve, tad-vibhāvādi-sādhāraṇya-vaśa-saṃprabuddhocita-nija-raty-ādi-vāsanāveśa-vaśāc ca na vighnāntarādīnāṃ saṃbhava ity avocāma bahuśaḥ |"
+   ],
+   "translation": [
+    "For what rasa could there be in inferring someone’s ordinary mental state? So the savouring of rasa, which is a non-ordinary wonder (camatkāra), is quite different from memory, inference and ordinary awareness. To explain. A person whose mind has been shaped by ordinary inference [from signs like] a beloved woman does not apprehend [the scene] as a detached onlooker. Rather, by force of being a sahṛdaya, which consists in the resonance of the heart, he apprehends it as the sprouting of a savouring of rasa that is about to become full. He does not climb the ladder of inference, memory and so on at all. Its life is a tasting fit for becoming one with it (tanmayībhāva). Nor did this tasting arise earlier from some other means of knowledge, so that it could now be a memory. No ordinary means of knowledge such as perception operates here. This tasting is brought about solely by the power of the conjunction of non-ordinary determinants and the rest.",
+    "It differs from the knowledge of love and the like produced by ordinary means of knowledge (perception, inference, testimony, analogy and so on). It differs too from a yogin’s perception of another’s mind, which is a detached knowing; and from the highest yogin’s experience, which is one dense mass of the bliss of his own self, pure and free of any colouring by objects. In these, as the case may be, other obstacles arise, such as the wish to gain [the object], and so they lack beauty, through detachment, lack of vividness, or helpless absorption in the object. Here, by contrast, there is no helpless absorption in the object, since the feeling cannot be restricted to oneself alone. There is no detachment or lack of vividness either, since one’s own self enters in and so it is not restricted to another. And because one’s own fitting latent impressions of love and the like are awakened by the universality of those determinants and take hold of one, the other obstacles cannot arise either. We have said this many times."
+   ],
+   "notes": [
+    "the comparison with yogic experience is important for the Tasting the Real handout. Rasa-tasting is set between two kinds of yoga: the yogin who sees another’s mind but stays detached, and the highest yogin whose bliss has no object at all. Aesthetic tasting has an object, yet one’s own self has entered it."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 49,
+   "part": 6,
+   "title": "The determinants are neither producers nor revealers",
+   "pages": "pp. 670–671",
+   "devanagari": [
+    "अत एव विभावादयो न निष्पत्तिहेतवो रसस्य । तद्बोधापगमेऽपि रससंभवप्रसङ्गात् । नापि ज्ञप्तिहेतवः येन प्रमाणमध्ये पतेयुः । सिद्धस्य कस्यचित् प्रमेयभूतस्य रसस्याभावात् । किं तर्ह्येतद् धि विभावादय इति । अलौकिक एवायं चर्वणोपयोगी विभावादिव्यवहारः । क्वान्यत्रेत्थं दृष्टमिति चेद् भूषणमेतदस्माकमलौकिकत्वसिद्धौ । पानकरसास्वादोऽपि किं गुडमरीचादिषु दृष्ट इति समानमेतत् ।"
+   ],
+   "iast": [
+    "ata eva vibhāvādayo na niṣpatti-hetavo rasasya | tad-bodhāpagame ‘pi rasa-saṃbhava-prasaṅgāt | nāpi jñapti-hetavaḥ yena pramāṇa-madhye pateyuḥ | siddhasya kasyacit prameya-bhūtasya rasasyābhāvāt | kiṃ tarhy etad dhi vibhāvādaya iti | alaukika evāyaṃ carvaṇopayogī vibhāvādi-vyavahāraḥ | kvānyatretthaṃ dṛṣṭam iti ced bhūṣaṇam etad asmākam alaukikatva-siddhau | pānaka-rasāsvādo ‘pi kiṃ guḍa-marīcādiṣu dṛṣṭa iti samānam etat |"
+   ],
+   "translation": [
+    "For this reason the determinants and the rest are not causes that produce rasa; otherwise rasa could exist even after awareness of them had gone. Nor are they causes that make it known, so that they would count among the means of knowledge, for there is no rasa already established as something to be known. What, then, are these “determinants” and the rest? This talk of determinants and so on is non-ordinary; it serves the tasting. “Where else has such a thing been seen?” you ask. That is an ornament to our case: it proves the thing is non-ordinary. Is the taste of a spiced drink seen in the molasses, the pepper and the rest? The case is the same."
+   ],
+   "notes": [
+    "the spiced drink (pānaka) anticipates Bharata’s own food analogy, which follows the sūtra (Part Seven)."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 50,
+   "part": 6,
+   "title": "What “is produced” in the sūtra means",
+   "pages": "p. 671",
+   "devanagari": [
+    "नन्वेवं रसोऽप्रमेयः स्यात् । एवम् । युक्तं भवितुमर्हति । रस्यतैकप्राणो ह्यसौ न प्रमेयादिस्वभावः । तर्हि सूत्रे निष्पत्तिरिति कथम् । नेयं रसस्य । अपि तु तद्विषयरसनायाः । तन्निष्पत्त्या तु यदि तदेकायत्तजीवितस्य रसस्य निष्पत्तिरुच्यते न कश्चिदत्र दोषः । सा च रसना न प्रमाणव्यापारो न कारकव्यापारः । स्वयं तु नाप्रामाणिकः । स्वसंवेदनसिद्धत्वात् । रसना च बोधरूपैव । किन्तु बोधान्तरेभ्यो लौकिकेभ्यो विलक्षणैव । उपायानां विभावादीनां लौकिकवैलक्षण्यात् । तेन विभावादिसंयोगाद् रसना यतो निष्पद्यतेऽतस् तथाविधरसनागोचरो लोकोत्तरोऽर्थो रस इति तात्पर्यं सूत्रस्य ।"
+   ],
+   "iast": [
+    "nanv evaṃ raso ‘prameyaḥ syāt | evam | yuktaṃ bhavitum arhati | rasyataika-prāṇo hy asau na prameyādi-svabhāvaḥ | tarhi sūtre niṣpattir iti katham | neyaṃ rasasya | api tu tad-viṣaya-rasanāyāḥ | tan-niṣpattyā tu yadi tad-ekāyatta-jīvitasya rasasya niṣpattir ucyate na kaścid atra doṣaḥ | sā ca rasanā na pramāṇa-vyāpāro na kāraka-vyāpāraḥ | svayaṃ tu nāprāmāṇikaḥ | sva-saṃvedana-siddhatvāt | rasanā ca bodha-rūpaiva | kintu bodhāntarebhyo laukikebhyo vilakṣaṇaiva | upāyānāṃ vibhāvādīnāṃ laukika-vailakṣaṇyāt | tena vibhāvādi-saṃyogād rasanā yato niṣpadyate ‘tas tathāvidha-rasanā-gocaro lokottaro ‘rtho rasa iti tātparyaṃ sūtrasya |"
+   ],
+   "translation": [
+    "[Objection:] “Then rasa would be unknowable.” Just so, and rightly. For its sole life is being tasted; it does not have the nature of an object of knowledge or the like. “Then how can the sūtra speak of its being produced (niṣpatti)?” The production is not of rasa, but of the tasting whose object it is. If, by the production of that tasting, the production of rasa is spoken of, since rasa’s life depends wholly on it, there is nothing wrong. This tasting is neither the working of a means of knowledge nor the working of a cause. Yet it is not without validity, for it is established by self-awareness. Tasting is a form of knowing, but quite unlike other, ordinary knowings, because its means, the determinants and the rest, are unlike ordinary things. So the meaning of the sūtra is this: since tasting is produced from the conjunction of determinants, consequents and transitory states, rasa is the supramundane (lokottara) meaning that is the object of such a tasting."
+   ],
+   "notes": [
+    "this is Abhinavagupta’s own gloss of the whole rasa-sūtra. Each earlier theorist read niṣpatti differently: production (Lollaṭa), inference (Śaṅkuka), enjoyment (Nāyaka). Abhinavagupta keeps the word but moves it from rasa to the tasting."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 51,
+   "part": 6,
+   "title": "Summary: rasa as universalized love",
+   "pages": "p. 672",
+   "devanagari": [
+    "अयमत्र संक्षेपः । मुकुटप्रतिशीर्षकादिना तावन् नटबुद्धिराच्छाद्यते । गाढप्राक्तनसंवित्संस्काराच् च काव्यबलानीयमानापि न तत्र रामधीर् विश्राम्यति । अत एवोभयदेशकालत्यागः । रोमाञ्चादयश् च लौकिका अपि भूयसा रतिप्रतीतिकारितया दृष्टास् तेन ते देशकालानियमेन तत्र रतिं गमयन्ति । यस्यां स्वात्मापि तद्वासनावत्त्वादनुप्रविष्टः । अत एव न तटस्थतया रत्यवगमः । न च नियतकारणतया, येनार्जनाभिषङ्गादिसंभावना । न च नियतपरात्मैकगततया, येन दुःखद्वेषाद्युदयः । तेन साधारणीभूता सन्तानवृत्तेरेकस्या एव वा संविदो गोचरभूता रतिः शृङ्गारः । साधारणीभावश् च विभावादिभिरिति ।"
+   ],
+   "iast": [
+    "ayam atra saṃkṣepaḥ | mukuṭa-pratiśīrṣakādinā tāvan naṭa-buddhir ācchādyate | gāḍha-prāktana-saṃvit-saṃskārāc ca kāvya-balānīyamānāpi na tatra rāma-dhīr viśrāmyati | ata evobhaya-deśa-kāla-tyāgaḥ | romāñcādayaś ca laukikā api bhūyasā rati-pratīti-kāritayā dṛṣṭās tena te deśa-kālāniyamena tatra ratiṃ gamayanti | yasyāṃ svātmāpi tad-vāsanāvattvād anupraviṣṭaḥ | ata eva na taṭasthatayā raty-avagamaḥ | na ca niyata-kāraṇatayā, yenārjanābhiṣaṅgādi-saṃbhāvanā | na ca niyata-parātmaika-gatatayā, yena duḥkha-dveṣādy-udayaḥ | tena sādhāraṇībhūtā santāna-vṛtter ekasyā eva vā saṃvido gocara-bhūtā ratiḥ śṛṅgāraḥ | sādhāraṇī-bhāvaś ca vibhāvādibhir iti |"
+   ],
+   "translation": [
+    "Here is the gist. First, the headdress, the mask and the like conceal the awareness that this is an actor. Then, because of the deep-rooted impressions of earlier experience, the awareness of Rāma, though brought on by the power of the poem, does not settle there either. So both places and times are given up. Goosebumps and the like, though ordinary, have been seen so often to produce the cognition of love that they convey love there without restriction to any place or time. One’s own self enters into that love, since it carries the impressions of it; so love is not apprehended as by a detached onlooker. Nor is it apprehended as having fixed causes, which would raise thoughts of acquiring it, clinging to it and so on. Nor as restricted to some other person or to oneself alone, which would give rise to pain, aversion and the like. So love, universalized, the object of an awareness that is a continuous stream or is simply one, is the erotic rasa. And the universalization is brought about by the determinants and the rest."
+   ],
+   "notes": [
+    "in the print this summary is set off by brackets. The phrase santāna-vṛtter ekasyā eva vā saṃvidaḥ is debated. The Madhusūdanī takes santāna-vṛtti as a dhārāvāhika cognition, one continuing over successive moments, so: “an awareness that is either a continuous stream or a single one.” Some modern readers take santāna as the plurality of spectators, so that love becomes the object of a single awareness shared across the audience. That reading fits §33 (“one dense mass”) and the Tasting Together handout, but it is an interpretation; the grammar allows both."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 52,
+   "part": 6,
+   "title": "Example: universalization led by the determinant",
+   "pages": "pp. 672–673",
+   "devanagari": [
+    "तत्र विभावप्राधान्येन साधारणीभावो यथा — “केलीकन्दलितस्य विभ्रममधोर् धुर्यं वपुस् ते दृशोर् भङ्गी भङ्गुरकामकार्मुकमिदं भ्रूनर्मकर्मक्रमः । आघ्रातोऽपि विकारकारणमहो वक्त्राम्बुजात् तावदासवः सत्यं सुन्दरि वेधसस् त्रिजगतीसारस् त्वमेका कृतिः ॥” अत्र च विभावकृतं साधारण्यं प्राधान्येन भाति । तदनुगतत्वेन केलीविभ्रमभङ्गुरनर्मवचोमहिम्ना चानुभाववर्गो भङ्गीक्रमविकारादिशब्दबलाच् च व्यभिचारिवर्गः प्रतिभातीत्यत एव नास्फुटत्वाशङ्कात्र रत्यास्वादमये शृङ्गारे विधेया ।"
+   ],
+   "iast": [
+    "tatra vibhāva-prādhānyena sādhāraṇī-bhāvo yathā — “kelī-kandalitasya vibhrama-madhor dhuryaṃ vapus te dṛśor bhaṅgī bhaṅgura-kāma-kārmukam idaṃ bhrū-narma-karma-kramaḥ | āghrāto ‘pi vikāra-kāraṇam aho vaktrāmbujāt tāvad āsavaḥ satyaṃ sundari vedhasas tri-jagatī-sāras tvam ekā kṛtiḥ ||” atra ca vibhāva-kṛtaṃ sādhāraṇyaṃ prādhānyena bhāti | tad-anugatatvena kelī-vibhrama-bhaṅgura-narma-vaco-mahimnā cānubhāva-vargo bhaṅgī-krama-vikārādi-śabda-balāc ca vyabhicāri-vargaḥ pratibhātīty ata eva nāsphuṭatvāśaṅkātra raty-āsvādamaye śṛṅgāre vidheyā |"
+   ],
+   "translation": [
+    "Universalization in which the determinant predominates, for example:",
+    "“Your body carries the burden of a springtime of grace that has burst into play; the turn of your eyes is a bow of Love, ready to bend; your brows move in a sequence of play. Even the wine-breath from your lotus mouth, merely smelled, unsettles. Truly, lovely one, you are the creator’s single work, the essence of the three worlds.”",
+    "Here the universality created by the determinant [the woman] shines out as principal. Following it, the consequents appear through the force of the words for play, grace, curving and flirtation, and the transitory states through the force of words such as “turn”, “sequence” and “unsettles”. So in this erotic rasa, made of the savouring of love, there should be no suspicion that it is not vivid."
+   ],
+   "notes": [],
+   "noteAfter": [],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 53,
+   "part": 6,
+   "title": "Example: the consequents predominate",
+   "pages": "pp. 673–674",
+   "devanagari": [
+    "अनुभावप्राधान्यं यथा शुद्धसारस्वतप्रवाहपवित्रसकलवाङ्मयमहार्णवपूर्णभावसंपादनाद्द्विजराजस्येन्दुराजस्य — “यद्विश्रम्य विलोकितेषु बहुशो निःस्थेमनी लोचने यद्गात्राणि दरिद्रति प्रतिदिनं लूनाब्जिनीनालवत् । दूर्वाकाण्डविडम्बकश्च निबिडो यत्पाण्डिमा गण्डयोः कृ ष्णे यूनि सयौवनासु वनितास्वेषैव वेषस्थितिः ॥” इति । अत्र विश्रम्येति बहुश इति प्रतिदिनमिति च पदसमर्पितो व्यभिचारिगणः कृ ष्ण इत्यादिपदार्पितश्च विभावो गुणत्वेन प्रतिभासते । विश्रान्तिलक्षणस्तम्भविलोकनवैचित्र्यगात्रतानवतारतम्यपुलकवैवर्ण्यप्रभृतिस्त्वनुभावसञ्चयः प्रधानतया ।"
+   ],
+   "iast": [
+    "anubhāva-prādhānyaṃ yathā śuddha-sārasvata-pravāha-pavitra-sakala-vāṅmaya-mahārṇava-pūrṇa-bhāva-saṃpādanād dvija-rājasyendurājasya — “yad viśramya vilokiteṣu bahuśo niḥsthemanaī locane yad gātrāṇi daridrati pratidinaṃ lūnābjinī-nālavat | dūrvā-kāṇḍa-viḍambakaś ca nibiḍo yat pāṇḍimā gaṇḍayoḥ kṛṣṇe yūni sayauvanāsu vanitāsv eṣaiva veṣa-sthitiḥ ||” iti | atra viśramyeti bahuśa iti pratidinam iti ca pada-samarpito vyabhicāri-gaṇaḥ kṛṣṇa ity-ādi-padārpitaś ca vibhāvo guṇatvena pratibhāsate | viśrānti-lakṣaṇa-stambha-vilokana-vaicitrya-gātra-tānava-tāratamya-pulaka-vaivarṇya-prabhṛtis tv anubhāva-sañcayaḥ pradhānatayā |"
+   ],
+   "translation": [
+    "Predominance of the consequents, for example in [this verse] of Indurāja, a king among the twice- born (and a moon, dvija-rāja), who brought to fullness the great ocean of all literature, purified by the pure stream of Sarasvatī:",
+    "“Eyes that again and again come to rest, unsteady, on what they look at; limbs that waste away day by day like the stalk of a cut lotus; a deep pallor on the cheeks that mocks the blades of dūrvā grass: now that Kṛṣṇa is young, this is how all the young women look.”",
+    "Here the transitory states conveyed by the words “come to rest”, “again and again” and “day by day”, and the determinant conveyed by “Kṛṣṇa” and the rest, appear as subordinate. What is principal is the cluster of consequents: the stillness that is resting, the varied ways of looking, the degrees of wasting of the limbs, goosebumps, pallor and so on."
+   ],
+   "notes": [
+    "Indurāja (Bhaṭṭenduraja) was one of Abhinavagupta’s teachers; the praise puns on dvija-rāja, “king of brahmins” and “moon” (indu)."
+   ],
+   "noteAfter": [
+    3
+   ],
+   "devanagariRepaired": false
+  },
+  {
+   "n": 54,
+   "part": 6,
+   "title": "Example: the transitory states predominate",
+   "pages": "pp. 674–675",
+   "devanagari": [
+    "व्यभिचारिणां तु प्राधान्यं तद्विभावानुभावप्राधान्यकृतम् । तत्राद्यम् । यथा महाकवेः कालिदासस्य (कलशकस्य) — “आत्तमात्तमधि कान्तमुक्षितुं कातरा शफरशङ्किनी जहौ । अञ्जलौ जलमधीरलोचना लोचनप्रतिशरीरलाञ्छितम् ॥” इत्यत्र सुकुमारप्रमदाजनभूषणभूतस्य व्यभिचारिवर्गस्य वितर्कत्रासशङ्कादेः प्राधान्यं तद्विभावानां प्राधान्यात् सौन्दर्यातिशयकृतम् । आत्तमित्याद्यर्पितानुभाववर्गस् तु तदनुयायी ।"
+   ],
+   "iast": [
+    "vyabhicāriṇāṃ tu prādhānyaṃ tad-vibhāvānubhāva-prādhānya-kṛtam | tatrādyam | yathā mahākaveḥ kālidāsasya (kalaśakasya) — “āttam āttam adhi kāntam ukṣituṃ kātarā śaphara-śaṅkinī jahau | añjalau jalam adhīra-locanā locana-pratiśarīra-lāñchitam ||” ity atra sukumāra-pramadā-jana-bhūṣaṇa-bhūtasya vyabhicāri-vargasya vitarka-trāsa-śaṅkādeḥ prādhānyaṃ tad-vibhāvānāṃ prādhānyāt saundaryātiśaya-kṛtam | āttam ity-ādy-arpitānubhāva-vargas tu tad-anuyāyī |"
+   ],
+   "translation": [
+    "The predominance of the transitory states comes about through the predominance either of their determinants or of their consequents. The first, for example, in [a verse] of the great poet Kālidāsa (or Kalaśaka):",
+    "“Again and again she scooped up water to splash her lover, but the girl with restless eyes, timid, let it fall from her cupped hands, fearing a minnow: it was marked by the reflection of her eyes.”",
+    "Here the transitory states, conjecture, alarm, apprehension and so on, which are the ornaments of tender young women, predominate. Their predominance comes from the predominance of their determinants, created by the surpassing beauty [of the scene]. The consequents conveyed by “scooped up” and so on follow along."
+   ],
+   "notes": [
+    "the attribution is uncertain in the print (“Kālidāsa (Kalaśaka)”). Her own eyes, reflected in the water, look like darting fish (śaphara), the stock comparison for restless eyes, so the verse turns on the transitory states of doubt and alarm."
+   ],
+   "noteAfter": [
+    3
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 55,
+   "part": 6,
+   "title": "Equal predominance, and why drama is best",
+   "pages": "p. 675",
+   "devanagari": [
+    "एवं द्वयप्राधान्ये चोदाहार्यम् । किन्तु समप्राधान्य एव रसास्वादस्योत्कर्षः । तच् च प्रबन्ध एव भवति । वस्तुतस् तु दशरूपक एव । यदाह वामनः — “सन्दर्भेषु दशरूपकं श्रेयः । तद् धि चित्रं चित्रपटवद् विशेषसाकल्यात्” इति । तद्रूपे समर्पणया तु प्रबन्धे भाषावेषप्रवृत्त्यौचित्यादिकल्पनात् । तदुपजीवनेन मुक्तके । तथा च तत्र सहृदयाः पूर्वापरमुचितं परिकल्प्य ईदृगत्र वक्तास्मिन्नवसरे इत्यादि बहुतरं पीठबन्धरूपं विदधते ।"
+   ],
+   "iast": [
+    "evaṃ dvaya-prādhānye codāhāryam | kintu sama-prādhānya eva rasāsvādasyotkarṣaḥ | tac ca prabandha eva bhavati | vastutas tu daśarūpaka eva | yad āha vāmanaḥ — “sandarbheṣu daśarūpakaṃ śreyaḥ | tad dhi citraṃ citra-paṭavad viśeṣa-sākalyāt” iti | tad-rūpe samarpaṇayā tu prabandhe bhāṣā-veṣa-pravṛtty-aucityādi-kalpanāt | tad-upajīvanena muktake | tathā ca tatra sahṛdayāḥ pūrvāparam ucitaṃ parikalpya īdṛg atra vaktāsminn avasare ity-ādi bahutaraṃ pīṭha-bandha-rūpaṃ vidadhate |"
+   ],
+   "translation": [
+    "In the same way, examples can be given where two [elements] predominate. But the height of the savouring of rasa comes only when all are equally predominant. That happens only in an extended composition; in fact, only in the ten forms of drama. As Vāmana says: “Among compositions, the ten forms of drama are best, for they are vivid, like a painted canvas, through the completeness of their details.” [Equal predominance arises] in an extended composition by its handing over [the poem] to that form [drama], since language, costume, regional usage, propriety and so on are supplied there. In a single stanza it arises by drawing on that [dramatic model]. That is why, with a stanza, sahṛdayas imagine what comes before and after, as is fitting (“the speaker here is of this kind, on this occasion” and so on), and so build a great deal of the stage around it."
+   ],
+   "notes": [
+    "Vāmana, Kāvyālaṃkārasūtra 1.3.30–31. The last sentence describes the active work of the reader: faced with a single verse, the sahṛdaya supplies a speaker, an occasion, a stage."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 56,
+   "part": 6,
+   "title": "For the sahṛdaya and the heartless alike; the actor as a meditation image",
+   "pages": "p. 676",
+   "devanagari": [
+    "तेन ये काव्याभ्यासप्राक्तनपुण्यादिहेतुबलादिभिः सहृदयास् तेषां परिमितविभावाद्युन्मीलनेऽपि परिस्फुट एव साक्षात्कारकल्पः काव्यार्थः स्फुरति । अत एव तेषां काव्यमेव प्रीतिव्युत्पत्तिकृदनपेक्षितनाट्यमपि । तेषामपि तु नाट्यं “निपतिताः स्फुरिताः शशिरश्मयः” इति न्यायेन सुतरां निर्मलीकरणम् । अहृदयानां च तदेव नैर्मल्याधायि । यत्र पतिता गीतवाद्यगणिकादयो न व्यसनितायै पर्यवस्यन्ति नित्योपकरणात् । तत्र च नटो ध्यायिनामिवेदं ध्यानपदम् । न हि तत्रायमेव सिन्दूरादिमयो वासुदेवः स्मरणीय इति प्रतिपत्तिः । अपि तु तदुपायद्वारेणातिस्फुटीभूतसङ्कल्पगोचरो देवताविशेषो ध्यायिनां फलकृत् । तद्वन् नटप्रक्रियाद्वारोदितातिस्फुटाध्यवसायविषयीकृतो नियतदेशकालाद्यस्पृष्टः ‘अत इदं फलम्’ इति विधिस्थानीयोऽर्थो व्युत्पत्तिं वितरति । यतो दृश्येऽभिनयादावदृश्ये तच्चित्तवृत्त्यादौ वा न बाधकोदयः सम्यग्ज्ञानभूतं ह्येवेदं पूर्णम् । तेन राम इत्येव प्रतीतिर् न त्वयं न, रामोऽन्योऽयमिति । स्फुटीकरिष्यते चैतदग्रतः ।"
+   ],
+   "iast": [
+    "tena ye kāvyābhyāsa-prāktana-puṇyādi-hetu-balādibhiḥ sahṛdayās teṣāṃ parimita-vibhāvādy-unmīlane ‘pi parisphuṭa eva sākṣātkāra-kalpaḥ kāvyārthaḥ sphurati | ata eva teṣāṃ kāvyam eva prīti-vyutpatti-kṛd anapekṣita-nāṭyam api | teṣām api tu nāṭyaṃ “nipatitāḥ sphuritāḥ śaśi-raśmayaḥ” iti nyāyena sutarāṃ nirmalīkaraṇam | ahṛdayānāṃ ca tad eva nairmalyādhāyi | yatra patitā gīta-vādya-gaṇikādayo na vyasanitāyai paryavasyanti nityopakaraṇāt | tatra ca naṭo dhyāyinām ivedaṃ dhyāna-padam | na hi tatrāyam eva sindūrādi-mayo vāsudevaḥ smaraṇīya iti pratipattiḥ | api tu tad-upāya-dvāreṇātisphuṭībhūta-saṅkalpa-gocaro devatā-viśeṣo dhyāyināṃ phala-kṛt | tadvan naṭa-prakriyā-dvāroditātisphuṭādhyavasāya-viṣayīkṛto niyata-deśa-kālādy-aspṛṣṭaḥ ‘ata idaṃ phalam’ iti vidhi-sthānīyo ‘rtho vyutpattiṃ vitarati | yato dṛśye ‘bhinayādāv adṛśye tac-citta-vṛtty-ādau vā na bādhakodayaḥ samyag-jñāna-bhūtaṃ hy evedaṃ pūrṇam | tena rāma ity eva pratītir na tv ayaṃ na, rāmo ‘nyo ‘yam iti | sphuṭīkariṣyate caitad agrataḥ |"
+   ],
+   "translation": [
+    "So those who are sahṛdayas, by force of causes such as practice in poetry and merit from former lives, see the meaning of the poem flash forth vividly, as if perceived, even when only a few determinants are laid open. That is why for them poetry alone brings delight and instruction, without needing drama. Yet even for them drama makes everything clearer still, on the principle of “moonbeams, falling [on a mirror], sparkle.” And for those without heart (ahṛdaya), drama is what brings that clarity. There, the song, the music, the courtesans and the rest that fall to one’s share do not end in mere indulgence, since they are constantly made instruments [of the play].",
+    "And there the actor is like the object of meditation for meditators. For them, the thought is not “it is this Vāsudeva, made of vermilion and the like, who is to be remembered.” Rather, by means of [the image], a particular deity becomes the object of a vivid inner intention, and it is that which gives the meditators their fruit. In the same way, the meaning that becomes the object of a very vivid determination through the actor’s process, untouched by fixed place, time and so on, functions like an injunction, “from this comes that result”, and grants instruction. For neither in what is seen, the acting and so on, nor in what is unseen, the mental states, does any cancelling cognition arise. This [cognition] is complete and amounts to right knowledge. So the cognition is simply “Rāma”, not “this is not [Rāma]” or “Rāma is someone other than this”. This will be made clearer later."
+   ],
+   "notes": [
+    "“moonbeams, falling, sparkle” compresses a stock maxim: moonlight is bright anywhere, but brighter on a mirror; poetry is vivid for the sahṛdaya, but drama makes it brighter. The second claim answers the question of the Tasting Together handout directly: drama is what makes the heartless clear-hearted. The meditation image (dhyāna- pada), a painted deity through which the meditator reaches the deity itself, is the analogy behind the Tasting the Real handout’s use of the theatre as a model for practice: the frame is not the point, but it is how one gets there."
+   ],
+   "noteAfter": [
+    2
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 57,
+   "part": 7,
+   "title": "Why an example; the ingredients",
+   "pages": "pp. 677–678",
+   "devanagari": [
+    "तत्रालौकिकोऽयमर्थो न दृष्टान्तमन्तरेण हृदयङ्गमो भवेदित्याशयेनाह — को दृष्टान्त इति । बहूनां संयोगादपूर्वो रस उत्पद्यमानः क्व दृष्ट इत्यन्तो निर्णयः करणीय इत्यर्थः । अत्र प्रश्ने भाष्येण प्रतिवचनमाह — यथेत्यादिना आप्नुवन्तीत्यन्तेन । व्यञ्जनमुपसेचनद्रव्यम् । तच् च नानातिक्तमधुरचुक्रादिभेदाद् दधिकाञ्जिकादि । ओषधयश् चिञ्चागोधूमदलहरिद्रादयः । द्रव्यं गुडादि । एषां पाकक्रमेण सम्यग्योजनारूपात् कुशलसंपाद्यात् संयोगात् । षाडवादय इति लोकप्रसिद्धेभ्यः परस्परविविक्तेभ्यो मधुरतिक्ताम्ललवणकटुकषायेभ्यो मिश्रेभ्यश् च विलक्षणा षाडवशब्दवाच्याः । तत्प्रधाना बहुतरा रसनयोग्याः क्रियन्ते । तथैव नानाभूतैर् विभावादिभिरुप समीपं प्रत्यक्षकल्पतां गता लोकापेक्षया ये स्थायिनो भावास् ते रस्यमानतैकजीवितं रसत्वं तत्र प्रतिपद्यन्ते ।"
+   ],
+   "iast": [
+    "tatrālaukiko ‘yam artho na dṛṣṭāntam antareṇa hṛdayaṅgamo bhaved ity āśayenāha — ko dṛṣṭānta iti | bahūnāṃ saṃyogād apūrvo rasa utpadyamānaḥ kva dṛṣṭa ity anto nirṇayaḥ karaṇīya ity arthaḥ | atra praśne bhāṣyeṇa prativacanam āha — yathety-ādinā āpnuvantīty-antena | vyañjanam upasecana-dravyam | tac ca nānā-tikta-madhura-cukrādi-bhedād dadhi-kāñjikādi | oṣadhayaś ciñcā-godhūma-dala-haridrādayaḥ | dravyaṃ guḍādi | eṣāṃ pāka-krameṇa samyag-yojanā-rūpāt kuśala-saṃpādyāt saṃyogāt | ṣāḍavādaya iti loka-prasiddhebhyaḥ paraspara-viviktebhyo madhura-tiktāmla-lavaṇa-kaṭu-kaṣāyebhyo miśrebhyaś ca vilakṣaṇā ṣāḍava-śabda-vācyāḥ | tat-pradhānā bahutarā rasana-yogyāḥ kriyante | tathaiva nānā-bhūtair vibhāvādibhir upa samīpaṃ pratyakṣa-kalpatāṃ gatā lokāpekṣayā ye sthāyino bhāvās te rasyamānataika-jīvitaṃ rasatvaṃ tatra pratipadyante |"
+   ],
+   "translation": [
+    "Since this meaning is non-ordinary and would not reach the heart without an example, [Bharata] asks, “What is the example?” That is: where has one seen a new flavour arising from a combination of many things? This must be settled conclusively. To this question the [sūtra’s] commentary answers, from “just as” to “attain”. Vyañjana means a condiment for moistening food; it is various, bitter, sweet, sour and so on, such as curd or sour rice-gruel. The herbs are tamarind, wheat, split pulse, turmeric and the like. The ingredients are molasses and the like. [Flavour arises] from their combination, a proper joining together in the order of cooking, which only a skilled cook can achieve. Flavours called ṣāḍava and the like are different from the familiar flavours, sweet, bitter, sour, salty, pungent and astringent, whether taken separately or mixed. Many such dishes are made in which those [ingredients] predominate, fit to be tasted. In the same way, the stable emotions, in relation to ordinary life, come near (upa) to a quasi-perceptual state through the various determinants and the rest, and there attain the condition of rasa, whose only life is being tasted."
+   ],
+   "notes": [
+    "Abhinavagupta glosses upa-gama (“coming together” in Bharata) as upa = “near”, i.e. the stable emotion comes close to perception. The point of the example is novelty: the dish’s taste is in none of its ingredients."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 58,
+   "part": 7,
+   "title": "Mapping the dish onto the sūtra",
+   "pages": "p. 679",
+   "devanagari": [
+    "एतदुक्तं भवति — पाकरूपया सम्यग्योजनया तावदलौकिको रसो जायते । तत्र च प्रधानत्वेन जलस्य रसाभिव्यञ्जकत्वमिति व्यञ्जनं विभावस्थानीयम् । चिञ्चाहरिद्राद्यनुभावप्रायम् । द्रव्याणि तु गुडादीनि तत्र चिञ्चाहरिद्राधान्यादियोगाच् चुक्रमधुरादिविलक्षणरसो व्यभिचारिकल्पः । स्वात्मनि तदुपजीवनेन, परत्र च स्वरससङ्क्रमणया वैचित्र्याधायकत्वात् । अत्र तु स्थायिकल्पस् तन्मिश्रणासमयभावी रसविशेषो विभावकल्पव्यञ्जनजनितो मन्तव्यः स हि लौकिकः । अयं तु कुशलैकनिर्वर्त्यस् तद्विदां रसनीयो भवति । तेनादनीयस्येत्यध्याहारो न युक्तः । यथा हि दार्ष्टान्तिकसूत्रे स्थायिग्रहणं शल्यमिति त्रयमेवोपात्तं तथा दृष्टान्तेऽपि त्रयस्यैवोपादानं युक्तम् ।"
+   ],
+   "iast": [
+    "etad uktaṃ bhavati — pāka-rūpayā samyag-yojanayā tāvad alaukiko raso jāyate | tatra ca pradhānatvena jalasya rasābhivyañjakatvam iti vyañjanaṃ vibhāva-sthānīyam | ciñcā-haridrādy anubhāva-prāyam | dravyāṇi tu guḍādīni tatra ciñcā-haridrā-dhānyādi-yogāc cukra-madhurādi-vilakṣaṇa-raso vyabhicāri-kalpaḥ | svātmani tad-upajīvanena, paratra ca sva-rasa-saṅkramaṇayā vaicitryādhāyakatvāt | atra tu sthāyi-kalpas tan-miśraṇā-samaya-bhāvī rasa-viśeṣo vibhāva-kalpa-vyañjana-janito mantavyaḥ sa hi laukikaḥ | ayaṃ tu kuśalaika-nirvartyas tad-vidāṃ rasanīyo bhavati | tenādanīyasyety adhyāhāro na yuktaḥ | yathā hi dārṣṭāntika-sūtre sthāyi-grahaṇaṃ śalyam iti trayam evopāttaṃ tathā dṛṣṭānte ‘pi trayasyaivopādānaṃ yuktam |"
+   ],
+   "translation": [
+    "The point is this. Through the proper joining together that is cooking, a non-ordinary flavour is produced. In this, the condiment (vyañjana) corresponds to the determinant, since its liquid is chiefly what brings out the flavour. Tamarind, turmeric and the like are roughly the consequents. The ingredients, molasses and the like, are like the transitory states: through combination with tamarind, turmeric, coriander and so on they take on distinctive flavours, sour, sweet and so on, and so add variety, both by drawing on the others in themselves and by passing their own flavour into the others. The counterpart of the stable emotion should be understood as the particular flavour produced by the condiment, the counterpart of the determinant, at the moment of mixing; that is ordinary. But this [flavour of the finished dish] can be made only by the skilled and is tasted by connoisseurs. So it is wrong to supply [the word] “of what is eaten” [in Bharata’s example]. Just as in the sūtra about the thing illustrated only three things are named, since naming the stable emotion would be a thorn, so in the example too it is right that only three are named."
+   ],
+   "notes": [
+    "the parallel is exact: Bharata names three things in the sūtra (determinants, consequents, transitory states) and three in the example (condiments, herbs, ingredients), and leaves out the stable emotion in both. The ordinary flavour of the raw mix corresponds to the stable emotion; the finished dish, made by a skilled cook and tasted by those who know, corresponds to rasa."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 59,
+   "part": 7,
+   "title": "“What is meant by rasa?” — “Because it is tasted”",
+   "pages": "p. 679",
+   "devanagari": [
+    "एवं सूत्रं व्याख्याय लक्षणपदं परीक्षितुमाक्षिपति — रस इति क इत्यादिना । मधुरादौ पारदे विषये सारे जलसंस्कारे ऽभिनिवेशे क्वाथे देहधातौ निर्यासे वायं प्रसिद्धो न त्वन्यत्र । तेन रस इति पदस्य शृङ्गारादिषु प्रवर्तितस्य कोऽर्थः किं प्रवृत्तिनिमित्तं कथ्यते, स्वाभिधेयनियमाय शब्देन यदि वा तत्प्रयोक्तृप्रतिपत्तृभिरिति । अर्थः प्रवृत्तिनिमित्तम् । अत्रोत्तरम् । आस्वाद्यत्वात् । प्रवृत्तिहेतोर् यतः प्रश्नस् तेनोत्तरं हेतुविभक्त्या दत्तम् । तेन क्रिया प्रवृत्तिनिमित्तमस्येत्युक्तं भवति ।"
+   ],
+   "iast": [
+    "evaṃ sūtraṃ vyākhyāya lakṣaṇa-padaṃ parīkṣitum ākṣipati — rasa iti ka ity-ādinā | madhurādau pārade viṣaye sāre jala-saṃskāre ‘bhiniveśe kvāthe deha-dhātau niryāse vāyaṃ prasiddho na tv anyatra | tena rasa iti padasya śṛṅgārādiṣu pravartitasya ko ‘rthaḥ kiṃ pravṛtti-nimittaṃ kathyate, svābhidheya-niyamāya śabdena yadi vā tat-prayoktṛ-pratipattṛbhir iti | arthaḥ pravṛtti-nimittam | atrottaram | āsvādyatvāt | pravṛtti-hetor yataḥ praśnas tenottaraṃ hetu-vibhaktyā dattam | tena kriyā pravṛtti-nimittam asyety uktaṃ bhavati |"
+   ],
+   "translation": [
+    "Having explained the sūtra, he now raises an objection in order to examine the word that is being defined, with “What is meant by rasa?” and so on. The word rasa is well known in the senses of a taste such as sweet, of mercury, of sense-objects, of essence, of water used in preparation, of passion, of a decoction, of a bodily fluid, and of an exudation, but not otherwise. So when the word is applied to the erotic and the rest, what is its meaning, that is, what is said to be the ground for using it, whether by the word itself, to fix its own denotation, or by those who use and understand it? “Meaning” here means the ground for applying the word. The answer is: “because it is tasted”. Since the question was about the cause of the word’s use, the answer is given in the case of cause [the ablative]. This amounts to saying that the ground for applying the word is an action [tasting]."
+   ],
+   "notes": [
+    "this short paragraph matters for the whole theory. Rasa is named not after a thing or quality but after an act, tasting. That is the grammatical basis for the claim of §50 that rasa exists only as it is tasted."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  },
+  {
+   "n": 60,
+   "part": 7,
+   "title": "Against another way of dividing Bharata’s question",
+   "pages": "p. 680",
+   "devanagari": [
+    "यस् तु भङ्क्त्वा व्याचष्टे ‘रस इति कोऽयं शब्दः’ । तत्रोत्तरम् । ‘पदार्थ उच्यते’ इति । तस्य ‘अनेनेति’ अध्याहारं विना प्रकृतपदार्थवाचकोऽयं शब्द इति च तात्पर्यकल्पनं विना नातीव सङ्गतमुत्तरम् । प्रश्नमन्तरेण चास्वाद्यत्वादित्यल्पपदप्रायमित्यास्तामेतत् ।"
+   ],
+   "iast": [
+    "yas tu bhaṅktvā vyācaṣṭe ‘rasa iti ko ‘yaṃ śabdaḥ’ | tatrottaram | ‘padārtha ucyate’ iti | tasya ‘aneneti’ adhyāhāraṃ vinā prakṛta-padārtha-vācako ‘yaṃ śabda iti ca tātparya-kalpanaṃ vinā nātīva saṅgatam uttaram | praśnam antareṇa cāsvādyatvād ity alpa-pada-prāyam ity āstām etat |"
+   ],
+   "translation": [
+    "Someone else divides [Bharata’s words] differently: “’Rasa’: what is this word?” with the answer “It is called a padārtha [a meaning].” Unless one supplies “by this [word]” and imagines the intended sense “this word denotes the thing in question”, that answer does not fit very well. And without a question [before it], “because it is tasted” is left too short. Let that be."
+   ],
+   "notes": [
+    "the print reads nātītra, which I take as a misprint for nātīva (“not very”)."
+   ],
+   "noteAfter": [
+    1
+   ],
+   "devanagariRepaired": true
+  }
+ ],
+ "report": {
+  "devanagariUnverified": [
+   8,
+   10,
+   33,
+   53
+  ],
+  "spacesChanged": 368,
+  "paragraphsMerged": [
+   48
+  ],
+  "pageBreakMerges": 14
+ }
+}

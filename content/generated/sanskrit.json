@@ -6,7 +6,8 @@
   "licence": "CC BY-NC 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
   "commercialCleared": false,
-  "etextFooter": "E-texts may be viewed only online or downloaded for private study."
+  "etextHeader": "MUKTABODHA INDOLOGICAL RESEARCH INSTITUTE\nUse of this material (e-texts) is covered by Creative Commons license BY-NC 4.0.\nCatalog number : M00350\nUniform title: pratyabhijñahṛdaya Text version\nCommentator : kṣemarāja\nEditor : Chatterji J C\nDescription:\nE-text transcribed from volume 3 of the Kashmir Series of Texts and Studies.\nNotes:\nThis e-text was transcribed by the staff of Muktabodha under the supervision of Mark S.G.\nDyczkowski. Revision 0: June 26, 2016\nPublisher : Research Department, Jammu and Kashmir State\nPublication year : 1911\nPublication city : Srinagar\nPublication country : India",
+  "etextFooter": null
  },
  "corrections": [
   {
@@ -29,13 +30,6 @@
    "from": "ābhāsana…rakti-vimarśana##- pana-vilāpanatastāni",
    "to": "ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni",
    "note": "The e-text line is damaged; restored by the general editor from the commentary and the readings recorded with it."
-  },
-  {
-   "segment": "ph.7",
-   "kind": "repair",
-   "from": "[vāmadevena ca … || 3 ||",
-   "to": "[vāmadevena ca … || 3 ||]",
-   "note": "The e-text never closes this KSTS footnote. The importer closes it after the third verse, where the printed note ends. Flagged for the general editor to confirm against the 1911 page 15."
   },
   {
    "segment": "pages",
@@ -1613,7 +1607,7 @@
     ]
    },
    "commentary": {
-    "text": "nirṇītadṛśā cidātmā śivabhaṭṭāraka eva eka ātmā na tu anyaḥ kaścit prakāśasya deśakālādibhiḥ bhedāyogāt jaḍasya tu grāhakatvānupapatteḥ | prakāśa eva yataḥ svātantryāt gṛhītaprāṇādisaṃkocaḥ saṃkucitārthagrāhakatāmaśnute tataḥ asau prakāśarūpatva-saṃkocāvabhāsavattvābhyāṃ dvirūpaḥ | āṇava tatra āṇavenaikena malena saṃyukto vijñānākalaḥ dvābhyāmāṇava[…] māyīya-kārmamalāvṛtatvāt trimayaḥ | śūnya[…] śarīrasvabhāvatvāt caturātmā | saptapañcakāni - śivādipṛthivyantāni pañcatriṃśattattvāni tatsvabhāvaḥ | tathā śivādi-sakalānta[…] cidānandecchā-jñāna-kriyāśaktirūpatve'pi akhyātivaśāt kalā[…] ca śivaikarūpatvena pañcatriṃśattattvamayatvena pramātṛsaptakasvabhāvatvena cidādiśaktipañcakātmakatvena ca ayaṃ pratyabhijñāyamāno muktidaḥ anyathā tu saṃsārahetuḥ",
+    "text": "nirṇītadṛśā cidātmā śivabhaṭṭāraka eva eka ātmā na tu anyaḥ kaścit prakāśasya deśakālādibhiḥ bhedāyogāt jaḍasya tu grāhakatvānupapatteḥ | prakāśa eva yataḥ svātantryāt gṛhītaprāṇādisaṃkocaḥ saṃkucitārthagrāhakatāmaśnute tataḥ asau prakāśarūpatva-saṃkocāvabhāsavattvābhyāṃ dvirūpaḥ | āṇava […] māyīya-kārmamalāvṛtatvāt trimayaḥ | śūnya[…] śarīrasvabhāvatvāt caturātmā | saptapañcakāni - śivādipṛthivyantāni pañcatriṃśattattvāni tatsvabhāvaḥ | tathā śivādi-sakalānta[…] cidānandecchā-jñāna-kriyāśaktirūpatve'pi akhyātivaśāt kalā[…] ca śivaikarūpatvena pañcatriṃśattattvamayatvena pramātṛsaptakasvabhāvatvena cidādiśaktipañcakātmakatvena ca ayaṃ pratyabhijñāyamāno muktidaḥ anyathā tu saṃsārahetuḥ",
     "notes": [
      {
       "id": 1,
@@ -1638,14 +1632,15 @@
       "groups": [
        {
         "sigla": null,
-        "text": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 ||"
+        "text": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 || tatra āṇavenaikena malena saṃyukto vijñānākalaḥ dvābhyāmāṇava […]"
        }
       ],
-      "raw": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 ||"
+      "truncated": true,
+      "raw": "vāmadevena ca malatrayasvarūpamabhihitamasti | yathā gopitasvamahimno'sya saṃmohādvismṛtātmanaḥ | yaḥ saṃkocaḥ sa evāsminnāṇavo mala ucyate || 1 || ṣaṭkañcukavyāptivaśādvilopitanijasthiteḥ | bhūtadehasthitiryāsau māyīyo mala ucyate || 2 || yadantaḥkaraṇādhīnabuddhikarmendriyādibhiḥ | bahirvyāpriyate kārmaṃ malametasya tanmatam || 3 || tatra āṇavenaikena malena saṃyukto vijñānākalaḥ dvābhyāmāṇava"
      },
      {
       "id": 3,
-      "anchor": 378,
+      "anchor": 317,
       "kind": "variant",
       "groups": [
        {
@@ -1659,7 +1654,7 @@
      },
      {
       "id": 4,
-      "anchor": 387,
+      "anchor": 326,
       "kind": "variant",
       "groups": [
        {
@@ -1673,7 +1668,7 @@
      },
      {
       "id": 5,
-      "anchor": 466,
+      "anchor": 405,
       "kind": "variant",
       "groups": [
        {
@@ -1687,7 +1682,7 @@
      },
      {
       "id": 6,
-      "anchor": 610,
+      "anchor": 549,
       "kind": "variant",
       "groups": [
        {
@@ -1702,15 +1697,15 @@
      }
     ],
     "gaps": [
-     350,
-     395,
-     525,
-     587
+     289,
+     334,
+     464,
+     526
     ],
     "pages": [
      {
       "n": 16,
-      "offset": 399
+      "offset": 338
      }
     ]
    },
@@ -1773,10 +1768,10 @@
         "sigla": [
          "k"
         ],
-        "text": "ahaṃpratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
+        "text": "ahaṃ-pratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
        }
       ],
-      "raw": "k: ahaṃpratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
+      "raw": "k: ahaṃ-pratyayaḥ sukhaduḥkhetyādi pāṭhaḥ | g, kh: duḥkhādyupādhyabhibhūta ātmeti pāṭhaḥ"
      },
      {
       "id": 3,
@@ -2669,7 +2664,7 @@
     "pages": []
    },
    "commentary": {
-    "text": "tasya etasya sadā saṃbhavataḥ pañcavidhakṛtyakāritvasya aparijñāne - śaktipātahetukasvabalonmīlanābhāvāt aprakāśane svābhiḥ śaktibhiḥ vyāmohitatvaṃ - vividhalaukikaśāstrīyaśaṅkāśaṅkukīlitatvaṃ yat idameva saṃsāritvam | taduktaṃ śrīsarvavīrabhaṭṭārake ajñānācchaṅkate lokastataḥ sṛṣṭiśca saṃhṛtiḥ || iti | mantrā varṇātmakāḥ sarve sarve varṇāḥ śivātmakāḥ || iti ca | tathā hi-citprakāśāt avyatiriktā nityoditamahāmantrarūpā pūrṇāhaṃvimarśamayī yā iyaṃ parā vākśaktiḥ ādi-kṣāntarūpāśeṣaśakticakragarbhiṇī sā tāvat paśyantīmadhyamādikrameṇa grāhakabhūmikāṃ bhāsayati | tatra ca parārūpatvena svarūpam aprathayantī māyāpramātuḥ asphuṭāsādhāraṇārthāvabhāsarūpāṃ pratikṣaṇaṃ navanavāṃ vikalpakriyāmullāsayati śuddhāmapi ca avikalpabhūmiṃ tadācchāditāmeva darśayati | tatra ca brāhmyādidevatādiṣṭhitakakārādivicitraśaktibhiḥ vyāmohito dehaprāṇādimeva parimitam avaśam ātmānaṃ manyate mūḍhajanaḥ | brāhmyādidevyaḥ paśudaśāyāṃ bhedaviṣaye sṛṣṭisthitī abhedaviṣaye ca saṃhāraṃ prathayantya parimitavikalpapātratāmeva saṃpādayanti patidaśāyāṃ tu bhede saṃhāram abhede ca sargasthitī prakaṭayantyaḥ kramātkramaṃ vikalpanirhrāsanena śrīmadbhairavamudrānupraveśamayīṃ mahatīm avikalpabhūmimeva unmīlayanti | sarvo mamāyaṃ vibhava ityevaṃ parijānataḥ | viśvātmano vikalpānāṃ prasare'pi maheśatā || ityādirūpāṃ cidānandāveśamagnāṃ śuddhavikalpaśaktim ullāsayanti | tataḥ uktanītyā svaśaktivyāmohitataiva saṃsāritvam | kiṃca citiśaktireva bhagavatī viśvavamanāt saṃsāravāmācāratvācca vāmeśvaryākhyā satī khecarī-gocarīdikcarī[…] parisphurantī paśubhūmikābhyāṃ śūnyapadaviśrāntā kiṃcitkartṛtvādyātmaka-kalādiśaktyātmanā khecarīcakreṇa gopitapāramārthikacidgaganacarītvasvarūpeṇa cakāsti bhedaniścayābhimāna[…] gopitābhedaniścayādyātmakapāramārthikasvarūpeṇa prakāśate bhedālocanādipradhānabahiṣkaraṇadevatātmanā ca dikcarīcakreṇa gopitābhedaprathātmakapāramārthikasvarūpeṇa sphurati sarvato vyavacchinnābhāsasvabhāvaprameyātmanā ca bhūcarīcakreṇa gopitasārvātmyasvarūpeṇa paśuhṛdayavyāmohinā bhāti | patibhūmikāyāṃ tu sarvakartṛtvādiśaktyātmakacidgaganacarītvena abhedaniścayādyātmanā gocarītvena abhedālocanādyātmanā dikcarītvena svāṅgakalpādvayaprathāsāraprameyātmanā ca bhūcarītvena patihṛdayavikāsinā sphurati | tathā ca uktaṃ sahajacamatkāraparijanitākṛtakādareṇa bhaṭṭadāmodareṇa vimuktakeṣu pūrṇāvacchinnamātrantarbahiṣkaraṇabhāvagāḥ | vāmeśādyāḥ parijñānājñānātsyurmuktibandhadāḥ || iti | evaṃ ca nijaśaktivyāmohitataiva saṃsāritvam | api ca cidātmanaḥ parameśvarasya svā anapāyinī ekaiva sphurattāsārakartṛtātmā aiśvaryāśaktiḥ | sā yadā svarūpaṃ gopayitvā pāśave pade prāṇāpāna-samāna-śaktidaśābhiḥ jāgratsvapna suṣuptabhūmibhiḥ deha-prāṇa-puryaṣṭakakalābhiśca vyāmohayati tadā tadvyāmohitatā saṃsāritvam yadā tu madhyamāmollāsām udānaśaktiṃ viśvavyāptisārāṃ ca vyānaśaktiṃ turyadaśārūpāṃ turyātītadaśārūpāṃ ca cidānandaghanām unmīlayati tadā desādyavasthāyāmapi patidaśātmā jīvanmuktirbhavati | evaṃ tridhā svaśaktivyāmohitatā vyākhyātā | cidvat iti (9) sūtre citprakāśo gṛhītasaṃkocaḥ saṃsārī ityuktam iha tu svaśaktivyāmohitatvena asya saṃsāritvaṃ bhavati - iti bhaṅgyantareṇa uktam | evaṃ saṃkucitaśaktiḥ prāṇādimānapi yadā svaśaktivyāmohito na bhavati tadā ayam ............................... śarīri parameśvaraḥ | ityāmnāyasthityā śivabhaṭṭāraka eva - iti bhaṅgyā nirūpitaṃ bhavati | yadāgamaḥ manuṣyadehamāsthāya channāste parameśvarāḥ | iti | uktaṃ ca pratyabhijñāṭīkāyām śarīrameva ghaṭādyapi vā ye ṣaṭtriṃśattatvamayaṃ śivarūpatayā paśyanti te'pi sidhyanti iti",
+    "text": "tasya etasya sadā saṃbhavataḥ pañcavidhakṛtyakāritvasya aparijñāne - śaktipātahetukasvabalonmīlanābhāvāt aprakāśane svābhiḥ śaktibhiḥ vyāmohitatvaṃ - vividhalaukikaśāstrīyaśaṅkāśaṅkukīlitatvaṃ yat idameva saṃsāritvam | taduktaṃ śrīsarvavīrabhaṭṭārake ajñānācchaṅkate lokastataḥ sṛṣṭiśca saṃhṛtiḥ || iti | mantrā varṇātmakāḥ sarve sarve varṇāḥ śivātmakāḥ || iti ca | tathā hi-citprakāśāt avyatiriktā nityoditamahāmantrarūpā pūrṇāhaṃvimarśamayī yā iyaṃ parā vākśaktiḥ ādi-kṣāntarūpāśeṣaśakticakragarbhiṇī sā tāvat paśyantīmadhyamādikrameṇa grāhakabhūmikāṃ bhāsayati | tatra ca parārūpatvena svarūpam aprathayantī māyāpramātuḥ asphuṭāsādhāraṇārthāvabhāsarūpāṃ pratikṣaṇaṃ navanavāṃ vikalpakriyāmullāsayati śuddhāmapi ca avikalpabhūmiṃ tadācchāditāmeva darśayati | tatra ca brāhmyādidevatādiṣṭhitakakārādivicitraśaktibhiḥ vyāmohito dehaprāṇādimeva parimitam avaśam ātmānaṃ manyate mūḍhajanaḥ | brāhmyādidevyaḥ paśudaśāyāṃ bhedaviṣaye sṛṣṭisthitī abhedaviṣaye ca saṃhāraṃ prathayantya parimitavikalpapātratāmeva saṃpādayanti patidaśāyāṃ tu bhede saṃhāram abhede ca sargasthitī prakaṭayantyaḥ kramātkramaṃ vikalpanirhrāsanena śrīmadbhairavamudrānupraveśamayīṃ mahatīm avikalpabhūmimeva unmīlayanti | sarvo mamāyaṃ vibhava ityevaṃ parijānataḥ | viśvātmano vikalpānāṃ prasare'pi maheśatā || ityādirūpāṃ cidānandāveśamagnāṃ śuddhavikalpaśaktim ullāsayanti | tataḥ uktanītyā svaśaktivyāmohitataiva saṃsāritvam | kiṃca citiśaktireva bhagavatī viśvavamanāt saṃsāravāmācāratvācca vāmeśvaryākhyā satī khecarī-gocarī-dikcarī[…] parisphurantī paśubhūmikābhyāṃ śūnyapadaviśrāntā kiṃcitkartṛtvādyātmaka-kalādiśaktyātmanā khecarīcakreṇa gopitapāramārthikacidgaganacarītvasvarūpeṇa cakāsti bhedaniścayābhimāna[…] gopitābhedaniścayādyātmakapāramārthikasvarūpeṇa prakāśate bhedālocanādipradhānabahiṣkaraṇadevatātmanā ca dikcarīcakreṇa gopitābhedaprathātmakapāramārthikasvarūpeṇa sphurati sarvato vyavacchinnābhāsasvabhāvaprameyātmanā ca bhūcarīcakreṇa gopitasārvātmyasvarūpeṇa paśuhṛdayavyāmohinā bhāti | patibhūmikāyāṃ tu sarvakartṛtvādiśaktyātmakacidgaganacarītvena abhedaniścayādyātmanā gocarītvena abhedālocanādyātmanā dikcarītvena svāṅgakalpādvayaprathāsāraprameyātmanā ca bhūcarītvena patihṛdayavikāsinā sphurati | tathā ca uktaṃ sahajacamatkāraparijanitākṛtakādareṇa bhaṭṭadāmodareṇa vimuktakeṣu pūrṇāvacchinnamātrantarbahiṣkaraṇabhāvagāḥ | vāmeśādyāḥ parijñānājñānātsyurmuktibandhadāḥ || iti | evaṃ ca nijaśaktivyāmohitataiva saṃsāritvam | api ca cidātmanaḥ parameśvarasya svā anapāyinī ekaiva sphurattāsārakartṛtātmā aiśvaryāśaktiḥ | sā yadā svarūpaṃ gopayitvā pāśave pade prāṇāpāna-samāna-śaktidaśābhiḥ jāgratsvapna suṣuptabhūmibhiḥ deha-prāṇa-puryaṣṭakakalābhiśca vyāmohayati tadā tadvyāmohitatā saṃsāritvam yadā tu madhyamāmollāsām udānaśaktiṃ viśvavyāptisārāṃ ca vyānaśaktiṃ turyadaśārūpāṃ turyātītadaśārūpāṃ ca cidānandaghanām unmīlayati tadā desādyavasthāyāmapi patidaśātmā jīvanmuktirbhavati | evaṃ tridhā svaśaktivyāmohitatā vyākhyātā | cidvat iti (9) sūtre citprakāśo gṛhītasaṃkocaḥ saṃsārī ityuktam iha tu svaśaktivyāmohitatvena asya saṃsāritvaṃ bhavati - iti bhaṅgyantareṇa uktam | evaṃ saṃkucitaśaktiḥ prāṇādimānapi yadā svaśaktivyāmohito na bhavati tadā ayam ............................... śarīri parameśvaraḥ | ityāmnāyasthityā śivabhaṭṭāraka eva - iti bhaṅgyā nirūpitaṃ bhavati | yadāgamaḥ manuṣyadehamāsthāya channāste parameśvarāḥ | iti | uktaṃ ca pratyabhijñāṭīkāyām śarīrameva ghaṭādyapi vā ye ṣaṭtriṃśattatvamayaṃ śivarūpatayā paśyanti te'pi sidhyanti iti",
     "notes": [
      {
       "id": 1,
@@ -2895,7 +2890,7 @@
      },
      {
       "id": 16,
-      "anchor": 1511,
+      "anchor": 1512,
       "kind": "gap-tail",
       "groups": [
        {
@@ -2907,7 +2902,7 @@
      },
      {
       "id": 17,
-      "anchor": 1560,
+      "anchor": 1561,
       "kind": "variant",
       "groups": [
        {
@@ -2921,7 +2916,7 @@
      },
      {
       "id": 18,
-      "anchor": 1616,
+      "anchor": 1617,
       "kind": "variant",
       "groups": [
        {
@@ -2941,7 +2936,7 @@
      },
      {
       "id": 19,
-      "anchor": 1660,
+      "anchor": 1661,
       "kind": "variant",
       "groups": [
        {
@@ -2955,7 +2950,7 @@
      },
      {
       "id": 20,
-      "anchor": 1793,
+      "anchor": 1794,
       "kind": "variant",
       "groups": [
        {
@@ -2970,7 +2965,7 @@
      },
      {
       "id": 21,
-      "anchor": 1953,
+      "anchor": 1954,
       "kind": "variant",
       "groups": [
        {
@@ -2984,7 +2979,7 @@
      },
      {
       "id": 22,
-      "anchor": 2186,
+      "anchor": 2187,
       "kind": "variant",
       "groups": [
        {
@@ -2998,7 +2993,7 @@
      },
      {
       "id": 23,
-      "anchor": 2212,
+      "anchor": 2213,
       "kind": "ksts",
       "groups": [
        {
@@ -3010,7 +3005,7 @@
      },
      {
       "id": 24,
-      "anchor": 2471,
+      "anchor": 2472,
       "kind": "variant",
       "groups": [
        {
@@ -3025,7 +3020,7 @@
      },
      {
       "id": 25,
-      "anchor": 2517,
+      "anchor": 2518,
       "kind": "variant",
       "groups": [
        {
@@ -3039,7 +3034,7 @@
      },
      {
       "id": 26,
-      "anchor": 2546,
+      "anchor": 2547,
       "kind": "variant",
       "groups": [
        {
@@ -3053,7 +3048,7 @@
      },
      {
       "id": 27,
-      "anchor": 2602,
+      "anchor": 2603,
       "kind": "ksts",
       "groups": [
        {
@@ -3065,7 +3060,7 @@
      },
      {
       "id": 28,
-      "anchor": 2695,
+      "anchor": 2696,
       "kind": "variant",
       "groups": [
        {
@@ -3079,7 +3074,7 @@
      },
      {
       "id": 29,
-      "anchor": 2764,
+      "anchor": 2765,
       "kind": "variant",
       "groups": [
        {
@@ -3099,7 +3094,7 @@
      },
      {
       "id": 30,
-      "anchor": 3209,
+      "anchor": 3210,
       "kind": "variant",
       "groups": [
        {
@@ -3113,7 +3108,7 @@
      },
      {
       "id": 31,
-      "anchor": 3458,
+      "anchor": 3459,
       "kind": "variant",
       "groups": [
        {
@@ -3127,8 +3122,8 @@
      }
     ],
     "gaps": [
-     1508,
-     1688
+     1509,
+     1689
     ],
     "pages": [
      {
@@ -3145,15 +3140,15 @@
      },
      {
       "n": 30,
-      "offset": 2005
+      "offset": 2006
      },
      {
       "n": 31,
-      "offset": 2559
+      "offset": 2560
      },
      {
       "n": 32,
-      "offset": 3158
+      "offset": 3159
      }
     ]
    },
@@ -3913,7 +3908,7 @@
     "pages": []
    },
    "commentary": {
-    "text": "iha madhyaśaktivikāse vikalpakṣayādaya upāyāḥ | prāgupadiṣṭapañcavidhakṛtyakāritvādyanusaraṇena sarvamadhyabhūtāyāḥ saṃvido vikāso jāyate - iti abhihitaprāyam | upāyāntaram api tu ucyate - prāṇāyāma-mudrābandhādisamastayantraṇātantratroṭanena sukhopāyameva hṛdaye nihitacittaḥ uktayuktyā svasthitipratibandhakaṃ vikalpam akiṃciccintakatvena praśamayan avikalpaparāmarśena dehādyakaluṣasvacitpramātṛtānibhālanapravaṇaḥ acirādeva unmiṣadvikāsāṃ turya-turyātītasamāveśadaśām āsādayati | yathoktam vikalpahānenaikāgryātkrameṇeśvaratāpadam | iti śrīpratyabhijñāyām | śrīspande'pi yadā kṣobhaḥ pralīyeta tadā syātparamaṃ padam || iti | śrījñānagarbhe'pi vihāya sakalāḥ kriyā janani mānasīḥ sarvato vimuktakaraṇakriyānusṛtipāratantryojjvalam | sthitaistvadanubhāvataḥ sapadi vedyate sā parā daśā nṛbhiratandritāsamasukhāmṛtasyandinī || iti | ayaṃ ca upāyo mūrdhanyatvāt pratyabhijñāyāṃ pratipāditatvāt ādau uktaḥ | śaktisaṃkocādayastu yadyapi pratyabhijñāyāṃ na pratipāditāḥ tathāpi āmnāyikatvāt asmābhiḥ prasaṅgāt pradarśyante bahuṣu hi pradarśiteṣu kaścit kenacit pravekṣyati iti | śakteḥ saṃkoca - indriyadvāreṇa prasarantyā eva ākuñcanakrameṇa unmukhīkaraṇam | yathoktam ātharvaṇikopaniṣatsu kaṭhavallyāṃ caturthavalliprathamamantre parāñci khāni vyatṛṇatsvayaṃbhūstasmātparāṅpaśyati nāntarātman | kaściddhiraḥ pratyagātmānamaikṣad āvṛttacakṣuramṛtatvamaśnan || iti | prasṛtāyā api vā kūrmāṅgasaṃkocavat trāsasamaye hṛtpraveśavacca sarvato nivartanam | yathoktam tadapoddhṛte nityoditasthitiḥ | iti | śaktervikāsaḥ antarnigūḍhāyā akramameva sakalakaraṇacakravisphāraṇena antarlakṣyo bahidṛṣṭirnimeṣonmeṣavarjitaḥ | iti | bhairavīyamudrānupraveśayuktyā bahiḥ prasaraṇam | yathoktaṃ kakṣyāstotre sarvāḥ śaktīścetasā darśanādyāḥ sve sve vedye yaugapadyena viṣvak | kṣiptvā madhye hāṭakastambhabhūtastiṣṭhanviśvādhāra eko'vabhāsi || iti | śrībhaṭṭakallaṭenāpi uktam rūpādiṣu pariṇāmāt tatsiddhiḥ | iti | śakteśca saṃkocavikāsau nāsāpuṭaspandanakramonmiṣatsūkṣmaprāṇaśaktyā bhrūbhedanena kramāsāditordhvakuṇḍalinīpade prasaraviśrāntidaśāpariśīlanam adhaḥkuṇḍalinyāṃ ca ṣaṣṭhavaktrarūpāyāṃ praguṇīkṛtya śaktiṃ tanmūlatadagra[…] vahnerviṣasya madhye tu cittaṃ sukhamayaṃ kṣipet | kevalaṃ vāyupūrṇaṃ vā smarānandena yujyate || iti | atra vahniḥ anupraveśakrameṇa saṃkocabhūḥ viṣasthānam prasarayuktyā vikāsapadam viṣḷ vyāptau iti arthānugamāt vāhayoḥ - vāmadakṣiṇagatayoḥ prāṇāpānayoḥ chedo - hṛdayaviśrāntipuraḥsaram antaḥ kakārahakārādiprāyānackavarṇoccāreṇa vicchedanam | yathoktaṃ jñānagarbhe anackakakṛtāyatiprasṛtapārśvanāḍīdvayacchido vidhṛtacetaso hṛdayapaṅkajasyodare | udeti tava dāritāndhatamasaḥ sa vidyāṅkuro ya eṣa parameśatāṃ janayituṃ paśorapyalam || iti | ādikoṭiḥ hṛdayam antakoṭiḥ dvādaśāntaḥ tayoḥ prāṇollāsaviśrāntyavasare nibhālanaṃ - cittaniveśanena pariśīlanam | yathoktaṃ vijñānabhairave hṛdyākāśe nilīnākṣaḥ padmasaṃpuṭamadhyagaḥ | ananyacetāḥ subhage paraṃ saubhāgyamāpnuyāt || iti | tathā yathā tathā yatra tatra dvādaśānte manaḥ kṣipet | pratikṣaṇaṃ kṣīṇavṛttervailakṣaṇyaṃ dinairbhavet || iti | ādipadāt unmeṣadaśāniṣevaṇam | yathoktam unmeṣaḥ sa tu vijñeyaḥ svayaṃ tamupalakṣayet || iti spande | tathā ramaṇīyaviṣayacarvaṇādayaśca saṃgṛhītāḥ | yathoktaṃ śrīvijñānabhairave eva jagdhipānakṛtollāsarasānandavijṛmbhaṇāt | bhāvayedbharitāvasthāṃ mahānandamayo bhavet || gītādiviṣayāsvādāsamasaukhyaikatātmanaḥ | yoginastanmayatvena manorūḍhestadātmatā || yatra yatra manastuṣṭirmanastatraiva dhārayet | tatra tatra parānandasvarūpaṃ saṃprakāśate || iti | evamanyadapi ānandapūrṇasvātmabhāvanādikam anumantavyam | ityevamādayaḥ atra madhyavikāse upāyāḥ",
+    "text": "iha madhyaśaktivikāse vikalpakṣayādaya upāyāḥ | prāgupadiṣṭapañcavidhakṛtyakāritvādyanusaraṇena sarvamadhyabhūtāyāḥ saṃvido vikāso jāyate - iti abhihitaprāyam | upāyāntaram api tu ucyate - prāṇāyāma-mudrābandhādisamastayantraṇātantratroṭanena sukhopāyameva hṛdaye nihitacittaḥ uktayuktyā svasthitipratibandhakaṃ vikalpam akiṃciccintakatvena praśamayan avikalpaparāmarśena dehādyakaluṣasvacitpramātṛtānibhālanapravaṇaḥ acirādeva unmiṣadvikāsāṃ turya-turyātītasamāveśadaśām āsādayati | yathoktam vikalpahānenaikāgryātkrameṇeśvaratāpadam | iti śrīpratyabhijñāyām | śrīspande'pi yadā kṣobhaḥ pralīyeta tadā syātparamaṃ padam || iti | śrījñānagarbhe'pi vihāya sakalāḥ kriyā janani mānasīḥ sarvato vimuktakaraṇakriyānusṛtipāratantryojjvalam | sthitaistvadanubhāvataḥ sapadi vedyate sā parā daśā nṛbhiratandritāsamasukhāmṛtasyandinī || iti | ayaṃ ca upāyo mūrdhanyatvāt pratyabhijñāyāṃ pratipāditatvāt ādau uktaḥ | śaktisaṃkocādayastu yadyapi pratyabhijñāyāṃ na pratipāditāḥ tathāpi āmnāyikatvāt asmābhiḥ prasaṅgāt pradarśyante bahuṣu hi pradarśiteṣu kaścit kenacit pravekṣyati iti | śakteḥ saṃkoca - indriyadvāreṇa prasarantyā eva ākuñcanakrameṇa unmukhīkaraṇam | yathoktam ātharvaṇikopaniṣatsu kaṭhavallyāṃ caturthavalliprathamamantre parāñci khāni vyatṛṇatsvayaṃbhūstasmātparāṅpaśyati nāntarātman | kaściddhiraḥ pratyagātmānamaikṣad āvṛttacakṣuramṛtatvamaśnan || iti | prasṛtāyā api vā kūrmāṅgasaṃkocavat trāsasamaye hṛtpraveśavacca sarvato nivartanam | yathoktam tadapoddhṛte nityoditasthitiḥ | iti | śaktervikāsaḥ antarnigūḍhāyā akramameva sakalakaraṇacakravisphāraṇena antarlakṣyo bahidṛṣṭirnimeṣonmeṣavarjitaḥ | iti | bhairavīyamudrānupraveśayuktyā bahiḥ prasaraṇam | yathoktaṃ kakṣyāstotre sarvāḥ śaktīścetasā darśanādyāḥ sve sve vedye yaugapadyena viṣvak | kṣiptvā madhye hāṭakastambhabhūtastiṣṭhanviśvādhāra eko'vabhāsi || iti | śrībhaṭṭakallaṭenāpi uktam rūpādiṣu pariṇāmāt tatsiddhiḥ | iti | śakteśca saṃkocavikāsau nāsāpuṭaspandanakramonmiṣatsūkṣmaprāṇaśaktyā bhrūbhedanena kramāsāditordhvakuṇḍalinīpade prasaraviśrāntidaśāpariśīlanam adhaḥkuṇḍalinyāṃ ca ṣaṣṭhavaktrarūpāyāṃ praguṇīkṛtya śaktiṃ tanmūla-tadagra[…] vahnerviṣasya madhye tu cittaṃ sukhamayaṃ kṣipet | kevalaṃ vāyupūrṇaṃ vā smarānandena yujyate || iti | atra vahniḥ anupraveśakrameṇa saṃkocabhūḥ viṣasthānam prasarayuktyā vikāsapadam viṣḷ vyāptau iti arthānugamāt vāhayoḥ - vāmadakṣiṇagatayoḥ prāṇāpānayoḥ chedo - hṛdayaviśrāntipuraḥsaram antaḥ kakārahakārādiprāyānackavarṇoccāreṇa vicchedanam | yathoktaṃ jñānagarbhe anackakakṛtāyatiprasṛtapārśvanāḍīdvayacchido vidhṛtacetaso hṛdayapaṅkajasyodare | udeti tava dāritāndhatamasaḥ sa vidyāṅkuro ya eṣa parameśatāṃ janayituṃ paśorapyalam || iti | ādikoṭiḥ hṛdayam antakoṭiḥ dvādaśāntaḥ tayoḥ prāṇollāsaviśrāntyavasare nibhālanaṃ - cittaniveśanena pariśīlanam | yathoktaṃ vijñānabhairave hṛdyākāśe nilīnākṣaḥ padmasaṃpuṭamadhyagaḥ | ananyacetāḥ subhage paraṃ saubhāgyamāpnuyāt || iti | tathā yathā tathā yatra tatra dvādaśānte manaḥ kṣipet | pratikṣaṇaṃ kṣīṇavṛttervailakṣaṇyaṃ dinairbhavet || iti | ādipadāt unmeṣadaśāniṣevaṇam | yathoktam unmeṣaḥ sa tu vijñeyaḥ svayaṃ tamupalakṣayet || iti spande | tathā ramaṇīyaviṣayacarvaṇādayaśca saṃgṛhītāḥ | yathoktaṃ śrīvijñānabhairave eva jagdhipānakṛtollāsarasānandavijṛmbhaṇāt | bhāvayedbharitāvasthāṃ mahānandamayo bhavet || gītādiviṣayāsvādāsamasaukhyaikatātmanaḥ | yoginastanmayatvena manorūḍhestadātmatā || yatra yatra manastuṣṭirmanastatraiva dhārayet | tatra tatra parānandasvarūpaṃ saṃprakāśate || iti | evamanyadapi ānandapūrṇasvātmabhāvanādikam anumantavyam | ityevamādayaḥ atra madhyavikāse upāyāḥ",
     "notes": [
      {
       "id": 1,
@@ -4206,7 +4201,7 @@
      },
      {
       "id": 20,
-      "anchor": 2132,
+      "anchor": 2133,
       "kind": "ksts",
       "groups": [
        {
@@ -4218,7 +4213,7 @@
      },
      {
       "id": 21,
-      "anchor": 2301,
+      "anchor": 2302,
       "kind": "variant",
       "groups": [
        {
@@ -4232,7 +4227,7 @@
      },
      {
       "id": 22,
-      "anchor": 2331,
+      "anchor": 2332,
       "kind": "variant",
       "groups": [
        {
@@ -4246,7 +4241,7 @@
      },
      {
       "id": 23,
-      "anchor": 2360,
+      "anchor": 2361,
       "kind": "variant",
       "groups": [
        {
@@ -4260,7 +4255,7 @@
      },
      {
       "id": 24,
-      "anchor": 2449,
+      "anchor": 2450,
       "kind": "variant",
       "groups": [
        {
@@ -4280,7 +4275,7 @@
      },
      {
       "id": 25,
-      "anchor": 2761,
+      "anchor": 2762,
       "kind": "variant",
       "groups": [
        {
@@ -4294,7 +4289,7 @@
      },
      {
       "id": 26,
-      "anchor": 3004,
+      "anchor": 3005,
       "kind": "variant",
       "groups": [
        {
@@ -4314,7 +4309,7 @@
      },
      {
       "id": 27,
-      "anchor": 3042,
+      "anchor": 3043,
       "kind": "variant",
       "groups": [
        {
@@ -4329,7 +4324,7 @@
      },
      {
       "id": 28,
-      "anchor": 3261,
+      "anchor": 3262,
       "kind": "variant",
       "groups": [
        {
@@ -4344,7 +4339,7 @@
      },
      {
       "id": 29,
-      "anchor": 3282,
+      "anchor": 3283,
       "kind": "variant",
       "groups": [
        {
@@ -4358,7 +4353,7 @@
      },
      {
       "id": 30,
-      "anchor": 3325,
+      "anchor": 3326,
       "kind": "variant",
       "groups": [
        {
@@ -4372,7 +4367,7 @@
      },
      {
       "id": 31,
-      "anchor": 3367,
+      "anchor": 3368,
       "kind": "variant",
       "groups": [
        {
@@ -4387,7 +4382,7 @@
      },
      {
       "id": 32,
-      "anchor": 3416,
+      "anchor": 3417,
       "kind": "variant",
       "groups": [
        {
@@ -4401,7 +4396,7 @@
      }
     ],
     "gaps": [
-     2115
+     2116
     ],
     "pages": [
      {
@@ -4422,11 +4417,11 @@
      },
      {
       "n": 44,
-      "offset": 2332
+      "offset": 2333
      },
      {
       "n": 45,
-      "offset": 3008
+      "offset": 3009
      }
     ]
    },
@@ -4663,7 +4658,7 @@
     "pages": []
    },
    "commentary": {
-    "text": "nityodite samādhau labdhe sati prakāśānandasārā - cidāhlādaikaghanā mahatī mantravīryātmikā - sarvamantrajīvitabhūtā pūrṇā parābhaṭṭārikārūpā yā iyam ahantā - akṛtrimaḥ svātmacamatkāraḥ tatra āveśāt sadā kālāgnyādeḥ caramakalāparyantasya viśvasya yau sargasaṃhārau - vicitrau sṛṣṭipralayau tatkāri yat nijaṃ saṃviddevatācakraṃ tadaiśvaryasya prāptiḥ - āsādanaṃ bhavati prākaraṇikasya paramayogina ityarthaḥ iti etat sarvaṃ śivasvarūpameva iti upasaṃhāraḥ - iti saṃgatiḥ | tatra yāvat idaṃ kiṃcit saṃvedyate tasya saṃvedanameva svarūpaṃ tasyāpi antarmukhavimarśamayāḥ pramātāraḥ tattvam teṣāmapi vigalitadehādyupādhisaṃkocābhimānā aśeṣaśarīrā sadāśiveśvarataiva sāram asyā api prakāśaikasadbhāvāpāditāśeṣaviśvacamatkāramayaḥ śrīmān maheśvara eva paramārthaḥ - nahi pāramārthikaprakāśāveśaṃ vinā kasyāpi prakāśamānatā ghaṭate - sa ca parameśvaraḥ svātantryasāratvāt ādi[…] etatsvīkṛtasamastavācya […] paraṃ paripūrṇatvāt sarvākāṅkṣāśūnyatayā ānandaprasaranirbharaḥ ata eva anuttarākulasvarūpāt akārāt ārabhya śaktisphārarūpahakalāparyantaṃ yat viśvaṃ prasṛtaṃ kṣakārasya prasaraśamanarūpatvāt tat akārahakārābhyāmeva saṃpuṭīkārayuktyā pratyāhāranyāyena antaḥ svīkṛtaṃ sat avibhāgavedanātmakabindurūpatayā sphuritam anuttara eva viśrāmyati - iti śabdarāśisvarūpa eva ayam akṛtako vimarśaḥ | yathoktaṃ prakāśasyātmaviśrāntirahaṃ-bhāvo hi kīrtitaḥ | uktā ca saiva viśrāntiḥ sarvāpekṣānirodhataḥ || svātantryamatha kartṛtvaṃ mukhyamīśvaratāpi ca | iti | eṣaiva ca ahantā sarvamantrāṇām udayaviśrāntisthānatvāt etadbalenaiva ca tattadarthakriyākāritvāt mahatī vīryabhūmiḥ | taduktam tadākramya balaṃ mantrā.......................... | ityādi ....................ṭa ete śivadharmiṇaḥ || ityantam śrīspande | śivasūtreṣu api mahāhradānusaṃdhānānmantravīryānubhavaḥ (1u0 22sū0) iti | tadatra mahāmantravīryātmikāyāṃ pūrṇāhantāyām āveśo - dehaprāṇādinimajjanāt tatpadāvāptyavaṣṭambhena dehādīnāṃ nīlādīnāmapi tadrasāplāvanena tanmayīkaraṇam | tathā hi - dehasukhanīlādi yat kiṃcit prathate adhyavasīyate smaryate saṃkalpyate vā tatra sarvatraiva bhagavatī citiśaktimayī prathā bhittibhūtaiva sphurati - tadasphuraṇe kasyāpi asphuraṇāt iti uktatvāt | kevalaṃ tathā sphurantyapi sā tanmāyāśaktyā avabhāsitadehanīlādyuparāgadatābhimānavaśāt bhinnabhinnasvabhāvā iva bhāntī jñānasaṃkalpādhyavasāyādirūpatayā māyāpramātṛbhiḥ abhimanyate vastutastu ekaiva asau citiśaktiḥ | yathoktam yā caiṣā pratibhā tattatpadārthakramarūṣitā | akramānantacidrūpaḥ pramātā sa maheśvaraḥ || iti | tathā māyāśaktyā vibhoḥ saiva bhinnasaṃvedyagocarā | kathitā jñānasaṃkalpādhyavasāyādināmabhiḥ || iti | evam eṣā sarvadaśāsu ekaiva citiśaktiḥ vijṛmbhamāṇā yadi tadanupraveśa-tadavaṣṭambhayuktyā samāsādyate tat tadāveśāt pūrvoktayuktyā karaṇonmīlananimīlanakrameṇa sarvasya sarvamayatvāt tattatsaṃhārādau api sadā sarvasargasaṃhārakāri yat sahajasaṃvittidevatācakram - amāyīyāntarbahiṣkaraṇamarīcipuñjaḥ tatra īśvaratā - sāmrājyaṃ parabhairavātmatā tatprāptiḥ bhavati paramayoginaḥ | yathoktam - yadā tvekatra saṃrūḍhastadā tasya layodbhavau | niyacchanbhoktṛtāmeti tataścakreśvaro bhavet || iti | atra ekatra iti ekatrāropayetsarvam ............................. | iti | citsāmānyaspandabhūḥ unmeṣātmā vyākhyātavyā | tasya iti anena puryaṣṭakena saṃruddha............................. | iti | upakrāntaṃ puryaṣṭakam eva parāmraṣṭavyam na tu yathā vivaraṇakṛtaḥ ekatra sūkṣme sthūle śarīre vā iti vyākṛtavantaḥ | stutaṃ ca mayā svatantraściticakrāṇāṃ cakravartī maheśvaraḥ | saṃvittidevatācakrajuṣṭaḥ ko'pi jayatyasau || iti | itiśabda upasaṃhāre yat etāvat uktaprakaraṇaśarīraṃ tat sarvaṃ śivam - śivaprāptihetutvāt śivāt prasṛtatvāt śivasvarūpābhinnatvāt ca śivamayameva iti śivam ||",
+    "text": "nityodite samādhau labdhe sati prakāśānandasārā - cidāhlādaikaghanā mahatī mantravīryātmikā - sarvamantrajīvitabhūtā pūrṇā parābhaṭṭārikārūpā yā iyam ahantā - akṛtrimaḥ svātmacamatkāraḥ tatra āveśāt sadā kālāgnyādeḥ caramakalāparyantasya viśvasya yau sargasaṃhārau - vicitrau sṛṣṭipralayau tatkāri yat nijaṃ saṃviddevatācakraṃ tadaiśvaryasya prāptiḥ - āsādanaṃ bhavati prākaraṇikasya paramayogina ityarthaḥ iti etat sarvaṃ śivasvarūpameva iti upasaṃhāraḥ - iti saṃgatiḥ | tatra yāvat idaṃ kiṃcit saṃvedyate tasya saṃvedanameva svarūpaṃ tasyāpi antarmukhavimarśamayāḥ pramātāraḥ tattvam teṣāmapi vigalitadehādyupādhisaṃkocābhimānā aśeṣaśarīrā sadāśiveśvarataiva sāram asyā api prakāśaikasadbhāvāpāditāśeṣaviśvacamatkāramayaḥ śrīmān maheśvara eva paramārthaḥ - nahi pāramārthikaprakāśāveśaṃ vinā kasyāpi prakāśamānatā ghaṭate - sa ca parameśvaraḥ svātantryasāratvāt ādi[…] etatsvīkṛtasamastavācya […] paraṃ paripūrṇatvāt sarvākāṅkṣāśūnyatayā ānandaprasaranirbharaḥ ata eva anuttarākulasvarūpāt akārāt ārabhya śaktisphārarūpahakalāparyantaṃ yat viśvaṃ prasṛtaṃ kṣakārasya prasaraśamanarūpatvāt tat akāra-hakārābhyāmeva saṃpuṭīkārayuktyā pratyāhāranyāyena antaḥ svīkṛtaṃ sat avibhāgavedanātmakabindurūpatayā sphuritam anuttara eva viśrāmyati - iti śabdarāśisvarūpa eva ayam akṛtako vimarśaḥ | yathoktaṃ prakāśasyātmaviśrāntirahaṃ-bhāvo hi kīrtitaḥ | uktā ca saiva viśrāntiḥ sarvāpekṣānirodhataḥ || svātantryamatha kartṛtvaṃ mukhyamīśvaratāpi ca | iti | eṣaiva ca ahantā sarvamantrāṇām udayaviśrāntisthānatvāt etadbalenaiva ca tattadarthakriyākāritvāt mahatī vīryabhūmiḥ | taduktam tadākramya balaṃ mantrā.......................... | ityādi ....................ṭa ete śivadharmiṇaḥ || ityantam śrīspande | śivasūtreṣu api mahāhradānusaṃdhānānmantravīryānubhavaḥ (1u0 22sū0) iti | tadatra mahāmantravīryātmikāyāṃ pūrṇāhantāyām āveśo - dehaprāṇādinimajjanāt tatpadāvāptyavaṣṭambhena dehādīnāṃ nīlādīnāmapi tadrasāplāvanena tanmayīkaraṇam | tathā hi - dehasukhanīlādi yat kiṃcit prathate adhyavasīyate smaryate saṃkalpyate vā tatra sarvatraiva bhagavatī citiśaktimayī prathā bhittibhūtaiva sphurati - tadasphuraṇe kasyāpi asphuraṇāt iti uktatvāt | kevalaṃ tathā sphurantyapi sā tanmāyāśaktyā avabhāsitadehanīlādyuparāgadatābhimānavaśāt bhinnabhinnasvabhāvā iva bhāntī jñānasaṃkalpādhyavasāyādirūpatayā māyāpramātṛbhiḥ abhimanyate vastutastu ekaiva asau citiśaktiḥ | yathoktam yā caiṣā pratibhā tattatpadārthakramarūṣitā | akramānantacidrūpaḥ pramātā sa maheśvaraḥ || iti | tathā māyāśaktyā vibhoḥ saiva bhinnasaṃvedyagocarā | kathitā jñānasaṃkalpādhyavasāyādināmabhiḥ || iti | evam eṣā sarvadaśāsu ekaiva citiśaktiḥ vijṛmbhamāṇā yadi tadanupraveśa-tadavaṣṭambhayuktyā samāsādyate tat tadāveśāt pūrvoktayuktyā karaṇonmīlananimīlanakrameṇa sarvasya sarvamayatvāt tattatsaṃhārādau api sadā sarvasargasaṃhārakāri yat sahajasaṃvittidevatācakram - amāyīyāntarbahiṣkaraṇamarīcipuñjaḥ tatra īśvaratā - sāmrājyaṃ parabhairavātmatā tatprāptiḥ bhavati paramayoginaḥ | yathoktam - yadā tvekatra saṃrūḍhastadā tasya layodbhavau | niyacchanbhoktṛtāmeti tataścakreśvaro bhavet || iti | atra ekatra iti ekatrāropayetsarvam ............................. | iti | citsāmānyaspandabhūḥ unmeṣātmā vyākhyātavyā | tasya iti anena puryaṣṭakena saṃruddha............................. | iti | upakrāntaṃ puryaṣṭakam eva parāmraṣṭavyam na tu yathā vivaraṇakṛtaḥ ekatra sūkṣme sthūle śarīre vā iti vyākṛtavantaḥ | stutaṃ ca mayā svatantraściticakrāṇāṃ cakravartī maheśvaraḥ | saṃvittidevatācakrajuṣṭaḥ ko'pi jayatyasau || iti | itiśabda upasaṃhāre yat etāvat uktaprakaraṇaśarīraṃ tat sarvaṃ śivam - śivaprāptihetutvāt śivāt prasṛtatvāt śivasvarūpābhinnatvāt ca śivamayameva iti śivam ||",
     "notes": [
      {
       "id": 1,
@@ -4886,7 +4881,7 @@
      },
      {
       "id": 16,
-      "anchor": 1564,
+      "anchor": 1565,
       "kind": "variant",
       "groups": [
        {
@@ -4900,7 +4895,7 @@
      },
      {
       "id": 17,
-      "anchor": 1755,
+      "anchor": 1756,
       "kind": "ksts",
       "groups": [
        {
@@ -4912,7 +4907,7 @@
      },
      {
       "id": 18,
-      "anchor": 1884,
+      "anchor": 1885,
       "kind": "variant",
       "groups": [
        {
@@ -4926,7 +4921,7 @@
      },
      {
       "id": 19,
-      "anchor": 1992,
+      "anchor": 1993,
       "kind": "variant",
       "groups": [
        {
@@ -4940,7 +4935,7 @@
      },
      {
       "id": 20,
-      "anchor": 2226,
+      "anchor": 2227,
       "kind": "variant",
       "groups": [
        {
@@ -4955,7 +4950,7 @@
      },
      {
       "id": 21,
-      "anchor": 2308,
+      "anchor": 2309,
       "kind": "variant",
       "groups": [
        {
@@ -4970,7 +4965,7 @@
      },
      {
       "id": 22,
-      "anchor": 2454,
+      "anchor": 2455,
       "kind": "variant",
       "groups": [
        {
@@ -4984,7 +4979,7 @@
      },
      {
       "id": 23,
-      "anchor": 2768,
+      "anchor": 2769,
       "kind": "variant",
       "groups": [
        {
@@ -4998,7 +4993,7 @@
      },
      {
       "id": 24,
-      "anchor": 2830,
+      "anchor": 2831,
       "kind": "variant",
       "groups": [
        {
@@ -5013,7 +5008,7 @@
      },
      {
       "id": 25,
-      "anchor": 2882,
+      "anchor": 2883,
       "kind": "variant",
       "groups": [
        {
@@ -5027,7 +5022,7 @@
      },
      {
       "id": 26,
-      "anchor": 3045,
+      "anchor": 3046,
       "kind": "variant",
       "groups": [
        {
@@ -5041,7 +5036,7 @@
      },
      {
       "id": 27,
-      "anchor": 3156,
+      "anchor": 3157,
       "kind": "variant",
       "groups": [
        {
@@ -5061,7 +5056,7 @@
      },
      {
       "id": 28,
-      "anchor": 3179,
+      "anchor": 3180,
       "kind": "variant",
       "groups": [
        {
@@ -5075,7 +5070,7 @@
      },
      {
       "id": 29,
-      "anchor": 3598,
+      "anchor": 3599,
       "kind": "variant",
       "groups": [
        {
@@ -5103,19 +5098,19 @@
      },
      {
       "n": 51,
-      "offset": 1487
+      "offset": 1488
      },
      {
       "n": 52,
-      "offset": 2183
+      "offset": 2184
      },
      {
       "n": 53,
-      "offset": 2885
+      "offset": 2886
      },
      {
       "n": 54,
-      "offset": 3576
+      "offset": 3577
      }
     ]
    },
@@ -5131,7 +5126,7 @@
    "kind": "colophon",
    "n": 1,
    "verse": {
-    "text": "dehaprāṇasukhādibhiḥ pratikilaṃ saṃrudhyamāno janaḥ pūrṇānandaghanāmimāṃ na cinute māheśvarīṃ svāṃ citim | madhyebodhasudhabdhi viśvamabhitastatphenapiṇḍopamaṃ yaḥ paśyedupadeśatastu kathitaḥ sākṣātsa ekaḥ śivaḥ || yeṣāṃ vṛttaḥ śāṃkaraḥ śaktipāto ye'nabhyāsāttīkṣṇayuktiṣvayogyāḥ | śaktā jñātuṃ neśvarapratyabhijñāmuktasteṣāmeva tattvopadeśaḥ ||",
+    "text": "dehaprāṇasukhādibhiḥ pratikilaṃ saṃrudhyamāno janaḥ pūrṇānandaghanāmimāṃ na cinute māheśvarīṃ svāṃ citim | madhyebodhasudhabdhi viśvamabhitastatphenapiṇḍopamaṃ yaḥ paśyedupadeśatastu kathitaḥ sākṣātsa ekaḥ śivaḥ ||",
     "notes": [
      {
       "id": 1,
@@ -5160,10 +5155,22 @@
        }
       ],
       "raw": "ṅ: yaḥ paśyatyupadeśata iti pāṭhaḥ"
-     },
+     }
+    ],
+    "gaps": [],
+    "pages": []
+   }
+  },
+  {
+   "key": "ph.colophon.2",
+   "kind": "colophon",
+   "n": 2,
+   "verse": {
+    "text": "yeṣāṃ vṛttaḥ śāṃkaraḥ śaktipāto ye'nabhyāsāttīkṣṇayuktiṣvayogyāḥ | śaktā jñātuṃ neśvarapratyabhijñāmuktasteṣāmeva tattvopadeśaḥ ||",
+    "notes": [
      {
-      "id": 3,
-      "anchor": 279,
+      "id": 1,
+      "anchor": 64,
       "kind": "variant",
       "groups": [
        {
@@ -5182,24 +5189,13 @@
    }
   },
   {
-   "key": "ph.colophon.2",
-   "kind": "colophon",
-   "n": 2,
-   "verse": {
-    "text": "samāptamidaṃ pratyabhijñāhṛdayam ||",
-    "notes": [],
-    "gaps": [],
-    "pages": []
-   }
-  },
-  {
    "key": "ph.colophon",
    "kind": "colophon",
    "verse": {
-    "text": "kṛtistatrabhavanmahāmāheśvarācāryavaryaśrīmadabhi[…] śubhamastu ||",
+    "text": "samāptamidaṃ pratyabhijñāhṛdayam || kṛtistatrabhavanmahāmāheśvarācāryavaryaśrīmadabhi[…] śubhamastu ||",
     "notes": [],
     "gaps": [
-     49
+     85
     ],
     "pages": []
    }

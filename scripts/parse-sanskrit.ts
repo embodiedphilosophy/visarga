@@ -14,6 +14,7 @@ writeFileSync(
         licence: "CC BY-NC 4.0",
         licenceUrl: "https://creativecommons.org/licenses/by-nc/4.0/",
         commercialCleared: false,
+        etextHeader: parsed.header,
         etextFooter: parsed.footer,
       },
       corrections: parsed.corrections,

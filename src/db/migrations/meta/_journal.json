@@ -15,6 +15,62 @@
       "when": 1796088834305,
       "tag": "0001_immutable_releases",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796094136653,
+      "tag": "0002_waitlist_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796134075975,
+      "tag": "0003_memberships",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796147212670,
+      "tag": "0004_reading_progress",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796147386409,
+      "tag": "0005_text_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796750757851,
+      "tag": "0006_study_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796759775579,
+      "tag": "0007_editions_finder",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796760637701,
+      "tag": "0008_editions_registry",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796761012874,
+      "tag": "0009_editions_leaves",
+      "breakpoints": true
     }
   ]
 }

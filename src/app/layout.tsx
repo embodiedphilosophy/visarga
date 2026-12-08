@@ -8,13 +8,14 @@ import "@fontsource/noto-serif-devanagari/500.css";
 import "@fontsource/noto-serif-devanagari/700.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
+import "../styles/site.css";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 
 export const metadata: Metadata = {
   title: { default: "Visarga", template: "%s · Visarga" },
   description:
-    "Open translations of Sanskrit philosophy, revised in the open by the scholars who read them.",
+    "An open library of Sanskrit philosophy: the texts free to read, the study around them for members.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -23,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader />
         <main>{children}</main>
-        <SiteFooter licence="Licence to be confirmed" />
+        <SiteFooter />
       </body>
     </html>
   );

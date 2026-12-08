@@ -273,3 +273,283 @@ export const waitlistSignups = pgTable("waitlist_signups", {
   page: text("page").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** Who has the study layer. Keyed by email so a grant can exist before the person signs up. */
+export const memberships = pgTable(
+  "memberships",
+  {
+    id: serial("id").primaryKey(),
+    email: text("email").notNull(),
+    /** founding | member | reduced | teacher | gift | editor | comp */
+    plan: text("plan").notNull(),
+    isFounding: boolean("is_founding").notNull().default(false),
+    /** The merchant of record's customer id, once payments exist. */
+    providerCustomerId: text("provider_customer_id"),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Null means no end date. */
+    endsAt: timestamp("ends_at", { withTimezone: true }),
+    cancelReason: text("cancel_reason"),
+  },
+  (t) => [uniqueIndex("memberships_email_unique").on(t.email)],
+);
+
+/** Where a signed-in reader left off in each text: one row per person per text. */
+export const readingProgress = pgTable(
+  "reading_progress",
+  {
+    id: serial("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    textSlug: text("text_slug").notNull(),
+    pageKey: text("page_key").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("reading_progress_unique").on(t.userId, t.textSlug)],
+);
+
+/** A manuscript an editor has uploaded, with the report of what the importer found. */
+export const textDrafts = pgTable("text_drafts", {
+  id: serial("id").primaryKey(),
+  textSlug: text("text_slug").notNull(),
+  title: text("title").notNull(),
+  unit: text("unit").notNull(),
+  markdown: text("markdown").notNull(),
+  report: jsonb("report").notNull(),
+  createdBy: text("created_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** A text published from an upload: its parsed form and version. The standard reader serves it at /t/<slug>. */
+export const publishedTexts = pgTable("published_texts", {
+  textSlug: text("text_slug").primaryKey(),
+  title: text("title").notNull(),
+  unit: text("unit").notNull(),
+  version: text("version").notNull(),
+  std: jsonb("std").notNull(),
+  draftId: integer("draft_id"),
+  publishedBy: text("published_by").notNull(),
+  publishedAt: timestamp("published_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/* ── Members' study tools: anthologies, bibliographies, "Your documents" ───────────
+ * The design is in docs/study-tools/design. A person is a Neon Auth user id, as in reading_progress.
+ * A passage is addressed as text slug + page key (the keys of the standard layout), never by a number of its own,
+ * and each stored passage carries the version label it was chosen from. */
+
+export const bibKind = pgEnum("bib_kind", ["annotated", "research"]);
+export const docTool = pgEnum("doc_tool", ["anthology", "annotated", "research"]);
+export const matchedBy = pgEnum("matched_by", ["word", "theme", "machine", "manual"]);
+export const entryMatch = pgEnum("entry_match", ["verified", "subject", "visarga", "manual"]);
+
+/** The editors' short list of themes: a word list and the passages tagged with it. */
+export const themes = pgTable("themes", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  words: jsonb("words").notNull().default([]),
+});
+
+export const themeTags = pgTable(
+  "theme_tags",
+  {
+    id: serial("id").primaryKey(),
+    themeId: integer("theme_id").notNull().references(() => themes.id, { onDelete: "cascade" }),
+    textSlug: text("text_slug").notNull(),
+    pageKey: text("page_key").notNull(),
+    taggedBy: text("tagged_by").notNull(),
+    taggedAt: timestamp("tagged_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("theme_tags_unique").on(t.themeId, t.textSlug, t.pageKey)],
+);
+
+export const anthologies = pgTable("anthologies", {
+  id: serial("id").primaryKey(),
+  ownerId: text("owner_id").notNull(),
+  title: text("title").notNull(),
+  intro: text("intro").notNull().default(""),
+  query: text("query").notNull().default(""),
+  /** "words" (a word and its forms) or "theme" (also the passages tagged with the theme). */
+  mode: text("mode").notNull().default("words"),
+  options: jsonb("options").notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  /** Set when the member deletes it; it is purged after 30 days and can be restored until then. */
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+});
+
+export const anthologyItems = pgTable("anthology_items", {
+  id: serial("id").primaryKey(),
+  anthologyId: integer("anthology_id").notNull().references(() => anthologies.id, { onDelete: "cascade" }),
+  textSlug: text("text_slug").notNull(),
+  pageKey: text("page_key").notNull(),
+  /** The version label of the text when the passage was chosen ("v0.1"). */
+  version: text("version").notNull(),
+  ordinal: integer("ordinal").notNull().default(0),
+  heading: text("heading"),
+  note: text("note"),
+  matchedBy: matchedBy("matched_by").notNull().default("word"),
+});
+
+/** The catalogue of editions, translations and studies (not the licences of a text's Sanskrit: that is `sources`). */
+export const bibSources = pgTable("bib_sources", {
+  id: serial("id").primaryKey(),
+  kind: text("kind").notNull(),
+  csl: jsonb("csl").notNull(),
+  doi: text("doi"),
+  isbn: text("isbn"),
+  openalexId: text("openalex_id"),
+  verifiedAt: timestamp("verified_at", { withTimezone: true }),
+  /** Where the record came from: crossref, openalex, openlibrary, editors or the member's own entry. */
+  recordSource: text("record_source").notNull(),
+  /** The Visarga texts or passages it bears on: [{slug, key?}]. */
+  bearsOn: jsonb("bears_on").notNull().default([]),
+});
+
+export const bibliographies = pgTable("bibliographies", {
+  id: serial("id").primaryKey(),
+  ownerId: text("owner_id").notNull(),
+  kind: bibKind("kind").notNull(),
+  title: text("title").notNull(),
+  intro: text("intro").notNull().default(""),
+  style: text("style").notNull().default("chicago"),
+  arrangement: text("arrangement").notNull().default("kind"),
+  options: jsonb("options").notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+});
+
+export const bibliographyEntries = pgTable("bibliography_entries", {
+  id: serial("id").primaryKey(),
+  bibliographyId: integer("bibliography_id").notNull().references(() => bibliographies.id, { onDelete: "cascade" }),
+  sourceId: integer("source_id").references(() => bibSources.id),
+  annotation: text("annotation").notNull().default(""),
+  ordinal: integer("ordinal").notNull().default(0),
+  tags: jsonb("tags").notNull().default([]),
+  /** Passages of Visarga texts the entry bears on: [{slug, key}]. */
+  linkedKeys: jsonb("linked_keys").notNull().default([]),
+  included: boolean("included").notNull().default(true),
+  why: text("why"),
+  matchedBy: entryMatch("matched_by").notNull().default("manual"),
+});
+
+/** A research bibliography is stored by its normalised theme and filters, so the next member who asks the same gets it at once. */
+export const researchQueries = pgTable(
+  "research_queries",
+  {
+    id: serial("id").primaryKey(),
+    theme: text("theme").notNull(),
+    filters: jsonb("filters").notNull().default({}),
+    snapshot: jsonb("snapshot").notNull(),
+    leftOut: jsonb("left_out").notNull().default([]),
+    madeAt: timestamp("made_at", { withTimezone: true }).notNull().defaultNow(),
+    preparedByEditor: boolean("prepared_by_editor").notNull().default(false),
+  },
+  (t) => [uniqueIndex("research_queries_theme_filters").on(t.theme, t.filters)],
+);
+
+/** Every file made, for every tool, so an earlier version can be downloaded again. */
+export const documents = pgTable("documents", {
+  id: serial("id").primaryKey(),
+  ownerId: text("owner_id").notNull(),
+  tool: docTool("tool").notNull(),
+  itemId: integer("item_id").notNull(),
+  format: text("format").notNull(),
+  /** Where the file is kept (a blob URL or key). */
+  file: text("file").notNull(),
+  /** {slug: version label} of every text cited. */
+  versionsCited: jsonb("versions_cited").notNull().default({}),
+  madeAt: timestamp("made_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/* ── Visarga Editions: the manuscript catalogue (Finder, Phase 1) ──────── */
+
+export const accessTier = pgEnum("access_tier", ["open", "images_on_request", "restricted", "closed"]);
+export const correctionStatus = pgEnum("correction_status", ["new", "accepted", "declined"]);
+
+/** A Sanskrit work as the Pandit catalogue knows it. */
+export const edWorks = pgTable("ed_works", {
+  id: serial("id").primaryKey(),
+  /** The Pandit work ID when the work has been matched to one; null until then. */
+  panditId: text("pandit_id").unique(),
+  title: text("title").notNull(),
+  commentaryOn: text("commentary_on"),
+  author: text("author"),
+  genre: text("genre"),
+  /** Plain-letter spellings (see fold in search.ts) of the title and every known alternative, for matching. */
+  folded: jsonb("folded").notNull().default([]),
+  sample: boolean("sample").notNull().default(false),
+});
+
+export const edWorkTitles = pgTable("ed_work_titles", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  folded: text("folded").notNull(),
+});
+
+export const edWorkRelations = pgTable("ed_work_relations", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  relatedId: integer("related_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  note: text("note").notNull().default("on the same root text"),
+});
+
+export const edRepositories = pgTable("ed_repositories", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  place: text("place"),
+  iiif: boolean("iiif").notNull().default(false),
+  tier: accessTier("tier").notNull().default("open"),
+  url: text("url"),
+  /** From the registry Sheet: 1 is first to integrate. */
+  priority: integer("priority"),
+  relevance: text("relevance"),
+  kind: text("kind"),
+  holdings: text("holdings"),
+  online: text("online"),
+  access: text("access"),
+  machineAccess: text("machine_access"),
+  notes: text("notes"),
+  status: text("status"),
+});
+
+export const edWitnesses = pgTable("ed_witnesses", {
+  id: serial("id").primaryKey(),
+  workId: integer("work_id").notNull().references(() => edWorks.id, { onDelete: "cascade" }),
+  repositoryId: integer("repository_id").notNull().references(() => edRepositories.id),
+  shelfmark: text("shelfmark").notNull(),
+  script: text("script"),
+  material: text("material"),
+  dateText: text("date_text"),
+  dateFrom: integer("date_from"),
+  dateTo: integer("date_to"),
+  folios: integer("folios"),
+  size: text("size"),
+  /** The holding library's IIIF manifest. Images are shown from there and never copied. */
+  manifestUrl: text("manifest_url"),
+  /** For libraries without a manifest: the leaves as the library serves them ({label, image, thumb}). Addresses only; no images are kept. */
+  leaves: jsonb("leaves"),
+  rights: text("rights"),
+  provenanceNote: text("provenance_note"),
+  tier: accessTier("tier").notNull().default("open"),
+  sample: boolean("sample").notNull().default(false),
+}, (t) => [uniqueIndex("ed_witnesses_shelfmark").on(t.repositoryId, t.shelfmark)]);
+
+/** Where a fact came from: the catalogue and its page. */
+export const edWitnessSources = pgTable("ed_witness_sources", {
+  id: serial("id").primaryKey(),
+  witnessId: integer("witness_id").notNull().references(() => edWitnesses.id, { onDelete: "cascade" }),
+  catalogue: text("catalogue").notNull(),
+  page: text("page"),
+  url: text("url"),
+});
+
+export const edCorrections = pgTable("ed_corrections", {
+  id: serial("id").primaryKey(),
+  witnessId: integer("witness_id").notNull().references(() => edWitnesses.id, { onDelete: "cascade" }),
+  userId: text("user_id"),
+  message: text("message").notNull(),
+  status: correctionStatus("status").notNull().default("new"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

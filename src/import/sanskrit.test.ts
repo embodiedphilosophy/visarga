@@ -23,6 +23,28 @@ describe("structure", () => {
   });
 });
 
+describe("closing verses", () => {
+  it("keeps the two verses, the closing line and the scribe's line apart", () => {
+    expect(seg("ph.colophon.1").verse!.text).toMatch(/^dehaprāṇasukhādibhiḥ .*sākṣātsa ekaḥ śivaḥ \|\|$/);
+    expect(seg("ph.colophon.1").verse!.text).not.toContain("yeṣāṃ vṛttaḥ");
+    expect(seg("ph.colophon.2").verse!.text).toMatch(/^yeṣāṃ vṛttaḥ śāṃkaraḥ .*tattvopadeśaḥ \|\|$/);
+    expect(seg("ph.colophon").verse!.text).toBe(
+      "samāptamidaṃ pratyabhijñāhṛdayam || kṛtistatrabhavanmahāmāheśvarācāryavaryaśrīmadabhi[…] śubhamastu ||",
+    );
+  });
+});
+
+describe("sūtra boundaries", () => {
+  it("keeps each introductory sentence out of the sūtra line, even across a page break", () => {
+    expect(seg("ph.14").verse!.text).toBe("citivahniravarohapade channo'pi mātrayā meyendhanaṃ pluṣyati");
+    expect(seg("ph.14").introduction!.text).toMatch(/^nanu yadi pāramārthikaṃ .*ityāśaṅkya āha$/);
+    expect(seg("ph.20").verse!.text.startsWith("tadā prakāśānandasāra")).toBe(true);
+    for (let n = 1; n <= 20; n++) {
+      expect(seg(`ph.${n}`).verse!.text.length).toBeLessThan(200);
+    }
+  });
+});
+
 describe("gaps", () => {
   it("finds exactly the 20 transcription gaps the general editor listed", () => {
     expect(parsed.gapCount).toBe(20);
@@ -47,10 +69,16 @@ describe("corrections", () => {
     expect(seg("ph.8").verse!.text).toBe("tadbhūmikāḥ sarvadarśanasthitayaḥ");
     expect(seg("ph.11").verse!.text).toBe("ābhāsanaraktivimarśanabījāvasthāpanavilāpanatastāni");
   });
-  it("records them, plus the page-number repair and the sūtra 7 footnote repair", () => {
+  it("records them, plus the page-number repair", () => {
     expect(parsed.corrections.map((c) => `${c.segment}:${c.kind}`).sort()).toEqual([
-      "pages:page-number", "ph.11:restoration", "ph.7:repair", "ph.8:emendation", "ph.mangala.1:emendation",
+      "pages:page-number", "ph.11:restoration", "ph.8:emendation", "ph.mangala.1:emendation",
     ]);
+  });
+  it("treats the sūtra 7 footnote as cut short by a gap, as the 1911 page 15 shows", () => {
+    const c = seg("ph.7").commentary!;
+    const note = c.notes.find((n) => n.truncated)!;
+    expect(note.groups[0].text).toMatch(/^vāmadevena ca malatrayasvarūpam.*tatra āṇavenaikena malena saṃyukto vijñānākalaḥ dvābhyāmāṇava \[…\]$/);
+    expect(c.text).toContain("āṇava […] māyīya-kārmamalāvṛtatvāt");
   });
   it("does not count the sūtra 11 damage as a gap", () => {
     expect(gapsBySegment(parsed)["ph.11"]).toBeUndefined();
@@ -78,9 +106,16 @@ describe("text hygiene", () => {
     expect(seg("ph.5").verse!.text).toBe("citireva cetanapadādavarūḍhā cetyasaṃkocinī cittam");
     expect(seg("ph.13").verse!.text).toBe("tatparijñāne cittameva antarmukhībhāvena cetanapadādhyārohāt citiḥ");
   });
-  it("moves the e-text's closing notice out of the text", () => {
-    expect(parsed.footer).toMatch(/private study/);
-    expect(seg("ph.colophon").verse!.text).not.toMatch(/private study/);
+  it("keeps the Muktabodha catalogue header on the record, not in the text", () => {
+    expect(parsed.header).toMatch(/Catalog number : M00350/);
+    expect(parsed.header).toMatch(/Revision 0: June 26, 2016/);
+    expect(seg("ph.opening").verse!.text).toBe("oṃ namo maṅgalamūrtaye | atha pratyabhijñāhṛdayam |");
+  });
+  it("moves a closing notice out of the text when a copy carries one", () => {
+    const withNotice = parseEtext(source + "\n\n\nE-texts may be viewed only online or downloaded for private\nstudy.\n");
+    expect(withNotice.footer).toMatch(/private study/);
+    expect(withNotice.segments.find((s) => s.key === "ph.colophon")!.verse!.text).not.toMatch(/private study/);
+    expect(parsed.footer).toBeNull();
   });
 });
 

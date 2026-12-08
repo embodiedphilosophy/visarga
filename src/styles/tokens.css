@@ -54,21 +54,25 @@
   --font-deva:  'Noto Serif Devanagari', serif;         /* all Devanāgarī */
 
   /* Sizes seen in the mockups (px) */
+  /* One scale for the whole site: every font-size in the stylesheets is one of these (or a clamp() between two of them). */
   --size-hero: 56px;        /* home hero; text-page title ~64px */
   --size-h1: 44px;
+  --size-display: 36px;     /* Devanāgarī of a verse; large cover and section titles */
   --size-h2: 30px;
+  --size-reader: 28px;      /* reader translation lead lines; Devanāgarī of a root verse */
   --size-h3: 24px;
   --size-lead: 22px;
-  --size-body: 19px;        /* serif body; reader translation ~28px, commentary ~19px */
+  --size-body: 19px;        /* serif body, commentary, notes */
+  --size-sm: 16px;          /* compact text: lists, contents, citations, form fields */
   --size-ui: 14px;          /* Plex UI text */
   --size-meta: 13px;
-  --size-eyebrow: 12px;     /* Plex 600, uppercase, letter-spacing 3px */
+  --size-eyebrow: 12px;     /* Plex 600, uppercase, letter-spacing 3px; tags and chips */
 
   --measure: 1280px;        /* max content width; 32px side padding */
 }
 
 /* Eyebrow label: rust on paper, gold on indigo */
-.eye { font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+.eye { font-family: var(--font-sans); font-size: var(--size-eyebrow); font-weight: 600;
        letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
 
 /* Halftone dots over indigo (hero, jackets, fund panel) */
@@ -89,4 +93,4 @@
 .w[aria-pressed="true"] { background: var(--gold-soft); }
 
 /* Margin note in the reader */
-.mn { border-left: 2px solid var(--rust); padding-left: 14px; font-size: 15px; line-height: 1.5; }
+.mn { border-left: 2px solid var(--rust); padding-left: 14px; font-size: var(--size-ui); line-height: 1.5; }
