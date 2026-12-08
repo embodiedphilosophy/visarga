@@ -6,6 +6,7 @@ import { HEART } from "../../lib/heart";
 import { placesFor } from "../../lib/progress";
 import { metaOf } from "../../components/reader/models";
 import { SITE } from "../../lib/site";
+import { TOOLS, TOOL_ORDER } from "../../lib/documents";
 
 export const metadata: Metadata = { title: "Study" };
 export const dynamic = "force-dynamic";
@@ -60,6 +61,13 @@ export default async function StudyPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section aria-label="Make something">
+        <h2 className="h3">Make something</h2>
+        <ul className="plain-list">
+          {TOOL_ORDER.map((k) => <li key={k}><Link href={TOOLS[k].path}>{TOOLS[k].name}</Link><span className="meta"> · {TOOLS[k].blurb}</span></li>)}
+        </ul>
+        <p><Link href="/study/documents">Your documents</Link></p>
       </section>
       <p className="joinband__actions">
         <Link href="/search" className="btn btn-indigo">Search across the texts</Link>

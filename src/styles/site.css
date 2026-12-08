@@ -678,3 +678,15 @@ html[data-size="2"] .seg .reader__main { zoom: 1.18; }
 
 /* Verse breaks after each "|" and "||" (see lib/verse.ts) */
 .deva, .iast { white-space: pre-line; }
+
+/* Your documents (members' study tools) */
+.tabs__list .tabs__tab { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.doclist { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid var(--rule); }
+.docrow { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.docrow__title { font-size: var(--size-lead); margin: 0 0 4px; }
+.docrow .meta { margin: 0; }
+.docstatus { font-family: var(--font-sans); font-size: var(--size-eyebrow); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--rule); color: var(--ink-soft); white-space: nowrap; }
+.docstatus--up-to-date, .docstatus--refreshed { color: var(--indigo); border-color: var(--indigo-tint); }
+.docstatus--needs-remaking, .docstatus--older, .docstatus--notes-missing { color: var(--rust); border-color: var(--rust); }
+.docstatus--draft { border-style: dashed; }
+@media (max-width: 700px) { .docrow { grid-template-columns: 1fr; } .docrow .btn { justify-self: start; } }

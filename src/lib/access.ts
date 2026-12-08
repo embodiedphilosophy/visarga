@@ -12,6 +12,7 @@ export type Feature =
   | "study:search"
   | "study:notes"
   | "study:export"
+  | "study:tools"
   | "notebook";
 
 export interface Viewer {
