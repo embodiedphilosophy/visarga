@@ -1,3 +1,4 @@
+import { verseLines } from "../../lib/verse";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import {
@@ -632,7 +633,7 @@ function MmUnitBlock({ u }: { u: MmUnit }) {
   return (
     <section className="sd-unit">
       <h2 className="h3">{mmUnitLabel(u)}</h2>
-      <p className="deva" lang="sa">{u.text.devanagari}</p>
+      <p className="deva" lang="sa">{verseLines(u.text.devanagari)}</p>
       <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.text.iastRuns} /></p>
       <p className="tr tr--long"><Rich p={u.translation} /></p>
       {u.notes.map((n, i) => <p key={i} className="tnote tnote--rich"><span className="eye">Note </span><Rich p={n} /></p>)}
@@ -750,8 +751,8 @@ function NbUnitMatter({ u }: { u: NbUnit }) {
       <h2 className="h3">{u.label}{u.pages ? ` · ${u.pages}` : ""}</h2>
       {u.verses.map((v, i) => (
         <div key={i}>
-          {v.devanagari.map((l, j) => <p key={j} className="deva src-line" lang="sa">{l}</p>)}
-          {v.iast.map((l, j) => <p key={j} className="iast iast--lg src-line" lang="sa-Latn">{l}</p>)}
+          {v.devanagari.map((l, j) => <p key={j} className="deva src-line" lang="sa">{verseLines(l)}</p>)}
+          {v.iast.map((l, j) => <p key={j} className="iast iast--lg src-line" lang="sa-Latn">{verseLines(l)}</p>)}
           <p className="tr tr--long"><Rich p={v.en} /></p>
         </div>
       ))}
@@ -904,8 +905,8 @@ function nsPage(key: string, meta: Meta): PageModel | null {
 function SiddhiMatter({ m }: { m: SMatter }) {
   const passage = (x: SPassage, i: number) => (
     <div key={i}>
-      <p className="deva" lang="sa">{x.devanagari}</p>
-      <p className="iast iast--lg" lang="sa-Latn">{x.iast}</p>
+      <p className="deva" lang="sa">{verseLines(x.devanagari)}</p>
+      <p className="iast iast--lg" lang="sa-Latn">{verseLines(x.iast)}</p>
       {x.en.map((e, j) => <p key={j} className="tr tr--long"><Rich p={e} /></p>)}
     </div>
   );
@@ -914,8 +915,8 @@ function SiddhiMatter({ m }: { m: SMatter }) {
       <h2 className="h3">{m.label}{m.pages ? ` · ${m.pages}` : ""}</h2>
       {m.verses.map((v, i) => (
         <div key={`v${i}`}>
-          {v.devanagari.map((l, j) => <p key={j} className="deva" lang="sa">{l}</p>)}
-          {v.iast.map((l, j) => <p key={j} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+          {v.devanagari.map((l, j) => <p key={j} className="deva" lang="sa">{verseLines(l)}</p>)}
+          {v.iast.map((l, j) => <p key={j} className="iast iast--lg" lang="sa-Latn">{verseLines(l)}</p>)}
           <p className="tr tr--long"><Rich p={v.en} /></p>
         </div>
       ))}
@@ -986,7 +987,7 @@ function NnQuoteView({ q }: { q: NnQuote }) {
     <div className="nn-quote">
       {q.verses.map((v, i) => (
         <div key={i}>
-          <p className="deva deva--under" lang="sa">{v.devanagari}</p>
+          <p className="deva deva--under" lang="sa">{verseLines(v.devanagari)}</p>
           <p className="iast" lang="sa-Latn"><Rich p={v.iastRuns} /></p>
         </div>
       ))}
@@ -1047,7 +1048,7 @@ function snPage(key: string, meta: Meta): PageModel | null {
               {s.units.map((u, i) => (
                 <div key={i}>
                   <NnUnitView u={u} />
-                  <p className="deva deva--under" lang="sa">{u.devanagari}</p>
+                  <p className="deva deva--under" lang="sa">{verseLines(u.devanagari)}</p>
                   <p className="iast" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
                 </div>
               ))}
@@ -1069,7 +1070,7 @@ function snPage(key: string, meta: Meta): PageModel | null {
               {s.units.map((u, i) => (
                 <div key={i}>
                   <NnUnitView u={u} />
-                  <p className="deva deva--under" lang="sa">{u.devanagari}</p>
+                  <p className="deva deva--under" lang="sa">{verseLines(u.devanagari)}</p>
                   <p className="iast" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
                 </div>
               ))}
@@ -1134,7 +1135,7 @@ function UnitBlock({ u }: { u: SdUnit }) {
   return (
     <section className="sd-unit">
       <h2 className="h3">{u.label}{u.pages ? ` · ${u.pages}` : ""}</h2>
-      {u.devanagari && <p className="deva" lang="sa">{u.devanagari}</p>}
+      {u.devanagari && <p className="deva" lang="sa">{verseLines(u.devanagari)}</p>}
       <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
       {u.translation.map((t, i) => <p key={i} className="tr tr--long"><Rich p={t} /></p>)}
       {u.notes.map((n, i) => <NoteBlock key={i} items={n} />)}
@@ -1174,7 +1175,7 @@ function sdPage(key: string, meta: Meta): PageModel | null {
       kind: "matter", meta, key, eyebrow: "Spandakārikā 1.1", title: "The root text", citation: matterCite(meta, key, "The root text"),
       body: (
         <>
-          <p className="deva" lang="sa">{r.devanagari}</p>
+          <p className="deva" lang="sa">{verseLines(r.devanagari)}</p>
           <p className="iast iast--lg" lang="sa-Latn"><Rich p={r.iastRuns} /></p>
           <p className="tr tr--lead"><Rich p={r.translation} /></p>
           {r.notes.map((n, i) => <NoteBlock key={i} items={n} />)}
@@ -1241,7 +1242,7 @@ function VnUnitBlock({ u, label }: { u: VnUnit; label?: string }) {
   return (
     <section className="sd-unit">
       {label && <h2 className="h3">{label}</h2>}
-      <p className="deva" lang="sa">{u.devanagari}</p>
+      <p className="deva" lang="sa">{verseLines(u.devanagari)}</p>
       <p className="iast iast--lg" lang="sa-Latn"><Rich p={u.iastRuns} /></p>
       <p className="tr tr--long"><Rich p={u.english} /></p>
     </section>
@@ -1373,8 +1374,8 @@ function VkRestBlock({ r }: { r: VkRest }) {
 function VkItemBlock({ u }: { u: VkItem }) {
   return (
     <section className="sd-unit">
-      {u.devanagari.map((l, i) => <p key={i} className="deva" lang="sa">{l}</p>)}
-      {u.iast.map((l, i) => <p key={i} className="iast iast--lg" lang="sa-Latn">{l}</p>)}
+      {u.devanagari.map((l, i) => <p key={i} className="deva" lang="sa">{verseLines(l)}</p>)}
+      {u.iast.map((l, i) => <p key={i} className="iast iast--lg" lang="sa-Latn">{verseLines(l)}</p>)}
       <p className="tr tr--long"><Rich p={u.english} /></p>
       {u.rest.map((r, i) => <VkRestBlock key={i} r={r} />)}
     </section>
@@ -1649,8 +1650,8 @@ function ysPage(key: string, meta: Meta): PageModel | null {
             <h2 className="h3"><Rich p={it.heading} /></h2>
             {it.blocks.map((b, j) => (
               <div key={j}>
-                <p className="deva" lang="sa">{b.devanagari}</p>
-                <p className="iast iast--lg" lang="sa-Latn">{b.iast}</p>
+                <p className="deva" lang="sa">{verseLines(b.devanagari)}</p>
+                <p className="iast iast--lg" lang="sa-Latn">{verseLines(b.iast)}</p>
                 {b.en.map((e, k) => <p key={k} className="tr tr--long"><Rich p={e} /></p>)}
               </div>
             ))}

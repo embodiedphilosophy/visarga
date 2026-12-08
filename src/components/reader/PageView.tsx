@@ -1,3 +1,4 @@
+import { verseLines } from "../../lib/verse";
 import Link from "next/link";
 import { ApparatusEntries } from "./ApparatusEntries";
 import { GkEntries } from "./GkEntries";
@@ -106,8 +107,8 @@ function RootText({ d }: { d: DivisionHead }) {
   return (
     <section className="divhead__root" aria-label={r.label}>
       <p className="eye">{r.label}</p>
-      {r.devanagari.map((l, i) => <p key={i} className="deva deva--root" lang="sa">{l}</p>)}
-      {r.iast.map((l, i) => <p key={i} className="iast" lang="sa-Latn">{l}</p>)}
+      {r.devanagari.map((l, i) => <p key={i} className="deva deva--root" lang="sa">{verseLines(l)}</p>)}
+      {r.iast.map((l, i) => <p key={i} className="iast" lang="sa-Latn">{verseLines(l)}</p>)}
       {r.translation.map((l, i) => <p key={i} className="tr tr--root">{l}</p>)}
       {r.notes.map((t, i) => <p key={i} className="tnote"><span className="eye">Note</span> {t}</p>)}
     </section>
@@ -137,7 +138,7 @@ export function Source({ p, controls = true }: { p: SegmentModel; controls?: boo
     <>
       {devanagari.map((l, i) => (
         <p key={i} className={`deva ${p.heading ? "deva--under" : ""} ${l.length > 90 ? "src-para" : "src-line"}`} lang="sa">
-          {l}
+          {verseLines(l)}
           {unproofed && i === devanagari.length - 1 && <span className="chip chip--unproofed">unproofed</span>}
         </p>
       ))}
@@ -150,7 +151,8 @@ export function Source({ p, controls = true }: { p: SegmentModel; controls?: boo
   ];
   const roman = (
     <>
-      {iast.map((l, i) => {
+      {iast.map((line, i) => {
+        const l = verseLines(line);
         const pieces = left.length ? markLemmas(l, left) : [l];
         left = left.filter((e) => !pieces.some((x) => typeof x !== "string" && x.entry.id === e.id));
         return (
