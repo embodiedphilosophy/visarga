@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbhinava, sectionText } from "./abhinava";
 
-const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md", "content/source/abhinavabharati-ch8-visarga-edition.md", "content/source/abhinavabharati-ch9-visarga-edition.md"];
+const files = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md", "content/source/abhinavabharati-ch8-visarga-edition.md", "content/source/abhinavabharati-ch9-visarga-edition.md", "content/source/abhinavabharati-ch10-visarga-edition.md"];
 const mds = files.map((f) => readFileSync(f, "utf8"));
 const parsed = mds.map(parseAbhinava);
 const flat = (s: string) => s.replace(/[*\s]+/g, "");
@@ -102,5 +102,12 @@ describe("Nāṭyaśāstra 1–2 with the Abhinavabhāratī, Visarga translation
     // from §5 on the source gives the verses without the "Bharata ·" label line: it is made from the heading
     expect(c9.sections[4].bharata[0].label).toBe("Bharata · Nāṭyaśāstra 9.57–70 · pp. 40–43");
     expect(c9.sections.reduce((a, s) => a + s.items.length, 0)).toBeGreaterThan(80);
+  });
+  it("reads chapter 10: five sections of Bharata's verses (each with its English) and Abhinava's commentary", () => {
+    const c10 = parsed[9].chapters[0];
+    expect(c10.n).toBe(10);
+    expect(c10.sections.map((s) => s.key)).toEqual(["10.1", "10.2", "10.3", "10.4", "10.5"]);
+    expect(c10.sections.every((s) => s.bharata.length === 1 && s.bharata[0].en.length >= 13)).toBe(true);
+    expect(c10.sections.reduce((a, s) => a + s.items.length, 0)).toBe(20);
   });
 });
