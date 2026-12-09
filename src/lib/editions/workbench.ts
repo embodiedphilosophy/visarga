@@ -6,7 +6,7 @@ export const FREE_PROJECTS = 3;
 
 export const STEPS = ["Witnesses", "Transcribe", "Collate", "Stemma", "Readings", "Apparatus"] as const;
 /** Steps that exist yet. The others show on the step bar, greyed. */
-export const BUILT_STEPS = 2;
+export const BUILT_STEPS = 3;
 
 /** The next free siglum: A, B, C … Z, then A2, B2 … */
 export function nextSiglum(used: string[]): string {
@@ -144,4 +144,14 @@ export async function setReviewed(pwId: number, owner: string, reviewed: boolean
   await withSql((sql) => sql.unsafe(
     "update ed_project_witnesses pw set reviewed = $3 from ed_projects p where pw.id = $1 and p.id = pw.project_id and p.owner_id = $2 and exists (select 1 from ed_transcription_lines l where l.project_witness_id = pw.id and l.text <> '')",
     [pwId, owner, reviewed] as never));
+}
+
+/** The typed text of every witness in a project, in project order, for collation. */
+export const SQL_TEXTS =
+  "select pw.siglum, pw.reviewed, coalesce(string_agg(l.text, E'\\n' order by l.n), '') as text " +
+  "from ed_project_witnesses pw join ed_projects p on p.id = pw.project_id left join ed_transcription_lines l on l.project_witness_id = pw.id " +
+  "where pw.project_id = $1 and p.owner_id = $2 group by pw.id order by pw.position, pw.id";
+export async function projectTexts(projectId: number, owner: string): Promise<{ siglum: string; text: string; reviewed: boolean }[]> {
+  if (!process.env.DATABASE_URL) return [];
+  return (await withSql((sql) => sql.unsafe(SQL_TEXTS, [projectId, owner] as never))) as unknown as { siglum: string; text: string; reviewed: boolean }[];
 }

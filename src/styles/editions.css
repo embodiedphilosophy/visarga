@@ -86,3 +86,14 @@ progress { width: 100%; }
 
 .wb-school { display: grid; grid-template-columns: 260px 1fr; gap: 40px; }
 @media (max-width: 860px) { .wb-school { grid-template-columns: 1fr; } }
+.wb-controls a { text-decoration: none; padding: 2px 4px; } .wb-controls .is-on { font-weight: 700; border-bottom: 2px solid var(--gold); }
+.wb-grid-scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--paper-light); }
+.wb-coll { border-collapse: collapse; font: 400 var(--size-ui)/1 var(--font-serif); }
+.wb-coll th, .wb-coll td { height: 40px; padding: 0 12px; white-space: nowrap; border-bottom: 1px solid var(--rule); text-align: left; }
+.wb-coll thead th { font: 600 var(--size-meta)/1 var(--font-sans); color: var(--ink-soft); }
+.wb-coll th[scope=row], .wb-coll thead th:first-child { position: sticky; left: 0; background: var(--paper-light); font: 600 var(--size-sm)/1 var(--font-serif); color: var(--indigo-deep); z-index: 1; }
+.wb-coll .is-base td { background: var(--indigo-tint); }
+.k-same { color: var(--ink-soft); }
+.k-subst, .k-omit, .k-add { color: #9c3b22; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.k-orth { color: var(--ink-soft); font-style: italic; opacity: 0.75; }
+.wb-var { font: 400 var(--size-sm)/1.9 var(--font-serif); } .wb-var .sig { font: 600 var(--size-meta)/1 var(--font-serif); color: var(--indigo-deep); }

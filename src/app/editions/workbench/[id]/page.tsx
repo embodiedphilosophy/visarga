@@ -56,8 +56,9 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
             <h2 className="h3">Before you can collate</h2>
             <p>{r.ready} of {r.total} witnesses ready</p>
             <progress value={r.ready} max={Math.max(r.total, 1)} aria-label="Witnesses ready" />
+            {!r.canCollate && p.witnesses.filter((w) => w.lines > 0).length >= 2 && <p><Link href={`/editions/workbench/${p.id}/collate`}>Collate what is transcribed so far</Link></p>}
             {r.missing.length > 0 && <ul className="plain-list">{r.missing.map((m) => <li key={m}>{m}</li>)}</ul>}
-            {r.canCollate && <p><strong>Ready.</strong> Collation is the next step to be built here; your transcriptions are kept until it arrives.</p>}
+            {r.canCollate && <p><strong>Ready.</strong> <Link href={`/editions/workbench/${p.id}/collate`}>Collate the witnesses</Link>.</p>}
           </div>
           <div className="wb-lesson"><p className="eye">School · Module 4</p><h2 className="h3">Diplomatic transcription</h2><p>Transcribe exactly as the scribe wrote.</p><Link href="/editions/school/4">Open the lesson →</Link></div>
         </aside>
