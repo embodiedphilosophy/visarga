@@ -97,3 +97,8 @@ progress { width: 100%; }
 .k-subst, .k-omit, .k-add { color: #9c3b22; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .k-orth { color: var(--ink-soft); font-style: italic; opacity: 0.75; }
 .wb-var { font: 400 var(--size-sm)/1.9 var(--font-serif); } .wb-var .sig { font: 600 var(--size-meta)/1 var(--font-serif); color: var(--indigo-deep); }
+.wb-edited { background: var(--paper-light); border: 1px solid var(--rule); padding: 16px 20px; margin: 16px 0 24px; }
+.wb-edited__text { font: 400 var(--size-sm)/1.8 var(--font-serif); margin: 0 0 8px; }
+.e-open, .e-stale { background: #f6e7c6; border-bottom: 2px solid var(--gold); } .e-chosen { color: var(--indigo-deep); font-weight: 600; }
+.wb-locus.is-chosen { border-left: 4px solid #20302a; } .wb-locus.is-open { border-left: 4px solid var(--gold); } .wb-locus.is-stale { border-left: 4px dashed #9c3b22; }
+.wb-opt { display: block; padding: 6px 0; font: 400 var(--size-sm)/1.4 var(--font-serif); } .wb-opt .sig { font: 600 var(--size-meta)/1 var(--font-serif); color: var(--indigo-deep); margin-left: 6px; }

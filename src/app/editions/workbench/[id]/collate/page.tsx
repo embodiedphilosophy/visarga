@@ -78,7 +78,7 @@ export default async function Collate({ params, searchParams }: { params: Promis
               </li>
             ))}
           </ol>
-          <p className="meta">Choosing readings, the stemma and the apparatus are the next steps to be built. Your collation is worked out afresh each time you open this page, so it is always current.</p>
+          <p className="meta"><Link href={`/editions/workbench/${p.id}/readings?base=${c?.base ?? ""}`}>Choose readings</Link> is the next step; the stemma and the apparatus come after. Your collation is worked out afresh each time you open this page, so it is always current.</p>
         </>
       )}
     </div>

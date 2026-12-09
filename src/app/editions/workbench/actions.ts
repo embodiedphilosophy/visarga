@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { currentViewer } from "../../../lib/access";
+import { saveChoice } from "../../../lib/editions/readings";
 import { addWitness, createProject, FREE_PROJECTS, listProjects, removeWitness, saveTranscription, setReviewed, setSiglum } from "../../../lib/editions/workbench";
 
 async function signedIn() {
@@ -49,4 +50,13 @@ export async function saveLines(form: FormData) {
   await saveTranscription(pw, v.id, text(form, "text"));
   if (op === "review") await setReviewed(pw, v.id, true);
   redirect(op === "review" ? `/editions/workbench/${project}` : `/editions/workbench/${project}/transcribe/${pw}?saved=1`);
+}
+
+export async function chooseReading(form: FormData) {
+  const v = await signedIn();
+  const project = num(form, "project"), position = Number(form.get("position"));
+  if (!Number.isInteger(position) || position < 0) throw new Error("Bad request.");
+  const chosen = text(form, "chosen");
+  if (chosen) await saveChoice(project, v.id, { base: text(form, "base"), position, baseWord: text(form, "baseWord"), chosen, note: text(form, "note") });
+  redirect(`/editions/workbench/${project}/readings?base=${encodeURIComponent(text(form, "base"))}&from=${Number(form.get("from")) || 0}#l${position}`);
 }

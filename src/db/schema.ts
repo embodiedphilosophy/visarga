@@ -580,3 +580,14 @@ export const edTranscriptionLines = pgTable("ed_transcription_lines", {
   n: integer("n").notNull(),
   text: text("text").notNull().default(""),
 }, (t) => [uniqueIndex("ed_lines_n").on(t.projectWitnessId, t.n)]);
+
+/** The reading a person chose at a place where the witnesses differ. Keyed by the base witness and word position of the collation, with the base word kept so a changed collation can be noticed. */
+export const edReadings = pgTable("ed_readings", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").notNull().references(() => edProjects.id, { onDelete: "cascade" }),
+  base: text("base").notNull(),
+  position: integer("position").notNull(),
+  baseWord: text("base_word").notNull().default(""),
+  chosen: text("chosen").notNull(),
+  note: text("note").notNull().default(""),
+}, (t) => [uniqueIndex("ed_readings_locus").on(t.projectId, t.base, t.position)]);
