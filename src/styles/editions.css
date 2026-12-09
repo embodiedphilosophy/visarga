@@ -346,8 +346,18 @@ progress { width: 100%; }
   .sc-continue, .sc-band { flex-direction: column; align-items: flex-start; }
 }
 
-/* module page: width and handout tiles from the PDF */
-.rs { max-width: 1180px; }
+/* module page: width and handout tiles from the PDF.
+   The lesson column must keep a real reading measure (~640–720px): the module list and the
+   aside are slimmer, and below 1240px the aside drops under the lesson instead of squeezing it. */
+.rs { max-width: 1376px; }
+.rs-grid { grid-template-columns: 228px minmax(0, 1fr); gap: 48px; }
+.rs-cols { grid-template-columns: minmax(0, 720px) 300px; gap: 48px; justify-content: start; }
+@media (max-width: 1240px) {
+  .rs-cols { grid-template-columns: minmax(0, 720px); }
+  .rs-cols > aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+  .rs-cols > aside > * { margin: 0; }
+}
+@media (max-width: 1000px) { .rs-grid { grid-template-columns: 1fr; gap: 24px; } }
 .rs-handouts a > .rs-handouts__tile { flex: none; width: 44px; height: 48px; background: var(--e-indigo2); color: var(--e-gold); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; flex: none; }
 .rs-handouts a b { display: block; font-weight: 600; } .rs-handouts a small { display: block; font-size: 12px; color: var(--e-soft); margin-top: 2px; }
 .rs-lock { margin-top: 18px; padding: 22px; background: #EDE8DD; } .rs-lock p { margin: 0 0 12px; }
