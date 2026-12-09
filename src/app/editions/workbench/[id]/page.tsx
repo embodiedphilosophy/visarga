@@ -60,7 +60,7 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
             {r.missing.length > 0 && <ul className="plain-list">{r.missing.map((m) => <li key={m}>{m}</li>)}</ul>}
             {r.canCollate && <p><strong>Ready.</strong> <Link href={`/editions/workbench/${p.id}/collate`}>Collate the witnesses</Link>.</p>}
           </div>
-          <div className="wb-lesson"><p className="eye">School · Module 4</p><h2 className="h3">Diplomatic transcription</h2><p>Transcribe exactly as the scribe wrote.</p><Link href="/editions/school/4">Open the lesson →</Link></div>
+          <div className="wb-lesson"><p className="eye">School · Module 4</p><h2 className="h3">Diplomatic transcription</h2><p>Transcribe exactly as the scribe wrote.</p><Link href="/editions/school/creating-critical-editions/module-4">Open the lesson →</Link></div>
         </aside>
       </div>
     </div>

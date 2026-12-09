@@ -11,5 +11,5 @@ export async function markLesson(form: FormData) {
   const m = Number.isInteger(n) ? moduleByNumber(n) : null;
   if (!v || !m || !process.env.DATABASE_URL || !canOpen(m, v.isMember)) throw new Error("Not allowed.");
   await setDone(v.id, SCHOOL_SLUG, n, form.get("done") === "1");
-  redirect(`/editions/school/${n}`);
+  redirect(`/editions/school/${SCHOOL_SLUG}/module-${n}`);
 }

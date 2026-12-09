@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { currentViewer } from "../../../../../lib/access";
 import { SITE } from "../../../../../lib/site";
-import { SLUG, cardUrl, course, handoutsOf, moduleByNumber, parseModule, showPlaceholders, workedImage } from "../../../../../lib/editions/rsas";
+import { SLUG, course, handoutsOf, moduleByNumber, parseModule, showPlaceholders, workedImage } from "../../../../../lib/editions/rsas";
 import { canOpenModule } from "../../../../../lib/editions/rsas-access";
 import { doneModules } from "../../../../../lib/editions/school-progress";
+import { courseBySlug, handoutMeta } from "../../../../../lib/editions/courses";
+import { ScriptText } from "../../../../../components/editions/school/parts";
 import { CourseNav } from "../../../../../components/editions/CourseNav";
 import { markModule } from "../actions";
 
@@ -29,6 +31,7 @@ export default async function RModulePage({ params }: P) {
   const hasLesson = m.lesson.paragraphs.length > 0;
   const worked = workedImage(m);
   const handouts = open ? handoutsOf(m) : [];
+  const tile = courseBySlug(SLUG)?.modules.find((x) => x.n === m.number);
   const items = c.modules.map((x) => ({ n: x.number, title: x.title, free: x.free, href: `/editions/school/${SLUG}/module-${x.number}` }));
   return (
     <div className="rs">
@@ -55,13 +58,14 @@ export default async function RModulePage({ params }: P) {
                 {handouts.length > 0 && (
                   <section aria-label="Handouts to print" className="rs-handouts">
                     <p className="eye">Handouts to print</p>
-                    <ul>{handouts.map((h) => (
-                      <li key={h.id}><a href={h.href}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={cardUrl(m.number)} alt="" width={44} height={48} className="rs-handouts__tile" />
-                        <span><b>{h.title}</b></span><span className="rs-handouts__pdf">PDF</span>
-                      </a></li>
-                    ))}</ul>
+                    <ul>{handouts.map((h) => {
+                      const meta = handoutMeta(h.id);
+                      return (
+                      <li key={h.id}><a href={h.href} target="_blank" rel="noopener">
+                        <span className="rs-handouts__tile"><ScriptText script={tile?.script ?? null}>{tile?.glyph ?? m.number}</ScriptText></span>
+                        <span><b>{meta?.t ?? h.title}</b>{meta && <small>{meta.l}</small>}</span><span className="rs-handouts__pdf">PDF</span>
+                      </a></li>);
+                    })}</ul>
                   </section>
                 )}
                 {viewer && (

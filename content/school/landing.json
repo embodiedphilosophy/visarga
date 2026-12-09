@@ -1,0 +1,58 @@
+{
+  "school": {
+    "title": "The School",
+    "intro": "Two courses for working with Sanskrit manuscripts: one to read them, one to edit them. Every module ends with an exercise on a real folio in the Workbench.",
+    "whichFirst": { "heading": "The courses meet at the manuscript.", "before": "If you read Sanskrit only in print, start with", "middle": ": its modules feed Module 3 of Creating Critical Editions, Reading the manuscript. If you already read a manuscript hand, go straight to", "after": ". Module 1 of each is free." },
+    "membership": "Module 1 of each course is free. Membership opens every other module, its exercises and the AI tutor.",
+    "how": [
+      { "icon": "play", "title": "Lesson", "line": "A 20–30 minute video with text, and one worked example from a real manuscript or print." },
+      { "icon": "lines", "title": "Exercise", "line": "Opens in the Workbench on a real folio, with a model answer, so you get feedback as you go." },
+      { "icon": "doc", "title": "Handouts", "line": "Script charts, look-alike cards and checklists to print and keep beside you." }
+    ]
+  },
+  "courses": {
+    "creating-critical-editions": {
+      "kicker": "Course 1 · Editing",
+      "title": "Creating Critical Editions",
+      "summary": "Ten modules that follow the Workbench step by step, from finding witnesses to publishing the edition. Each lesson opens beside the step you are working on.",
+      "facts": ["10 modules", "Lessons of 20–30 minutes", "Exercises in the Workbench"],
+      "art": "lines"
+    },
+    "reading-south-asian-scripts": {
+      "kicker": "Course 2 · Reading",
+      "title": "Reading South Asian Scripts",
+      "summary": "Learn to read the scripts Sanskrit texts survive in: Devanāgarī, Brāhmī, Śāradā, the Nepalese, eastern and southern hands. Each module ends with a reading exercise.",
+      "landingSummary": "Sanskrit texts survive in a dozen scripts, and the printed editions you read were made from them. Ten modules teach you to read the manuscripts themselves, each ending with a reading exercise in the Workbench.",
+      "facts": ["10 modules", "Lessons of 20–30 minutes", "Printable charts for every script"],
+      "art": "scripts",
+      "columns": [
+        { "h": "Who it's for", "t": "Students and scholars who read Sanskrit in printed Devanāgarī or romanisation but have never been taught manuscript hands. At least one year of Sanskrit." },
+        { "h": "The premise", "t": "Every Brāhmī-derived script runs on the same system: the akṣara, the inherent vowel, vowel signs, conjuncts. Learn it once in Module 1; after that each module is new letter shapes, a new scribal culture and new dating conventions." },
+        { "h": "Format", "t": "Self-paced. Each module has a 20–30 minute lesson, one worked example from a real manuscript or print, one exercise, and a printable script chart and look-alikes card." },
+        { "h": "Outcome", "t": "Identify the script, rough date and region of a Sanskrit manuscript from an image, read it with a sign list to hand, and convert its date to the Common Era." }
+      ],
+      "goes": { "h": "Where the course goes", "title": "From Kashmir to Kerala, and from Aśoka’s pillars to the age of print.", "paras": ["Sanskrit had no script of its own: each region wrote it in the local hand. The modules follow the scripts in rough order of how often a Sanskritist meets them, then end on scribal error, dating and a final unseen manuscript.", "The course feeds Module 3 of {link}. Finish both and you receive a joint certificate."] },
+      "tiles": {
+        "1": { "g": "स्त्री", "s": "dev", "line": "The system every script shares" },
+        "2": { "g": "ज्ञ", "s": "dev", "line": "Older forms, side-stroke vowels, scribal marks" },
+        "3": { "g": "𑀓", "s": "bra", "line": "Aśoka to the Guptas to Siddham" },
+        "4": { "g": "𑆩", "s": "sha", "line": "Kashmir’s hand, look-alikes, Laukika dates" },
+        "5": { "g": "𑐣", "s": "new", "line": "Bhujimol, Newar, Rañjanā; Nēpāla Saṃvat" },
+        "6": { "g": "ব", "s": "ben", "line": "Bengali, Maithili, Odia; ba and va" },
+        "7": { "g": "𑌗", "s": "gra", "line": "Sanskrit on southern palm leaf" },
+        "8": { "g": "മ", "s": "mal", "line": "The southern scripts; the Kollam era" },
+        "9": { "g": "॥", "s": "dev", "line": "Errors that betray the exemplar; colophons" },
+        "10": { "g": "इति", "s": "dev", "line": "Final project: an unseen manuscript" }
+      },
+      "handoutMeta": {
+        "M1-OneVerse": { "t": "One verse, eight scripts", "l": "Spandakārikā 1.1 akṣara by akṣara" },
+        "M1-VowelSigns": { "t": "Every vowel sign on ka", "l": "Eight scripts, thirteen signs" },
+        "M1-Translit": { "t": "Two transliterations", "l": "Where IAST and ISO 15919 differ" },
+        "A5-MasterGrid": { "t": "Master comparison grid", "l": "Eight scripts, row by row" },
+        "M4-SharadaChart": { "t": "Śāradā sign list", "l": "Every letter against Devanāgarī · A4" },
+        "M4-Confusables": { "t": "Look-alikes card", "l": "Six pairs and how to tell them apart · A4" },
+        "M4-Laukika": { "t": "Dating a Laukika colophon", "l": "The four steps, with a worked year · A4" }
+      }
+    }
+  }
+}

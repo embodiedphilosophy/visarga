@@ -10,7 +10,7 @@ export function StepBar({ project, current }: { project: number; current: 0 | 1 
         const body = <><span className="wb-steps__n">{i < current && BUILT[i] ? "✓" : i + 1}</span> {s}</>;
         return <li key={s} className={cls} aria-current={i === current ? "step" : undefined}>{BUILT[i] ? <Link href={i === 0 ? `/editions/workbench/${project}` : i === 1 ? `/editions/workbench/${project}#transcribe` : i === 2 ? `/editions/workbench/${project}/collate` : i === 3 ? `/editions/workbench/${project}/stemma` : i === 4 ? `/editions/workbench/${project}/readings` : `/editions/workbench/${project}/apparatus`}>{body}</Link> : <span title="Coming next">{body}</span>}</li>;
       })}
-      <li className="wb-steps__help"><Link href={`/editions/school/${[2, 4, 5, 6, 7, 8][current]}`}>? Lesson for this step</Link></li>
+      <li className="wb-steps__help"><Link href={`/editions/school/creating-critical-editions/module-${[2, 4, 5, 6, 7, 8][current]}`}>? Lesson for this step</Link></li>
     </ol>
   );
 }
