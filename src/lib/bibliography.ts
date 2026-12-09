@@ -111,8 +111,8 @@ export function visargaCatalogue(): CatalogueEntry[] {
 
 /* ── Storage (everything scoped to the owner) ─────────────────────── */
 
-export interface Entry { id: number; sourceId: number | null; src: Src; mine: boolean; annotation: string; ordinal: number; linked: { slug: string; key?: string }[]; included: boolean }
-export interface Bibliography { id: number; title: string; intro: string; style: Style; arrangement: Arrangement; options: BibOptions; entries: Entry[]; updatedAt: Date }
+export interface Entry { id: number; sourceId: number | null; src: Src; mine: boolean; annotation: string; ordinal: number; linked: { slug: string; key?: string }[]; included: boolean; why: string | null; matchedBy: "verified" | "subject" | "visarga" | "manual" }
+export interface Bibliography { id: number; kind: "annotated" | "research"; title: string; intro: string; style: Style; arrangement: Arrangement; options: BibOptions; entries: Entry[]; updatedAt: Date }
 type Raw = Record<string, unknown>;
 
 export async function createBibliography(owner: string, title: string): Promise<number> {
@@ -120,17 +120,17 @@ export async function createBibliography(owner: string, title: string): Promise<
   return r.id;
 }
 export const SQL_ENTRIES =
-  "select e.id, e.source_id, e.annotation, e.ordinal, e.linked_keys, e.included, s.csl, s.record_source from bibliography_entries e join bibliographies b on b.id = e.bibliography_id left join bib_sources s on s.id = e.source_id " +
+  "select e.id, e.source_id, e.annotation, e.ordinal, e.linked_keys, e.included, e.why, e.matched_by, s.csl, s.record_source from bibliography_entries e join bibliographies b on b.id = e.bibliography_id left join bib_sources s on s.id = e.source_id " +
   "where b.id = $1 and b.owner_id = $2 and b.deleted_at is null order by e.ordinal, e.id";
-export async function getBibliography(id: number, owner: string): Promise<Bibliography | null> {
+export async function getBibliography(id: number, owner: string, kind: "annotated" | "research" = "annotated"): Promise<(Bibliography & { raw: Record<string, unknown> }) | null> {
   if (!process.env.DATABASE_URL) return null;
-  const rows = (await withSql((sql) => sql.unsafe("select * from bibliographies where id = $1 and owner_id = $2 and kind = 'annotated' and deleted_at is null", [id, owner]))) as unknown as Raw[];
+  const rows = (await withSql((sql) => sql.unsafe("select * from bibliographies where id = $1 and owner_id = $2 and kind = $3 and deleted_at is null", [id, owner, kind]))) as unknown as Raw[];
   const b = rows[0];
   if (!b) return null;
   const entries = ((await withSql((sql) => sql.unsafe(SQL_ENTRIES, [id, owner]))) as unknown as Raw[]).map((r) => ({
-    id: r.id as number, sourceId: r.source_id as number | null, src: r.csl as Src, mine: String(r.record_source).startsWith("member:"), annotation: r.annotation as string, ordinal: r.ordinal as number, linked: (r.linked_keys as { slug: string; key?: string }[]) ?? [], included: r.included as boolean,
+    id: r.id as number, sourceId: r.source_id as number | null, src: r.csl as Src, mine: String(r.record_source).startsWith("member:"), annotation: r.annotation as string, ordinal: r.ordinal as number, linked: (r.linked_keys as { slug: string; key?: string }[]) ?? [], included: r.included as boolean, why: r.why as string | null, matchedBy: r.matched_by as Entry["matchedBy"],
   }));
-  return { id, title: b.title as string, intro: b.intro as string, style: b.style as Style, arrangement: b.arrangement as Arrangement, options: { ...DEFAULT_BIB_OPTIONS, ...(b.options as object) }, entries, updatedAt: b.updated_at as Date };
+  return { id, kind, raw: (b.options as Record<string, unknown>) ?? {}, title: b.title as string, intro: b.intro as string, style: b.style as Style, arrangement: b.arrangement as Arrangement, options: { ...DEFAULT_BIB_OPTIONS, ...(b.options as object) }, entries, updatedAt: b.updated_at as Date };
 }
 /** Adds a source to a bibliography owned by `owner`. Member-entered sources are stored as theirs; Visarga texts are shared records. */
 export const SQL_ADD_SOURCE = "insert into bib_sources (kind, csl, doi, isbn, record_source, bears_on) values ($1, $2, $3, $4, $5, $6) returning id";

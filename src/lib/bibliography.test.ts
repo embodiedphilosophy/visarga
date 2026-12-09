@@ -6,7 +6,7 @@ import { renderBibDocx } from "./bibliography-docx";
 
 const book: Src = { kind: "edition", authors: ["Singh, Jaideva"], title: "Spanda-Kārikās", publisher: "Motilal Banarsidass", place: "Delhi", year: "1980" };
 const article: Src = { kind: "study", authors: ["Dyczkowski, Mark S. G.", "Padoux, André"], title: "The vibration of the Absolute", container: "Journal of Indian Philosophy", volume: "12", pages: "1–20", year: "1984", doi: "10.1000/x" };
-const entry = (src: Src, o: Partial<Entry> = {}): Entry => ({ id: 1, sourceId: 1, src, mine: false, annotation: "", ordinal: 0, linked: [], included: true, ...o });
+const entry = (src: Src, o: Partial<Entry> = {}): Entry => ({ id: 1, sourceId: 1, src, mine: false, annotation: "", ordinal: 0, linked: [], included: true, why: null, matchedBy: "manual", ...o });
 
 describe("citations", () => {
   it("styles a book in Chicago, MLA and APA", () => {
