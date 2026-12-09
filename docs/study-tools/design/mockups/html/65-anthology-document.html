@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make an anthology — the document</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#FBF9F4}
+a{color:#2E3F7F}
+.pg{background:#FBF9F4;color:#1B1A17;font-family:'Newsreader',serif;min-height:100%}
+.plex{font-family:'IBM Plex Sans',sans-serif}
+.eye{font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#9C3B22}
+.dv{font-family:'Noto Serif Devanagari',serif;color:#2E3F7F;font-weight:500}
+.iast{font-style:italic;color:#3A3832}
+.tr{font-weight:400;line-height:1.3;margin:0}
+.body{font-size:20px;line-height:1.7;margin:0 0 16px}
+.chip{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.5px;padding:3px 8px;border-radius:2px;display:inline-block;vertical-align:middle}
+.mem{background:#D9A441;color:#1B1A17}
+.unp{background:#F6E7C6;color:#7F5B1F}
+.live{background:#DCE2F4;color:#1F2C5C}
+.card{background:#fff;border:1px solid #D9D4C7;padding:20px 22px}
+.paper{background:#F6F3EC;border:1px solid #D9D4C7;padding:18px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid #D9D4C7;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:500}
+.tabs span{padding:0 0 9px;color:#3A3832}
+.tabs .on{color:#1B1A17;border-bottom:2px solid #2E3F7F}
+.toc a{display:flex;gap:10px;padding:7px 0;text-decoration:none;color:#1B1A17;font-size:16px;line-height:1.3}
+.toc .n{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#3A3832;width:30px;flex:none;padding-top:2px}
+.grp{font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;color:#1B1A17;padding:10px 0;border-top:1px solid #D9D4C7;display:flex;justify-content:space-between}
+.note{font-size:15px;line-height:1.5;padding-left:12px;border-left:2px solid #9C3B22;color:#3A3832}
+.sup{font-family:'IBM Plex Sans',sans-serif;font-size:12px;color:#9C3B22;vertical-align:super;font-weight:600}
+.fade{-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+.ht{background-image:radial-gradient(rgba(246,243,236,0.16) 1.2px,transparent 1.5px);background-size:7px 7px}
+.btn{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;padding:10px 16px;border-radius:2px;text-decoration:none;display:inline-block}
+.gold{background:#D9A441;color:#1B1A17}
+.line{border:1px solid #2E3F7F;color:#2E3F7F}
+table.wbw{border-collapse:collapse;width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:14px}
+.wbw th{text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#3A3832;font-weight:600;padding:0 10px 8px 0;border-bottom:1px solid #1B1A17}
+.wbw td{padding:10px 10px 10px 0;border-bottom:1px solid #E2DCCF}
+.lbl{font-family:'IBM Plex Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#7F5B1F;background:#FBF9F4;padding:2px 6px;border:1px dashed #D9A441}
+</style>
+<style>
+.chipq{font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:5px 10px;border:1px solid #2E3F7F;background:#EEF1FA;color:#1F2C5C;display:inline-flex;gap:6px;align-items:center}
+.chipq.off{background:#fff;border-color:#D9D4C7;color:#6B675D;text-decoration:line-through}
+.hl{background:#F6E7C6;border-bottom:2px solid #D9A441;padding:0 2px}
+.res{background:#fff;border:1px solid #D9D4C7;padding:20px 22px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 14px}
+.box{width:18px;height:18px;border:1.5px solid #2E3F7F;display:inline-flex;align-items:center;justify-content:center;font-size:13px;color:#fff;margin-top:3px}
+.box.on{background:#2E3F7F}
+.kind{font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border:1px solid #D9D4C7;color:#3A3832}
+</style>
+</head>
+<body>
+<div class="plex" style="background:#E2DCCF;padding:40px;min-height:100%"><div style="font-size:13px;font-weight:600;color:#3A3832;margin-bottom:14px">The document · PDF, A4 · title page, passages, sources (BibTeX page not shown)</div><div class="nr" style="display:flex;gap:30px;font-family:Newsreader,serif"><div style="width:560px;height:792px;background:#fff;box-shadow:0 3px 18px rgba(0,0,0,.12);padding:56px 54px 40px;position:relative;flex:none;overflow:hidden"><div class="plex" style="font-size:9px;letter-spacing:2.5px;font-weight:600;color:#9C3B22">VISARGA · AN ANTHOLOGY OF PASSAGES</div>
+<div style="font-size:44px;font-weight:500;margin:120px 0 10px;line-height:1.05">The guru</div>
+<div style="font-size:16px;font-style:italic;color:#3A3832">Passages chosen for the Sādhana School session on the teacher.</div>
+<div class="plex" style="font-size:10.5px;line-height:1.8;margin-top:70px;border-top:1px solid #1B1A17;padding-top:10px"><b>Contents</b><br>Śiva Sūtras with the Vimarśinī · 2.6, 2.6 Vimarśinī ¶3 ............ 2<br>Yogasūtra with the Tattvavaiśāradī · 1.26 ............ 2<br>Spandakārikā with the Nirṇaya · epilogue ............ 3<br>Sources, versions and licences ............ 3</div>
+<div class="plex" style="font-size:9.5px;color:#3A3832;line-height:1.6;margin-top:40px">Search: guru, ācārya, deśika, gurumukha, śrīguru, teacher · words and their forms · 4 of 31 passages chosen.</div><div class="plex" style="position:absolute;left:54px;right:54px;bottom:26px;font-size:8.5px;color:#6B675D;display:flex;justify-content:space-between;border-top:1px solid #E2DCCF;padding-top:6px"><span>The guru · compiled on Visarga, 8 December 2026</span><span>1</span></div></div><div style="width:560px;height:792px;background:#fff;box-shadow:0 3px 18px rgba(0,0,0,.12);padding:56px 54px 40px;position:relative;flex:none;overflow:hidden"><div class="plex" style="font-size:11px;font-weight:600;letter-spacing:1px;margin-bottom:4px">ŚIVA SŪTRAS WITH THE VIMARŚINĪ</div><div style="padding:14px 0;border-top:1px solid #D9D4C7"><div class="plex" style="font-size:9px;font-weight:600;letter-spacing:1.5px;color:#9C3B22">ŚIVA SŪTRAS 2.6 · ROOT TEXT</div><div lang="sa" class="dv" style="font-size:17px;line-height:1.55;margin-top:6px">गुरुरुपायः ॥ ६ ॥</div><div lang="sa-Latn" style="font-size:12.5px;font-style:italic;color:#3A3832">gurur upāyaḥ</div><div style="font-size:15.5px;line-height:1.45;margin-top:6px">The guru is the means.</div><div style="font-size:11.5px;line-height:1.45;color:#3A3832;margin-top:6px;padding-left:8px;border-left:2px solid #9C3B22">Your note appears here, under the passage it belongs to.</div><div class="plex" style="font-size:8.5px;color:#6B675D;margin-top:7px;line-height:1.45">The Visarga editors, trans., <i>Śiva Sūtras with the Vimarśinī</i>, v0.1, 2.6. Visarga, 2026. visarga.online/t/sivasutra/v/0.1/2.6</div></div><div style="padding:14px 0;border-top:1px solid #D9D4C7"><div class="plex" style="font-size:9px;font-weight:600;letter-spacing:1.5px;color:#9C3B22">ŚIVA SŪTRAS 2.6 · VIMARŚINĪ ¶3, QUOTING MĀLINĪVIJAYOTTARA 2.10</div><div lang="sa" class="dv" style="font-size:17px;line-height:1.55;margin-top:6px">स गुरुर्मत्समः प्रोक्तो मन्त्रवीर्यप्रकाशकः ।</div><div lang="sa-Latn" style="font-size:12.5px;font-style:italic;color:#3A3832">sa gurur matsamaḥ prokto mantravīryaprakāśakaḥ</div><div style="font-size:15.5px;line-height:1.45;margin-top:6px">He who makes the power of mantra shine forth is called a guru equal to me.</div><div class="plex" style="font-size:8.5px;color:#6B675D;margin-top:7px;line-height:1.45">The Visarga editors, trans., <i>Śiva Sūtras with the Vimarśinī</i>, v0.1, 2.6, comm. ¶3. Visarga, 2026. [permalink]</div></div><div class="plex" style="font-size:11px;font-weight:600;letter-spacing:1px;margin:14px 0 4px">YOGASŪTRA WITH THE TATTVAVAIŚĀRADĪ</div><div style="padding:14px 0;border-top:1px solid #D9D4C7"><div class="plex" style="font-size:9px;font-weight:600;letter-spacing:1.5px;color:#9C3B22">YOGASŪTRA 1.26 · ROOT TEXT</div><div lang="sa" class="dv" style="font-size:17px;line-height:1.55;margin-top:6px">पूर्वेषामपि गुरुः कालेनानवच्छेदात् ॥ २६ ॥</div><div lang="sa-Latn" style="font-size:12.5px;font-style:italic;color:#3A3832">pūrveṣām api guruḥ kālenānavacchedāt</div><div style="font-size:15.5px;line-height:1.45;margin-top:6px">He is the teacher even of the ancients, since he is not limited by time.</div><div class="plex" style="font-size:8.5px;color:#6B675D;margin-top:7px;line-height:1.45">The Visarga editors, trans., <i>Yogasūtra with the Tattvavaiśāradī</i>, v0.1, 1.26. Visarga, 2026. [permalink]</div></div><div class="plex" style="position:absolute;left:54px;right:54px;bottom:26px;font-size:8.5px;color:#6B675D;display:flex;justify-content:space-between;border-top:1px solid #E2DCCF;padding-top:6px"><span>The guru · compiled on Visarga, 8 December 2026</span><span>2</span></div></div><div style="width:560px;height:792px;background:#fff;box-shadow:0 3px 18px rgba(0,0,0,.12);padding:56px 54px 40px;position:relative;flex:none;overflow:hidden"><div class="plex" style="font-size:11px;font-weight:600;letter-spacing:1px;margin-bottom:4px">SPANDAKĀRIKĀ WITH THE NIRṆAYA</div><div style="padding:14px 0;border-top:1px solid #D9D4C7"><div class="plex" style="font-size:9px;font-weight:600;letter-spacing:1.5px;color:#9C3B22">SPANDAKĀRIKĀ · EPILOGUE · ROOT TEXT</div><div lang="sa" class="dv" style="font-size:17px;line-height:1.55;margin-top:6px">अगाधसंशयाम्भोधिसमुत्तरणतारिणीम् ।<br>वन्दे विचित्रार्थपदां चित्रां तां गुरुभारतीम् ॥</div><div lang="sa-Latn" style="font-size:12.5px;font-style:italic;color:#3A3832">agādhasaṃśayāmbhodhisamuttaraṇatāriṇīm / vande vicitrārthapadāṃ citrāṃ tāṃ gurubhāratīm</div><div style="font-size:13px;font-style:italic;color:#9C3B22;margin-top:6px">A Visarga translation is in preparation.</div><div class="plex" style="font-size:8.5px;color:#6B675D;margin-top:7px;line-height:1.45">The Visarga editors, ed., <i>Spandakārikā with the Nirṇaya</i>, v0.1, epilogue. Visarga, 2026. [permalink]</div></div><div style="margin-top:22px;border-top:2px solid #1B1A17;padding-top:10px"><div style="font-size:18px;font-weight:500;margin-bottom:8px">Sources, versions and licences</div>
+<table class="plex" style="width:100%;border-collapse:collapse;font-size:9px;line-height:1.45"><tr style="text-align:left;border-bottom:1px solid #1B1A17"><th style="padding:3px 6px 3px 0">Text</th><th>Version</th><th>Sanskrit from</th><th>Licences</th></tr>
+<tr style="border-bottom:1px solid #E2DCCF"><td style="padding:4px 6px 4px 0">Śiva Sūtras, Vimarśinī</td><td>v0.1</td><td>KSTS 1 (1911); e-text [no.]</td><td>Sanskrit CC BY-NC · English CC BY-SA</td></tr>
+<tr style="border-bottom:1px solid #E2DCCF"><td style="padding:4px 6px 4px 0">Yogasūtra, Tattvavaiśāradī</td><td>v0.1</td><td>[edition]</td><td>[licence] · English CC BY-SA</td></tr>
+<tr><td style="padding:4px 6px 4px 0">Spandakārikā, Nirṇaya</td><td>v0.1</td><td>KSTS 42 (1925); e-text [no.]</td><td>Sanskrit CC BY-NC</td></tr></table>
+<div class="plex" style="font-size:8.5px;color:#3A3832;line-height:1.55;margin-top:10px">Some Sanskrit here is licensed for non-commercial use only and is not cleared for anything sold. Translations by the Visarga editors, CC BY-SA 4.0. Devanāgarī marked unproofed on the site is unproofed here too. Passages were found by word search and chosen by the reader; none was machine-translated. BibTeX entries follow on the next page.</div></div><div class="plex" style="position:absolute;left:54px;right:54px;bottom:26px;font-size:8.5px;color:#6B675D;display:flex;justify-content:space-between;border-top:1px solid #E2DCCF;padding-top:6px"><span>The guru · compiled on Visarga, 8 December 2026</span><span>3</span></div></div></div></div>
+</body>
+</html>
