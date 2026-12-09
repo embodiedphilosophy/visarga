@@ -1,0 +1,166 @@
+[
+  {
+    "file": "manuscripts/sharada-rupavatara.jpg",
+    "manuscript": "Rupāvatāra, birch-bark codex",
+    "script": "Śāradā",
+    "heldBy": "Wellcome Collection L0032691",
+    "licence": "CC BY 4.0",
+    "usedIn": "M4 worked example",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/sharada-tubingen.jpg",
+    "manuscript": "Three Śaiva paddhatis, birch bark",
+    "script": "Śāradā",
+    "heldBy": "Tübingen University Library, Ma I 404",
+    "licence": "Public domain",
+    "usedIn": "M4 (small image only)",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/nepal-828-left.jpg",
+    "manuscript": "Pārameśvaratantra, palm leaf, 828 CE",
+    "script": "transitional Gupta",
+    "heldBy": "Cambridge UL, MS Add.1049.1",
+    "licence": "CC BY 4.0 (photo)",
+    "usedIn": "M3, M5",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/grantha-leaf-1.jpg",
+    "manuscript": "Vedic text, palm leaf",
+    "script": "Grantha",
+    "heldBy": "Tamil Nadu; holder not stated",
+    "licence": "CC BY-SA 4.0",
+    "usedIn": "M7",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/grantha-skanda.jpg",
+    "manuscript": "Skanda Purāṇa, palm leaf",
+    "script": "Grantha",
+    "heldBy": "Whish collection (acq. 1829)",
+    "licence": "to confirm",
+    "usedIn": "M7",
+    "status": "CHECK BEFORE PUBLISHING"
+  },
+  {
+    "file": "manuscripts/malayalam-leaf.jpg",
+    "manuscript": "Vedic text, palm leaf, 16th c.",
+    "script": "Malayalam",
+    "heldBy": "Kerala; holder not stated",
+    "licence": "CC BY-SA 4.0",
+    "usedIn": "M8",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/pala-prajnaparamita.jpg",
+    "manuscript": "Prajñāpāramitā, palm leaf, 10th c.",
+    "script": "Pāla (eastern)",
+    "heldBy": "holder to confirm",
+    "licence": "CC BY 4.0 (photo)",
+    "usedIn": "M5, M6",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/nepal-1279-leaf1.jpg",
+    "manuscript": "Bṛhatsaṃhitā, palm leaf, 1279",
+    "script": "Newar (Nepālākṣara)",
+    "heldBy": "Cambridge UL, MS Add.1706",
+    "licence": "CC BY 4.0 (photo)",
+    "usedIn": "M5, M10",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/kalpa-46v.jpg",
+    "manuscript": "Kalpasūtra, paper, c. 1500 (folios 46v, 54r, 57r)",
+    "script": "Jain Nāgarī",
+    "heldBy": "Cleveland Museum of Art, 1932.119",
+    "licence": "Public domain",
+    "usedIn": "M2",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/bhujimol-devimahatmya.jpg",
+    "manuscript": "Devīmāhātmya, palm leaf, 11th c.",
+    "script": "Bhujimol",
+    "heldBy": "holder to confirm",
+    "licence": "Public domain",
+    "usedIn": "M5",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/cma-ranjana.jpg",
+    "manuscript": "Palm leaf, Nepal",
+    "script": "Rañjanā (as catalogued)",
+    "heldBy": "Cleveland Museum of Art, 1938.301.5",
+    "licence": "Public domain",
+    "usedIn": "M5",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/newar-leaf.jpg",
+    "manuscript": "Unidentified leaf with colour card",
+    "script": "Newar",
+    "heldBy": "unknown",
+    "licence": "to confirm",
+    "usedIn": "M5",
+    "status": "CHECK BEFORE PUBLISHING"
+  },
+  {
+    "file": "manuscripts/asoka-nigali.jpg",
+    "manuscript": "Nigali Sagar pillar inscription",
+    "script": "Aśokan Brāhmī",
+    "heldBy": "Hultzsch, Inscriptions of Asoka (1925)",
+    "licence": "Public domain",
+    "usedIn": "M3",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/mora-well.jpg",
+    "manuscript": "Mora Well inscription, c. 15 CE",
+    "script": "Mathura Brāhmī",
+    "heldBy": "Mathura Museum; reading Lüders, EI 24",
+    "licence": "Public domain",
+    "usedIn": "M3",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/asoka-bm.jpg",
+    "manuscript": "Sixth Pillar Edict fragment",
+    "script": "Aśokan Brāhmī",
+    "heldBy": "British Museum",
+    "licence": "CC BY-SA 1.0 (photo)",
+    "usedIn": "M3",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/gupta-allahabad.jpg",
+    "manuscript": "Allahabad pillar, Samudragupta",
+    "script": "Gupta Brāhmī",
+    "heldBy": "Fleet, CII 3 (1888)",
+    "licence": "Public domain",
+    "usedIn": "M3",
+    "status": "open"
+  },
+  {
+    "file": "manuscripts/grantha-leaf-2.jpg",
+    "manuscript": "(crop/companion of a register item)",
+    "status": "see companion entry"
+  },
+  {
+    "file": "manuscripts/nepal-828-centre.jpg",
+    "manuscript": "(crop/companion of a register item)",
+    "status": "see companion entry"
+  },
+  {
+    "file": "manuscripts/kalpa-57r.jpg",
+    "manuscript": "(crop/companion of a register item)",
+    "status": "see companion entry"
+  },
+  {
+    "file": "manuscripts/kalpa-54r.jpg",
+    "manuscript": "(crop/companion of a register item)",
+    "status": "see companion entry"
+  }
+]

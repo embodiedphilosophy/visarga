@@ -1,0 +1,523 @@
+[
+  {
+    "file": "A1-FamilyTree",
+    "title": "A1 · Script family tree",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 2360,
+    "height": 1440,
+    "kind": "image",
+    "canvasSourceFile": "Main.dc.html"
+  },
+  {
+    "file": "A2-Map",
+    "title": "A2 · Map of manuscript scripts",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1400,
+    "height": 1200,
+    "kind": "image",
+    "canvasSourceFile": "A2-Map.dc.html"
+  },
+  {
+    "file": "A3-Timeline",
+    "title": "A3 · Timeline of scripts",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1800,
+    "height": 1100,
+    "kind": "image",
+    "canvasSourceFile": "A3-Timeline.dc.html"
+  },
+  {
+    "file": "A4-Aksara",
+    "title": "A4 · The akṣara anatomy",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 1000,
+    "kind": "image",
+    "canvasSourceFile": "A4-Aksara.dc.html"
+  },
+  {
+    "file": "A5-MasterGrid",
+    "title": "A5 · The master comparison grid",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html"
+  },
+  {
+    "file": "A6-Folio",
+    "title": "A6 · Anatomy of a folio",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 1270,
+    "kind": "image",
+    "canvasSourceFile": "A6-Folio.dc.html"
+  },
+  {
+    "file": "A7-Eras",
+    "title": "A7 · Era converter",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 1100,
+    "kind": "image",
+    "canvasSourceFile": "A7-Eras.dc.html"
+  },
+  {
+    "file": "A8-ModuleCards",
+    "title": "A8 · Course module card set",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 1040,
+    "kind": "image",
+    "canvasSourceFile": "A8-ModuleCards.dc.html"
+  },
+  {
+    "file": "M1-OneVerse",
+    "title": "M1 · Same verse, eight scripts",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1400,
+    "kind": "image",
+    "canvasSourceFile": "M1-OneVerse.dc.html"
+  },
+  {
+    "file": "M1-VowelSigns",
+    "title": "M1 · Vowel-sign chart",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1000,
+    "kind": "image",
+    "canvasSourceFile": "M1-VowelSigns.dc.html"
+  },
+  {
+    "file": "M1-Translit",
+    "title": "M1 · Two transliterations",
+    "canvasPage": "Per-module images",
+    "width": 1200,
+    "height": 960,
+    "kind": "image",
+    "canvasSourceFile": "M1-Translit.dc.html"
+  },
+  {
+    "file": "M4-SharadaChart",
+    "title": "M4 · Śāradā chart",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1640,
+    "kind": "image",
+    "canvasSourceFile": "M4-SharadaChart.dc.html"
+  },
+  {
+    "file": "M4-Confusables",
+    "title": "M4 · Śāradā confusables",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1080,
+    "kind": "image",
+    "canvasSourceFile": "M4-Confusables.dc.html"
+  },
+  {
+    "file": "M4-Laukika",
+    "title": "M4 · Laukika date worked example",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 860,
+    "kind": "image",
+    "canvasSourceFile": "M4-Laukika.dc.html"
+  },
+  {
+    "file": "M5-NewarNumerals",
+    "title": "M5 · Newar numerals and Nēpāla Saṃvat",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 980,
+    "kind": "image",
+    "canvasSourceFile": "M5-NewarNumerals.dc.html"
+  },
+  {
+    "file": "M5-NepalSequence",
+    "title": "M5 · Nepalese hands in sequence",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1800,
+    "kind": "image",
+    "canvasSourceFile": "M5-NepalSequence.dc.html"
+  },
+  {
+    "file": "M6-EasternCompared",
+    "title": "M6 · Eastern scripts compared",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1300,
+    "kind": "image",
+    "canvasSourceFile": "M6-EasternCompared.dc.html"
+  },
+  {
+    "file": "M6-BaVa",
+    "title": "M6 · The ba/va problem",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1020,
+    "kind": "image",
+    "canvasSourceFile": "M6-BaVa.dc.html"
+  },
+  {
+    "file": "M6-Incised",
+    "title": "M6 · Incised palm leaf",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 900,
+    "kind": "image",
+    "canvasSourceFile": "M6-Incised.dc.html"
+  },
+  {
+    "file": "M7-GranthaChart",
+    "title": "M7 · Grantha chart",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1500,
+    "kind": "image",
+    "canvasSourceFile": "M7-GranthaChart.dc.html"
+  },
+  {
+    "file": "M7-GranthaTamil",
+    "title": "M7 · Grantha in Tamil",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 820,
+    "kind": "image",
+    "canvasSourceFile": "M7-GranthaTamil.dc.html"
+  },
+  {
+    "file": "M8-SouthCompared",
+    "title": "M8 · Southern scripts compared",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1060,
+    "kind": "image",
+    "canvasSourceFile": "M8-SouthCompared.dc.html"
+  },
+  {
+    "file": "M8-Kollam",
+    "title": "M8 · Kollam era card",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 820,
+    "kind": "image",
+    "canvasSourceFile": "M8-Kollam.dc.html"
+  },
+  {
+    "file": "M2-ScribalMarks",
+    "title": "M2 · Scribal marks card",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 940,
+    "kind": "image",
+    "canvasSourceFile": "M2-ScribalMarks.dc.html"
+  },
+  {
+    "file": "M2-JainFolio",
+    "title": "M2 · Worked example — Jain Nāgarī folio",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1220,
+    "kind": "image",
+    "canvasSourceFile": "M2-JainFolio.dc.html"
+  },
+  {
+    "file": "M2-Prishthamatra",
+    "title": "M2 · Pṛṣṭhamātrā explained",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1000,
+    "kind": "image",
+    "canvasSourceFile": "M2-Prishthamatra.dc.html"
+  },
+  {
+    "file": "M2-Exercise",
+    "title": "M2 · Exercise folios",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 900,
+    "kind": "image",
+    "canvasSourceFile": "M2-Exercise.dc.html"
+  },
+  {
+    "file": "M9-Colophon",
+    "title": "M9 · Anatomy of a colophon",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 900,
+    "kind": "image",
+    "canvasSourceFile": "M9-Colophon.dc.html"
+  },
+  {
+    "file": "M9-ErrorToExemplar",
+    "title": "M9 · From error to exemplar",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 860,
+    "kind": "image",
+    "canvasSourceFile": "M9-ErrorToExemplar.dc.html"
+  },
+  {
+    "file": "M10-Identify",
+    "title": "M10 · Identification checklist",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1540,
+    "kind": "image",
+    "canvasSourceFile": "M10-Identify.dc.html"
+  },
+  {
+    "file": "M10-CatalogueRecord",
+    "title": "M10 · Catalogue record template",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1000,
+    "kind": "image",
+    "canvasSourceFile": "M10-CatalogueRecord.dc.html"
+  },
+  {
+    "file": "M3-Inscription",
+    "title": "M3 · Reading an inscription",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1280,
+    "kind": "image",
+    "canvasSourceFile": "M3-Inscription.dc.html"
+  },
+  {
+    "file": "M3-AshokaGupta",
+    "title": "M3 · From Aśoka to the Guptas",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1180,
+    "kind": "image",
+    "canvasSourceFile": "M3-AshokaGupta.dc.html"
+  },
+  {
+    "file": "M3-Evolution",
+    "title": "M3 · Letter evolution strips",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1300,
+    "kind": "image",
+    "canvasSourceFile": "M3-Evolution.dc.html"
+  },
+  {
+    "file": "M3-MoraWell",
+    "title": "M3 · Mathura, the Mora Well inscription",
+    "canvasPage": "Per-module images",
+    "width": 1600,
+    "height": 1080,
+    "kind": "image",
+    "canvasSourceFile": "M3-MoraWell.dc.html"
+  },
+  {
+    "file": "MS-Register",
+    "title": "Image register",
+    "canvasPage": "Manuscript images",
+    "width": 1600,
+    "height": 1900,
+    "kind": "image",
+    "canvasSourceFile": "MS-Register.dc.html"
+  },
+  {
+    "file": "MS-SharadaCodex",
+    "title": "M4 · Worked example — Śāradā birch-bark codex",
+    "canvasPage": "Manuscript images",
+    "width": 1600,
+    "height": 1640,
+    "kind": "image",
+    "canvasSourceFile": "MS-SharadaCodex.dc.html"
+  },
+  {
+    "file": "MS-SouthernLeaves",
+    "title": "M7–8 · Southern palm leaves",
+    "canvasPage": "Manuscript images",
+    "width": 1600,
+    "height": 1260,
+    "kind": "image",
+    "canvasSourceFile": "MS-SouthernLeaves.dc.html"
+  },
+  {
+    "file": "MS-Nepal828",
+    "title": "M3/M5 · Nepal, 828 CE",
+    "canvasPage": "Manuscript images",
+    "width": 1600,
+    "height": 1140,
+    "kind": "image",
+    "canvasSourceFile": "MS-Nepal828.dc.html"
+  },
+  {
+    "file": "P-Module1",
+    "title": "Module 1 page — How Indic scripts work",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module1.dc.html"
+  },
+  {
+    "file": "P-Module2",
+    "title": "Module 2 page — Devanāgarī beyond the textbook",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module2.dc.html"
+  },
+  {
+    "file": "P-Module3",
+    "title": "Module 3 page — From Brāhmī to Siddhamātṛkā",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module3.dc.html"
+  },
+  {
+    "file": "P-Module4",
+    "title": "Module 4 page — Śāradā (School layout)",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module4.dc.html"
+  },
+  {
+    "file": "P-Module5",
+    "title": "Module 5 page — Nepalese hands",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module5.dc.html"
+  },
+  {
+    "file": "P-Module6",
+    "title": "Module 6 page — Eastern scripts",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module6.dc.html"
+  },
+  {
+    "file": "P-Module7",
+    "title": "Module 7 page — Grantha",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module7.dc.html"
+  },
+  {
+    "file": "P-Module8",
+    "title": "Module 8 page — Malayalam, Telugu, Kannada, Nandināgarī",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module8.dc.html"
+  },
+  {
+    "file": "P-Module9",
+    "title": "Module 9 page — Scribes, errors and the exemplar’s script",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module9.dc.html"
+  },
+  {
+    "file": "P-Module10",
+    "title": "Module 10 page — Reading an unseen manuscript",
+    "canvasPage": "Module pages",
+    "width": 1440,
+    "height": 1400,
+    "kind": "page",
+    "canvasSourceFile": "P-Module10.dc.html"
+  },
+  {
+    "file": "A5-MasterGrid--devanagari",
+    "title": "A5 · Master grid, devanagari column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--sharada",
+    "title": "A5 · Master grid, sharada column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--newar",
+    "title": "A5 · Master grid, newar column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--bengali",
+    "title": "A5 · Master grid, bengali column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--odia",
+    "title": "A5 · Master grid, odia column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--grantha",
+    "title": "A5 · Master grid, grantha column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--malayalam",
+    "title": "A5 · Master grid, malayalam column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  },
+  {
+    "file": "A5-MasterGrid--telugu-kannada",
+    "title": "A5 · Master grid, telugu-kannada column highlighted",
+    "canvasPage": "Course-wide images (A1–A8)",
+    "width": 1600,
+    "height": 3320,
+    "kind": "image",
+    "canvasSourceFile": "A5-MasterGrid.dc.html",
+    "variant": true
+  }
+]

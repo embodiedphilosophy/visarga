@@ -1,0 +1,12 @@
+{
+  "1": ["A4-Aksara", "M1-VowelSigns", "M1-Translit", "A5-MasterGrid", "A1-FamilyTree", "A2-Map"],
+  "2": ["M2-Prishthamatra", "M2-Exercise", "M2-ScribalMarks", "A6-Folio", "A5-MasterGrid--devanagari"],
+  "3": ["M3-Inscription", "M3-AshokaGupta", "M3-MoraWell", "M3-Evolution", "A1-FamilyTree", "A3-Timeline"],
+  "4": ["M4-SharadaChart", "M4-Confusables", "M4-Laukika", "A7-Eras", "A5-MasterGrid--sharada"],
+  "5": ["M5-NepalSequence", "M5-NewarNumerals", "MS-Nepal828", "A6-Folio", "A7-Eras", "A5-MasterGrid--newar"],
+  "6": ["M6-EasternCompared", "M6-BaVa", "M6-Incised", "A5-MasterGrid--bengali", "A5-MasterGrid--odia"],
+  "7": ["MS-SouthernLeaves", "M7-GranthaChart", "M7-GranthaTamil", "A5-MasterGrid--grantha"],
+  "8": ["M8-SouthCompared", "M8-Kollam", "MS-SouthernLeaves", "A7-Eras", "A5-MasterGrid--malayalam", "A5-MasterGrid--telugu-kannada"],
+  "9": ["M9-Colophon", "M4-Confusables", "A7-Eras"],
+  "10": ["M10-Identify", "M10-CatalogueRecord", "A3-Timeline", "A6-Folio"]
+}

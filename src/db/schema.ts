@@ -602,3 +602,11 @@ export const edStemmaGroups = pgTable("ed_stemma_groups", {
   /** accepted: the person's settled view; proposed: a working hypothesis; unsettled: relation not decided. */
   state: text("state").notNull().default("proposed"),
 });
+
+/** A learner's own record of finished School modules. Progress is never inferred from the module number. */
+export const schoolProgress = pgTable("school_progress", {
+  userId: text("user_id").notNull(),
+  course: text("course").notNull(),
+  module: integer("module").notNull(),
+  doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [primaryKey({ columns: [t.userId, t.course, t.module] })]);

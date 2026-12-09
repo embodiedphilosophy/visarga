@@ -1,0 +1,380 @@
+{
+  "slug": "reading-south-asian-scripts",
+  "title": "Reading South Asian Scripts",
+  "school": "Visarga School (Editions)",
+  "overview": "Teaches Sanskrit readers to read the scripts their texts actually survive in, in ten modules, each ending with a reading exercise in the Visarga Workbench. It sits in the School beside Creating Critical Editions and feeds its Module 3. Module 1 is free; the rest come with Visarga membership.",
+  "membershipNote": "Modules 2–10 come with membership. Each module has a printable script chart and confusables card.",
+  "courseWideImages": {
+    "A1-FamilyTree": [
+      "landing",
+      "module-1",
+      "module-3"
+    ],
+    "A2-Map": [
+      "landing",
+      "module-1"
+    ],
+    "A3-Timeline": [
+      "module-3",
+      "module-10"
+    ],
+    "A4-Aksara": [
+      "module-1"
+    ],
+    "A5-MasterGrid": [
+      "module-1",
+      "every later module with its own column highlighted (A5-MasterGrid--<script>.png)"
+    ],
+    "A6-Folio": [
+      "module-2",
+      "module-5",
+      "module-10"
+    ],
+    "A7-Eras": [
+      "module-4",
+      "module-5",
+      "module-8",
+      "module-9"
+    ],
+    "A8-ModuleCards": [
+      "left nav thumbnails",
+      "landing",
+      "social"
+    ]
+  },
+  "modules": [
+    {
+      "slug": "module-1",
+      "number": 1,
+      "title": "How Indic scripts work",
+      "subtitle": "Read the akṣara grid; explain the inherent vowel, vowel signs, conjuncts and the virāma; and tell IAST from ISO 15919.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: the akṣara as the unit of writing; the varga grid; inherent vowel and virāma; vowel signs and where they sit; conjuncts; IAST and ISO 15919."
+      },
+      "workedExample": {
+        "title": "One verse (Spandakārikā 1.1) set in eight scripts side by side",
+        "image": null,
+        "imageIsStandIn": false,
+        "note": null,
+        "board": "M1-OneVerse"
+      },
+      "exercise": {
+        "title": "Name the script of eight samples and place each on the grid.",
+        "description": "Opens eight short samples in the Workbench; each answer is checked as you go.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M1-OneVerse",
+        "M1-VowelSigns",
+        "M1-Translit",
+        "A5-MasterGrid"
+      ],
+      "free": true,
+      "script": "dev"
+    },
+    {
+      "slug": "module-2",
+      "number": 2,
+      "title": "Devanāgarī beyond the textbook",
+      "subtitle": "Read older and regional letter forms, pṛṣṭhamātrā, stacked conjuncts, insertion and deletion marks, numerals and foliation.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: manuscript letter forms against print; the pṛṣṭhamātrā; stacked conjuncts; scribal marks; numerals and foliation."
+      },
+      "workedExample": {
+        "title": "A Jain Nāgarī paper manuscript beside a Nirṇaya Sāgara print of the same text",
+        "image": "manuscripts/kalpa-46v.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: a Kalpasūtra folio (Cleveland, public domain). The paired print is still to be chosen.",
+        "board": "M2-JainFolio"
+      },
+      "exercise": {
+        "title": "Transcribe ten lines of a paper Nāgarī folio.",
+        "description": "Opens the folio in the Workbench with a model transcription, so every akṣara is checked.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M2-ScribalMarks",
+        "M2-Prishthamatra",
+        "A6-Folio"
+      ],
+      "free": false,
+      "script": "dev"
+    },
+    {
+      "slug": "module-3",
+      "number": 3,
+      "title": "From Brāhmī to Siddhamātṛkā",
+      "subtitle": "Trace each letter from Aśokan and Gupta Brāhmī to Siddham, and read a dated inscription.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: Aśokan Brāhmī; Mathura and Kuṣāṇa forms; Gupta Brāhmī and its head-marks; Siddhamātṛkā; reading an inked impression."
+      },
+      "workedExample": {
+        "title": "A Gupta-period inscription and a Gilgit leaf in proto-Śāradā",
+        "image": "manuscripts/gupta-allahabad.jpg",
+        "imageIsStandIn": true,
+        "note": "Shown: the Allahabad pillar (Fleet 1888, public domain). The Gilgit leaf is still to be sourced.",
+        "board": "M3-AshokaGupta"
+      },
+      "exercise": {
+        "title": "Transliterate three lines of an inscription.",
+        "description": "Opens an inscription image in the Workbench with a model reading, checked akṣara by akṣara.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M3-Evolution",
+        "M3-AshokaGupta",
+        "A3-Timeline"
+      ],
+      "free": false,
+      "script": "bra"
+    },
+    {
+      "slug": "module-4",
+      "number": 4,
+      "title": "Śāradā",
+      "subtitle": "Read Kashmiri Śāradā on birch bark and paper, know its look-alike letters, and convert Laukika dates.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · 26 min · captions",
+          "src": null
+        },
+        "paragraphs": [
+          "Most of the texts Visarga translates were copied in Kashmir, and Kashmir wrote in Śāradā. The printed Kashmir Series editions you read in Devanāgarī were made from Śāradā manuscripts, and their editors’ misreadings are often Śāradā letters taken for others. Learn the hand, and the print starts to show you where it guessed."
+        ],
+        "placeholder": "The letter forms, row by row against Devanāgarī; vowel signs that sit differently; birch bark and what it does to a line; Laukika years and how to add the century."
+      },
+      "workedExample": {
+        "title": "A Śāradā folio of a Spanda text, read line by line against the KSTS print",
+        "image": "manuscripts/sharada-rupavatara.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: a Rupāvatāra codex (Wellcome, CC BY). The Spanda folio is to be confirmed with the holding library.",
+        "board": "MS-SharadaCodex"
+      },
+      "exercise": {
+        "title": "Read and date one Śāradā folio.",
+        "description": "Opens a folio image in the Workbench with a model transcription, so you get feedback on every akṣara.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M4-SharadaChart",
+        "M4-Confusables",
+        "M4-Laukika"
+      ],
+      "free": false,
+      "script": "sha"
+    },
+    {
+      "slug": "module-5",
+      "number": 5,
+      "title": "Nepalese hands",
+      "subtitle": "Read Nepalese palm-leaf hands from the transitional Gupta script through Bhujimol to Newar and Rañjanā, and convert Nēpāla Saṃvat dates.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: transitional Gupta; Bhujimol; Newar (Nepālākṣara); Rañjanā; Newar numerals and letter-numerals; Nēpāla Saṃvat."
+      },
+      "workedExample": {
+        "title": "Facsimiles in Acharya’s Early Tantric Vaiṣṇavism",
+        "image": "manuscripts/nepal-1279-leaf1.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: the Bṛhatsaṃhitā leaf, NS 399 (Cambridge UL, CC BY). Facsimile permissions to be asked.",
+        "board": "M5-NepalSequence"
+      },
+      "exercise": {
+        "title": "Read three palm-leaf lines and give the date.",
+        "description": "Opens a dated leaf in the Workbench; the reading and the CE year are both checked.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M5-NewarNumerals",
+        "M5-NepalSequence",
+        "A7-Eras"
+      ],
+      "free": false,
+      "script": "new"
+    },
+    {
+      "slug": "module-6",
+      "number": 6,
+      "title": "Eastern scripts",
+      "subtitle": "Read Bengali, Maithili (Tirhuta) and Odia hands, handle the merged ba and va, and read incised palm leaf.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: the Gauḍī parent; Bengali, Maithili and Odia compared; the ba/va problem; incised leaves and why Odia is round."
+      },
+      "workedExample": {
+        "title": "A Maithili-script Navya-Nyāya manuscript",
+        "image": "manuscripts/pala-prajnaparamita.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: a 10th-century Pāla leaf (CC BY). The Maithili manuscript is still to be sourced.",
+        "board": "M6-EasternCompared"
+      },
+      "exercise": {
+        "title": "Transcribe a Bengali-script passage and flag every ba/va the editor must decide.",
+        "description": "Opens the passage in the Workbench; your flags are compared with the model.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M6-EasternCompared",
+        "M6-BaVa",
+        "M6-Incised"
+      ],
+      "free": false,
+      "script": "ben"
+    },
+    {
+      "slug": "module-7",
+      "number": 7,
+      "title": "Grantha",
+      "subtitle": "Read Sanskrit in Grantha on palm leaf, and Grantha mixed with Tamil.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: Grantha letters and conjuncts; reading incised leaves; Grantha inside Tamil lines; Śaiva Siddhānta manuscripts."
+      },
+      "workedExample": {
+        "title": "A Śaiva Siddhānta palm leaf from the IFP Pondicherry collection (Kiraṇa or Mataṅga)",
+        "image": "manuscripts/grantha-leaf-1.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: a Grantha Vedic leaf (CC BY-SA). The IFP leaf awaits permission.",
+        "board": "MS-SouthernLeaves"
+      },
+      "exercise": {
+        "title": "Read five lines of a Grantha palm leaf.",
+        "description": "Opens the leaf in the Workbench with a model transcription.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M7-GranthaChart",
+        "M7-GranthaTamil",
+        "MS-SouthernLeaves"
+      ],
+      "free": false,
+      "script": "gra"
+    },
+    {
+      "slug": "module-8",
+      "number": 8,
+      "title": "Malayalam, Telugu, Kannada, Nandināgarī",
+      "subtitle": "Read Sanskrit in the southern scripts, convert Kollam era dates, and recognise Nandināgarī.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: Malayalam, Telugu and Kannada compared; Nandināgarī; the Kollam era; Kerala manuscript collections."
+      },
+      "workedExample": {
+        "title": "A Malayalam palm-leaf source of a Trivandrum Sanskrit Series edition",
+        "image": "manuscripts/malayalam-leaf.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in: a 16th-century Malayalam leaf (CC BY-SA). The TSS source is still to be identified.",
+        "board": "MS-SouthernLeaves"
+      },
+      "exercise": {
+        "title": "Identify and read short samples in four scripts.",
+        "description": "Opens four samples in the Workbench; script names and readings are checked.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M8-SouthCompared",
+        "M8-Kollam",
+        "A7-Eras"
+      ],
+      "free": false,
+      "script": "mal"
+    },
+    {
+      "slug": "module-9",
+      "number": 9,
+      "title": "Scribes, errors and the exemplar’s script",
+      "subtitle": "Explain corrupt readings by letters confused in the exemplar’s script, and read colophons, abbreviations and eras.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: how copying errors arise; look-alike letters by script; tracing an error to its exemplar; colophons, abbreviations and eras."
+      },
+      "workedExample": {
+        "title": "A corruption in a Devanāgarī copy explained by its Śāradā exemplar",
+        "image": null,
+        "imageIsStandIn": false,
+        "note": null,
+        "board": "M9-ErrorToExemplar"
+      },
+      "exercise": {
+        "title": "Explain five corrupt readings by script confusion.",
+        "description": "Marked against a rubric. The AI tutor comments first; higher tiers can ask for a human tutor.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M9-Colophon",
+        "M9-ErrorToExemplar",
+        "M4-Confusables"
+      ],
+      "free": false,
+      "script": "sha"
+    },
+    {
+      "slug": "module-10",
+      "number": 10,
+      "title": "Reading an unseen manuscript",
+      "subtitle": "Identify the script, region and date of an unseen witness, and write a catalogue description.",
+      "lesson": {
+        "video": {
+          "caption": "Lesson · [length] · captions",
+          "src": null
+        },
+        "paragraphs": [],
+        "placeholder": "Lesson text to come: material, layout, script and colophon in that order; giving a date range; the catalogue record; the final project."
+      },
+      "workedExample": {
+        "title": "A record from the NGMCP descriptive catalogue",
+        "image": "manuscripts/nepal-1279-leaf1.jpg",
+        "imageIsStandIn": true,
+        "note": "Stand-in leaf: Cambridge UL MS Add.1706 (CC BY). The NGMCP record is to be chosen.",
+        "board": "M10-CatalogueRecord"
+      },
+      "exercise": {
+        "title": "Final project: read, date and describe an unseen manuscript.",
+        "description": "Marked against a rubric. Passing earns the course certificate.",
+        "button": "Start exercise"
+      },
+      "handouts": [
+        "M10-Identify",
+        "M10-CatalogueRecord",
+        "A7-Eras"
+      ],
+      "free": false,
+      "script": "dev"
+    }
+  ]
+}

@@ -107,3 +107,19 @@ progress { width: 100%; }
 .wb-app { font: 400 var(--size-ui)/1.8 var(--font-serif); padding-left: 0; list-style: none; } .wb-app .meta { margin-right: 6px; }
 .wb-stemma { width: 100%; max-height: 420px; background: var(--paper-light); border: 1px solid var(--rule); }
 .wb-group fieldset { border: 1px solid var(--rule); margin: 8px 0; }
+
+/* School: Reading South Asian Scripts */
+.rs { max-width: 1280px; margin: 0 auto; padding: 24px 24px 64px; }
+.rs-grid { display: grid; grid-template-columns: 260px minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
+.rs-nav .plain-list li a { display: flex; gap: 8px; align-items: center; padding: 6px 0; text-decoration: none; font: 400 var(--size-ui)/1.3 var(--font-sans); }
+.rs-nav .is-on a { font-weight: 700; }
+.rs-nav__card { object-fit: cover; border: 1px solid var(--rule); }
+.rs-nav__n { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--indigo); color: var(--indigo); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+.rs-nav__n.is-done { background: #20302a; border-color: #20302a; color: #fff; }
+.rs-text { font: 400 var(--size-sm)/1.7 var(--font-serif); }
+.rs-staging { border: 1px dashed var(--gold); padding: 10px 12px; color: var(--ink-soft); }
+.rs-video { aspect-ratio: 16 / 9; width: 100%; background: var(--indigo-deep); margin: 0 0 20px; }
+.rs-video--soon { display: flex; align-items: center; justify-content: center; color: var(--indigo-tint); font: 400 var(--size-ui)/1.4 var(--font-sans); }
+.rs-fig { margin: 24px 0; } .rs-fig img, .rs-wide, .rs-worked { width: 100%; height: auto; border: 1px solid var(--rule); background: var(--paper-light); } .rs-fig figcaption { font: 400 var(--size-meta)/1.4 var(--font-sans); color: var(--ink-soft); }
+.rs-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; list-style: none; margin: 24px 0; padding: 0; } .rs-cards img { width: 100%; height: auto; display: block; }
+@media (max-width: 1000px) { .rs-grid { grid-template-columns: 1fr; } .rs-cards { grid-template-columns: repeat(2, 1fr); } .rs { padding: 16px; } }

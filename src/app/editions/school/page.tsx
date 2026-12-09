@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { modules } from "../../../lib/editions/school";
+import { SLUG, course } from "../../../lib/editions/rsas";
 
 export const metadata: Metadata = { title: "School of Editing" };
 
@@ -16,6 +17,9 @@ export default function School() {
         ))}
       </ol>
       <p className="meta">Lessons are written by the editors and added one at a time.</p>
+      <h2 className="h2">Reading South Asian Scripts</h2>
+      <p className="lead">{course().overview}</p>
+      <p><Link href={`/editions/school/${SLUG}`} className="btn btn-indigo">Open the course</Link></p>
     </div>
   );
 }
