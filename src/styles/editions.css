@@ -52,7 +52,12 @@
   .ed-record .ed-viewer { order: -1; }
 }
 .ed-viewer:has(.ed-iiif) { display: block; padding: 0; text-align: left; }
+.ed-iiif__frame { position: relative; }
 .ed-iiif__stage { height: 480px; background: #111; }
+/* While a leaf's full image is on its way, its thumbnail (already loaded in the strip) stands in. */
+.ed-iiif__wait { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #111; pointer-events: none; }
+.ed-iiif__wait img { max-width: 90%; max-height: 80%; object-fit: contain; filter: blur(1px); opacity: .85; }
+.ed-iiif__wait span { color: var(--indigo-tint); font: 400 var(--size-ui)/1 var(--font-sans); }
 .ed-iiif__bar { display: flex; gap: 14px; align-items: center; padding: 8px 12px; font: 400 var(--size-ui)/1 var(--font-sans); }
 .ed-iiif__bar button, .ed-iiif__strip button { background: transparent; color: var(--indigo-tint); border: 1px solid var(--indigo-tint); padding: 6px 10px; cursor: pointer; font: inherit; }
 .ed-iiif__bar button:focus-visible, .ed-iiif__strip button:focus-visible { outline: 3px solid var(--gold); }
