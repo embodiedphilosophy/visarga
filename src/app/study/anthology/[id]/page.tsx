@@ -63,10 +63,11 @@ export default async function Arrange({ params }: { params: Promise<{ id: string
         })}
       </ol>
       <p className="joinband__actions">
-        {a.items.length > 0 && <a href={`/study/anthology/${a.id}/download`} className="btn btn-gold">Make the document (Markdown)</a>}
+        {a.items.length > 0 && <a href={`/study/anthology/${a.id}/download?format=docx`} className="btn btn-gold">Make the document (Word)</a>}
+        {a.items.length > 0 && <a href={`/study/anthology/${a.id}/download?format=md`} className="btn btn-outline">Markdown</a>}
         <Link href="/study/documents" className="btn btn-outline">Your documents</Link>
       </p>
-      <p className="meta">PDF and Word are coming; the Markdown opens in any text editor and converts to either.</p>
+      <p className="meta">PDF is coming. The Word file opens in Word, Pages and Google Docs, and can be saved as a PDF from there.</p>
     </div>
   );
 }

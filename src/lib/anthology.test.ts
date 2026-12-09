@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 import { readdirSync, readFileSync } from "node:fs";
 import { DEFAULT_OPTIONS, SQL_ADD, SQL_LIST, SQL_MINE, SQL_MOVE, SQL_NOTE, SQL_REMOVE, findPassages, renderMarkdown, staleIn, type Item } from "./anthology";
+import { renderDocx } from "./anthology-docx";
 import { allPassages, loadPassage } from "./passages";
 
 describe("finding passages", () => {
@@ -31,6 +32,15 @@ describe("the document", () => {
   it("says a translation is in preparation, never inventing one", () => {
     const fake = { ...loadPassage(p.slug, p.key)!, translation: [], hasTranslation: false };
     expect(renderMarkdown(base, items, () => fake)).toContain("A Visarga translation is in preparation.");
+  });
+  it("makes a Word file holding the same passage, note and honesty line", async () => {
+    const buf = await renderDocx(base, items, undefined, new Date("2026-12-08"));
+    expect(buf.subarray(0, 2).toString()).toBe("PK");
+    const { default: JSZip } = await import("jszip");
+    const xml = await (await JSZip.loadAsync(buf)).file("word/document.xml")!.async("string");
+    expect(xml).toContain("The guru");
+    expect(xml).toContain("My note");
+    expect(xml).toContain("none was machine-translated");
   });
   it("offers a remake when a cited text has a newer version", () => {
     expect(staleIn([{ ...items[0], version: "v0.0" }])).toEqual([p.slug]);
