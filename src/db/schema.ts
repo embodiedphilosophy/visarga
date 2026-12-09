@@ -553,3 +553,30 @@ export const edCorrections = pgTable("ed_corrections", {
   status: correctionStatus("status").notNull().default("new"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+/** A member's edition project in the Workbench: a set of witnesses of one work, each with a siglum. */
+export const edProjects = pgTable("ed_projects", {
+  id: serial("id").primaryKey(),
+  ownerId: text("owner_id").notNull(),
+  title: text("title").notNull(),
+  workId: integer("work_id").references(() => edWorks.id, { onDelete: "set null" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const edProjectWitnesses = pgTable("ed_project_witnesses", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").notNull().references(() => edProjects.id, { onDelete: "cascade" }),
+  witnessId: integer("witness_id").notNull().references(() => edWitnesses.id, { onDelete: "cascade" }),
+  siglum: text("siglum").notNull(),
+  position: integer("position").notNull().default(0),
+  /** True once the person has marked the transcription as checked. */
+  reviewed: boolean("reviewed").notNull().default(false),
+}, (t) => [uniqueIndex("ed_pw_witness").on(t.projectId, t.witnessId), uniqueIndex("ed_pw_siglum").on(t.projectId, t.siglum)]);
+
+/** One line of a diplomatic transcription, typed by the person. The scribe's spellings are kept as written. */
+export const edTranscriptionLines = pgTable("ed_transcription_lines", {
+  id: serial("id").primaryKey(),
+  projectWitnessId: integer("project_witness_id").notNull().references(() => edProjectWitnesses.id, { onDelete: "cascade" }),
+  n: integer("n").notNull(),
+  text: text("text").notNull().default(""),
+}, (t) => [uniqueIndex("ed_lines_n").on(t.projectWitnessId, t.n)]);

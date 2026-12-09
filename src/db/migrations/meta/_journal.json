@@ -71,6 +71,13 @@
       "when": 1796761012874,
       "tag": "0009_editions_leaves",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796793167542,
+      "tag": "0010_editions_workbench",
+      "breakpoints": true
     }
   ]
 }

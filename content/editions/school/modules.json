@@ -1,0 +1,12 @@
+[
+  { "n": 1, "title": "Why critical editions", "aim": null, "free": true },
+  { "n": 2, "title": "Finding witnesses", "aim": null, "free": false },
+  { "n": 3, "title": "Reading the manuscript", "aim": null, "free": false },
+  { "n": 4, "title": "Diplomatic transcription", "aim": "Transcribe exactly; mark corrections, gaps and marginal additions.", "free": false },
+  { "n": 5, "title": "Collation", "aim": null, "free": false },
+  { "n": 6, "title": "Grouping witnesses", "aim": "Find shared errors, tell them from coincidence, spot contamination, and draw a stemma.", "free": false },
+  { "n": 7, "title": "Choosing readings", "aim": null, "free": false },
+  { "n": 8, "title": "Building the apparatus", "aim": null, "free": false },
+  { "n": 9, "title": "Testimonia and parallels", "aim": null, "free": false },
+  { "n": 10, "title": "Publishing the edition", "aim": null, "free": false }
+]

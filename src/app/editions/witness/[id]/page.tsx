@@ -5,6 +5,9 @@ import { showsImages, witnessRecord } from "../../../../lib/editions/finder";
 import { IiifViewer } from "../../../../components/editions/IiifViewer";
 import { safeManifest } from "../../../../lib/editions/iiif";
 import { reportCorrection } from "../../actions";
+import { currentViewer } from "../../../../lib/access";
+import { listProjects } from "../../../../lib/editions/workbench";
+import { addToProject } from "../../workbench/actions";
 import { Tags } from "../../../../components/editions/Tags";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +23,8 @@ export default async function Witness({ params, searchParams }: P) {
   const w = await witnessRecord(Number(id));
   if (!w) notFound();
   const sp = await searchParams;
+  const viewer = await currentViewer();
+  const projects = viewer ? await listProjects(viewer.id) : [];
   const images = showsImages(w);
   const cite = `${w.repository}, ${w.shelfmark}. ${w.work.title} (${w.work.panditId}). Visarga Editions, witness ${w.id}.`;
   return (
@@ -53,7 +58,18 @@ export default async function Witness({ params, searchParams }: P) {
         )}
         <h2 className="h3">Cite this record</h2>
         <p className="ed-mark">{cite}</p>
-        <p><span className="btn btn-outline" aria-disabled="true" title="Projects arrive with the Workbench">Add to project · soon</span></p>
+        {viewer ? (
+          <form action={addToProject} className="ed-form">
+            <input type="hidden" name="witness" value={w.id} /><input type="hidden" name="title" value={w.work.title} />
+            <label>Add to project
+              <select name="project" defaultValue={projects[0]?.id ?? ""}>
+                {projects.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+                <option value="">A new project for {w.work.title}</option>
+              </select>
+            </label>
+            <p><button type="submit" className="btn btn-indigo">Add to project</button></p>
+          </form>
+        ) : <p><Link href="/account" className="btn btn-outline">Sign in to add to a project</Link></p>}
         <details>
           <summary>Report a correction</summary>
           {sp.reported ? <p>Thank you. We will check it against the catalogue.</p> : (
