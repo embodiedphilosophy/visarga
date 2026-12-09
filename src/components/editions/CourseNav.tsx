@@ -1,21 +1,22 @@
 import Link from "next/link";
-import { SLUG, cardUrl, type RModule } from "../../lib/editions/rsas";
 
-/** The left column: real progress and the ten modules. Done modules show a tick; Module 1 carries the Free tag. */
-export function CourseNav({ modules, current, done, signedIn }: { modules: RModule[]; current: number; done: number[]; signedIn: boolean }) {
+export interface NavItem { n: number; title: string; free: boolean; href: string }
+
+/** The left column from the module mockups: progress, then the ten modules with a tick, a number or the current marker. */
+export function CourseNav({ items, current, done, signedIn, crumb }: { items: NavItem[]; current: number; done: number[]; signedIn: boolean; crumb: React.ReactNode }) {
   const d = new Set(done);
   return (
     <nav className="rs-nav" aria-label="Modules">
-      <p className="eye">Your progress · {signedIn ? `${d.size} of 10` : "sign in to track"}</p>
-      <progress value={d.size} max={10} aria-label="Modules finished" />
+      <p className="rs-crumb">{crumb}</p>
+      <p className="eye">Your progress · {signedIn ? `${d.size} of ${items.length}` : "sign in to track"}</p>
+      <progress value={d.size} max={items.length} aria-label="Modules finished" />
       <ol className="plain-list">
-        {modules.map((m) => (
-          <li key={m.number} className={m.number === current ? "is-on" : undefined}>
-            <Link href={`/editions/school/${SLUG}/module-${m.number}`} aria-current={m.number === current ? "page" : undefined}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cardUrl(m.number)} alt="" width={36} height={39} className="rs-nav__card" />
-              <span className={d.has(m.number) ? "rs-nav__n is-done" : "rs-nav__n"}>{d.has(m.number) ? "✓" : m.number}</span>
-              <span>{m.title}{m.free && <> <span className="ed-tag ed-tag--images">Free</span></>}</span>
+        {items.map((m) => (
+          <li key={m.n} className={m.n === current ? "is-on" : undefined}>
+            <Link href={m.href} aria-current={m.n === current ? "page" : undefined}>
+              <span className={d.has(m.n) ? "rs-nav__n is-done" : m.n === current ? "rs-nav__n is-now" : "rs-nav__n"}>{d.has(m.n) ? "\u2713" : m.n}</span>
+              <span className="rs-nav__t">{m.title}</span>
+              {m.free && <span className="rs-nav__free">Free</span>}
             </Link>
           </li>
         ))}

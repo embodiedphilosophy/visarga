@@ -1,0 +1,212 @@
+[
+ {
+  "id": "1.1",
+  "title": "From author to printed page",
+  "type": "Flow infographic",
+  "shows": "Lost autograph, then generations of copies branching and changing, then surviving witnesses, then the editor, then the edition"
+ },
+ {
+  "id": "1.2",
+  "title": "Anatomy of a critical edition page",
+  "type": "Annotated page mock-up",
+  "shows": "Edited text, testimonia register, apparatus, sigla, verse numbers, each labelled with callouts"
+ },
+ {
+  "id": "1.3",
+  "title": "The seven stages of editing",
+  "type": "Step diagram",
+  "shows": "Heuristics, description, transcription, collation, recension, examination/emendation, presentation, each tagged with its module number"
+ },
+ {
+  "id": "2.1",
+  "title": "Three rings of searching",
+  "type": "Concentric-ring diagram",
+  "shows": "Catalogues of catalogues, collection catalogues, wider tradition (commentaries, testimonia, printed editions)"
+ },
+ {
+  "id": "2.2",
+  "title": "One work, many names",
+  "type": "Word map",
+  "shows": "The Spandakārikā under its variant titles, spellings and scripts, all pointing to one work"
+ },
+ {
+  "id": "2.3",
+  "title": "Reading a catalogue entry",
+  "type": "Annotated document",
+  "shows": "A sample entry with each field labelled: shelfmark, title, material, script, folios, date, incipit, colophon"
+ },
+ {
+  "id": "3.1",
+  "title": "Anatomy of a pothi",
+  "type": "Labelled illustration",
+  "shows": "Leaf, boards, string holes, margins, lines, recto/verso, folio number position"
+ },
+ {
+  "id": "3.2",
+  "title": "Scripts of the Kashmir Śaiva tradition",
+  "type": "Map + script samples",
+  "shows": "Kashmir (Śāradā), Nepal (Newari), north India (Devanagari), south India (Grantha), each with one sample line"
+ },
+ {
+  "id": "3.3",
+  "title": "Look-alike letters",
+  "type": "Comparison table",
+  "shows": "Pairs of akṣaras that are easily confused in Śāradā and Newari, and the error each produces in a Devanagari copy (to be checked by a palaeographer)"
+ },
+ {
+  "id": "3.4",
+  "title": "Scribal marks",
+  "type": "Annotated manuscript detail",
+  "shows": "Insertion mark with marginal addition, deletion, correction above the line, daṇḍas, verse numbers"
+ },
+ {
+  "id": "3.5",
+  "title": "Converting dates",
+  "type": "Reference table",
+  "shows": "Vikrama, Śaka, Nepal saṃvat, Laukika: what to add or subtract, with a worked example of each"
+ },
+ {
+  "id": "4.1",
+  "title": "Collating against a print vs transcribing in full",
+  "type": "Before/after comparison",
+  "shows": "Selective notes against a vulgate (information lost) beside full transcriptions (everything kept, machine-collatable)"
+ },
+ {
+  "id": "4.2",
+  "title": "From manuscript to TEI",
+  "type": "Three-column illustration",
+  "shows": "A manuscript line, its diplomatic transcription, and its TEI markup, with matching features highlighted"
+ },
+ {
+  "id": "5.1",
+  "title": "Aligning by unit",
+  "type": "Grid diagram",
+  "shows": "Witnesses as columns, verse units as rows; one witness missing a unit, another with units transposed"
+ },
+ {
+  "id": "5.2",
+  "title": "Four kinds of variant",
+  "type": "Four-panel infographic",
+  "shows": "Substitution, omission, addition, transposition, each with a short sample"
+ },
+ {
+  "id": "5.3",
+  "title": "Filtering noise",
+  "type": "Before/after collation",
+  "shows": "The same collation with orthographic filters off (crowded) and on (clean), filtered items listed"
+ },
+ {
+  "id": "5.4",
+  "title": "Reading a collation table",
+  "type": "Annotated screenshot",
+  "shows": "Workbench collation view with callouts for units, sigla, highlighted variants and image links"
+ },
+ {
+  "id": "6.1",
+  "title": "Conjunctive and separative errors",
+  "type": "Paired diagram",
+  "shows": "An error that binds two witnesses together; an error that shows one witness cannot be another's source"
+ },
+ {
+  "id": "6.2",
+  "title": "Weak and strong evidence",
+  "type": "Scale or spectrum",
+  "shows": "Error types placed from weak (letter confusion, sandhi) to strong (verse omission, shared lacuna, gloss in text)"
+ },
+ {
+  "id": "6.3",
+  "title": "Building a stemma",
+  "type": "Step-by-step tree",
+  "shows": "Five witnesses A–E: eliminate a copy, form two families, add hyparchetypes α and β, join at the archetype"
+ },
+ {
+  "id": "6.4",
+  "title": "Contamination",
+  "type": "Tree with crossing line",
+  "shows": "The same stemma with one witness drawing readings from both branches, shown as a dashed cross-link"
+ },
+ {
+  "id": "7.1",
+  "title": "Using the stemma to choose",
+  "type": "Annotated stemma",
+  "shows": "Two branches agreeing against a single witness; a split between the branches that the stemma cannot settle"
+ },
+ {
+  "id": "7.2",
+  "title": "Internal criteria",
+  "type": "Checklist card",
+  "shows": "Metre, grammar (with an aiśa caution), usage, sense, lectio difficilior, which reading explains the other"
+ },
+ {
+  "id": "7.3",
+  "title": "em., conj. and cruces",
+  "type": "Three-example panel",
+  "shows": "A small emendation, a conjecture, and a crux with daggers, each with its apparatus entry"
+ },
+ {
+  "id": "8.1",
+  "title": "Anatomy of an apparatus entry",
+  "type": "Annotated line",
+  "shows": "Location, lemma, separator, variants and sigla, each labelled"
+ },
+ {
+  "id": "8.2",
+  "title": "Positive vs negative apparatus",
+  "type": "Side-by-side comparison",
+  "shows": "The same evidence written both ways, with the length of each and the one assumption the negative form makes"
+ },
+ {
+  "id": "8.3",
+  "title": "Apparatus abbreviations",
+  "type": "Reference table",
+  "shows": "om., add., ac/pc, em., conj., unm., corr., lac., cruces, Σ / codd., with one sample entry each"
+ },
+ {
+  "id": "8.4",
+  "title": "Registers on the page",
+  "type": "Page layout diagram",
+  "shows": "Edited text, testimonia register, variant register and notes, with spacing and type sizes"
+ },
+ {
+  "id": "9.1",
+  "title": "Direct and indirect tradition",
+  "type": "Network diagram",
+  "shows": "Manuscripts of the work on one side; commentaries, quoting authors, anthologies and parallel texts linked to it"
+ },
+ {
+  "id": "9.2",
+  "title": "When a quotation can mislead",
+  "type": "Four-panel infographic",
+  "shows": "Quoting from memory, the quoting work's own corruption, a different recension, the direction of borrowing"
+ },
+ {
+  "id": "9.3",
+  "title": "A testimonia register",
+  "type": "Annotated sample",
+  "shows": "Verse, quoting work, location, edition, differences in wording"
+ },
+ {
+  "id": "10.1",
+  "title": "The editorial introduction",
+  "type": "Outline diagram",
+  "shows": "The seven parts of an introduction in order, each with what it must contain"
+ },
+ {
+  "id": "10.2",
+  "title": "A sigla list",
+  "type": "Sample table",
+  "shows": "Sigla grouped by family, with library, shelfmark, script, material and date"
+ },
+ {
+  "id": "10.3",
+  "title": "The layers of an edition page",
+  "type": "Exploded layout",
+  "shows": "Text, testimonia, apparatus, translation and notes as stacked layers"
+ },
+ {
+  "id": "10.4",
+  "title": "One source, two outputs",
+  "type": "Flow diagram",
+  "shows": "A TEI file producing both a print edition (LaTeX/PDF) and a web edition linked to transcriptions and images"
+ }
+]
