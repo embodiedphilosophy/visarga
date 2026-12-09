@@ -1,22 +1,16 @@
-import Link from "next/link";
+import "@fontsource/newsreader/400.css";
+import "@fontsource/newsreader/400-italic.css";
+import "@fontsource/newsreader/500.css";
 import "../../styles/editions.css";
-import { EdNav } from "../../components/editions/EdNav";
+import { EdHeader } from "../../components/editions/EdHeader";
 
 export const metadata = { title: { default: "Visarga Editions", template: "%s · Visarga Editions" }, description: "Find every manuscript of a Sanskrit work." };
 
 export default function EditionsLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className="ed-bar">
-        <div className="ed-bar__in">
-          <span className="ed-switch" role="group" aria-label="Translations or Editions">
-            <Link href="/">Translations</Link>
-            <span className="is-on" aria-current="true">Editions</span>
-          </span>
-          <EdNav />
-        </div>
-      </div>
+    <div className="ed-shell">
+      <EdHeader />
       {children}
-    </>
+    </div>
   );
 }

@@ -35,6 +35,17 @@ export async function addToProject(form: FormData) {
   redirect(`/editions/workbench/${project}`);
 }
 
+/** From the results page: save every ticked witness into one project (a new one for the work, unless one is named). */
+export async function saveWitnesses(form: FormData) {
+  const v = await signedIn();
+  const ids = form.getAll("witness").map(Number).filter((n) => Number.isInteger(n) && n > 0);
+  if (ids.length === 0) redirect(`/editions/search?q=${encodeURIComponent(text(form, "q"))}&none=1`);
+  let project = Number(form.get("project")) || 0;
+  if (!project) project = await newProject(v, text(form, "title"), null);
+  for (const id of ids) await addWitness(project, v.id, id);
+  redirect(`/editions/workbench/${project}`);
+}
+
 export async function witnessAction(form: FormData) {
   const v = await signedIn();
   const project = num(form, "project"), pw = num(form, "pw");
