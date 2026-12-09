@@ -1,6 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { currentViewer } from "../../../lib/access";
+import { addGroup, deleteGroup, loadGroups, nextGroupName, updateGroup, wouldLoop, type GroupState } from "../../../lib/editions/stemma";
 import { saveChoice } from "../../../lib/editions/readings";
 import { addWitness, createProject, FREE_PROJECTS, listProjects, removeWitness, saveTranscription, setReviewed, setSiglum } from "../../../lib/editions/workbench";
 
@@ -59,4 +60,25 @@ export async function chooseReading(form: FormData) {
   const chosen = text(form, "chosen");
   if (chosen) await saveChoice(project, v.id, { base: text(form, "base"), position, baseWord: text(form, "baseWord"), chosen, note: text(form, "note") });
   redirect(`/editions/workbench/${project}/readings?base=${encodeURIComponent(text(form, "base"))}&from=${Number(form.get("from")) || 0}#l${position}`);
+}
+
+export async function stemmaGroup(form: FormData) {
+  const v = await signedIn();
+  const project = num(form, "project");
+  const op = text(form, "op");
+  const id = Number(form.get("id")) || 0;
+  const groups = await loadGroups(project, v.id);
+  if (op === "delete" && id) await deleteGroup(project, v.id, id);
+  else {
+    const state = (["accepted", "proposed", "unsettled"].includes(text(form, "state")) ? text(form, "state") : "proposed") as GroupState;
+    let parentId = Number(form.get("parent")) || null;
+    if (parentId && (id ? wouldLoop(id, parentId, groups) : !groups.some((g) => g.id === parentId))) parentId = null;
+    const members = form.getAll("member").map(Number).filter((n) => Number.isInteger(n) && n > 0);
+    // a witness sits in one group only: take it out of any other group it was in
+    for (const g of groups) if (g.id !== id && g.members.some((m) => members.includes(m))) await updateGroup(project, v.id, g.id, { ...g, members: g.members.filter((m) => !members.includes(m)) });
+    const name = text(form, "name").trim() || nextGroupName(groups.map((g) => g.name));
+    if (id) await updateGroup(project, v.id, id, { name, parentId, members, state });
+    else await addGroup(project, v.id, { name, parentId, members, state });
+  }
+  redirect(`/editions/workbench/${project}/stemma`);
 }

@@ -105,3 +105,5 @@ progress { width: 100%; }
 .wb-page { background: #fff; border: 1px solid var(--rule); padding: 28px 32px; }
 .wb-page__text { font: 400 var(--size-h3)/1.7 var(--font-serif); text-align: center; margin: 12px 0; }
 .wb-app { font: 400 var(--size-ui)/1.8 var(--font-serif); padding-left: 0; list-style: none; } .wb-app .meta { margin-right: 6px; }
+.wb-stemma { width: 100%; max-height: 420px; background: var(--paper-light); border: 1px solid var(--rule); }
+.wb-group fieldset { border: 1px solid var(--rule); margin: 8px 0; }

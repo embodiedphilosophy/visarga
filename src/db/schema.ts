@@ -591,3 +591,14 @@ export const edReadings = pgTable("ed_readings", {
   chosen: text("chosen").notNull(),
   note: text("note").notNull().default(""),
 }, (t) => [uniqueIndex("ed_readings_locus").on(t.projectId, t.base, t.position)]);
+
+/** A group in a person's stemma: witnesses (by project-witness id) they judge to descend from a common ancestor, optionally inside a larger group. */
+export const edStemmaGroups = pgTable("ed_stemma_groups", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").notNull().references(() => edProjects.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  parentId: integer("parent_id"),
+  members: jsonb("members").notNull().default([]),
+  /** accepted: the person's settled view; proposed: a working hypothesis; unsettled: relation not decided. */
+  state: text("state").notNull().default("proposed"),
+});
