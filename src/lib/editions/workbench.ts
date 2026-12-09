@@ -6,8 +6,8 @@ export const FREE_PROJECTS = 3;
 
 export const STEPS = ["Witnesses", "Transcribe", "Collate", "Stemma", "Readings", "Apparatus"] as const;
 /** Steps that exist yet. The others show on the step bar, greyed. */
-/** Which of the six steps exist yet (Stemma and Apparatus come later). */
-export const BUILT = [true, true, true, false, true, false] as const;
+/** Which of the six steps exist yet (Stemma comes later). */
+export const BUILT = [true, true, true, false, true, true] as const;
 
 /** The next free siglum: A, B, C … Z, then A2, B2 … */
 export function nextSiglum(used: string[]): string {

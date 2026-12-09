@@ -102,3 +102,6 @@ progress { width: 100%; }
 .e-open, .e-stale { background: #f6e7c6; border-bottom: 2px solid var(--gold); } .e-chosen { color: var(--indigo-deep); font-weight: 600; }
 .wb-locus.is-chosen { border-left: 4px solid #20302a; } .wb-locus.is-open { border-left: 4px solid var(--gold); } .wb-locus.is-stale { border-left: 4px dashed #9c3b22; }
 .wb-opt { display: block; padding: 6px 0; font: 400 var(--size-sm)/1.4 var(--font-serif); } .wb-opt .sig { font: 600 var(--size-meta)/1 var(--font-serif); color: var(--indigo-deep); margin-left: 6px; }
+.wb-page { background: #fff; border: 1px solid var(--rule); padding: 28px 32px; }
+.wb-page__text { font: 400 var(--size-h3)/1.7 var(--font-serif); text-align: center; margin: 12px 0; }
+.wb-app { font: 400 var(--size-ui)/1.8 var(--font-serif); padding-left: 0; list-style: none; } .wb-app .meta { margin-right: 6px; }

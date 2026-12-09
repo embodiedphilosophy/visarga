@@ -63,7 +63,7 @@ export default async function Readings({ params, searchParams }: { params: Promi
             {from > 0 && <Link href={`/editions/workbench/${p.id}/readings?base=${c.base}&from=${Math.max(0, from - PAGE)}`}>‹ Previous</Link>}{from > 0 && from + PAGE < loci.length && " · "}
             {from + PAGE < loci.length && <Link href={`/editions/workbench/${p.id}/readings?base=${c.base}&from=${from + PAGE}`}>Next ›</Link>}
           </p>
-          <p className="meta">The stemma and the apparatus are the next steps to be built. Readings you choose are kept and will feed the apparatus.</p>
+          <p className="meta">Your choices and notes feed the <Link href={`/editions/workbench/${p.id}/apparatus`}>apparatus</Link>. The stemma is still to be built.</p>
         </>
       )}
     </div>
