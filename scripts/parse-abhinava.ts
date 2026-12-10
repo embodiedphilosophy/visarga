@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { parseAbhinava, type ParsedAb } from "../src/import/abhinava";
 
 /** One source file for each chapter translated so far. */
-const FILES = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md", "content/source/abhinavabharati-ch8-visarga-edition.md", "content/source/abhinavabharati-ch9-visarga-edition.md", "content/source/abhinavabharati-ch10-visarga-edition.md"];
+const FILES = ["content/source/abhinavabharati-ch1-visarga-edition.md", "content/source/abhinavabharati-ch2-visarga-edition.md", "content/source/abhinavabharati-ch3-visarga-edition.md", "content/source/abhinavabharati-ch4-visarga-edition.md", "content/source/abhinavabharati-ch5-visarga-edition.md", "content/source/abhinavabharati-ch6-visarga-edition.md", "content/source/abhinavabharati-ch7-visarga-edition.md", "content/source/abhinavabharati-ch8-visarga-edition.md", "content/source/abhinavabharati-ch9-visarga-edition.md", "content/source/abhinavabharati-ch10-visarga-edition.md", "content/source/abhinavabharati-ch11-visarga-edition.md"];
 const parsed = FILES.map((f) => parseAbhinava(readFileSync(f, "utf8")));
 const merged: ParsedAb = {
   chapters: parsed.flatMap((p) => p.chapters),
